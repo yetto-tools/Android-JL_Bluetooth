@@ -2,7 +2,7 @@ package com.jieli.btsmart.data.model.settings;
 
 /**
  * @ClassName: AppSettingsItem
- * @Description: java类作用描述
+ * @Description: description of the Java class's purpose
  * @Author: ZhangHuanMing
  * @CreateDate: 2021/1/29 17:33
  */

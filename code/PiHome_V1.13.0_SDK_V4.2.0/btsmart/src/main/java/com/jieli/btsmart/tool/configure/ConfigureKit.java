@@ -28,7 +28,7 @@ import java.util.Set;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 配置信息工具类
+ * @desc Configuration info utility class
  * @since 2023/8/18
  */
 public class ConfigureKit {

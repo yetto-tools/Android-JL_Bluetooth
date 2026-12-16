@@ -12,44 +12,44 @@ import java.util.Random;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译参数
+ * @desc Translation parameters
  * @since 2025/9/4
  */
 public abstract class TranslateParam {
 
     /**
-     * 翻译音频流方式
+     * Translation audio-stream mode
      */
     public static final int WAY_AUDIO_STREAM = 1;
     /**
-     * 翻译文本方式
+     * Text translation mode
      */
     public static final int WAY_TEXT = 2;
 
     /**
-     * 设备地址
+     * Device address
      */
     @NonNull
     private final String mac;
     /**
-     * 角色信息
+     * Role info
      */
     @NonNull
     private final RoleInfo roleInfo;
     /**
-     * 是都记录ID自动增加
+     * Whether the record ID auto-increments
      */
     private final boolean isIdAutoInc;
     /**
-     * 记录ID
+     * Record ID
      */
     private int recordId;
     /**
-     * 翻译记录
+     * Translation record
      */
     private TranslationRecord translationRecord;
     /**
-     * 已保存记录ID
+     * Saved record ID
      */
     private int saveRecordId = -1;
 
@@ -66,9 +66,9 @@ public abstract class TranslateParam {
     }
 
     /**
-     * 获取翻译方式
+     * Get translation mode
      *
-     * @return int 翻译方式
+     * @return int translation mode
      */
     public abstract int getTranslationWay();
 

@@ -4,11 +4,11 @@ import androidx.annotation.NonNull;
 
 public class ChannelInfo {
     /**
-     * 序号
+     * Index
      */
     private int index;
     /**
-     * 频点
+     * Frequency channel
      */
     private float freq;
 

@@ -3,7 +3,7 @@ package com.jieli.btsmart.ui.settings.device.voice;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 声音设置
+ * @desc Sound settings
  * @since 2023/2/21
  */
 public class VoiceSetting {

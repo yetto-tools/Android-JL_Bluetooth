@@ -5,20 +5,20 @@ package com.jieli.btsmart.ui.widget.visualizer.record.data;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 开始状态
+ * @desc Start state
  * @since 2025/7/9
  */
 public class StartState extends State {
     /**
-     * 采样率
+     * Sample rate
      */
     private final int sampleRate;
     /**
-     * 声道数
+     * Channel count
      */
     private final int channelNum;
     /**
-     * 编码格式
+     * Encoding format
      */
     private final int encoding;
 

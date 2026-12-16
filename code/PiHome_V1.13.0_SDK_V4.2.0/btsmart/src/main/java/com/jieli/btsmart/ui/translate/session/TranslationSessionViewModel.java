@@ -25,35 +25,35 @@ import java.util.Map;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译记录逻辑实现
+ * @desc Translation record logic
  * @since 2025/8/29
  */
 public class TranslationSessionViewModel extends BtBasicVM {
 
     /**
-     * 查询一天的翻译会议记录
+     * Query one day of translation meeting records
      */
     public static final int OP_QUERY_BY_DAY = 0x6542;
     /**
-     * 查询一个月的翻译会议记录
+     * Query one month of translation meeting records
      */
     public static final int OP_QUERY_BY_MONTH = 0x6543;
 
     /**
-     * 操作设备
+     * Target device
      */
     @NonNull
     private final BluetoothDevice mDevice;
     /**
-     * 翻译记录数据库
+     * Translation record database
      */
     private final TranslationRepository mRepository = TranslationRepository.getInstance();
     /**
-     * 翻译会议记录回调
+     * Translation meeting record callback
      */
     public final MutableLiveData<StateResult<List<TranslationSessionRecord>>> sessionRecordMLD = new MutableLiveData<>();
     /**
-     * 删除会议记录回调
+     * Delete meeting record callback
      */
     public final MutableLiveData<StateResult<Map<Integer, Boolean>>> deleteSessionMLD = new MutableLiveData<>();
 
@@ -68,7 +68,7 @@ public class TranslationSessionViewModel extends BtBasicVM {
 
     public void querySessionRecordsByDay(int mode, @NonNull Date date) {
         final StateResult<List<TranslationSessionRecord>> stateResult = sessionRecordMLD.getValue();
-        if (stateResult != null && stateResult.getState() == StateResult.STATE_WORKING) { //查询中
+        if (stateResult != null && stateResult.getState() == StateResult.STATE_WORKING) { //Querying
             return;
         }
         long startTime = TranslateUtil.getDayStartTime(date);
@@ -85,7 +85,7 @@ public class TranslationSessionViewModel extends BtBasicVM {
 
     public void querySessionRecordsByMonth(int mode, @NonNull Date date) {
         final StateResult<List<TranslationSessionRecord>> stateResult = sessionRecordMLD.getValue();
-        if (stateResult != null && stateResult.getState() == StateResult.STATE_WORKING) { //查询中
+        if (stateResult != null && stateResult.getState() == StateResult.STATE_WORKING) { //Querying
             return;
         }
         Calendar calendar = Calendar.getInstance();
@@ -113,7 +113,7 @@ public class TranslationSessionViewModel extends BtBasicVM {
     public void deleteSessionRecord(List<Integer> sessionIds) {
         final StateResult<Map<Integer, Boolean>> stateResult = deleteSessionMLD.getValue();
         if (null != stateResult && stateResult.getState() == StateResult.STATE_WORKING) {
-            //正在删除记录
+            //Deleting record
             return;
         }
         if (null == sessionIds || sessionIds.isEmpty()) {

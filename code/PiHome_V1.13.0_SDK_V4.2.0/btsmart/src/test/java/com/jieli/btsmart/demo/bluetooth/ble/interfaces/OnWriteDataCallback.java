@@ -5,7 +5,7 @@ import android.bluetooth.BluetoothDevice;
 import java.util.UUID;
 
 /**
- * 写数据的结果回调
+ * Write-data result callback
  *
  * @author zqjasonZhong
  * @date 2019/9/25
@@ -13,13 +13,13 @@ import java.util.UUID;
 public interface OnWriteDataCallback {
 
     /**
-     * 回调BLE发送结果
+     * Callback: BLE send result
      *
-     * @param device             蓝牙设备
-     * @param serviceUUID        服务UUID
-     * @param characteristicUUID 特征值UUID
-     * @param result             发送结果
-     * @param data               发送数据
+     * @param device             Bluetooth device
+     * @param serviceUUID        service UUID
+     * @param characteristicUUID characteristic UUID
+     * @param result             send result
+     * @param data               data sent
      */
     void onBleResult(BluetoothDevice device, UUID serviceUUID, UUID characteristicUUID, boolean result, byte[] data);
 }

@@ -20,164 +20,164 @@ import java.util.List;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译记录数据库操作
+ * @desc Translation record database operations
  * @since 2025/6/9
  */
 @Dao
 public interface TranslationDao {
 
     /**
-     * 插入翻译会议信息
+     * Insert translation meeting info
      *
-     * @param session TranslationSession 翻译会议信息
-     * @return int 插入记录ID
+     * @param session TranslationSession translation meeting info
+     * @return int inserted record ID
      */
     @Insert(entity = TranslationSession.class, onConflict = OnConflictStrategy.REPLACE)
     Long insertTranslationSession(TranslationSession session);
 
     /**
-     * 删除翻译会议信息
+     * Delete translation meeting info
      *
-     * @param session TranslationSession 翻译会议信息
-     * @return int 记录行数
+     * @param session TranslationSession translation meeting info
+     * @return int number of rows
      */
     @Delete(entity = TranslationSession.class)
     int deleteTranslationSession(TranslationSession session);
 
     /**
-     * 根据会议ID删除翻译会议信息
+     * Delete translation meeting info by meeting ID
      *
-     * @param id int 翻译会议ID
-     * @return int 记录行数
+     * @param id int translation meeting ID
+     * @return int number of rows
      */
     @Query("DELETE FROM TranslationSession WHERE id = :id")
     int deleteTranslationSessionById(int id);
 
     /**
-     * 更新翻译会议信息
+     * Update translation meeting info
      *
-     * @param session TranslationSession 翻译会议信息
-     * @return int 记录行数
+     * @param session TranslationSession translation meeting info
+     * @return int number of rows
      */
     @Update(entity = TranslationSession.class)
     int updateTranslationSession(TranslationSession session);
 
     /**
-     * 根据会议ID查询翻译会议信息
+     * Query translation meeting info by meeting ID
      *
-     * @param id int 会议ID
-     * @return TranslationSession 翻译会议信息
+     * @param id int meeting ID
+     * @return TranslationSession translation meeting info
      */
     @Query("SELECT * FROM TranslationSession WHERE id = :id LIMIT 1")
     TranslationSession queryTranslationSessionById(int id);
 
     /**
-     * 查询指定时间段内所有翻译模式的会议信息
+     * Query meeting info for all translation modes within a given time range
      *
-     * @param startTime long 开始时间戳
-     * @param endTime   long 结束时间戳
-     * @return List\<TranslationSession\> 翻译会议信息列表
+     * @param startTime long start timestamp
+     * @param endTime   long end timestamp
+     * @return List\<TranslationSession\> translation meeting info list
      */
     @Transaction
     @Query("SELECT * FROM TranslationSession WHERE startTime >= :startTime AND endTime <= :endTime ORDER BY startTime DESC")
     List<TranslationSession> queryTranslationSessionsByTime(long startTime, long endTime);
 
     /**
-     * 查询指定时间段内指定翻译模式的会议信息
+     * Query meeting info for a specific translation mode within a given time range
      *
-     * @param mode      int   翻译模式
-     * @param startTime long  开始时间戳
-     * @param endTime   long  结束时间戳
-     * @return List\<TranslationSession\> 翻译会议信息列表
+     * @param mode      int   translation mode
+     * @param startTime long  start timestamp
+     * @param endTime   long  end timestamp
+     * @return List\<TranslationSession\> translation meeting info list
      */
     @Transaction
     @Query("SELECT * FROM TranslationSession WHERE translationMode = :mode and startTime >= :startTime AND endTime <= :endTime ORDER BY startTime DESC")
     List<TranslationSession> queryTranslationSessionsByTime(int mode, long startTime, long endTime);
 
     /**
-     * 插入翻译记录
+     * Insert translation record
      *
-     * @param record TranslationRecord 翻译记录
-     * @return int 插入记录ID
+     * @param record TranslationRecord translation record
+     * @return int inserted record ID
      */
     @Insert(entity = TranslationRecord.class, onConflict = OnConflictStrategy.REPLACE)
     Long insertTranslationRecord(TranslationRecord record);
 
     /**
-     * 删除翻译记录
+     * Delete translation record
      *
-     * @param record TranslationRecord 翻译记录
-     * @return int 记录行数
+     * @param record TranslationRecord translation record
+     * @return int number of rows
      */
     @Delete(entity = TranslationRecord.class)
     int deleteTranslationRecord(TranslationRecord record);
 
     /**
-     * 删除指定会议ID的所有翻译记录
+     * Delete all translation records for the given meeting ID
      *
-     * @param sessionId int 会议ID
-     * @return int 记录行数
+     * @param sessionId int meeting ID
+     * @return int number of rows
      */
     @Query("DELETE FROM TranslationRecord WHERE sessionId = :sessionId")
     int deleteRecordListBySessionId(int sessionId);
 
     /**
-     * 更新翻译记录
+     * Update translation record
      *
-     * @param record TranslationRecord 翻译记录
-     * @return int 记录行数
+     * @param record TranslationRecord translation record
+     * @return int number of rows
      */
     @Update(entity = TranslationRecord.class)
     int updateTranslationRecord(TranslationRecord record);
 
     /**
-     * 根据翻译记录ID查询翻译记录
+     * Query translation record by record ID
      *
-     * @param recordId int 翻译记录ID
-     * @return TranslationRecord 翻译记录
+     * @param recordId int translation record ID
+     * @return TranslationRecord translation record
      */
     @Query("SELECT * FROM translationrecord WHERE id = :recordId LIMIT 1")
     TranslationRecord queryTranslationRecordById(int recordId);
 
     /**
-     * 根据会议ID查询翻译记录
+     * Query translation records by meeting ID
      *
-     * @param sessionId int 会议ID
-     * @return List\<TranslationRecord\> 翻译记录列表
+     * @param sessionId int meeting ID
+     * @return List\<TranslationRecord\> translation record list
      */
     @Transaction
     @Query("SELECT * FROM translationrecord WHERE sessionId = :sessionId ORDER BY updateTime ASC")
     List<TranslationRecord> queryTranslationRecordBySessionId(int sessionId);
 
     /**
-     * 根据会议ID查询翻译记录(取N项)
+     * Query translation records by meeting ID (take N items)
      *
-     * @param sessionId int 会议ID
-     * @param limit     int 数量限制
-     * @return List\<TranslationRecord\> 翻译记录列表
+     * @param sessionId int meeting ID
+     * @param limit     int item limit
+     * @return List\<TranslationRecord\> translation record list
      */
     @Transaction
     @Query("SELECT * FROM translationrecord WHERE sessionId = :sessionId ORDER BY updateTime ASC LIMIT :limit")
     List<TranslationRecord> queryTranslationRecordBySessionId(int sessionId, int limit);
 
     /**
-     * 根据会议ID删除翻译记录和会议信息
+     * Delete translation records and meeting info by meeting ID
      *
-     * @param sessionId int 会议ID
-     * @return boolean 结果
+     * @param sessionId int meeting ID
+     * @return boolean result
      */
     @Transaction
     default boolean deleteSessionAndRecordBySessionId(int sessionId) {
-        deleteRecordListBySessionId(sessionId); //删除所有翻译记录
-        int count = deleteTranslationSessionById(sessionId); //删除会议信息
+        deleteRecordListBySessionId(sessionId); //Delete all translation records
+        int count = deleteTranslationSessionById(sessionId); //Delete meeting info
         return count > 0;
     }
 
     /**
-     * 根据会议ID查询完整的翻译会议记录
+     * Query the complete translation meeting record by meeting ID
      *
-     * @param sessionId int 会议ID
-     * @return TranslationSessionRecord 翻译会议记录
+     * @param sessionId int meeting ID
+     * @return TranslationSessionRecord translation meeting record
      */
     @Transaction
     default TranslationSessionRecord querySessionRecordBySessionId(int sessionId) {
@@ -191,13 +191,13 @@ public interface TranslationDao {
     }
 
     /**
-     * 查询指定翻译模式在特定时间段的会议记录
+     * Query meeting records for a specific translation mode within a given time range
      *
-     * @param mode             int 翻译模式<p> -1 表示所有翻译模式</p>
-     * @param startTime        long 开始时间戳
-     * @param endTime          long 结束时间戳
-     * @param limitRecordCount int 翻译记录个数限制<p>大于0为限制个数，否则为不限制</p>
-     * @return List\<TranslationSessionRecord\> 会议记录列表
+     * @param mode             int translation mode<p> -1 means all translation modes</p>
+     * @param startTime        long start timestamp
+     * @param endTime          long end timestamp
+     * @param limitRecordCount int limit on the number of translation records<p>a value greater than 0 limits the count; otherwise there is no limit</p>
+     * @return List\<TranslationSessionRecord\> meeting record list
      */
     @Transaction
     default List<TranslationSessionRecord> querySessionRecordListByTime(int mode, long startTime, long endTime, int limitRecordCount) {
@@ -208,7 +208,7 @@ public interface TranslationDao {
         } else {
             sessions = queryTranslationSessionsByTime(mode, startTime, endTime);
         }
-        if (null == sessions || sessions.isEmpty()) return new ArrayList<>(); //缺少会议记录
+        if (null == sessions || sessions.isEmpty()) return new ArrayList<>(); //Missing meeting record
         List<TranslationSessionRecord> list = new ArrayList<>();
         for (TranslationSession session : sessions) {
             List<TranslationRecord> records;
@@ -217,7 +217,7 @@ public interface TranslationDao {
             } else {
                 records = queryTranslationRecordBySessionId(session.getId());
             }
-            if (null == records || records.isEmpty()) continue; //缺少有效记录
+            if (null == records || records.isEmpty()) continue; //Missing valid record
             list.add(new TranslationSessionRecord(session, records));
         }
         return list;

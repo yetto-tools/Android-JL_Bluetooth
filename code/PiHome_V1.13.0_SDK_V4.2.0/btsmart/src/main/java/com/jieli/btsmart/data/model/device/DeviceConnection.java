@@ -7,17 +7,17 @@ import androidx.annotation.NonNull;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 设备连接
+ * @desc Device connection
  * @since 2023/8/23
  */
 public class DeviceConnection {
     /**
-     * 蓝牙设备
+     * Bluetooth device
      */
     @NonNull
     final BluetoothDevice device;
     /**
-     * 连接状态
+     * Connection state
      */
     final int status;
 

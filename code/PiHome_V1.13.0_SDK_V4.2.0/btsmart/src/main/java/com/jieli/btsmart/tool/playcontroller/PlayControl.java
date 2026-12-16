@@ -4,67 +4,67 @@ import com.jieli.audio.media_player.JL_PlayMode;
 
 /**
  * Created by chensenhua on 2018/1/17.
- * 播放控制接口
+ * Playback control interface
  */
 
 public interface PlayControl {
 
     /**
-     * 播放下一首
+     * Play next track
      */
     void playNext();
 
     /**
-     * 播放上一首
+     * Play previous track
      */
     void playPre();
 
 
     /**
-     * 播放
+     * Play
      */
     void play();
 
     /**
-     * 暂停
+     * Pause
      */
     void pause();
 
     /**
-     * 暂停或播放
+     * Pause or play
      */
     void playOrPause();
 
     /**
-     * 音量设置
+     * Volume setting
      *
-     * @param value：音量值
+     * @param value: volume value
      */
     void setVolume(int value);
 
     /**
-     * 增大音量，,语音控制
+     * Increase volume, voice control
      */
     void volumeUp();
 
 
     /**
-     * 减小音量 ,语音控制
+     * Decrease volume, voice control
      */
     void volumeDown();
 
     /**
-     * 减小音量 ,手动控制
+     * Decrease volume, manual control
      */
     void volumeDownByHand();
 
     /**
-     * 增大音量 ,手动控制
+     * Increase volume, manual control
      */
     void volumeUpByHand();
 
     /**
-     * 设置播放模式
+     * Set playback mode
      *
      * @param playmode
      */
@@ -72,49 +72,49 @@ public interface PlayControl {
     void setPlaymode(JL_PlayMode playmode);
 
     /**
-     * 设置为下一个播放模式
+     * Set to the next playback mode
      */
     void setNextPlaymode();
 
     /**
-     * 设置状态回调
+     * Set state callback
      *
      * @param callback
      */
     void setPlayControlCallback(PlayControlCallback callback);
 
     /**
-     * 同步当前状态状态
+     * Sync the current state
      */
     void refresh();
 
     /**
-     * 释放资源
+     * Release resources
      */
     void release();
 
     /**
-     * 调节播放进度
+     * Adjust playback progress
      *
      * @param position
      */
     void seekTo(int position);
 
     /**
-     * 判断播放状态
+     * Check playback state
      *
      * @return
      */
     boolean isPlay();
 
     /**
-     * 调用这个接口开始进度回调
+     * Call this to start progress callbacks
      */
 
     void onStart();
 
     /**
-     * 调用这个接口停止进度回调
+     * Call this to stop progress callbacks
      */
 
     void onPause();

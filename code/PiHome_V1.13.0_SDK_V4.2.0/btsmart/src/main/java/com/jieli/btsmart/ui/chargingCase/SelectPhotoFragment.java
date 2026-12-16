@@ -39,22 +39,22 @@ import permissions.dispatcher.RuntimePermissions;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 请求摄像头权限
+ * @desc Request camera permission
  * @since 2023/12/11
  */
 @RuntimePermissions
 public abstract class SelectPhotoFragment extends DeviceControlFragment {
 
     /**
-     * 图片文件
+     * Image file
      */
     protected File photoFile;
     /**
-     * 图片链接
+     * Image link
      */
     protected Uri photoUri;
     /**
-     * 资源信息
+     * Resource info
      */
     private ResourceMsg resourceMsg;
 

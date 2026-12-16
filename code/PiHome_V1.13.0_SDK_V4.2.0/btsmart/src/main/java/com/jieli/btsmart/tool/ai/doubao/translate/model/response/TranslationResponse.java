@@ -10,16 +10,16 @@ import com.jieli.btsmart.tool.ai.doubao.basic.AIConfig;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译结果回复
+ * @desc Translation result response
  * @since 2025/6/24
  */
 public class TranslationResponse implements Parcelable {
     /**
-     * 翻译结果
+     * Translation result
      */
     private final Subtitle Subtitle;
     /**
-     * 回复元数据
+     * Response metadata
      */
     private final ResponseMetaData ResponseMetaData;
 

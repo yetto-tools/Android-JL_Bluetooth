@@ -16,17 +16,17 @@ import com.jieli.btsmart.R;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 角色信息
+ * @desc Role info
  * @since 2025/8/12
  */
 public class RoleInfo implements Parcelable {
 
     /**
-     * 手机端
+     * Phone side
      */
     public static final int ROLE_PHONE = 0;
     /**
-     * 设备端
+     * Device side
      */
     public static final int ROLE_DEVICE = 1;
 
@@ -42,16 +42,16 @@ public class RoleInfo implements Parcelable {
     }
 
     /**
-     * 翻译模式
+     * Translation mode
      */
     @TranslationMode.Mode
     private final int translationMode;
     /**
-     * 角色
+     * Role
      */
     private final int role;
     /**
-     * 手机号码
+     * Phone number
      */
     private String mobileNumber = "";
 

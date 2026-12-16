@@ -13,75 +13,75 @@ import com.jieli.bluetooth.interfaces.rcsp.callback.OnRcspActionCallback;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 灯光控制测试
+ * @desc Light control test
  * @since 2021/12/31
  */
 public class LightControlDemo {
 
     public boolean isSupportLightMode() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return false;
         DeviceInfo deviceInfo = controller.getDeviceInfo(usingDevice);
-        if (null == deviceInfo) return false; //设备未初始化
+        if (null == deviceInfo) return false; //Device not initialized
         return deviceInfo.isLightEnable();
     }
 
     public boolean isDeviceInLightMode() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return false;
         DeviceInfo deviceInfo = controller.getDeviceInfo(usingDevice);
-        if (null == deviceInfo) return false; //设备未初始化
+        if (null == deviceInfo) return false; //Device not initialized
         return deviceInfo.getCurFunction() == AttrAndFunCode.SYS_INFO_FUNCTION_LIGHT;
     }
 
 
     public void getLightControlInfo() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //添加蓝牙RCSP事件监听器
+        //Add the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
             @Override
             public void onLightControlInfo(BluetoothDevice device, LightControlInfo lightControlInfo) {
-                //此处将会回调灯光控制信息
+                //The light control info will be called back here
             }
         });
-        //执行获取灯光控制信息功能并等待结果回调
+        //Run the get-light-control-info feature and wait for the result callback
         controller.getLightControlInfo(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //结果将会在BTRcspEventCallback#onLightControlInfo回调
+                //Success callback
+                //The result is delivered via the BTRcspEventCallback#onLightControlInfo callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     public void setLightControlInfo(LightControlInfo lightControlInfo) {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //执行设置灯光控制功能并等待结果回调
+        //Run the set-light-control feature and wait for the result callback
         controller.setLightControlInfo(controller.getUsingDevice(), lightControlInfo, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }

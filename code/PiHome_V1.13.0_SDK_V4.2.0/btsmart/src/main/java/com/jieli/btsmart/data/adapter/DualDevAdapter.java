@@ -12,7 +12,7 @@ import com.jieli.btsmart.util.AppUtil;
 
 /**
  * @ClassName: DualDevAdapter
- * @Description: java类作用描述
+ * @Description: description of the Java class's purpose
  * @Author: ZhangHuanMing
  * @CreateDate: 2023/8/16 11:13
  */
@@ -24,11 +24,11 @@ public class DualDevAdapter extends BaseQuickAdapter<DeviceBtInfo, BaseViewHolde
     @Override
     protected void convert(@NonNull BaseViewHolder baseViewHolder, DeviceBtInfo item) {
         if(null == item) return;
-        //logo类型
+        //Logo type
         int logoResId = true ? R.drawable.ic_host_phone : R.drawable.ic_host_computer;
-        //主机名
+        //Host name
         String devName = item.getBtName();
-        //是不是本机
+        //Whether it is this device
         boolean isOwn = isOwn(getContext(), item.getBtName());
         baseViewHolder.setImageResource(R.id.iv_host_logo, logoResId);
         baseViewHolder.setText(R.id.tv_host_name, devName);

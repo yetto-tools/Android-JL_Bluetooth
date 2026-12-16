@@ -3,7 +3,7 @@ package com.jieli.btsmart.ui.widget.product_dialog;
 import androidx.annotation.NonNull;
 
 /**
- * 产品设计信息
+ * Product design info
  *
  * @author zqjasonZhong
  * @date 2019/7/23

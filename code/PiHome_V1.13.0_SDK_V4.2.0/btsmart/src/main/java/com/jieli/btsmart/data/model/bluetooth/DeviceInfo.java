@@ -8,9 +8,9 @@ import com.jieli.bluetooth.utils.CHexConver;
 import java.util.List;
 
 /**
- * 设备信息
+ * Device info
  * <p>
- * 作用：缓存当前连接设备的基本信息
+ * Purpose: caches the basic information of the currently connected device
  * </p>
  *
  * @author zqjasonZhong
@@ -18,65 +18,65 @@ import java.util.List;
  */
 @SuppressWarnings("UnusedReturnValue")
 public class DeviceInfo {
-    //设备基本信息
-    private int pid;        // 产品ID
-    private int vid;        // 厂商ID
-    private int uid;        // 客户ID
-    private int volume;     // 设备当前音量
-    private int maxVol;     // 设备最大音量
-    private int quantity;   // 设备电量
-    private int functionMask;// 功能支持掩码
-    private byte curFunction = -1;// 当前模式
-    private boolean hideNetRadio = false;//隐藏网络电台
-    private int sdkType; //是否为标准sdk 默认false即默认为ai sdk
-    private String edrAddr; //经典蓝牙地址
+    //Basic device information
+    private int pid;        // Product ID
+    private int vid;        // Vendor ID
+    private int uid;        // Customer ID
+    private int volume;     // Current device volume
+    private int maxVol;     // Maximum device volume
+    private int quantity;   // Device battery level
+    private int functionMask;// Feature support mask
+    private byte curFunction = -1;// Current mode
+    private boolean hideNetRadio = false;//Hide internet radio
+    private int sdkType; //Whether this is the standard SDK; default false means the AI SDK
+    private String edrAddr; //Classic Bluetooth address
 
-    //设备版本信息
-    private int versionCode; //设备版本号
-    private String versionName;  //设备版本名称
-    private String protocolVersion;//协议版本
-    //用于自定义版本信息
+    //Device version info
+    private int versionCode; //Device version code
+    private String versionName;  //Device version name
+    private String protocolVersion;//Protocol version
+    //Used for custom version info
     private String customVersionMsg;
 
-    //用于服务器校验产品信息 -
-    private String authKey; //认证秘钥
-    private String projectCode; //项目标识码
+    //Used for server-side product information verification -
+    private String authKey; //Authentication key
+    private String projectCode; //Project code
 
-    //ai平台相关参数
-    private int platform = -1;//AI平台类型（0：图灵；1：deepbrain；2：小米）
-    private String license;//设备唯一标示
+    //AI platform parameters
+    private int platform = -1;//AI platform type (0: Turing; 1: deepbrain; 2: Xiaomi)
+    private String license;//Unique device identifier
 
-    //闹钟信息
+    //Alarm info
     private AlarmListInfo alarmListInfo;
-    //闹钟信息
+    //Alarm info
     private List<DefaultAlarmBell> alarmDefaultBells;
-    //闹钟数据结构版本
+    //Alarm data structure version
     private int alarmVersion;
 
-    //闹钟拓展字段支持标识
+    //Alarm extension-field support flag
     private byte alarmExpandFlag = 0x00;
 
-    //音乐名称
+    //Music name
     private MusicNameInfo musicNameInfo;
-    //音乐状态
+    //Music state
     private MusicStatusInfo musicStatusInfo;
-    //Aux播放状态
+    //Aux playback state
     private boolean isAuxPlay;
 
-    //可以播放的格式
+    //Playable formats
     private String playFileFormat;
 
-    //其他信息
-    private boolean emitterSupport;//是否支持外设模式
-    private int emitterMode;//0x00:普通模式  0x01:外设模式
-    private int cluster;//当前播放的文件簇号
-    private byte currentDevIndex;//当前播放文件的设备序号
+    //Other info
+    private boolean emitterSupport;//Whether peripheral mode is supported
+    private int emitterMode;//0x00: normal mode  0x01: peripheral mode
+    private int cluster;//Cluster number of the file currently playing
+    private byte currentDevIndex;//Device index of the file currently playing
 
-    private boolean supportVolumeSync;//是否支持音量同步
-    private boolean supportSearchDev; //是否支持查找设备
-    private boolean supportSoundCard; //是否支持声卡功能
-    private boolean supportExtFlashTransfer; //是否支持外挂Flash传输功能
-    private boolean supportAnc; //是否支持主动降噪功能
+    private boolean supportVolumeSync;//Whether volume sync is supported
+    private boolean supportSearchDev; //Whether device search is supported
+    private boolean supportSoundCard; //Whether sound-card function is supported
+    private boolean supportExtFlashTransfer; //Whether external Flash transfer is supported
+    private boolean supportAnc; //Whether active noise cancellation (ANC) is supported
 
     private EqPresetInfo eqPresetInfo;
     private EqInfo eqInfo;
@@ -85,13 +85,13 @@ public class DeviceInfo {
 
     private EqInfo soundCardEqInfo;
 
-    private boolean supportOfflineShow = false;//是否支持usb、sd、linein不在线时显示功能图标
+    private boolean supportOfflineShow = false;//Whether to show the feature icon when USB, SD or line-in is offline
 
-    private boolean banEq = false;//禁止app调节设备eq
-    private boolean fatFsException = false; //Fatfs系统是否异常
+    private boolean banEq = false;//Prevent the app from adjusting the device EQ
+    private boolean fatFsException = false; //Whether the FatFs file system is faulty
 
-    private VoiceMode currentVoiceMode; //当前噪声处理模式信息
-    private List<VoiceMode> voiceModeList; //所有噪声处理模式信息
+    private VoiceMode currentVoiceMode; //Current noise-processing mode info
+    private List<VoiceMode> voiceModeList; //All noise-processing mode info
 
 
     public static DeviceInfo convertFromTargetInfo(TargetInfoResponse targetInfo) {
@@ -418,12 +418,12 @@ public class DeviceInfo {
     }
 
     /**
-     * 检查设备模式的存在
+     * Check whether the device mode exists
      *
-     * @param mode 设备模式
-     *             <p>具体参考: {@link AttrAndFunCode} 的 FUNCTION 字段,
-     *             不包括{@link AttrAndFunCode#SYS_INFO_FUNCTION_PUBLIC}</p>
-     * @return 结果
+     * @param mode device mode
+     *             <p>See the FUNCTION field of {@link AttrAndFunCode} for details,
+     *             excluding {@link AttrAndFunCode#SYS_INFO_FUNCTION_PUBLIC}</p>
+     * @return result
      */
     public boolean checkDevModeExist(byte mode) {
         if (mode > 32) return false;

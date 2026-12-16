@@ -120,33 +120,33 @@ public class AppUtil {
         int size = fis.available() + 36;
 
 
-        //资源交换文件标志（RIFF）
+        //Resource interchange file marker (RIFF)
         header[0] = 'R';
         header[1] = 'I';
         header[2] = 'F';
         header[3] = 'F';
 
 
-        //从下个地址开始到文件尾的总字节数
+        //Total number of bytes from the next address to the end of the file
         header[4] = (byte) (size & 0xff);
         header[5] = (byte) ((size >> 8) & 0xff);
         header[6] = (byte) ((size >> 16) & 0xff);
         header[7] = (byte) ((size >> 24) & 0xff);
 
 
-        //WAV文件标志（WAVE）
+        //WAV file marker (WAVE)
         header[8] = 'W';
         header[9] = 'A';
         header[10] = 'V';
         header[11] = 'E';
 
-        //波形格式标志（fmt ），最后一位空格。
+        //Waveform format marker (fmt), with a trailing space.
         header[12] = 'f';
         header[13] = 'm';
         header[14] = 't';
         header[15] = ' ';
 
-        //过滤字节（一般为00000010H），若为00000012H则说明数据头携带附加信息（见“附加信息”）。
+        //Filter byte (usually 00000010H); if it is 00000012H, the data header carries extra info (see "extra info").
         header[16] = 16;
         header[17] = 0;
         header[18] = 0;
@@ -260,11 +260,11 @@ public class AppUtil {
     }
 
     /**
-     * 开启定时任务
+     * Start scheduled task
      *
-     * @param context 上下文
-     * @param seconds 重复间隔（单位为秒）
-     * @param intent  执行广播
+     * @param context context
+     * @param seconds repeat interval (in seconds)
+     * @param intent  broadcast to execute
      */
     @SuppressLint("ScheduleExactAlarm")
     public static void startTimerTask(Context context, int seconds, PendingIntent intent) {
@@ -282,10 +282,10 @@ public class AppUtil {
     }
 
     /**
-     * 关闭定时任务
+     * Stop scheduled task
      *
-     * @param context 上下文
-     * @param intent  执行广播
+     * @param context context
+     * @param intent  broadcast to execute
      */
     public static void stopTimerTask(Context context, PendingIntent intent) {
         AlarmManager manager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
@@ -322,9 +322,9 @@ public class AppUtil {
     }
 
     /**
-     * @param address   设备的物理地址
-     * @param isSupport 是否支持
-     * @desc 保存设备是否支持设备查找状态
+     * @param address   device MAC address
+     * @param isSupport whether supported
+     * @desc Save whether the device supports find-device
      */
     public static void saveDeviceSupportSearchStatus(String address, boolean isSupport) {
         deviceSupportSearchStatus.put(address, isSupport);
@@ -338,8 +338,8 @@ public class AppUtil {
     }
 
     /**
-     * @param address 设备的物理地址
-     * @desc 检查设备是否支持设备查找
+     * @param address device MAC address
+     * @desc Check whether the device supports find-device
      */
     public static boolean checkDeviceIsSupportSearch(String address) {
         Boolean result = deviceSupportSearchStatus.get(address);
@@ -406,11 +406,11 @@ public class AppUtil {
     }
 
     /**
-     * 获取指定文件类型的路径
+     * Get the path of a given file type
      *
-     * @param dirPath 目录路径
-     * @param suffix  文件后续
-     * @return 文件路径
+     * @param dirPath directory path
+     * @param suffix  file extension
+     * @return file path
      */
     public static String obtainUpdateFilePath(String dirPath, String suffix) {
         if (null == dirPath) return null;
@@ -439,10 +439,10 @@ public class AppUtil {
     }
 
     /**
-     * 获取蓝牙适配器名称
+     * Get the Bluetooth adapter name
      *
-     * @param context 上下文
-     * @return 蓝牙适配器名称
+     * @param context context
+     * @return Bluetooth adapter name
      */
     public static String getBtName(Context context) {
         BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
@@ -512,16 +512,16 @@ public class AppUtil {
     }
 
     /**
-     * 复制assets资源
+     * Copy assets resources
      *
-     * @param context 上下文
-     * @param oldPath assets路径
-     * @param newPath 复制资源路径
+     * @param context context
+     * @param oldPath assets path
+     * @param newPath destination path for the copy
      */
     public static void copyAssets(@NonNull Context context, String oldPath, String newPath) {
         try {
-            String[] fileNames = context.getAssets().list(oldPath);// 获取assets目录下的所有文件及目录名
-            if (fileNames == null || fileNames.length == 0) {// 如果是文件
+            String[] fileNames = context.getAssets().list(oldPath);// Get the names of all files and directories under the assets folder
+            if (fileNames == null || fileNames.length == 0) {// If it is a file
                 InputStream is = context.getAssets().open(oldPath);
                 File file = new File(newPath);
                 if (file.exists() && file.isFile() && is.available() == file.length()) {
@@ -530,19 +530,19 @@ public class AppUtil {
                 FileOutputStream fos = new FileOutputStream(newPath);
                 byte[] buffer = new byte[1024];
                 int byteCount;
-                while ((byteCount = is.read(buffer)) != -1) {// 循环从输入流读取
-                    // buffer字节
-                    fos.write(buffer, 0, byteCount);// 将读取的输入流写入到输出流
+                while ((byteCount = is.read(buffer)) != -1) {// Read from the input stream in a loop
+                    // Buffer bytes
+                    fos.write(buffer, 0, byteCount);// Write the data read from the input stream to the output stream
                 }
-                fos.flush();// 刷新缓冲区
+                fos.flush();// Flush the buffer
                 is.close();
                 fos.close();
                 return;
             }
-            //如果是文件夹
+            //If it is a folder
             File file = new File(newPath);
             if (!file.exists()) {
-                boolean ret = file.mkdirs();// 如果文件夹不存在，则递归
+                boolean ret = file.mkdirs();// If the folder does not exist, recurse
                 if (!ret) return;
             }
             for (String fileName : fileNames) {
@@ -554,10 +554,10 @@ public class AppUtil {
     }
 
     /**
-     * 格式化文件大小
+     * Format file size
      *
-     * @param fileSize long 文件大小
-     * @return String 格式化文件大小
+     * @param fileSize long file size
+     * @return String formatted file size
      */
     public static String getFileSizeString(long fileSize) {
         float value = fileSize / 1024f;
@@ -581,11 +581,11 @@ public class AppUtil {
     }
 
     /**
-     * 格式化字符串
+     * Format string
      *
-     * @param format String 格式化表达式
-     * @param args   Objects 内容
-     * @return String 字符串
+     * @param format String format expression
+     * @param args   Objects to format
+     * @return String string
      */
     public static String formatString(String format, Object... args) {
         return String.format(Locale.ENGLISH, format, args);

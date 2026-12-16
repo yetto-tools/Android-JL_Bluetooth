@@ -64,167 +64,167 @@ import java.util.List;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 设备设置逻辑实现
+ * @desc Device settings logic implementation
  * @since 2023/8/25
  */
 public class DeviceSettingsViewModel extends BtBasicVM {
 
-    private static final int ANC_SETTING_TIMEOUT = 20 * 1000; //ANC自适应超时时间 - 20s
+    private static final int ANC_SETTING_TIMEOUT = 20 * 1000; //ANC adaptive timeout - 20 s
 
     private static final int SMART_NO_PICK_TIMEOUT = 12 * 1000;
 
     /**
-     * 开始自适应降噪流程超时消息
+     * Timeout message for starting the adaptive noise-cancellation flow
      */
     private static final int MSG_START_ADAPTIVE_ANC_FLOW_TIMEOUT = 0x0101;
     /**
-     * 开启智能免摘超时消息
+     * Timeout message for enabling smart no-pick
      */
     private static final int MSG_OPEN_SMART_NO_PICK_TIMEOUT = 0x0102;
 
     /**
-     * 更新json行为
+     * Update JSON behavior
      */
     public static final int ACTION_UPDATE_JSON = 1;
     /**
-     * 打开智能免摘功能成功
+     * Smart no-pick enabled successfully
      */
     public static final int ACTION_OPEN_SMART_NO_PICK_SUCCESS = 2;
 
 
     /**
-     * 同步设备配置
+     * Sync device config
      */
     public static final int OP_SYNC_DEVICE_SETTINGS = 1;
     /**
-     * 改变设备名称
+     * Change device name
      */
     public static final int OP_CHANGE_DEVICE_NAME = 2;
     /**
-     * 修改设备功能
+     * Modify device feature
      */
     public static final int OP_CHANGE_DEVICE_FUNCTION = 3;
     /**
-     * 获取降噪模式列表
+     * Get noise-reduction mode list
      */
     public static final int OP_GET_VOICE_MODE_LIST = 4;
     /**
-     * 获取当前降噪模式
+     * Get current noise-reduction mode
      */
     public static final int OP_GET_CURRENT_VOICE_MODE = 5;
     /**
-     * 设置当前降噪模式
+     * Set current noise-reduction mode
      */
     public static final int OP_SET_CURRENT_VOICE_MODE = 6;
     /**
-     * 获取自适应降噪数据
+     * Get adaptive noise-reduction data
      */
     public static final int OP_GET_ADAPTIVE_ANC_DATA = 7;
     /**
-     * 设置自适应降噪数据
+     * Set adaptive noise-reduction data
      */
     public static final int OP_SET_ADAPTIVE_ANC_DATA = 8;
     /**
-     * 开始自适应降噪流程
+     * Start adaptive noise-reduction flow
      */
     public static final int OP_START_ADAPTIVE_ANC_FLOW = 9;
     /**
-     * 获取智能免摘参数
+     * Get smart no-pick parameters
      */
     public static final int OP_GET_SMART_NO_PICK = 10;
     /**
-     * 设置智能免摘参数
+     * Set smart no-pick parameters
      */
     public static final int OP_SET_SMART_NO_PICK = 11;
     /**
-     * 获取场景降噪参数
+     * Get scene noise-reduction parameters
      */
     public static final int OP_GET_SCENE_DENOISING = 12;
     /**
-     * 设置场景降噪参数
+     * Set scene noise-reduction parameters
      */
     public static final int OP_SET_SCENE_DENOISING = 13;
     /**
-     * 获取风噪监测参数
+     * Get wind-noise detection parameters
      */
     public static final int OP_GET_WIND_NOISE_DETECTION = 14;
     /**
-     * 设置风噪监测参数
+     * Set wind-noise detection parameters
      */
     public static final int OP_SET_WIND_NOISE_DETECTION = 15;
     /**
-     * 获取人声增强参数
+     * Get voice enhancement parameters
      */
     public static final int OP_GET_VOCAL_BOOSTER = 16;
     /**
-     * 设置人声增强参数
+     * Set voice enhancement parameters
      */
     public static final int OP_SET_VOCAL_BOOSTER = 17;
     /**
-     * 获取设备双连状态
+     * Get dual-connection state
      */
     public static final int OP_GET_DUAL_CONNECTION_STATE = 18;
     /**
-     * 设置设备双连状态
+     * Set dual-connection state
      */
     public static final int OP_SET_DUAL_CONNECTION_STATE = 19;
     /**
-     * 获取已连接的设备信息
+     * Get info of connected devices
      */
     public static final int OP_GET_CONNECTED_BT_INFO = 20;
 
     /**
-     * 操作设备
+     * Target device
      */
     @NonNull
     public final BluetoothDevice mDevice;
     /**
-     * 网络助手
+     * Network helper
      */
     private final NetworkStateHelper mNetworkStateHelper = NetworkStateHelper.getInstance();
     /**
-     * 产品缓存管理类
+     * Product cache manager class
      */
     private final ProductCacheManager mProductCacheManager = ProductCacheManager.getInstance();
 
     /**
-     * 网络状态回调
+     * Network state callback
      */
     public final MutableLiveData<Boolean> mNetworkStateMLD = new MutableLiveData<>();
     /**
-     * 行为事件回调
+     * Behavior event callback
      */
     public final MutableLiveData<Integer> mActionEventMLD = new MutableLiveData<>();
     /**
-     * 操作结果回调
+     * Operation result callback
      */
     public final MutableLiveData<OpResult<Object>> mOpResultMLD = new MutableLiveData<>();
     /**
-     * 设备信息回调
+     * Device info callback
      */
     public final MutableLiveData<ADVInfoResponse> mDeviceSettingInfoMLD = new MutableLiveData<>();
     /**
-     * 降噪模式列表回调
+     * Noise-reduction mode list callback
      */
     public final MutableLiveData<List<VoiceMode>> mVoiceModeListMLD = new MutableLiveData<>();
     /**
-     * 当前降噪模式回调
+     * Current noise-reduction mode callback
      */
     public final MutableLiveData<VoiceMode> mCurrentVoiceModeMLD = new MutableLiveData<>();
     /**
-     * 声音功能回调
+     * Sound feature callback
      */
     public final MutableLiveData<VoiceFunc> mVoiceFunctionMLD = new MutableLiveData<>();
     /**
-     * 流程状态回调
+     * Flow state callback
      */
     public final MutableLiveData<StateResult<Boolean>> mFlowStateMLD = new MutableLiveData<>();
     /**
-     * 设备双连状态回调
+     * Dual-connection state callback
      */
     public final MutableLiveData<DoubleConnectionState> mDualConnectionStateMLD = new MutableLiveData<>();
     /**
-     * 已连接设备信息回调
+     * Connected-device info callback
      */
     public final MutableLiveData<ConnectedBtInfo> mConnectedBtInfoMLD = new MutableLiveData<>();
     /**
@@ -232,12 +232,12 @@ public class DeviceSettingsViewModel extends BtBasicVM {
      */
     public final MutableLiveData<Integer> mChargingCaseInitMLD = new MutableLiveData<>();
     /**
-     * 彩屏仓操作类
+     * Color-screen charging case operation class
      */
     private ChargingCaseOpImpl mChargingCaseOp;
 
     /**
-     * UI处理
+     * UI processing
      */
     private final Handler mUIHandler = new Handler(Looper.getMainLooper(), msg -> {
         switch (msg.what) {
@@ -269,7 +269,7 @@ public class DeviceSettingsViewModel extends BtBasicVM {
         mNetworkStateMLD.postValue(mNetworkStateHelper.isNetworkIsAvailable());
         final DeviceInfo deviceInfo = mRCSPController.getDeviceInfo(device);
         if (null != deviceInfo && deviceInfo.getSdkType() == JLChipFlag.JL_COLOR_SCREEN_CHARGING_CASE) {
-            //彩屏仓
+            //Color-screen charging case
             mChargingCaseOp = ChargingCaseOpImpl.instance(mRCSPController.getRcspOp());
             mChargingCaseOp.addOnChargingCaseListener(mOnChargingCaseListener);
         }
@@ -291,7 +291,7 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 断开设备连接
+     * Disconnect device
      */
     public void disconnectDevice() {
         if (!isConnectedDevice(mDevice.getAddress())) return;
@@ -300,29 +300,29 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /* ============================================================================= *
-     *  设备设置功能实现
+     *  Device settings feature implementation
      * ============================================================================= */
 
     /**
-     * 是否支持设备设置功能
+     * Whether device settings are supported
      *
-     * @return boolean 结果
+     * @return boolean result
      */
     public boolean isSupportTwsFunction() {
         return UIHelper.isSupportTws(mRCSPController, mDevice) || is707NChargingCase();
     }
 
     /**
-     * 获取缓存的设备设置信息
+     * Get cached device settings info
      *
-     * @return 设备设置信息
+     * @return device settings info
      */
     public ADVInfoResponse getDeviceSettingInfo() {
         return mDeviceSettingInfoMLD.getValue();
     }
 
     /**
-     * 同步设备设置
+     * Sync device settings
      */
     public void syncDeviceSettings() {
         if (!isSupportTwsFunction()) return;
@@ -344,10 +344,10 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 修改设备名称
+     * Change device name
      *
-     * @param name        String 设备名称
-     * @param isEffective boolean 是否立即生效
+     * @param name        String device name
+     * @param isEffective boolean whether to take effect immediately
      */
     public void changeDeviceName(String name, boolean isEffective) {
         if (TextUtils.isEmpty(name) || !isSupportTwsFunction()) return;
@@ -388,11 +388,11 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 修改设备功能
+     * Modify device feature
      *
-     * @param position int 位置
-     * @param func     int 功能码
-     * @param payload  byte[] 有效数据
+     * @param position int position
+     * @param func     int function code
+     * @param payload  byte[] payload data
      */
     public void modifyDeviceFunction(int position, int func, byte[] payload) {
         if (null == payload || !isSupportTwsFunction()) return;
@@ -432,13 +432,13 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /* ============================================================================= *
-     *  降噪功能实现
+     *  Noise-reduction feature implementation
      * ============================================================================= */
 
     /**
-     * 是否支持降噪功能
+     * Whether noise reduction is supported
      *
-     * @return boolean 结果
+     * @return boolean result
      */
     public boolean isSupportAnc() {
         final DeviceInfo deviceInfo = getDeviceInfo(mDevice.getAddress());
@@ -447,9 +447,9 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 获取降噪模式列表
+     * Get noise-reduction mode list
      *
-     * @return List\<VoiceMode\> 降噪模式列表
+     * @return List\<VoiceMode\> noise-reduction mode list
      */
     public List<VoiceMode> getVoiceModeList() {
         final DeviceInfo deviceInfo = getDeviceInfo(mDevice.getAddress());
@@ -458,9 +458,9 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 获取当前的降噪模式
+     * Get the current noise-reduction mode
      *
-     * @return 降噪模式
+     * @return noise-reduction mode
      */
     public VoiceMode getCurrentVoiceMode() {
         final DeviceInfo deviceInfo = getDeviceInfo(mDevice.getAddress());
@@ -469,9 +469,9 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 获取降噪模式切换列表
+     * Get the noise-reduction mode switching list
      *
-     * @return byte[] 切换模式列表
+     * @return byte[] mode switching list
      */
     public byte[] getSwitchVoiceModes() {
         final ADVInfoResponse deviceSetting = getDeviceSettingInfo();
@@ -480,7 +480,7 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 同步降噪模式列表
+     * Sync noise-reduction mode list
      */
     public void syncVoiceModeList() {
         if (!isSupportAnc()) return;
@@ -488,7 +488,7 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 同步当前降噪模式
+     * Sync current noise-reduction mode
      */
     public void syncCurrentVoiceMode() {
         if (!isSupportAnc()) return;
@@ -496,9 +496,9 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 设置当前降噪模式
+     * Set current noise-reduction mode
      *
-     * @param modeID int 模式ID
+     * @param modeID int mode ID
      */
     public void setCurrentVoiceMode(int modeID) {
         if (!isSupportAnc()) return;
@@ -513,7 +513,7 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 同步切换降噪模式列表
+     * Sync noise-reduction mode switching list
      */
     public void syncSwitchVoiceModes() {
         mRCSPController.getDeviceSettingsInfo(mDevice, 0x01 << AttrAndFunCode.ADV_TYPE_ANC_MODE_LIST,
@@ -545,9 +545,9 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 修改切换降噪模式列表
+     * Modify noise-reduction mode switching list
      *
-     * @param modes byte[] 切换降噪模式列表
+     * @param modes byte[] noise-reduction mode switching list
      */
     public void changeSwitchVoiceModes(byte[] modes) {
         if (modes == null || modes.length < 2) return;
@@ -559,13 +559,13 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /* ============================================================================= *
-     *  自适应降噪功能实现
+     *  Adaptive noise-reduction feature implementation
      * ============================================================================= */
 
     /**
-     * 是否支持自适应降噪功能
+     * Whether adaptive noise reduction is supported
      *
-     * @return boolean 结果
+     * @return boolean result
      */
     public boolean isSupportAdaptiveANC() {
         final DeviceInfo deviceInfo = getDeviceInfo(mDevice.getAddress());
@@ -574,9 +574,9 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 获取缓存的自适应降噪信息
+     * Get cached adaptive noise-reduction info
      *
-     * @return AdaptiveData 自适应降噪信息
+     * @return AdaptiveData adaptive noise-reduction info
      */
     public AdaptiveData getAdaptiveANCData() {
         final DeviceInfo deviceInfo = getDeviceInfo(mDevice.getAddress());
@@ -585,7 +585,7 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 同步自适应降噪信息
+     * Sync adaptive noise-reduction info
      */
     public void syncAdaptiveANc() {
         if (!isSupportAdaptiveANC()) return;
@@ -593,9 +593,9 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 设置自适应降噪信息
+     * Set adaptive noise-reduction info
      *
-     * @param data AdaptiveData 自适应降噪信息
+     * @param data AdaptiveData adaptive noise-reduction info
      */
     public void setAdaptiveANC(AdaptiveData data) {
         if (null == data || !isSupportAdaptiveANC()) return;
@@ -603,7 +603,7 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 开始自适应降噪流程
+     * Start adaptive noise-reduction flow
      */
     public void startAdaptiveANCCheck() {
         if (!isSupportAdaptiveANC()) return;
@@ -633,22 +633,22 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /* ============================================================================= *
-     *  智能免摘功能实现
+     *  Smart no-pick feature implementation
      * ============================================================================= */
 
     /**
-     * 是否支持智能免摘功能
+     * Whether smart no-pick is supported
      *
-     * @return boolean 结果
+     * @return boolean result
      */
     public boolean isSupportSmartNoPick() {
         return mRCSPController.isSupportSmartNoPick(mDevice);
     }
 
     /**
-     * 获取缓存的智能免摘信息
+     * Get cached smart no-pick info
      *
-     * @return SmartNoPick 智能免摘信息
+     * @return SmartNoPick smart no-pick info
      */
     public SmartNoPick getSmartNoPick() {
         final DeviceInfo deviceInfo = getDeviceInfo(mDevice.getAddress());
@@ -657,7 +657,7 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 同步智能免摘信息
+     * Sync smart no-pick info
      */
     public void syncSmartNoPick() {
         if (!isSupportSmartNoPick()) return;
@@ -665,9 +665,9 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 修改智能免摘参数
+     * Modify smart no-pick parameters
      *
-     * @param param SmartNoPick 智能免摘信息
+     * @param param SmartNoPick smart no-pick info
      */
     public void changeSmartNoPick(SmartNoPick param) {
         if (null == param || !isSupportSmartNoPick()) return;
@@ -699,22 +699,22 @@ public class DeviceSettingsViewModel extends BtBasicVM {
 
 
     /* ============================================================================= *
-     *  场景降噪功能实现
+     *  Scene noise-reduction feature implementation
      * ============================================================================= */
 
     /**
-     * 是否支持场景降噪功能
+     * Whether scene noise reduction is supported
      *
-     * @return boolean 结果
+     * @return boolean result
      */
     public boolean isSupportSceneDenoising() {
         return mRCSPController.isSupportSceneDenoising(mDevice);
     }
 
     /**
-     * 获取场景降噪参数
+     * Get scene noise-reduction parameters
      *
-     * @return SceneDenoising 场景降噪参数
+     * @return SceneDenoising scene noise-reduction parameters
      */
     public SceneDenoising getSceneDenoising() {
         final DeviceInfo deviceInfo = mRCSPController.getDeviceInfo(mDevice);
@@ -723,7 +723,7 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 同步场景降噪信息
+     * Sync scene noise-reduction info
      */
     public void syncSceneDenoising() {
         if (!isSupportSceneDenoising()) return;
@@ -731,9 +731,9 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 修改场景降噪参数
+     * Modify scene noise-reduction parameters
      *
-     * @param param SceneDenoising 场景降噪参数
+     * @param param SceneDenoising scene noise-reduction parameters
      */
     public void changeSceneDenoising(SceneDenoising param) {
         if (null == param || !isSupportSceneDenoising()) return;
@@ -741,22 +741,22 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /* ============================================================================= *
-     *  风噪监测功能实现
+     *  Wind-noise detection feature implementation
      * ============================================================================= */
 
     /**
-     * 是否支持风噪监测功能
+     * Whether wind-noise detection is supported
      *
-     * @return boolean 结果
+     * @return boolean result
      */
     public boolean isSupportWindNoiseDetection() {
         return mRCSPController.isSupportWindNoiseDetection(mDevice);
     }
 
     /**
-     * 获取缓存的风噪监测参数
+     * Get cached wind-noise detection parameters
      *
-     * @return WindNoiseDetection 风噪监测参数
+     * @return WindNoiseDetection wind-noise detection parameters
      */
     public WindNoiseDetection getWindNoiseDetection() {
         final DeviceInfo deviceInfo = mRCSPController.getDeviceInfo(mDevice);
@@ -765,7 +765,7 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 同步风噪监测参数
+     * Sync wind-noise detection parameters
      */
     public void syncWindNoiseDetection() {
         if (!isSupportWindNoiseDetection()) return;
@@ -773,9 +773,9 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 修改风噪监测参数
+     * Modify wind-noise detection parameters
      *
-     * @param param WindNoiseDetection 风噪监测参数
+     * @param param WindNoiseDetection wind-noise detection parameters
      */
     public void changeWindNoiseDetection(WindNoiseDetection param) {
         if (null == param || !isSupportWindNoiseDetection()) return;
@@ -784,22 +784,22 @@ public class DeviceSettingsViewModel extends BtBasicVM {
 
 
     /* ============================================================================= *
-     *  人声增强功能实现
+     *  Voice enhancement feature implementation
      * ============================================================================= */
 
     /**
-     * 是否支持人声增强功能
+     * Whether voice enhancement is supported
      *
-     * @return boolean 结果
+     * @return boolean result
      */
     public boolean isSupportVocalBooster() {
         return mRCSPController.isSupportVocalBooster(mDevice);
     }
 
     /**
-     * 获取人声增强参数
+     * Get voice enhancement parameters
      *
-     * @return VocalBooster 人声增强参数
+     * @return VocalBooster voice enhancement parameters
      */
     public VocalBooster getVocalBooster() {
         final DeviceInfo deviceInfo = mRCSPController.getDeviceInfo(mDevice);
@@ -808,7 +808,7 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 同步人声增强参数
+     * Sync voice enhancement parameters
      */
     public void syncVocalBooster() {
         if (!isSupportVocalBooster()) return;
@@ -816,9 +816,9 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 修改人声增强参数
+     * Modify voice enhancement parameters
      *
-     * @param param VocalBooster 人声增强参数
+     * @param param VocalBooster voice enhancement parameters
      */
     public void changeVocalBooster(VocalBooster param) {
         if (null == param || !isSupportVocalBooster()) return;
@@ -826,22 +826,22 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /* ============================================================================= *
-     *  设备双连功能实现
+     *  Dual-connection feature implementation
      * ============================================================================= */
 
     /**
-     * 是否支持设备双连功能
+     * Whether dual connection is supported
      *
-     * @return boolean 结果
+     * @return boolean result
      */
     public boolean isSupportDoubleConnection() {
         return mRCSPController.isSupportDoubleConnection(mDevice);
     }
 
     /**
-     * 获取缓存的设备双连状态
+     * Get cached dual-connection state
      *
-     * @return DoubleConnectionState 设备双连状态
+     * @return DoubleConnectionState dual-connection state
      */
     public DoubleConnectionState getDoubleConnectionState() {
         final DeviceInfo deviceInfo = mRCSPController.getDeviceInfo(mDevice);
@@ -850,7 +850,7 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 同步设备双连状态
+     * Sync dual-connection state
      */
     public void syncDoubleConnectionState() {
         if (!isSupportDoubleConnection()) return;
@@ -858,9 +858,9 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 修改设备双连状态
+     * Modify dual-connection state
      *
-     * @param state DoubleConnectionState 设备双连状态
+     * @param state DoubleConnectionState dual-connection state
      */
     public void changeDoubleConnectionState(DoubleConnectionState state) {
         if (null == state || !isSupportDoubleConnection()) return;
@@ -868,9 +868,9 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 获取缓存的已连接设备信息
+     * Get cached connected-device info
      *
-     * @return ConnectedBtInfo 已连接设备信息
+     * @return ConnectedBtInfo connected-device info
      */
     public ConnectedBtInfo getConnectedBtInfo() {
         final DeviceInfo deviceInfo = mRCSPController.getDeviceInfo(mDevice);
@@ -879,7 +879,7 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 同步已连接设备信息
+     * Sync connected-device info
      */
     public void syncConnectedBtInfo() {
         if (!isSupportDoubleConnection()) return;
@@ -909,7 +909,7 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /* ============================================================================= *
-     *  彩屏仓功能实现
+     *  Color-screen charging case feature implementation
      * ============================================================================= */
 
     public boolean is707NChargingCase() {
@@ -955,13 +955,13 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /* ============================================================================= *
-     *  Auracast功能
+     *  Auracast feature
      * ============================================================================= */
 
     /**
-     * 是否支持Auracast接收端功能
+     * Whether the Auracast receiver feature is supported
      *
-     * @return boolean 结果
+     * @return boolean result
      */
     public boolean isSupportAuracastReceiver() {
         DeviceConfiguration configuration = mRCSPController.getStatusManager().getDeviceConfigure(mDevice);
@@ -979,9 +979,9 @@ public class DeviceSettingsViewModel extends BtBasicVM {
     }
 
     /**
-     * 是否支持Auracast发射端功能
+     * Whether the Auracast transmitter feature is supported
      *
-     * @return boolean 结果
+     * @return boolean result
      */
     public boolean isSupportAuracastTransmitter() {
         DeviceConfiguration configuration = mRCSPController.getStatusManager().getDeviceConfigure(mDevice);
@@ -1037,7 +1037,7 @@ public class DeviceSettingsViewModel extends BtBasicVM {
         @Override
         public void onJsonUpdate(BleScanMessage bleScanMessage, String path) {
             if (path.contains(ProductModel.MODEL_PRODUCT_MESSAGE.getValue())) {
-                //更新json文档
+                //Update JSON document
                 mActionEventMLD.postValue(ACTION_UPDATE_JSON);
             }
         }

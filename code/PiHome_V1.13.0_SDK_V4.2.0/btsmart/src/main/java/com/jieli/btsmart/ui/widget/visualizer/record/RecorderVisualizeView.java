@@ -30,21 +30,21 @@ import be.tarsos.dsp.util.fft.FFT;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 音频录音音频振幅控件
+ * @desc Audio recording amplitude view
  * @since 2025/6/24
  */
 public class RecorderVisualizeView extends VisualizeView {
 
     /**
-     * 采样率
+     * Sample rate
      */
     public static int SAMPLE_RATE = 16000;
     /**
-     * 声道数
+     * Channel count
      */
     public static int CHANNEL_NUM = AudioFormat.CHANNEL_IN_MONO;
     /**
-     * 编码格式
+     * Encoding format
      */
     public static int ENCODING_FORMAT = AudioFormat.ENCODING_PCM_16BIT;
 
@@ -60,22 +60,22 @@ public class RecorderVisualizeView extends VisualizeView {
         short[] shorts = new short[bytes.length / 2];
         for (int i = 0; i < shorts.length; i++) {
             int index = i * 2;
-            // 小端序: 低位在前，高位在后
+            // Little-endian: low byte first, high byte last
             shorts[i] = (short) ((bytes[index] & 0xFF) | (bytes[index + 1] << 8));
         }
         return shorts;
     }
 
     /**
-     * 录音机
+     * Recorder
      */
     private AudioRecord mAudioRecord;
     /**
-     * 执行线程
+     * Execution thread
      */
     private ExecutorService mThreadPool;
     /**
-     * 降噪算法
+     * Noise-reduction algorithm
      */
     private NoiseSuppressor mNoiseSuppressor;
 
@@ -107,7 +107,7 @@ public class RecorderVisualizeView extends VisualizeView {
 
     public void startRecord(OnRecordStateCallback callback) {
         if (ContextCompat.checkSelfPermission(getContext(), Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            //没有录音权限
+            //No recording permission
             if (null != callback) {
                 callback.onChange(new IdleState(ERR_MISSING_PERMISSION, "Lack of permissions. " + Manifest.permission.RECORD_AUDIO));
             }
@@ -120,7 +120,7 @@ public class RecorderVisualizeView extends VisualizeView {
             mAudioRecord = new AudioRecord(MediaRecorder.AudioSource.MIC,
                     SAMPLE_RATE, CHANNEL_NUM, ENCODING_FORMAT, bufferSize);
             mAudioRecord.startRecording();
-            if (NoiseSuppressor.isAvailable()) { //检查设备是否支持噪声抑制
+            if (NoiseSuppressor.isAvailable()) { //Check whether the device supports noise suppression
                 mNoiseSuppressor = NoiseSuppressor.create(mAudioRecord.getAudioSessionId());
                 if (null != mNoiseSuppressor) {
                     mNoiseSuppressor.setEnabled(true);
@@ -143,7 +143,7 @@ public class RecorderVisualizeView extends VisualizeView {
 
         try {
             while (isRecording()) {
-                // 读取音频数据
+                // Read audio data
                 int readSize = mAudioRecord.read(audioBuffer, 0, audioBuffer.length);
                 if (readSize <= 0) continue;
                 byte[] data = Arrays.copyOfRange(audioBuffer, 0, readSize);
@@ -152,17 +152,17 @@ public class RecorderVisualizeView extends VisualizeView {
                 }
                 short[] audioData = bytesToShorts(data);
                 float[] fftInput = new float[audioData.length];
-                // 转换为单精度浮点数并归一化
+                // Convert to single-precision float and normalize
                 for (int i = 0; i < audioData.length; i++) {
                     fftInput[i] = audioData[i] / 32768.0f;
                 }
-                //创建FFT算法
+                //Create the FFT algorithm
                 FFT fft = new FFT(audioData.length);
 
-                // 执行FFT
+                // Run FFT
                 fft.forwardTransform(fftInput);
 
-                // 计算幅度
+                // Compute magnitude
                 float[] magnitudes = new float[fftInput.length / 2];
                 for (int k = 0; k < magnitudes.length; k++) {
                     int i = k * 2;

@@ -7,7 +7,7 @@ import androidx.room.PrimaryKey;
  * @author : HuanMing
  * @e-mail :
  * @date : 2020/7/9 16:42
- * @desc :用户信息表
+ * @desc : User info table
  */
 @Entity
 public class UserEntity {

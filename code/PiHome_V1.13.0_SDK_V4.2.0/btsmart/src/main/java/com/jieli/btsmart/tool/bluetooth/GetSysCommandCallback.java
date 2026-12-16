@@ -15,7 +15,7 @@ import com.jieli.bluetooth.utils.JL_Log;
 import java.util.List;
 
 /**
- * 获取系统信息回调
+ * System info callback
  *
  * @author zqjasonZhong
  * @date 2019/10/29

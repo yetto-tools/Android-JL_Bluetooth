@@ -29,7 +29,7 @@ import static com.jieli.btsmart.viewmodel.NetRadioDetailsViewModel.NET_RADIO_PLA
 
 /**
  * @ClassName: NetRadio2ViewModel
- * @Description: java类作用描述
+ * @Description: description of the Java class's purpose
  * @Author: ZhangHuanMing
  * @CreateDate: 2020/11/12 15:52
  */
@@ -65,7 +65,7 @@ public class NetRadioViewModel extends BtBasicVM implements LifecycleObserver {
     }
 
     /**
-     * 设置用户信息
+     * Set user info
      */
     public void setUserEntity(UserEntity userEntity) {
         mUserEntity = userEntity;
@@ -98,37 +98,37 @@ public class NetRadioViewModel extends BtBasicVM implements LifecycleObserver {
     }
 
     public void playOrPause() {
-        if (PlayControlImpl.getInstance().getMode() == MODE_NET_RADIO) {//当前模式是网络电台
-            if (!AudioFocusManager.getInstance().isHasAudioFocus() && !PlayControlImpl.getInstance().isPlay()) {//没有焦点且不在播放
-                AudioFocusManager.getInstance().requestAudioFocus();//抢焦点
+        if (PlayControlImpl.getInstance().getMode() == MODE_NET_RADIO) {//Current mode is internet radio
+            if (!AudioFocusManager.getInstance().isHasAudioFocus() && !PlayControlImpl.getInstance().isPlay()) {//No focus and not playing
+                AudioFocusManager.getInstance().requestAudioFocus();//Take focus
             }
-            if (!NetworkHelper.getInstance().checkNetworkAvailableAndToast()) return;//网络不可用的时候就不要播放
-            NetRadioPlayControlImpl.getInstance(AppUtil.getContext()).playOrPause();//播放或暂停
+            if (!NetworkHelper.getInstance().checkNetworkAvailableAndToast()) return;//Do not play when the network is unavailable
+            NetRadioPlayControlImpl.getInstance(AppUtil.getContext()).playOrPause();//Play or pause
         } else {
             NetRadioListInfo currentPlayRadioInfo = currentPlayRadioInfoLiveData.getValue();
             final int noCurrentPlayPosition = -1;
             int currentPlayPosition = currentPlayRadioInfo == null ? noCurrentPlayPosition : currentPlayRadioInfo.getPosition();
-            playRadio(mCurrentPlayRadioListLiveData.getValue(), currentPlayPosition);//其他模式需要传输数据进去
+            playRadio(mCurrentPlayRadioListLiveData.getValue(), currentPlayPosition);//Other modes need data to be transmitted in
         }
     }
 
     private void getCollectedNetRadios() {
         if (collectNetRadioLiveData == null)
-            collectNetRadioLiveData = DataRepository.getInstance().getCollectedNetRadiosByUserId(mUserEntity.userId);//此处可能单独使用的时候没有数据，因为必须要有observe，MediatorLiveData才会触发onChange
+            collectNetRadioLiveData = DataRepository.getInstance().getCollectedNetRadiosByUserId(mUserEntity.userId);//There may be no data here when used on its own; MediatorLiveData only triggers onChange when there is an observer
     }
 
     /**
-     * 获取播放列表
+     * Get playlist
      */
     private void getNetRadioPlayList() {
         mCurrentPlayRadioListLiveData = DataRepository.getInstance().getNetRadioPlayList();
-        //这个本地播放的信息可能可以直接使用
+        //This local playback info may be usable directly
         currentPlayRadioInfoLiveData = DataRepository.getInstance().getCurrentNetRadioPlayInfo();
     }
 
     private void checkPlayListIsEmpty() {
         List<NetRadioListInfo> playRadioList = mCurrentPlayRadioListLiveData.getValue();
-        if (playRadioList == null || playRadioList.isEmpty()) {//没有历史播放记录
+        if (playRadioList == null || playRadioList.isEmpty()) {//No playback history
             syncLocalNetRadioListInfoToPlayList();
         }
     }
@@ -141,18 +141,18 @@ public class NetRadioViewModel extends BtBasicVM implements LifecycleObserver {
     }
 
     /**
-     * 同步网络电台列表到播放列表
+     * Sync the internet radio list to the playlist
      *
      * @param
      * @return
-     * @description 描述一下方法的作用
+     * @description Describe the method's purpose
      */
     private void syncNetRadioListInfoListToPlayControlList(List<NetRadioListInfo> list) {
         List<NetRadioListInfo> listInfo;
         listInfo = list;
         NetRadioListInfo radioInfo = listInfo.get(0);
         setCurrentNetRadioPlayInfo(radioInfo);
-        mCurrentPlayRadioListLiveData.setValue(listInfo);//如果出现问题就使用切回主线程
+        mCurrentPlayRadioListLiveData.setValue(listInfo);//If problems occur, switch back to the main thread
         syncPlayControlPlayList(listInfo, 0);
     }
 
@@ -205,14 +205,14 @@ public class NetRadioViewModel extends BtBasicVM implements LifecycleObserver {
     }
 
     /**
-     * 播放网络电台
+     * Play internet radio
      *
-     * @param radioList 播放的电台列表
-     * @param position  序号
+     * @param radioList list of radios to play
+     * @param position  index
      */
     private void playRadio(List<NetRadioListInfo> radioList, int position) {
         if (radioList == null || position < 0) return;
-        if (!NetworkHelper.getInstance().checkNetworkAvailableAndToast()) return;//网络不可用的时候就不要播放
+        if (!NetworkHelper.getInstance().checkNetworkAvailableAndToast()) return;//Do not play when the network is unavailable
         mCurrentPlayRadioListLiveData.setValue(radioList);
         setCurrentNetRadioPlayInfo(radioList.get(position));
         boolean isPlayingDeviceMusic = PlayControlImpl.getInstance().getMode() == PlayControlImpl.MODE_MUSIC && PlayControlImpl.getInstance().isPlay();
@@ -247,11 +247,11 @@ public class NetRadioViewModel extends BtBasicVM implements LifecycleObserver {
     }
 
     /**
-     * 同步NetRadioPlayControl的播放列表和选中位置
+     * Sync NetRadioPlayControl's playlist and selected position
      *
      * @param
      * @return
-     * @description 描述一下方法的作用
+     * @description Describe the method's purpose
      */
     private void syncPlayControlPlayList(List<NetRadioListInfo> radioList, int position) {
         ArrayList arrayList = new ArrayList();
@@ -272,7 +272,7 @@ public class NetRadioViewModel extends BtBasicVM implements LifecycleObserver {
     }
 
     /**
-     * 设置当前的播放信息
+     * Set the current playback info
      */
     private void setCurrentNetRadioPlayInfo(NetRadioListInfo netRadioListInfo) {
         if (netRadioListInfo == null) return;
@@ -286,7 +286,7 @@ public class NetRadioViewModel extends BtBasicVM implements LifecycleObserver {
     }
 
     /**
-     * 收藏历史播放列表和当前播放的歌曲信息
+     * Favorite the history playlist and the currently playing song info
      */
     private void saveNetRadioPlayList() {
         DataRepository.getInstance().saveNetRadioPlayList(mCurrentPlayRadioListLiveData.getValue(), null);
@@ -309,7 +309,7 @@ public class NetRadioViewModel extends BtBasicVM implements LifecycleObserver {
                 JL_Log.d(TAG, "onTitleChange", "title  : " + title);
                 return;
             }
-            //这里是为了应对蓝牙设备可以让播放器切播放位置
+            //This handles the case where a Bluetooth device can make the player change the playback position
             List<NetRadioListInfo> playRadioList = mCurrentPlayRadioListLiveData.getValue();
             int playPosition = getCurrentPlayPosition(playRadioList, title);
             if (playPosition < 0 || null == playRadioList) return;
@@ -319,7 +319,7 @@ public class NetRadioViewModel extends BtBasicVM implements LifecycleObserver {
         @Override
         public void onModeChange(int mode) {
             super.onModeChange(mode);
-            //当在模式变为音乐模式且处于可见状态时，onStart一下
+            //When the mode changes to music mode and the screen is visible, call onStart
             if (mode != MODE_NET_RADIO) {
                 NetRadioPlayControlImpl.getInstance(AppUtil.getContext()).pause();
                 playStateLiveData.postValue(false);

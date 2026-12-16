@@ -10,32 +10,32 @@ import com.jieli.btsmart.tool.ai.doubao.basic.AIConfig;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译结果
+ * @desc Translation result
  * @since 2025/6/24
  */
 public class Subtitle implements Parcelable {
     /**
-     * 翻译结果
+     * Translation result
      */
     private final String Text;
     /**
-     * 文本识别的开始时间
+     * Start time of text recognition
      */
     private final Integer BeginTime;
     /**
-     * 文本识别的结束时间
+     * End time of text recognition
      */
     private final Integer EndTime;
     /**
-     * 文本是否确定
+     * Whether the text is final
      */
     private final Boolean Definite;
     /**
-     * 语言
+     * Language
      */
     private final String Language;
     /**
-     * 序列号
+     * Sequence number
      */
     private final Integer Sequence;
 

@@ -132,7 +132,7 @@ public class DeviceListFragmentModify extends BaseFragment implements NetworkSta
                     public void onFailed(HistoryBluetoothDevice history, BaseError error) {
                         if (null == history) return;
                         final BluetoothDevice device1 = BluetoothUtil.getRemoteDevice(history.getAddress());
-                        if (null != device1 && UIHelper.isHeadsetType(history.getChipType())) { //TWS耳机类型增加重试连接
+                        if (null != device1 && UIHelper.isHeadsetType(history.getChipType())) { //For TWS earbuds, add retry connection
                             if (history.getType() == BluetoothConstant.PROTOCOL_TYPE_SPP) {
                                 mRCSPController.getBtOperation().connectSPPDevice(device1);
                             } else {
@@ -150,7 +150,7 @@ public class DeviceListFragmentModify extends BaseFragment implements NetworkSta
         mAdapter.setOnItemLongClickListener((adapter, view12, position) -> {
             mAdapter.setEditMode(!mAdapter.isEditMode());
             Vibrator vibrator = (Vibrator) requireActivity().getSystemService(VIBRATOR_SERVICE);
-            if (vibrator != null && vibrator.hasVibrator()) {// 判断手机硬件是否有振动器
+            if (vibrator != null && vibrator.hasVibrator()) {// Check whether the phone has a vibrator
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
                     AudioAttributes audioAttributes = new AudioAttributes.Builder()
                             .setUsage(AudioAttributes.USAGE_ALARM)
@@ -177,7 +177,7 @@ public class DeviceListFragmentModify extends BaseFragment implements NetworkSta
 
         requireActivity().findViewById(R.id.tv_toolbar_add_device).setOnClickListener(v -> tryToShowScanDeviceDialog());
 
-        //点击其他地方取消编辑模式
+        //Tap elsewhere to exit edit mode
         recyclerView.setOnTouchListener((v, event) -> {
             if (v.getId() != 0) {
                 if (event.getAction() == MotionEvent.ACTION_DOWN) {
@@ -278,14 +278,14 @@ public class DeviceListFragmentModify extends BaseFragment implements NetworkSta
     }
 
     private void tryToShowScanDeviceDialog() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) { //检查蓝牙权限
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) { //Check Bluetooth permission
             if (!PermissionUtil.checkHasScanPermission(requireContext()) || !PermissionUtil.checkHasConnectPermission(requireContext())) {
                 showPermissionTipsDialog(getString(R.string.connect_bt_permission));
                 DeviceListFragmentModifyPermissionsDispatcher.requestBluetoothPermissionWithPermissionCheck(this);
                 return;
             }
         }
-        if (!PermissionUtil.isHasLocationPermission(requireContext())) { //检查位置权限
+        if (!PermissionUtil.isHasLocationPermission(requireContext())) { //Check location permission
             showPermissionTipsDialog(getString(R.string.scan_bt_location_permission));
             DeviceListFragmentModifyPermissionsDispatcher.requestLocationPermissionForScanWithPermissionCheck(this);
             return;
@@ -454,7 +454,7 @@ public class DeviceListFragmentModify extends BaseFragment implements NetworkSta
 
                         @Override
                         public void onError(BaseError error) {
-                            //这里也需要同步记录，可能是调用移除配对接口失败的情况
+                            //Recording must also be synced here, in case the unpair API call failed
                             mAdapter.syncHistoryDevice();
                         }
                     });

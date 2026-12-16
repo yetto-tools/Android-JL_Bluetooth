@@ -14,7 +14,7 @@ import com.jieli.bluetooth.utils.CommonUtil;
 import java.util.HashSet;
 
 /**
- * 屏幕事件管理
+ * Screen event management
  *
  * Created by zqjasonzhong on 2018/9/10.
  */

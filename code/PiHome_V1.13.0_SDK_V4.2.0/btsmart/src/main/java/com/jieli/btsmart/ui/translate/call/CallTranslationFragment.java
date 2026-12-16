@@ -36,7 +36,7 @@ import com.jieli.jl_dialog.Jl_Dialog;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 通话翻译界面
+ * @desc Call translation screen
  * @since 2025/6/9
  */
 public class CallTranslationFragment extends BasicTranslationFragment {
@@ -94,12 +94,12 @@ public class CallTranslationFragment extends BasicTranslationFragment {
                 showTips(getString(R.string.tips_translating));
                 return;
             }
-            //文本翻译
+            //Text translation
             mViewModel.translateText(text);
             mBinding.viewKeyboardInput.btnSendMessage.postDelayed(() -> {
                 mBinding.viewKeyboardInput.etMessage.setText("");
                 mBinding.viewKeyboardInput.etMessage.clearFocus();
-                // 隐藏软键盘
+                // Hide the soft keyboard
                 mInputMethodManager.hideSoftInputFromWindow(mBinding.viewKeyboardInput.etMessage.getWindowToken(), 0);
             }, 300);
         });

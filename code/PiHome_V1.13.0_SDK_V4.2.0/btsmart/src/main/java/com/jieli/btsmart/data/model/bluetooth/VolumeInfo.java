@@ -3,11 +3,11 @@ package com.jieli.btsmart.data.model.bluetooth;
 import androidx.annotation.NonNull;
 
 /**
- * 音量信息
+ * Volume info
  */
 public class VolumeInfo {
-    private int maxVol;  //最大音量
-    private int volume; //当前音量
+    private int maxVol;  //Maximum volume
+    private int volume; //Current volume
     private boolean supportVolumeSync=false;
 
     public VolumeInfo() {

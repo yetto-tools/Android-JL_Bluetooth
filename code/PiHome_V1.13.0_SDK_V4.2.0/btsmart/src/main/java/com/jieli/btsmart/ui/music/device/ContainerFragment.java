@@ -36,7 +36,7 @@ import java.util.List;
 import static com.jieli.bluetooth.constant.AttrAndFunCode.SYS_INFO_FUNCTION_MUSIC;
 
 /**
- * 设备文件列表界面
+ * Device file list screen
  */
 public class ContainerFragment extends BaseFragment implements FileObserver, TabLayout.OnTabSelectedListener {
     public static final String KEY_TYPE = "type";
@@ -45,7 +45,7 @@ public class ContainerFragment extends BaseFragment implements FileObserver, Tab
 
     private TabLayout tlDevice;
     private ViewPager2 vp2Device;
-    private int mType;//0:sd卡，1：usb 参考 SDCardBean type
+    private int mType;//0: SD card, 1: USB; see SDCardBean type
     private List<SDCardBean> cacheOnLineCards;
     private boolean sdCardBeanOnLineStatusChange = false;
 
@@ -73,7 +73,7 @@ public class ContainerFragment extends BaseFragment implements FileObserver, Tab
         if (getArguments() != null) {
             mType = getArguments().getInt(KEY_TYPE, -1);
             if (mType == -1) {
-                throw new RuntimeException("没有传入设备类型");
+                throw new RuntimeException("Device type was not provided");
             }
         }
         JL_Log.d(TAG, "onCreateView >> " + mType);
@@ -131,7 +131,7 @@ public class ContainerFragment extends BaseFragment implements FileObserver, Tab
     @SuppressLint("NotifyDataSetChanged")
     private void refreshView(int type) {
         tlDevice.removeAllTabs();
-        //过滤type不同的设备
+        //Filter out devices of a different type
         int i = 0;
         List<SDCardBean> list = FileBrowseManager.getInstance().getOnlineDev();
 
@@ -154,7 +154,7 @@ public class ContainerFragment extends BaseFragment implements FileObserver, Tab
             }
         }
 
-        //在线设备为空时退出activity
+        //Exit the activity when there are no online devices
         if (tlDevice.getTabCount() < 1) {
             JL_Log.d(TAG, "refreshView >> " + mType);
             requireActivity().finish();
@@ -205,15 +205,15 @@ public class ContainerFragment extends BaseFragment implements FileObserver, Tab
         @Override
         public void onDevStorageInfoChange(BluetoothDevice device, DevStorageInfo storageInfo) {
             super.onDevStorageInfoChange(device, storageInfo);
-            //情况一：这次变化sd卡状态没变化
-            //情况二：这次SD卡状态变化，但是没有进行播歌
+            //Case 1: this change did not change the SD card state
+            //Case 2: the SD card state changed this time, but no song is playing
             DeviceInfo deviceInfo = mRCSPController.getDeviceInfo();
             List<SDCardBean> currentOnLineCards = deviceInfo.getDevStorageInfo().getStorageStates();
-            //检查当前模式是否还是音乐模式
-            if (deviceInfo.getCurFunction() == SYS_INFO_FUNCTION_MUSIC) {//当前模式是音乐模式
-                //判断当前类型的设备是否还在线
+            //Check whether the current mode is still music mode
+            if (deviceInfo.getCurFunction() == SYS_INFO_FUNCTION_MUSIC) {//The current mode is music mode
+                //Check whether a device of the current type is still online
                 boolean isHasCurrentTypeOnlineDevice = false;
-                //是否存在在线的存储设备
+                //Whether an online storage device exists
                 boolean isHasOnlineDevice = false;
                 for (SDCardBean sdCardBean : currentOnLineCards) {
                     if (sdCardBean.isOnline()) {
@@ -225,9 +225,9 @@ public class ContainerFragment extends BaseFragment implements FileObserver, Tab
                         }
                     }
                 }
-                if (isHasCurrentTypeOnlineDevice) {  //判断当前类型的设备是否还在线
+                if (isHasCurrentTypeOnlineDevice) {  //Check whether a device of the current type is still online
                     refreshView(mType);
-                } else if (isHasOnlineDevice) {//是否存在在线的存储设备-既不同的存储设备类型，切换到不同的页面
+                } else if (isHasOnlineDevice) {//Whether an online storage device exists; if it is a different storage device type, switch to a different page
                     Bundle bundle = null;
                     if (mType == SDCardBean.USB) {
                         bundle = new Bundle();
@@ -241,7 +241,7 @@ public class ContainerFragment extends BaseFragment implements FileObserver, Tab
                         ContentActivity.startActivity(getContext(), ContainerFragment.class.getCanonicalName(), bundle);
                     }
                     return;
-                } else {//无存储设备在线
+                } else {//No storage device online
                     requireActivity().finish();
                     return;
                 }
@@ -255,10 +255,10 @@ public class ContainerFragment extends BaseFragment implements FileObserver, Tab
         }
 
         /**
-         * 设备模式改变回调
+         * Device mode changed callback
          *
-         * @param device 蓝牙设备
-         * @param mode   设备当前模式
+         * @param device Bluetooth device
+         * @param mode   current device mode
          */
         @Override
         public void onDeviceModeChange(BluetoothDevice device, int mode) {
@@ -270,10 +270,10 @@ public class ContainerFragment extends BaseFragment implements FileObserver, Tab
         }
 
         /**
-         * 音乐播放状态回调
+         * Music playback state callback
          *
-         * @param device     蓝牙设备
-         * @param statusInfo 音乐状态
+         * @param device     Bluetooth device
+         * @param statusInfo music state
          */
         @Override
         public void onMusicStatusChange(BluetoothDevice device, MusicStatusInfo statusInfo) {
@@ -283,8 +283,8 @@ public class ContainerFragment extends BaseFragment implements FileObserver, Tab
 
     private void checkMusicPlayDevice() {
         DeviceInfo deviceInfo = mRCSPController.getDeviceInfo();
-        if (deviceInfo.getCurFunction() == SYS_INFO_FUNCTION_MUSIC) {//当前模式是音乐模式
-            if (!sdCardBeanOnLineStatusChange) return;//与当前浏览(例如：U盘)的不同类型的存储设备状态发生改变(SD卡)
+        if (deviceInfo.getCurFunction() == SYS_INFO_FUNCTION_MUSIC) {//The current mode is music mode
+            if (!sdCardBeanOnLineStatusChange) return;//The state of a different storage type from the one being browsed (e.g., USB) changed (SD card)
             MusicStatusInfo musicStatusInfo = deviceInfo.getMusicStatusInfo();
             int currentPlaySDCardBean = SDCardBean.SD;
             switch (musicStatusInfo.getCurrentDev()) {
@@ -324,7 +324,7 @@ public class ContainerFragment extends BaseFragment implements FileObserver, Tab
 
     private boolean isOnLineStatusChange(List<SDCardBean> currentOnLineCards) {
         boolean onLineStatusChange = false;
-        if (this.mType == SDCardBean.SD) {//当前浏览是SD卡
+        if (this.mType == SDCardBean.SD) {//Currently browsing the SD card
             boolean cacheOnLine = false;
             boolean currentOnLine = false;
             if (cacheOnLineCards != null) {
@@ -340,7 +340,7 @@ public class ContainerFragment extends BaseFragment implements FileObserver, Tab
                 }
             }
             onLineStatusChange = cacheOnLine != currentOnLine;
-        } else if (this.mType == SDCardBean.USB) {//当前浏览是U盘
+        } else if (this.mType == SDCardBean.USB) {//Currently browsing USB
             boolean cacheOnLine1 = false;
             boolean cacheOnLine2 = false;
             boolean currentOnLine1 = false;
@@ -366,7 +366,7 @@ public class ContainerFragment extends BaseFragment implements FileObserver, Tab
         return onLineStatusChange;
     }
 
-    //忽略处理的回调 放文件末端
+    //Callback to ignore processing; placed at the end of the file
     @Override
     public void onFileReceiver(List<FileStruct> fileStructs) {
 

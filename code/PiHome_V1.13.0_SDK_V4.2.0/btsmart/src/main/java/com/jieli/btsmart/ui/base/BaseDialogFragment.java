@@ -14,7 +14,7 @@ import com.jieli.btsmart.util.AppUtil;
 import com.jieli.component.utils.ToastUtil;
 
 /**
- * DialogFragment基类
+ * DialogFragment base class
  *
  * @author zqjasonZhong
  * @date 2019/4/20

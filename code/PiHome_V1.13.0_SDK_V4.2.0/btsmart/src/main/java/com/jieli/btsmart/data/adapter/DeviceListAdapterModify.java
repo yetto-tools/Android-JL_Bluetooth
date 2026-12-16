@@ -52,7 +52,7 @@ import static com.jieli.jl_http.bean.ProductModel.MODEL_DEVICE_RIGHT_IDLE;
 import static com.jieli.jl_http.bean.ProductModel.MODEL_PRODUCT_LOGO;
 
 /**
- * 设备列表适配器
+ * Device list adapter
  *
  * @author zqjasonZhong
  * @since 2020/9/28
@@ -75,7 +75,7 @@ public class DeviceListAdapterModify extends BaseQuickAdapter<HistoryDevice, Bas
 
     @SuppressLint("NotifyDataSetChanged")
     public void setEditMode(boolean editMode) {
-        //当设置为编辑模式时，需要满足已连接设备的数量不等于历史记录数量
+        //When set to edit mode, the number of connected devices must not equal the number of history records
         if (editMode && mRCSPController.getConnectedDeviceList().size() == getData().size()) {
             editMode = false;
         }
@@ -208,12 +208,12 @@ public class DeviceListAdapterModify extends BaseQuickAdapter<HistoryDevice, Bas
     @Override
     protected void convert(@NonNull BaseViewHolder viewHolder, HistoryDevice historyDevice) {
         if (historyDevice == null) return;
-        resetView(viewHolder);//隐藏所有控件
+        resetView(viewHolder);//Hide all controls
 
         HistoryBluetoothDevice history = historyDevice.getDevice();
         BleScanMessage bleScanMessage = getCacheBleScanMessage(history.getAddress());
         int version = bleScanMessage == null ? history.getAdvVersion() : bleScanMessage.getVersion();
-        //设备上线状态
+        //Device online status
         if (historyDevice.getState() == HistoryDevice.STATE_CONNECTED || historyDevice.getState() == HistoryDevice.STATE_NEED_OTA) {
             updateDeviceConnectedUI(viewHolder, historyDevice, version);
         } else {
@@ -225,8 +225,8 @@ public class DeviceListAdapterModify extends BaseQuickAdapter<HistoryDevice, Bas
     }
 
     private BleScanMessage getCacheBleScanMessage(String address) {
-        BleScanMessage bleScanMessage = BleScanMsgCacheManager.getInstance().getBleScanMessage(address);//第一次连接AdvVersion更新没那么快，所以从广播包获取
-        if (bleScanMessage == null) {//连接的设备地址可能是edr地址，所以映射不到广播包
+        BleScanMessage bleScanMessage = BleScanMsgCacheManager.getInstance().getBleScanMessage(address);//On first connection the AdvVersion update is slow, so read it from the advertising packet
+        if (bleScanMessage == null) {//The connected device address may be the EDR address, so it cannot be mapped to a broadcast packet
             String bleAddress = RCSPController.getInstance().getMappedDeviceAddress(address);
             bleScanMessage = BleScanMsgCacheManager.getInstance().getBleScanMessage(bleAddress);
         }
@@ -269,16 +269,16 @@ public class DeviceListAdapterModify extends BaseQuickAdapter<HistoryDevice, Bas
     }
 
     private void updateDeviceMsgUI(ImageView ivImg, TextView tvName, String url, int failedRes, String deviceName, int endRes) {
-        //更新效果图
+        //Update effect image
         updateImageView(ivImg, ProductUtil.isGifFile(url), url, failedRes);
-        //更新设备名
+        //Update device name
         tvName.setText(deviceName);
         tvName.setVisibility(View.VISIBLE);
         tvName.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, endRes, 0);
     }
 
     private void updateDeviceStateUI(TextView tvContent, String content, int textColorRes, int startRes) {
-        //更新内容
+        //Update content
         tvContent.setVisibility(View.VISIBLE);
 
         ConstraintLayout.LayoutParams layoutParams = (ConstraintLayout.LayoutParams) tvContent.getLayoutParams();
@@ -321,10 +321,10 @@ public class DeviceListAdapterModify extends BaseQuickAdapter<HistoryDevice, Bas
     private void updateDeviceConnectedUI(BaseViewHolder viewHolder, HistoryDevice device, int version) {
         HistoryBluetoothDevice history = device.getDevice();
         boolean isUsingDevice = isUsingDevice(device);
-        //更新是否正在使用设备
+        //Update whether the device is in use
         viewHolder.getView(R.id.tv_device_list_status).setVisibility(isUsingDevice ? View.VISIBLE : View.GONE);
         ADVInfoResponse advInfo = device.getADVInfo();
-        if (null == advInfo) { //重新获取缓存
+        if (null == advInfo) { //Re-fetch the cache
             advInfo = getAdvInfo(history.getAddress());
         }
         String devName = UIHelper.getCacheDeviceName(history);
@@ -378,16 +378,16 @@ public class DeviceListAdapterModify extends BaseQuickAdapter<HistoryDevice, Bas
 
     private void updateDeviceDisconnectUI(BaseViewHolder viewHolder, HistoryDevice device, int version) {
         HistoryBluetoothDevice history = device.getDevice();
-        //更新效果图
+        //Update effect image
         ImageView ivLeft = viewHolder.getView(R.id.iv_device_list_left);
         String url = mProductCacheManager.getProductUrl(history.getUid(), history.getPid(),
                 history.getVid(), MODEL_PRODUCT_LOGO.getValue());
         int failedRes = DefaultResFactory.createBySdkType(history.getAddress(), history.getChipType(), version).getLogoImg();
-        //更新设备名
+        //Update device name
         TextView tvName = viewHolder.getView(R.id.tv_device_list_left_name);
         String devName = UIHelper.getCacheDeviceName(history);
         updateDeviceMsgUI(ivLeft, tvName, url, failedRes, devName, 0);
-        //更新内容
+        //Update content
         TextView tvQuantity = viewHolder.getView(R.id.tv_device_list_left_quantity);
         int textRes = R.string.device_status_unconnected;
         int dotRes = R.drawable.ic_dot_gray_shape;

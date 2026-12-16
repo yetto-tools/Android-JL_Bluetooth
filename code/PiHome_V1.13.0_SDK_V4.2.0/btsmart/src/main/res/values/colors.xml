@@ -6,7 +6,7 @@
     <color name="colorAccent1">#D81B60</color>
     <color name="half_transparent">#80000000</color>
     <color name="half_transparent_1">#60000000</color>
-    <!--    公用颜色-->
+    <!--    Shared colors-->
     <color name="color_transparent">#00000000</color>
     <color name="color_main">@color/purple_805BEB</color>
     <color name="color_gradients_bg1_start">@color/purple_9776F5</color>

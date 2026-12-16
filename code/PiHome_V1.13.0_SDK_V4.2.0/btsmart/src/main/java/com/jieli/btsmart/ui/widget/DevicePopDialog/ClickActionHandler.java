@@ -25,7 +25,7 @@ import com.jieli.component.utils.SystemUtil;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/11/12 3:37 PM
- * @desc : 处理弹窗的按钮点击操作
+ * @desc : Handle the button clicks of the dialog
  */
 class ClickActionHandler {
     private final String tag = getClass().getSimpleName();
@@ -38,7 +38,7 @@ class ClickActionHandler {
         this.message = message;
     }
 
-    //点击完成
+    //Tap done
     void finish(Context context) {
         BluetoothDevice sppDevice = BluetoothUtil.getRemoteDevice(message.getEdrAddr());
         boolean isConnected = mRCSPController.isDeviceConnected(device) || mRCSPController.isDeviceConnected(sppDevice);
@@ -71,7 +71,7 @@ class ClickActionHandler {
     }
 
 
-    //查看设备信息
+    //View device info
     void info(Context context) {
         BluetoothDevice sppDevice = BluetoothUtil.getRemoteDevice(message.getEdrAddr());
         boolean isConnected = mRCSPController.isDeviceConnected(device) || mRCSPController.isDeviceConnected(sppDevice);
@@ -89,7 +89,7 @@ class ClickActionHandler {
                     if (DeviceAddrManager.getInstance().isMatchDevice(bluetoothDevice, device)) {
                         if (status == StateCode.CONNECTION_OK) {
                             Bundle bundle = new Bundle();
-                            JL_Log.e(tag, "============ 跳转到设置页面==========");
+                            JL_Log.e(tag, "============ Jump to settings page ==========");
                             bundle.putParcelable(SConstant.KEY_DEVICE, device);
                             CommonActivity.startCommonActivity(ActivityManager.getInstance().getTopActivity(), SConstant.REQUEST_CODE_DEVICE_SETTINGS,
                                     DeviceSettingsFragment.class.getCanonicalName(), bundle);
@@ -106,7 +106,7 @@ class ClickActionHandler {
     }
 
 
-    //连接设备
+    //Connect device
     void connect() {
         if (isAllowConnect()) {
             JL_Log.d(tag, "connect", "connectDeviceByMessage");

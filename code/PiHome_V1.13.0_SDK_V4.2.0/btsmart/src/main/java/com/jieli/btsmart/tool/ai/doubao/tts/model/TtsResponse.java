@@ -11,62 +11,62 @@ import java.nio.charset.StandardCharsets;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc TTS回复数据
+ * @desc TTS response data
  * @since 2025/6/25
  */
 public class TtsResponse implements IDataOp {
     /**
-     * 协议版本
+     * Protocol version
      */
     private int protocolVersion = 0;
 
     /**
-     * 报头大小
+     * Header size
      */
     private int headerSize = 0;
 
     /**
-     * 消息类型
+     * Message type
      */
     private int messageType = 0;
 
     /**
-     * 消息类型标识
+     * Message type flag
      */
     private int messageTypeSpecificFlags = 0;
 
     /**
-     * 序列化方法
+     * Serialization method
      */
     private int serializationMethod = 0;
 
     /**
-     * 压缩方法
+     * Compression method
      */
     private int messageCompression = 0;
 
     /**
-     * 保留字段
+     * Reserved field
      */
     private int reserved = 0;
 
     /**
-     * 序列号
+     * Sequence number
      */
     private int sequenceNumber = 0;
 
     /**
-     * 有效数据
+     * Payload data
      */
     private byte[] payload = new byte[0];
 
     /**
-     * 错误码
+     * Error code
      */
     private int code = -1;
 
     /**
-     * 错误描述
+     * Error description
      */
     private String message = "";
 
@@ -191,7 +191,7 @@ public class TtsResponse implements IDataOp {
         serializationMethod = (value >> 4 & 0xFF);
         messageCompression = (value & 0x0F);
         reserved = CHexConver.byteToInt(data[3]);
-        buffer.position(headerSize * 4); //跳过协议头
+        buffer.position(headerSize * 4); //Skip the protocol header
         switch (messageType) {  // Audio-only server response
             case 11: {
                 if (messageTypeSpecificFlags != 0) {

@@ -37,7 +37,7 @@ import java.io.IOException;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 长按录音
+ * @desc Long-press recording
  * @since 2025/8/4
  */
 public class LongPressRecordView implements View.OnTouchListener {
@@ -45,15 +45,15 @@ public class LongPressRecordView implements View.OnTouchListener {
     private static final String TAG = LongPressRecordView.class.getSimpleName();
 
     /**
-     * 空闲状态
+     * Idle state
      */
     public static final int STATE_IDLE = 0;
     /**
-     * 录音状态
+     * Recording state
      */
     public static final int STATE_RECORDING = 1;
     /**
-     * 取消录音状态
+     * Cancel-recording state
      */
     public static final int STATE_CANCEL = 2;
 
@@ -64,49 +64,49 @@ public class LongPressRecordView implements View.OnTouchListener {
     private static final int MSG_LONG_PRESS_EVENT = 0x65D2;
 
     /**
-     * 上下文
+     * Context
      */
     @NonNull
     private final Context mContext;
     /**
-     * 设备地址
+     * Device address
      */
     private final String mac;
     /**
-     * UI控制
+     * UI control
      */
     @NonNull
     private final ViewLongPressRecordBinding mBinding;
     /**
-     * 工作状态
+     * Work state
      */
     private int state = -1;
     /**
-     * 弹出提示
+     * Show prompt
      */
     private PopupWindow mPopupWindow;
     /**
-     * 按下的Y值
+     * Y value at touch-down
      */
     private float initY;
     /**
-     * 是否取消录音
+     * Whether to cancel recording
      */
     private boolean isCancelRecord = false;
     /**
-     * 录音文件路径
+     * Recording file path
      */
     private String recordFilePath;
     /**
-     * 文件输出流
+     * File output stream
      */
     private FileOutputStream fout;
     /**
-     * 录音事件监听器
+     * Recording event listener
      */
     private OnRecordEventListener mListener;
     /**
-     * UI处理
+     * UI processing
      */
     private final Handler uiHandler = new Handler(Looper.getMainLooper(), msg -> {
         if (MSG_LONG_PRESS_EVENT == msg.what) {
@@ -220,19 +220,19 @@ public class LongPressRecordView implements View.OnTouchListener {
         mBinding.viewRecord.startRecord(state -> {
             switch (state.getState()) {
                 case State.STATE_START: {
-                    //创建文件
+                    //Create file
                     createRecordFile();
                     break;
                 }
                 case State.STATE_WORKING: {
                     WorkingState workingState = (WorkingState) state;
-                    //写入文件数据
+                    //Write file data
                     writeDataToFile(workingState.getData());
                     break;
                 }
                 default: {
                     IdleState idleState = (IdleState) state;
-                    //判断是否取消语音
+                    //Check whether to cancel the voice recording
                     closeRecordFile();
                     if (idleState.getCode() != RecorderVisualizeView.ERR_NONE || isCancelRecord) {
                         FileUtil.deleteFile(new File(recordFilePath));

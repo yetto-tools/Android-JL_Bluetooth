@@ -6,23 +6,23 @@ import android.os.Parcelable;
 import androidx.annotation.NonNull;
 
 public class ID3MusicInfo implements Parcelable {
-    //    歌曲名
+    //    Song name
     private String title;
-    //    作曲家
+    //    Composer
     private String artist;
-    //    专辑
+    //    Album
     private String album;
-    //    序号
+    //    Index
     private int number = -1;
-    //    歌单总长度
+    //    Total playlist length
     private int total;
-    //    总时长
+    //    Total duration
     private int totalTime;
-    //    类型
+    //    Type
     private String genre;
-    //    当前时间
+    //    Current time
     private int currentTime = -1;
-    //    播放状态
+    //    Playback state
     private boolean playStatus;
 
     public ID3MusicInfo(){

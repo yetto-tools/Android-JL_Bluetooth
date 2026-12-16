@@ -36,7 +36,7 @@ import com.jieli.jl_dialog.Jl_Dialog;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 录音翻译界面
+ * @desc Recording translation screen
  * @since 2025/6/9
  */
 public class RecordTranslationFragment extends BasicTranslationFragment {
@@ -144,7 +144,7 @@ public class RecordTranslationFragment extends BasicTranslationFragment {
                             break;
                         }
                         case State.STATE_IDLE: {
-                            //录音结束
+                            //Recording ended
                             IdleState idleState = (IdleState) recordState;
                             if (idleState.getCode() != ErrorCode.ERR_NONE) {
                                 showTips("%s\n%s : %s, %s",

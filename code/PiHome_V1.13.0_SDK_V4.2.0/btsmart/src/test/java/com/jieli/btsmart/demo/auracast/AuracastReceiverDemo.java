@@ -25,7 +25,7 @@ import java.util.List;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/12/22
- * note: Auracast接收端功能演示
+ * note: Auracast receiver feature demo
  */
 public class AuracastReceiverDemo {
 
@@ -33,23 +33,23 @@ public class AuracastReceiverDemo {
     private AuracastAssistant auracastAssistant;
 
     public void init() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return;
-        //上下文
+        //context
         Context context = MainApplication.getApplication();
-        //初始化AuracastAssistant对象
+        //Initialize the AuracastAssistant object
         auracastAssistant = new AuracastAssistant(context, controller.getRcspOp(), usingDevice);
-        //设备是否支持Auracast功能
+        //Whether the device supports Auracast
         auracastAssistant.isSupportAuracast();
     }
 
 
     public void destroy() {
         if (null == auracastAssistant) return;
-        //销毁对象
+        //Destroy the object
         auracastAssistant.destroy();
     }
 
@@ -58,19 +58,19 @@ public class AuracastReceiverDemo {
     }
 
     public void getListeningSource() {
-        if (!isSupportAuracastReceiver()) return; //不支持Auracast接收端功能
+        if (!isSupportAuracastReceiver()) return; //Auracast receiver feature not supported
         auracastAssistant.requestListeningSource(new OnRcspActionCallback<AuracastBroadcast>() {
             @Override
             public void onSuccess(BluetoothDevice device, AuracastBroadcast message) {
-                //回调操作成功
-                //message --- 正在操作的Auracast广播信息。 null表示不存在
-                //广播状态会通过 AuracastReceiverCallback#onBroadcastState 回调
+                //Callback: operation succeeded
+                //message --- the Auracast broadcast info being operated on. null means none exists
+                //The broadcast state is delivered via the AuracastReceiverCallback#onBroadcastState callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败
-                //error --- 错误信息
+                //Callback: operation failed
+                //error --- error info
             }
         });
     }
@@ -80,109 +80,109 @@ public class AuracastReceiverDemo {
     }
 
     public void checkScanAuracastStatus() {
-        if (!isSupportAuracastReceiver()) return; //不支持Auracast接收端功能
-        //执行查询搜索广播状态
+        if (!isSupportAuracastReceiver()) return; //Auracast receiver feature not supported
+        //Run the query search-broadcast-state feature
         auracastAssistant.checkScanStatus(new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功
-                // message --- 搜索状态
+                //Callback: operation succeeded
+                // message --- search state
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败
-                //error --- 错误信息
+                //Callback: operation failed
+                //error --- error info
             }
         });
     }
 
     public void startScanAuracastBroadcast() {
-        if (!isSupportAuracastReceiver()) return; //不支持Auracast接收端功能
-        if (isScanningAuracastBroadcast()) return; //正在搜索
+        if (!isSupportAuracastReceiver()) return; //Auracast receiver feature not supported
+        if (isScanningAuracastBroadcast()) return; //Searching
         final AuracastReceiverCallback receiverCallback = new AuracastReceiverCallback() {
             @Override
             public void onSearchStarted(int reason) {
-                //回调搜索开始
-                //reason --- 原因
-                //  - Constants.REASON_BY_SDK       --- SDK触发
-                //  - Constants.REASON_BY_DEVICE    --- 设备触发
+                //Callback: search started
+                //reason --- reason
+                //  - Constants.REASON_BY_SDK       --- triggered by the SDK
+                //  - Constants.REASON_BY_DEVICE    --- triggered by the device
             }
 
             @Override
             public void onSearchStopped(int reason) {
-                //回调搜索结束
-                //reason --- 原因
-                //  - Constants.REASON_BY_SDK       --- SDK触发
-                //  - Constants.REASON_BY_DEVICE    --- 设备触发
+                //Callback: search ended
+                //reason --- reason
+                //  - Constants.REASON_BY_SDK       --- triggered by the SDK
+                //  - Constants.REASON_BY_DEVICE    --- triggered by the device
 
-                //获取所有搜索到的广播
+                //Get all discovered broadcasts
                 List<AuracastBroadcast> broadcasts = auracastAssistant.getDiscoveredBroadcast();
-                //移除接收器事件监听
+                //Remove the receiver event listener
                 auracastAssistant.removeAuracastReceiverCallback(this);
             }
 
             @Override
             public void onBroadcastFound(@NonNull AuracastBroadcast broadcast) {
-                //回调搜索到的Auaracast广播信息
+                //Callback: discovered Auracast broadcast info
             }
         };
-        //注册接收端事件监听器
+        //Register the receiver event listener
         auracastAssistant.addAuracastReceiverCallback(receiverCallback);
-        //搜索配置信息
-        //timeout -- 超时时间, 单位是毫秒，默认是 48秒
-        //isFilterBroadcast -- 是否过滤重复广播信息，默认是 true
+        //Search configuration info
+        //timeout -- timeout in milliseconds; default is 48 seconds
+        //isFilterBroadcast -- whether to filter duplicate broadcast info; default is true
         ScanOption option = new ScanOption();
-        //执行搜索Auracast广播
+        //Run the Auracast broadcast search and wait for the result callback
         auracastAssistant.startScan(option, new OnRcspActionCallback<Integer>() {
             @Override
             public void onSuccess(BluetoothDevice device, Integer message) {
-                //回调操作成功
-                // message --- 操作结果
-                // - ScanResponse.RESULT_SUCCESS --- 操作成功/不在搜索状态
-                // - ScanResponse.RESULT_SCANNING --- 正在搜索，请勿重复操作
-                // - ScanResponse#RESULT_LISTENING_BROADCAST_BAN_SCAN --- 收听广播过程不允许扫描
-                // - ScanResponse#RESULT_DEVICE_BUSY --- 设备繁忙
-                //搜索状态和搜索设备结果将在 AuracastReceiverCallback#onSearchStarted,
-                // AuracastReceiverCallback#onBroadcastFound 和 AuracastReceiverCallback#onSearchStopped 返回
+                //Callback: operation succeeded
+                // message --- operation result
+                // - ScanResponse.RESULT_SUCCESS --- operation succeeded / not in search state
+                // - ScanResponse.RESULT_SCANNING --- already searching; do not repeat the operation
+                // - ScanResponse#RESULT_LISTENING_BROADCAST_BAN_SCAN --- scanning is not allowed while listening to a broadcast
+                // - ScanResponse#RESULT_DEVICE_BUSY --- device busy
+                //The search state and discovered device results are returned via AuracastReceiverCallback#onSearchStarted,
+                // AuracastReceiverCallback#onBroadcastFound and AuracastReceiverCallback#onSearchStopped
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败
-                //error --- 错误信息
+                //Callback: operation failed
+                //error --- error info
                 auracastAssistant.removeAuracastReceiverCallback(receiverCallback);
             }
         });
     }
 
     public void stopScanAuracastBroadcast() {
-        if (!isSupportAuracastReceiver()) return; //不支持Auracast接收端功能
-        if (!isScanningAuracastBroadcast()) return; //不在搜索状态
+        if (!isSupportAuracastReceiver()) return; //Auracast receiver feature not supported
+        if (!isScanningAuracastBroadcast()) return; //Not in search state
         final AuracastReceiverCallback receiverCallback = new AuracastReceiverCallback() {
             @Override
             public void onSearchStopped(int reason) {
-                //回调搜索结束
-                //reason --- 原因
-                //  - Constants.REASON_BY_SDK       --- SDK触发
-                //  - Constants.REASON_BY_DEVICE    --- 设备触发
+                //Callback: search ended
+                //reason --- reason
+                //  - Constants.REASON_BY_SDK       --- triggered by the SDK
+                //  - Constants.REASON_BY_DEVICE    --- triggered by the device
                 auracastAssistant.removeAuracastReceiverCallback(this);
             }
         };
-        //注册接收端事件监听器
+        //Register the receiver event listener
         auracastAssistant.addAuracastReceiverCallback(receiverCallback);
-        //执行停止搜索Auracast广播
+        //Run the stop-Auracast-broadcast-search feature
         auracastAssistant.stopScan(new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功
-                //搜索状态将在 AuracastReceiverCallback#onSearchStopped 返回
+                //Callback: operation succeeded
+                //The search state is returned via AuracastReceiverCallback#onSearchStopped
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败
-                //error --- 错误信息
+                //Callback: operation failed
+                //error --- error info
                 auracastAssistant.removeAuracastReceiverCallback(receiverCallback);
             }
         });
@@ -190,21 +190,21 @@ public class AuracastReceiverDemo {
 
     public AuracastBroadcast getListeningBroadcast() {
         if (null == auracastAssistant) return null;
-        //获取正在收听的广播信息
+        //Get the info of the broadcast being listened to
         return auracastAssistant.getListeningBroadcast();
     }
 
     public void addSource() {
-        if (!isSupportAuracastReceiver()) return; //不支持Auracast接收端功能
-        stopScanAuracastBroadcast(); //建议先关闭搜索广播
-        final AuracastBroadcast addBroadcast = new AuracastBroadcast(); //选择的广播信息
-        if (addBroadcast.isEncrypted()) { //如果广播是解密的, 需要增加广播密钥
+        if (!isSupportAuracastReceiver()) return; //Auracast receiver feature not supported
+        stopScanAuracastBroadcast(); //It is recommended to stop the broadcast search first
+        final AuracastBroadcast addBroadcast = new AuracastBroadcast(); //Selected broadcast info
+        if (addBroadcast.isEncrypted()) { //If the broadcast is encrypted, the broadcast key must be added
             addBroadcast.setBroadcastCode(new byte[16]);
         }
         final AuracastReceiverCallback receiverCallback = new AuracastReceiverCallback() {
             @Override
             public void onBroadcastState(@NonNull BluetoothDevice device, @NonNull AuracastBroadcast broadcast) {
-                //回调广播状态变化
+                //Callback: broadcast state changed
                 if (addBroadcast.equals(broadcast)) {
                     if (broadcast.getSyncState() != StateCode.STATE_SYNCING) {
                         auracastAssistant.removeAuracastReceiverCallback(this);
@@ -212,114 +212,114 @@ public class AuracastReceiverDemo {
                 }
             }
         };
-        //注册接收端事件监听器
+        //Register the receiver event listener
         auracastAssistant.addAuracastReceiverCallback(receiverCallback);
-        //执行添加音频的功能
+        //Run the add-audio-source feature
         auracastAssistant.addSource(addBroadcast, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功
-                //音频广播同步状态，将在 AuracastReceiverCallback#onBroadcastState 回调
+                //Callback: operation succeeded
+                //Audio broadcast sync state; delivered via the AuracastReceiverCallback#onBroadcastState callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败
-                //error --- 错误信息
+                //Callback: operation failed
+                //error --- error info
                 auracastAssistant.removeAuracastReceiverCallback(receiverCallback);
             }
         });
     }
 
     public void removeSource() {
-        if (!isSupportAuracastReceiver()) return; //不支持Auracast接收端功能
-        final AuracastBroadcast broadcast = getListeningBroadcast(); //获取正在收听的广播信息
-        if (null == broadcast) return; //不在收听音乐状态
+        if (!isSupportAuracastReceiver()) return; //Auracast receiver feature not supported
+        final AuracastBroadcast broadcast = getListeningBroadcast(); //Get the info of the broadcast being listened to
+        if (null == broadcast) return; //Not in music listening state
         final AuracastReceiverCallback receiverCallback = new AuracastReceiverCallback() {
             @Override
             public void onBroadcastState(@NonNull BluetoothDevice device, @NonNull AuracastBroadcast broadcast) {
-                //回调广播状态变化
+                //Callback: broadcast state changed
                 if (broadcast.getSyncState() != StateCode.STATE_SYNCING) {
                     auracastAssistant.removeAuracastReceiverCallback(this);
                 }
             }
         };
-        //注册接收端事件监听器
+        //Register the receiver event listener
         auracastAssistant.addAuracastReceiverCallback(receiverCallback);
-        //执行移除音频的功能
+        //Run the remove-audio-source feature
         auracastAssistant.removeSource(new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功
-                //音频广播同步状态，将在 AuracastReceiverCallback#onBroadcastState 回调
+                //Callback: operation succeeded
+                //Audio broadcast sync state; delivered via the AuracastReceiverCallback#onBroadcastState callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败
-                //error --- 错误信息
+                //Callback: operation failed
+                //error --- error info
                 auracastAssistant.removeAuracastReceiverCallback(receiverCallback);
             }
         });
     }
 
     public void observerRecordChange(){
-        if (!isSupportAuracastReceiver()) return; //不支持Auracast接收端功能
+        if (!isSupportAuracastReceiver()) return; //Auracast receiver feature not supported
         final  AuracastReceiverCallback receiverCallback = new AuracastReceiverCallback() {
             @Override
             public void onRecordChange(int op, AuracastRecord record) {
-                //回调记录改变
-                //op --- 操作码
-                //   - AuracastRecordHelper.OP_ADD --- 添加操作
-                //   - AuracastRecordHelper.OP_MODIFY --- 修改操作
-                //   - AuracastRecordHelper.OP_DELETE --- 删除操作
-                //   - AuracastRecordHelper.OP_CLEAR --- 清除操作
-                //record --- 历史记录
+                //Callback: record changed
+                //op --- operation code
+                //   - AuracastRecordHelper.OP_ADD --- add operation
+                //   - AuracastRecordHelper.OP_MODIFY --- modify operation
+                //   - AuracastRecordHelper.OP_DELETE --- delete operation
+                //   - AuracastRecordHelper.OP_CLEAR --- clear operation
+                //record --- history record
             }
         };
-        //注册接收端事件监听器
+        //Register the receiver event listener
         auracastAssistant.addAuracastReceiverCallback(receiverCallback);
-        //不再需要监听时，记得移除监听器
+        //When listening is no longer needed, remember to remove the listener
         //        auracastAssistant.removeAuracastRecords(receiverCallback);
     }
 
     public void getAuracastRecords() {
         if (null == auracastAssistant) return;
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return;
-        //获取Auracast广播历史记录
+        //Get Auracast broadcast history
         List<AuracastRecord> records = auracastAssistant.getAuracastRecords(usingDevice.getAddress());
     }
 
     public void findAuracastRecord(AuracastBroadcast broadcast) {
         if (null == auracastAssistant) return;
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return;
-        //查找对应的Auracast广播历史记录
+        //Find the corresponding Auracast broadcast history record
         AuracastRecord record = auracastAssistant.findAuracastRecord(usingDevice.getAddress(), broadcast);
     }
 
 
     public void removeAuracastRecord(AuracastRecord record) {
         if (null == auracastAssistant) return;
-        //移除对应的Auracast广播历史记录
+        //Remove the corresponding Auracast broadcast history record
         auracastAssistant.removeAuracastRecord(record);
     }
 
     public void removeAuracastRecords() {
         if (null == auracastAssistant) return;
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return;
-        //移除设备对应的所有Auracast广播记录
+        //Remove all Auracast broadcast records for the device
         auracastAssistant.removeAuracastRecords(usingDevice.getAddress());
     }
 }

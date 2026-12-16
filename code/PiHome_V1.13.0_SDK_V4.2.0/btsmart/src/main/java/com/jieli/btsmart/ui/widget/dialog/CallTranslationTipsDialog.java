@@ -16,7 +16,7 @@ import com.jieli.btsmart.databinding.DialogCallTranslationTipsBinding;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 通话翻译提示对话框
+ * @desc Call translation tip dialog
  * @since 2025/8/15
  */
 public class CallTranslationTipsDialog extends CommonDialog {
@@ -77,9 +77,9 @@ public class CallTranslationTipsDialog extends CommonDialog {
     public interface OnTipsEventListener {
 
         /**
-         * 确定事件回调
+         * OK event callback
          *
-         * @param dialog CallTranslationTipsDialog 对话框
+         * @param dialog CallTranslationTipsDialog dialog
          */
         void onConfirm(CallTranslationTipsDialog dialog);
     }

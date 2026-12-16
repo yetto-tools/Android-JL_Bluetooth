@@ -14,17 +14,17 @@ import java.util.UUID;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 设备认证示例
+ * @desc Device authentication example
  * @since 2022/12/29
  */
 public class AuthDemo {
     private final RCSPController controller = RCSPController.getInstance();
     private RcspAuth mRcspAuth;
-    private final boolean isDeviceAuth = true; //是否需要设备认证
-    private boolean isAuthing;                //是否进行设备认证
+    private final boolean isDeviceAuth = true; //Whether device authentication is needed
+    private boolean isAuthing;                //Whether to perform device authentication
 
     /**
-     * 初始化设备认证
+     * Initialize device authentication
      */
     @Test
     public void initAuth() {
@@ -36,25 +36,25 @@ public class AuthDemo {
         }, new RcspAuth.OnRcspAuthListener() {
             @Override
             public void onInitResult(boolean result) {
-                //回调初始化结果
+                //Callback: initialization result
             }
 
             @Override
             public void onAuthSuccess(BluetoothDevice device) {
-                //设备认证成功
+                //Device authentication succeeded
                 isAuthing = false;
             }
 
             @Override
             public void onAuthFailed(BluetoothDevice device, int code, String message) {
-                //设备认证失败
+                //Device authentication failed
                 isAuthing = false;
             }
         });
     }
 
     /**
-     * 处理认证数据
+     * Process authentication data
      */
     @Test
     public void handleDeviceAuth() {
@@ -62,14 +62,14 @@ public class AuthDemo {
         controller.getBtOperation().registerBluetoothCallback(new BluetoothCallbackImpl() {
             @Override
             public void onConnection(BluetoothDevice device, int status) {
-                if (status == StateCode.CONNECTION_OK) { //设备连接成功
-                    if (isDeviceAuth) { //判断设备是否需要走设备认证
+                if (status == StateCode.CONNECTION_OK) { //Device connected successfully
+                    if (isDeviceAuth) { //Check whether the device needs device authentication
                         isAuthing = mRcspAuth.startAuth(device);
                         if (!isAuthing) {
-                            //开启设备认证失败
+                            //Failed to start device authentication
                             controller.disconnectDevice(device);
                         } else {
-                            //开启设备认证成功
+                            //Device authentication started successfully
                         }
                     }
                     controller.getBtOperation().unregisterBluetoothCallback(this);
@@ -79,7 +79,7 @@ public class AuthDemo {
             @Override
             public void onBleDataNotification(BluetoothDevice device, UUID serviceUuid, UUID characteristicsUuid, byte[] data) {
                 if (isAuthing) {
-                    //处理BLE的认证数据
+                    //Process BLE authentication data
                     mRcspAuth.handleAuthData(device, data);
                 }
             }
@@ -87,7 +87,7 @@ public class AuthDemo {
             @Override
             public void onSppDataNotification(BluetoothDevice device, byte[] data) {
                 if (isAuthing) {
-                    //处理SPP的认证数据
+                    //Process SPP authentication data
                     mRcspAuth.handleAuthData(device, data);
                 }
             }
@@ -95,7 +95,7 @@ public class AuthDemo {
     }
 
     /**
-     * 释放认证对象
+     * Release the authentication object
      */
     @Test
     public void releaseAuth() {

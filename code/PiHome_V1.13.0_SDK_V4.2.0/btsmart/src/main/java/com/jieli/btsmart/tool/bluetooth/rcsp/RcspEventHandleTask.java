@@ -53,7 +53,7 @@ import java.util.List;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc Rcsp事件处理任务
+ * @desc RCSP event handling task
  * @since 2021/12/9
  */
 public class RcspEventHandleTask extends BTRcspEventCallback {
@@ -81,7 +81,7 @@ public class RcspEventHandleTask extends BTRcspEventCallback {
         if (mDeviceOpHandler.isReconnecting()) return;
         handleConnectionEvent(device, status);
         if (status != StateCode.CONNECTION_OK) {
-            EqCacheUtil.clear();//清除EQ缓存
+            EqCacheUtil.clear();//Clear the EQ cache
         }
     }
 
@@ -97,7 +97,7 @@ public class RcspEventHandleTask extends BTRcspEventCallback {
             NotifyAdvInfoCmd notifyAdvInfoCmd = (NotifyAdvInfoCmd) cmd;
             NotifyAdvInfoParam advInfo = notifyAdvInfoCmd.getParam();
             if (advInfo.isSupportChargingCase()) {
-                //FIXME: 请求配对设备信息
+                //FIXME: request paired device info
             }
         }
     }
@@ -122,7 +122,7 @@ public class RcspEventHandleTask extends BTRcspEventCallback {
         if (mController.isUsingDevice(device)) {
             EqCacheUtil.saveEqValue(eqInfo);
             if (eqInfo.getMode() == EqInfo.MODE_CUSTOM && mController.getDeviceInfo() != null && mController.getDeviceInfo().getEqPresetInfo() != null) {
-                //更新自定义eq预设值
+                //Update custom EQ preset values
                 EqPresetInfo eqPresetInfo = mController.getDeviceInfo().getEqPresetInfo();
                 eqPresetInfo.getEqInfos().remove(6);
                 eqPresetInfo.getEqInfos().add(eqInfo);
@@ -140,7 +140,7 @@ public class RcspEventHandleTask extends BTRcspEventCallback {
 
     @Override
     public void onBondStatus(BluetoothDevice device, int status) {
-        if (device != null && status == BluetoothDevice.BOND_NONE) { //更新历史记录
+        if (device != null && status == BluetoothDevice.BOND_NONE) { //Update history record
             DoubleConnectionSp.getInstance().removeDeviceBtInfo(getEdrAddress(device));
         }
     }
@@ -157,7 +157,7 @@ public class RcspEventHandleTask extends BTRcspEventCallback {
         } else {
             DeviceBtInfo phoneInfo = null;
             String cacheAddress = null == cacheInfo ? null : cacheInfo.getAddress();
-            String btName = AppUtil.getBtName(MainApplication.getApplication()); //优先拿手机蓝牙名
+            String btName = AppUtil.getBtName(MainApplication.getApplication()); //Prefer the phone's Bluetooth name
             if (TextUtils.isEmpty(btName) && null != cacheInfo) {
                 btName = cacheInfo.getBtName();
             }
@@ -172,7 +172,7 @@ public class RcspEventHandleTask extends BTRcspEventCallback {
                 }
             }
             JL_Log.d(TAG, "onConnectedBtInfo", "target phone info ---> " + phoneInfo);
-            if (phoneInfo == null) { //没有找到缓存信息
+            if (phoneInfo == null) { //Cached info not found
                 sp.removeDeviceBtInfo(edrAddress);
             } else {
                 sp.saveDeviceBtInfo(edrAddress, phoneInfo);
@@ -212,7 +212,7 @@ public class RcspEventHandleTask extends BTRcspEventCallback {
                     setConnectingDev(null);
                 }
                 final DevicePopDialogFilter filter = DevicePopDialogFilter.getInstance();
-                if (filter.isIgnoreDevice(mController, device.getAddress())) { //如果是黑名单的设备
+                if (filter.isIgnoreDevice(mController, device.getAddress())) { //If the device is on the blacklist
                     filter.removeIgnoreDevice(mController, device.getAddress());
                 }
                 if (mController.isUsingDevice(device)) {
@@ -323,19 +323,19 @@ public class RcspEventHandleTask extends BTRcspEventCallback {
         String edrAddress = deviceInfo.getEdrAddr();
         String mac = null == edrAddress ? device.getAddress() : edrAddress;
         DeviceSettings settings = ConfigureKit.getInstance().getDeviceSettings(mac);
-        if (null == settings) { //没有设备配置，增加默认设备配置
+        if (null == settings) { //No device settings; add default settings
             settings = new DeviceSettings(mac);
-            settings.setSyncWeather(true); //默认打开天气同步
+            settings.setSyncWeather(true); //Enable weather sync by default
             settings.setSyncMessage(false);
             settings.setAppPacketNameList(null);
             ConfigureKit.getInstance().saveDeviceSettings(mac, settings);
         }
-        if (settings.isSyncWeather()) { //同步天气信息
+        if (settings.isSyncWeather()) { //Sync weather info
             startSyncWeatherTask(device);
         } else {
             stopSyncWeatherTask(device);
         }
-        if (settings.isSyncMessage()) { //同步消息
+        if (settings.isSyncMessage()) { //Sync messages
 
         }
     }

@@ -17,7 +17,7 @@ import com.jieli.btsmart.databinding.DialogInputNameBinding;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/11/24
- * note: 输入广播名称弹窗
+ * note: Broadcast name input dialog
  */
 public class InputNameDialog extends CommonDialog {
 

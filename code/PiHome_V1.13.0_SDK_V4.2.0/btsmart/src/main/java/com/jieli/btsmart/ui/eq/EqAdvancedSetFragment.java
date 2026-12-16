@@ -29,7 +29,7 @@ import static com.jieli.btsmart.tool.bluetooth.BTEventCallbackManager.MASK_REVER
  * @author zqjasonZhong
  * @since 2025/5/8
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 调节EQ页面
+ * @desc EQ adjustment screen
  */
 public class EqAdvancedSetFragment extends BaseFragment implements RotatingView.OnValueChangeListener {
     private SwitchButton switchButtonDynamic;

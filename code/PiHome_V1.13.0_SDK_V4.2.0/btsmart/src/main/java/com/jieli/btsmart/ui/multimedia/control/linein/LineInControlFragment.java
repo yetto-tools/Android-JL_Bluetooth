@@ -20,7 +20,7 @@ import com.jieli.btsmart.ui.base.BaseFragment;
  * @author zqjasonZhong
  * @since 2025/5/7
  * @email zhongzhuocheng@zh-jieli.com
- * @desc LineIn控制界面
+ * @desc LineIn control screen
  */
 public class LineInControlFragment extends BaseFragment {
 

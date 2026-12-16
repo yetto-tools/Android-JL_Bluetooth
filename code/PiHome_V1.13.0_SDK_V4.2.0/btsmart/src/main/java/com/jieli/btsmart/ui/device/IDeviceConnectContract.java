@@ -15,7 +15,7 @@ import com.jieli.btsmart.ui.base.bluetooth.IBluetoothBase;
 import java.util.List;
 
 /**
- * 设备连接接口
+ * Device connection interface
  *
  * @author zqjasonZhong
  * @since 2020/5/14
@@ -68,17 +68,17 @@ public interface IDeviceConnectContract {
 
         boolean isUpdateDevBQ();
 
-        //开始更新设备电量信息
+        //Start updating device battery info
         void startUpdateDevBQ();
 
-        //停止更新设备电量信息
+        //Stop updating device battery info
         void stopUpdateDevBQ();
 
         void setBanShowDialog(boolean enable);
 
         void setBanScanBtDevice(boolean enable);
 
-        //快速回连上一个设备
+        //Quickly reconnect the previous device
         void fastConnect();
 
         void destroy();

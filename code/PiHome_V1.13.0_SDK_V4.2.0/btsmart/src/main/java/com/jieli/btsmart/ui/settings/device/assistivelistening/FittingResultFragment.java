@@ -45,11 +45,11 @@ import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 
 /**
- * 验配结果记录-界面
- * 该界面，单个设备下线，不影响写入验配结果
+ * Fitting result record screen
+ * On this screen, a single device going offline does not affect writing the fitting result
  */
 public class FittingResultFragment extends DeviceControlFragment implements DevicePopDialogFilter.IgnoreFilter {
-    public static final String KEY_FITTING_RESULT_TYPE = "key_fitting_result_type";//0：验配结果，1：验配历史记录
+    public static final String KEY_FITTING_RESULT_TYPE = "key_fitting_result_type";//0: fitting result, 1: fitting history record
     public static final String KEY_FITTING_RESULT = "key_fitting_result";
     private CommonActivity mActivity;
     private HearingAidFittingRecordEntity mFittingRecord;
@@ -61,7 +61,7 @@ public class FittingResultFragment extends DeviceControlFragment implements Devi
     private TipStateDialog mTipStateDialog;
     private final int MSG_DISMISS_TIP_STATE_DIALOG = 1;
     private final int MSG_ACTIVITY_FINISH = 2;
-    private int mFittingResultType = 0;//0：验配结果，1：验配历史记录
+    private int mFittingResultType = 0;//0: fitting result, 1: fitting history record
     private final BaseActivity.CustomBackPress mCustomBackPress = () -> !checkIsSaveFittingRecord();
 
 
@@ -124,8 +124,8 @@ public class FittingResultFragment extends DeviceControlFragment implements Devi
         }
         if (mActivity != null) {
             String topBarString = getString(R.string.fitting_results);
-            if (mFittingRecord != null) {//验配数据不为空
-                if (mFittingResultType == 0) {//验配结果
+            if (mFittingRecord != null) {//Fitting data is not empty
+                if (mFittingResultType == 0) {//Fitting result
                     switch (mFittingRecord.gainsType) {
                         case 0:
                             topBarString = getString(R.string.left_ear_fitting_result);
@@ -138,7 +138,7 @@ public class FittingResultFragment extends DeviceControlFragment implements Devi
                             topBarString = getString(R.string.both_ear_fitting_result);
                             break;
                     }
-                } else {//验配历史
+                } else {//Fitting history
                     if (TextUtils.isEmpty(mFittingRecord.recordName)) {
                         topBarString = formatTime(mFittingRecord.time);
                     } else {
@@ -202,7 +202,7 @@ public class FittingResultFragment extends DeviceControlFragment implements Devi
                 tvRightLabel.setVisibility(View.VISIBLE);
                 break;
         }
-        //列表1 左耳
+        //List 1 left ear
         List<FittingChart.LineChartData> lineChartDataLeft = new ArrayList<>();
         if (entity.leftChannelsValues != null && (entity.gainsType != 1)) {
             int index = 0;
@@ -212,11 +212,11 @@ public class FittingResultFragment extends DeviceControlFragment implements Devi
                 leftSum += (int) value;
                 index++;
             }
-            //更新左耳听阈均值
+            //Update left-ear hearing threshold average
             mThresholdSingleTv.setText(String.valueOf(leftSum / entity.leftChannelsValues.length));
             mLeftThresholdBothTv.setText(String.valueOf(leftSum / entity.leftChannelsValues.length));
         }
-        //列表2 右耳
+        //List 2 right ear
         List<FittingChart.LineChartData> lineChartDataRight = new ArrayList<>();
         if (entity.rightChannelsValues != null && (entity.gainsType != 0)) {
             int index = 0;
@@ -226,7 +226,7 @@ public class FittingResultFragment extends DeviceControlFragment implements Devi
                 rightSum += (int) value;
                 index++;
             }
-            //更新右耳听阈均值
+            //Update right-ear hearing threshold average
             mThresholdSingleTv.setText(String.valueOf(rightSum / entity.rightChannelsValues.length));
             mRightThresholdBothTv.setText(String.valueOf(rightSum / entity.rightChannelsValues.length));
         }
@@ -312,12 +312,12 @@ public class FittingResultFragment extends DeviceControlFragment implements Devi
                             }
                             dialog.dismiss();
                             if (mFittingRecord != null) {
-                                //成功回调
+                                //Success callback
                                 boolean isDateString = isValidDate(value);
-                                if (!isDateString || !TextUtils.isEmpty(mFittingRecord.recordName)) {//不是时间类型，或者记录名不为空,需要更新名字
+                                if (!isDateString || !TextUtils.isEmpty(mFittingRecord.recordName)) {//Not a time-type name, or the record name is not empty; the name needs to be updated
                                     mFittingRecord.recordName = value;
                                 }
-                                //更新记录的时间
+                                //Update the record time
                                 mFittingRecord.time = time;
                                 final ExecutorService weakExecutor = AppDatabase.getInstance().getWeakExecutor();
                                 if(null != weakExecutor && !weakExecutor.isShutdown()){
@@ -345,7 +345,7 @@ public class FittingResultFragment extends DeviceControlFragment implements Devi
 
     private boolean isValidDate(String str) {
         if (str.length() > 16) return false;
-        boolean convertSuccess = true;// 指定日期格式为四位年/两位月份/两位日期，注意yyyy/MM/dd区分大小写；
+        boolean convertSuccess = true;// The date format is four-digit year / two-digit month / two-digit day; note that yyyy/MM/dd is case-sensitive;
         SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ENGLISH);
         try {
             format.setLenient(false);
@@ -357,13 +357,13 @@ public class FittingResultFragment extends DeviceControlFragment implements Devi
     }
 
     /**
-     * 检查验配结果是否保存，验配记录则不检查
+     * Check whether the fitting result is saved; fitting history records are not checked
      */
     private boolean checkIsSaveFittingRecord() {
         boolean result = true;
         if (mFittingResultType == 0) {
             result = false;
-            if (!mIsWriteDevice) {//未写入
+            if (!mIsWriteDevice) {//Not written
                 Date date = Calendar.getInstance().getTime();
                 SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ENGLISH);
                 String fittingRecordName = format.format(date);
@@ -422,10 +422,10 @@ public class FittingResultFragment extends DeviceControlFragment implements Devi
                /* if (SConstant.TEST_FUNC) {
                     if (isSave) {
                         boolean isDateString = isValidDate(value);
-                        if (!isDateString || !TextUtils.isEmpty(mFittingRecord.recordName)) {//不是时间类型，或者记录名不为空,需要更新名字
+                        if (!isDateString || !TextUtils.isEmpty(mFittingRecord.recordName)) {//Not a time-type name, or the record name is not empty; the name needs to be updated
                             mFittingRecord.recordName = value;
                         }
-                        //更新记录的时间
+                        //Update the record time
                         mFittingRecord.time = time;
                         WeakReference<Executor> weakExecutor = AppDatabase.getInstance().getWeakExecutor();
                         weakExecutor.get().execute(() -> {
@@ -438,14 +438,14 @@ public class FittingResultFragment extends DeviceControlFragment implements Devi
                 mViewModel.setHearingAssistFrequencies(hearingFrequenciesInfo, new OnRcspActionCallback<Boolean>() {
                     @Override
                     public void onSuccess(BluetoothDevice device, Boolean message) {
-                        //成功回调
+                        //Success callback
                         mIsWriteDevice = true;
                         if (isSave) {
                             boolean isDateString = isValidDate(value);
-                            if (!isDateString || !TextUtils.isEmpty(mFittingRecord.recordName)) {//不是时间类型，或者记录名不为空,需要更新名字
+                            if (!isDateString || !TextUtils.isEmpty(mFittingRecord.recordName)) {//Not a time-type name, or the record name is not empty; the name needs to be updated
                                 mFittingRecord.recordName = value;
                             }
-                            //更新记录的时间
+                            //Update the record time
                             mFittingRecord.time = time;
                             final ExecutorService weakExecutor = AppDatabase.getInstance().getWeakExecutor();
                             if(null != weakExecutor && !weakExecutor.isShutdown()){
@@ -467,7 +467,7 @@ public class FittingResultFragment extends DeviceControlFragment implements Devi
 
                     @Override
                     public void onError(BluetoothDevice device, BaseError error) {
-                        //失败回调
+                        //Failure callback
                         if (!isAdded() || isDetached()) return;
                         showWriteStateDialog(false);
                         Log.e(TAG, "onError: " + error.toString());

@@ -31,7 +31,7 @@ import com.jieli.jl_http.bean.OtaMessage;
 import java.util.UUID;
 
 /**
- * OTA实现类
+ * OTA implementation class
  *
  * @author zqjasonZhong
  * @since 2020/9/16
@@ -40,9 +40,9 @@ public class OTAManager extends BluetoothOTAManager {
 
     private final RCSPController mRCSPController = RCSPController.getInstance();
 
-    private BluetoothDevice mTargetDevice; //目标设备
+    private BluetoothDevice mTargetDevice; //Target device
 
-    private final ReconnectAddress mReconnectAddress = new ReconnectAddress(); //回连设备信息
+    private final ReconnectAddress mReconnectAddress = new ReconnectAddress(); //Reconnect device info
 
     public OTAManager(Context context) {
         super(context);
@@ -119,7 +119,7 @@ public class OTAManager extends BluetoothOTAManager {
 
             @Override
             public void onStopOTA() {
-                if(mReconnectAddress.isNeedRecordOtaAddress()){ //还原历史记录
+                if(mReconnectAddress.isNeedRecordOtaAddress()){ //Restore history record
                     DeviceAddrManager.getInstance().putDeviceAddr(mReconnectAddress.getSrcDeviceAddress(), mReconnectAddress.getMappedDeviceAddress());
                     DeviceAddrManager.getInstance().updateHistoryOtaAddress(mReconnectAddress.getSrcDeviceAddress(), "");
                 }
@@ -166,7 +166,7 @@ public class OTAManager extends BluetoothOTAManager {
                 .setMtu(BluetoothConstant.BLE_MTU_MIN)
                 .setUseReconnect(false)
                 .setUseAuthDevice(false)
-                .setBleScanMode(2);//设置高性能搜索模式
+                .setBleScanMode(2);//.setBleScanMode(2);//Set high-performance scan mode
         String upgradeFilePath = FileUtil.createFilePath(MainApplication.getApplication(), MainApplication.getApplication().getPackageName(), SConstant.DIR_UPDATE);
         DeviceInfo deviceInfo = mRCSPController.getDeviceInfo();
         String filePath;
@@ -250,19 +250,19 @@ public class OTAManager extends BluetoothOTAManager {
 
     private static class ReconnectAddress {
         /**
-         * 是否需要记录OTA地址
+         * Whether the OTA address needs to be recorded
          */
         private boolean isNeedRecordOtaAddress;
         /**
-         * 原设备地址
+         * Original device address
          */
         private String srcDeviceAddress;
         /**
-         * 原设备映射地址
+         * Original device mapped address
          */
         private String mappedDeviceAddress;
         /**
-         * OTA设备地址
+         * OTA device address
          */
         private String otaDeviceAddress;
 

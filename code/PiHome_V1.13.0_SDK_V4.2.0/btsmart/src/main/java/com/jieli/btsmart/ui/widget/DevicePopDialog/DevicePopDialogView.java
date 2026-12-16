@@ -62,7 +62,7 @@ public class DevicePopDialogView extends ConstraintLayout implements ProductCach
     private void initView() {
         TextView mTitleTv = findViewById(R.id.product_message_title);
         mTitleTv.setText(UIHelper.getCacheDeviceName(device));
-        //点击事件处理
+        //Handle tap events
         findViewById(R.id.product_message_close).setOnClickListener(v -> dismissWithIgnore());
         findViewById(R.id.product_message_connect_btn).setOnClickListener(v -> {
             dismissWithIgnore();
@@ -135,11 +135,11 @@ public class DevicePopDialogView extends ConstraintLayout implements ProductCach
 
 
     private void refreshView(BleScanMessage bleScanMessage) {
-        refreshContent(bleScanMessage); //中间内容
-        refreshBottomView(bleScanMessage);//底部内容
+        refreshContent(bleScanMessage); //Middle content
+        refreshBottomView(bleScanMessage);//Bottom content
     }
 
-    //更新底部对话框
+    //Update the bottom dialog
     private void refreshBottomView(BleScanMessage bleScanMessage) {
         TextView mTipsTv = findViewById(R.id.product_message_tips_tv);
         View mFinishLayout = findViewById(R.id.product_message_finish_layout);
@@ -151,7 +151,7 @@ public class DevicePopDialogView extends ConstraintLayout implements ProductCach
         finishTv.setVisibility(GONE);
         checkTv.setVisibility(GONE);
         mConnectDeviceButton.setVisibility(GONE);
-        //Tips： 兼容多语言切换
+        //Tips: compatible with language switching
         mConnectDeviceButton.setText(getContext().getText(R.string.connect_tip));
         finishTv.setText(getContext().getText(R.string.finish));
         checkTv.setText(getContext().getText(R.string.device_review));
@@ -159,7 +159,7 @@ public class DevicePopDialogView extends ConstraintLayout implements ProductCach
         JL_Log.d(tag, "refreshBottomView", "action = " + bleScanMessage.getAction());
         switch (bleScanMessage.getAction()) {
             case ProductAction.DEVICE_ACTION_UNCONNECTED:
-                mConnectDeviceButton.setVisibility(VISIBLE);//未连接设备，显示连接按钮
+                mConnectDeviceButton.setVisibility(VISIBLE);//Device not connected: show the connect button
                 break;
             case ProductAction.DEVICE_ACTION_CONNECTED: {
                 boolean isPhoneConnected = UIHelper.isEdrConnect(bleScanMessage.getEdrAddr()) ||
@@ -169,7 +169,7 @@ public class DevicePopDialogView extends ConstraintLayout implements ProductCach
                 if (isPhoneConnected) {
                     mFinishLayout.setVisibility(VISIBLE);
                 } else if (!isPaired) {
-                    //设备已连接，如果手机没有配对该设备，则提示用户配对设备
+                    //Device connected; if the phone has not paired it, prompt the user to pair it
                     mTipsTv.setVisibility(VISIBLE);
                     mTipsTv.setText(getTipText(bleScanMessage));
                 }
@@ -177,7 +177,7 @@ public class DevicePopDialogView extends ConstraintLayout implements ProductCach
             }
             case ProductAction.DEVICE_ACTION_CONNECTING:
                 boolean isPaired = UIHelper.isContainsBoundedEdrList(getContext(), bleScanMessage.getEdrAddr()) || bleScanMessage.getVid() == BluetoothConstant.APPLE_VID;
-                //设备回连中，如果手机没有配对该设备，则提示用户配对设备
+                //Device reconnecting; if the phone has not paired it, prompt the user to pair it
                 if (!isPaired) {
                     mTipsTv.setVisibility(VISIBLE);
                     mTipsTv.setText(getTipText(bleScanMessage));
@@ -193,12 +193,12 @@ public class DevicePopDialogView extends ConstraintLayout implements ProductCach
         }
     }
 
-    //更新内容
+    //Update content
     @SuppressLint("MissingPermission")
     private void refreshContent(BleScanMessage bleScanMessage) {
         JL_Log.d(tag, "refreshContent", " --> " + bleScanMessage);
-        ConstraintLayout clProduct = findViewById(R.id.cl_product);//左右耳
-        ConstraintLayout clProduct2 = findViewById(R.id.cl_product_2);//充电仓
+        ConstraintLayout clProduct = findViewById(R.id.cl_product);//Left/right earbud
+        ConstraintLayout clProduct2 = findViewById(R.id.cl_product_2);//Charging case
         ImageView ivP1 = findViewById(R.id.iv_product_1);
         ImageView ivP2 = findViewById(R.id.iv_product_2);
         ImageView ivP3 = findViewById(R.id.iv_product_3);
@@ -218,28 +218,28 @@ public class DevicePopDialogView extends ConstraintLayout implements ProductCach
 
         int action = bleScanMessage.getAction();
         boolean isHeadset = UIHelper.isHeadsetByDeviceType(bleScanMessage.getDeviceType());
-        isHeadset = isHeadset && bleScanMessage.getVersion() != SConstant.ADV_INFO_VERSION_NECK_HEADSET;//广播包类型不为挂脖
+        isHeadset = isHeadset && bleScanMessage.getVersion() != SConstant.ADV_INFO_VERSION_NECK_HEADSET;//Advertising packet type is not neck-band
 
         boolean isPhoneConnected = UIHelper.isEdrConnect(bleScanMessage.getEdrAddr());
         boolean isPaired = UIHelper.isContainsBoundedEdrList(getContext(), bleScanMessage.getEdrAddr());
         boolean isChargingCase = bleScanMessage.getDeviceType() == JL_DeviceType.JL_DEVICE_TYPE_CHARGING_BIN;
         boolean isLeAudioConnected = bleScanMessage.isSupportLeAudio() && bleScanMessage.isLeAudioConnected();
-        //是否显示电量
-        boolean showQuantity = action == ProductAction.DEVICE_ACTION_CONNECTED && (isPhoneConnected || isChargingCase || isLeAudioConnected); //经典蓝牙已连接本手机或者是充电仓
-        showQuantity = showQuantity || action == ProductAction.DEVICE_ACTION_CONNECTING && (isPaired || isChargingCase); //经典蓝牙正在连接本手机或者是充电仓
+        //Whether to show battery level
+        boolean showQuantity = action == ProductAction.DEVICE_ACTION_CONNECTED && (isPhoneConnected || isChargingCase || isLeAudioConnected); //Classic Bluetooth is connected to this phone, or it is a charging case
+        showQuantity = showQuantity || action == ProductAction.DEVICE_ACTION_CONNECTING && (isPaired || isChargingCase); //Classic Bluetooth is connecting to this phone, or it is a charging case
 
         JL_Log.d(tag, "refreshContent", "name=" + UIHelper.getDevName(device) + "\tshowQuantity --->" + showQuantity + "\tisHeadset=" + isHeadset);
-        //显示logo
-        if (showQuantity) {//显示电量
+        //Show logo
+        if (showQuantity) {//Show battery level
             if (!isHeadset) {
-                //音箱类型设备
+                //Speaker-type device
                 clProduct.setVisibility(GONE);
                 clProduct2.setVisibility(VISIBLE);
                 showByScene(bleScanMessage, ivP3, ProductModel.MODEL_DEVICE_LEFT_IDLE.getValue(), DefaultResFactory.createByDeviceType(bleScanMessage.getDeviceType(), bleScanMessage.getVersion()).getLeftImg());
                 showQuantity(tvQ3, bleScanMessage.isLeftCharging(), bleScanMessage.getLeftDeviceQuantity());
             } else {
-                //耳机类型设备
-                //耳机仓不在线,双耳在线
+                //Earphone-type device
+                //Earbud case offline, both earbuds online
                 if (bleScanMessage.getLeftDeviceQuantity() > 0 && bleScanMessage.getRightDeviceQuantity() > 0 && bleScanMessage.getChargingBinQuantity() == 0
                         && !bleScanMessage.isLeftCharging() && !bleScanMessage.isRightCharging()) {
                     clProduct.setVisibility(GONE);
@@ -248,18 +248,18 @@ public class DevicePopDialogView extends ConstraintLayout implements ProductCach
                     showQuantity(tvQ3, false, Math.min(bleScanMessage.getLeftDeviceQuantity(), bleScanMessage.getRightDeviceQuantity()));
                     return;
                 }
-                //耳机左侧状态
+                //Left earbud state
                 if (bleScanMessage.getLeftDeviceQuantity() > 0) {
                     showByScene(bleScanMessage, ivP1, ProductModel.MODEL_DEVICE_LEFT_IDLE.getValue(), DefaultResFactory.createByDeviceType(bleScanMessage.getDeviceType(), bleScanMessage.getVersion()).getLeftImg());
                     showQuantity(tvQ1, bleScanMessage.isLeftCharging(), bleScanMessage.getLeftDeviceQuantity());
                 }
-                //耳机右侧状态
+                //Right earbud state
                 if (bleScanMessage.getRightDeviceQuantity() > 0) {
                     showByScene(bleScanMessage, ivP2, ProductModel.MODEL_DEVICE_RIGHT_IDLE.getValue(), DefaultResFactory.createByDeviceType(bleScanMessage.getDeviceType(), bleScanMessage.getVersion()).getRightImg());
                     showQuantity(tvQ2, bleScanMessage.isRightCharging(), bleScanMessage.getRightDeviceQuantity());
                 }
 
-                //充电仓状态
+                //Charging case state
                 if (bleScanMessage.getChargingBinQuantity() > 0) {
                     clProduct2.setVisibility(VISIBLE);
                     showByScene(bleScanMessage, ivP3, ProductModel.MODEL_DEVICE_CHARGING_BIN_IDLE.getValue(), DefaultResFactory.createByDeviceType(bleScanMessage.getDeviceType(), bleScanMessage.getVersion()).getBinImg());
@@ -268,17 +268,17 @@ public class DevicePopDialogView extends ConstraintLayout implements ProductCach
             }
         } else {
             if (!isHeadset) {
-                //音箱类型设备
+                //Speaker-type device
                 clProduct.setVisibility(GONE);
                 clProduct2.setVisibility(VISIBLE);
                 showByScene(bleScanMessage, ivP3, ProductModel.MODEL_DEVICE_LEFT_IDLE.getValue(), DefaultResFactory.createByDeviceType(bleScanMessage.getDeviceType(), bleScanMessage.getVersion()).getLeftImg());
             } else {
-                //耳机类型设备
-                //耳机侧图标
+                //Earphone-type device
+                //Earbud side icon
 //                showByScene(bleScanMessage, ivP1, ProductModel.MODEL_DOUBLE_HEADSET.getValue(), DefaultResFactory.createByDeviceType(bleScanMessage.getDeviceType()).getDoubleImg());
                 showByScene(bleScanMessage, ivP1, ProductModel.MODEL_DEVICE_LEFT_IDLE.getValue(), DefaultResFactory.createByDeviceType(bleScanMessage.getDeviceType(), bleScanMessage.getVersion()).getLeftImg());
                 showByScene(bleScanMessage, ivP2, ProductModel.MODEL_DEVICE_RIGHT_IDLE.getValue(), DefaultResFactory.createByDeviceType(bleScanMessage.getDeviceType(), bleScanMessage.getVersion()).getRightImg());
-                //充电仓
+                //Charging case
                 clProduct2.setVisibility(VISIBLE);
                 showByScene(bleScanMessage, ivP3, ProductModel.MODEL_DEVICE_CHARGING_BIN_IDLE.getValue(), DefaultResFactory.createByDeviceType(bleScanMessage.getDeviceType(), bleScanMessage.getVersion()).getBinImg());
             }
@@ -293,7 +293,7 @@ public class DevicePopDialogView extends ConstraintLayout implements ProductCach
         JL_Log.d(tag, "showByScene", "scene = " + scene + "\turl = " + url);
         if (!TextUtils.isEmpty(url)) {
             Glide.with(getContext()).asBitmap().load(url).diskCacheStrategy(DiskCacheStrategy.ALL).error(failedRes).into(iv);
-        } else {//否则Glide更新会闪烁
+        } else {//Otherwise Glide updates will flicker
             Glide.with(getContext()).asBitmap().load(failedRes).into(iv);
         }
     }
@@ -351,15 +351,15 @@ public class DevicePopDialogView extends ConstraintLayout implements ProductCach
 
         @Override
         public void onShowDialog(BluetoothDevice device, BleScanMessage message) {
-            //不是同一个设备
+            //Not the same device
             if (!message.baseEquals(bleScanMessage)) {
-//                JL_Log.v(tag, " -------不同设备--------");
+//                JL_Log.v(tag, " -------different device--------");
                 return;
             }
-            //设备信息没有变化
+            //Device info has not changed
             if (UIHelper.compareBleScanMessage(DevicePopDialogView.this.bleScanMessage, message)) {
                 JL_Log.v(tag, "onShowDialog", " -------设备信息没有变化--------");
-                //TODO:连接成功状态，小机广播与系统回调状态不一致，就有问题
+                //TODO: when connection succeeds, if the device's advertising state and the system callback state are inconsistent, there is a problem
                 if (message.getAction() != ProductAction.DEVICE_ACTION_CONNECTED || (System.currentTimeMillis() - lastTime) <= 3 * 1000) {
                     return;
                 }

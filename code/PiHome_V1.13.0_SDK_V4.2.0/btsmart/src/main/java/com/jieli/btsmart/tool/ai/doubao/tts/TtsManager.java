@@ -40,35 +40,35 @@ import java.util.concurrent.LinkedBlockingQueue;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc TTS管理器
+ * @desc TTS manager
  * @since 2025/6/30
  */
 public class TtsManager {
 
     /**
-     * 空闲状态
+     * Idle state
      */
     public static final int STATE_IDLE = 0;
     /**
-     * 工作状态
+     * Work state
      */
     public static final int STATE_WORKING = 1;
 
     private static final String tag = TtsManager.class.getSimpleName();
     /**
-     * 处理线程
+     * Processing thread
      */
     private HandleThread mHandleThread;
     /**
-     * 单例对象
+     * Singleton instance
      */
     private static volatile TtsManager instance;
     /**
-     * 工作状态回调
+     * Work state callback
      */
     private Consumer<Integer> stateCallback;
     /**
-     * 工作状态
+     * Work state
      */
     private int workState;
 
@@ -134,44 +134,44 @@ public class TtsManager {
     private static class HandleThread extends Thread {
 
         /**
-         * 工作状态回调
+         * Work state callback
          */
         private final Consumer<Integer> stateCallback;
         /**
-         * 上下文
+         * Context
          */
         private final Context mContext = MainApplication.getApplication();
         /**
-         * TTS生成器
+         * TTS generator
          */
         private final TtsGenerator mTtsGenerator = new TtsGenerator();
         /**
-         * 任务队列
+         * Task queue
          */
         private final LinkedBlockingQueue<TtsTask> mTaskQueue = new LinkedBlockingQueue<>();
         /**
-         * UI处理
+         * UI processing
          */
         private final Handler uiHandler = new Handler(Looper.getMainLooper());
 
         /**
-         * 是否工作中
+         * Whether working
          */
         private volatile boolean isWorking;
         /**
-         * 是否为空队列
+         * Whether the queue is empty
          */
         private volatile boolean isQueueEmpty = true;
         /**
-         * 是否阻塞线程
+         * Whether to block the thread
          */
         private volatile boolean isBlocked;
         /**
-         * 执行任务结果
+         * Task execution result
          */
         private volatile int result = -1;
         /**
-         * 是否正在合成TTS
+         * Whether TTS is being synthesized
          */
         private volatile boolean isCreateTts;
         private int state;
@@ -193,7 +193,7 @@ public class TtsManager {
                 while (isWorking) {
                     isQueueEmpty = mTaskQueue.isEmpty();
                     if (isQueueEmpty) {
-                        //挂起处理线程
+                        //Suspend the processing thread
                         JL_Log.d(tag, "run", "queue empty. waiting");
                         postWorkState(STATE_IDLE);
                         lockThread();
@@ -323,7 +323,7 @@ public class TtsManager {
             }
             mTtsGenerator.start(request, stateResult -> {
                 if (stateResult.getState() == StateResult.STATE_FINISH) {
-                    if (stateResult.isSuccess()) { //TTS合成成功
+                    if (stateResult.isSuccess()) { //TTS synthesis succeeded
                         final byte[] data = stateResult.getData();
                         if (null == data || data.length == 0) {
                             callbackTtsError(task, ErrorCode.SUB_ERR_NOT_FOUND_DATA, ErrorCode.code2Msg(ErrorCode.SUB_ERR_NOT_FOUND_DATA));
@@ -333,17 +333,17 @@ public class TtsManager {
                         String filename = AppUtil.formatString("tts_dest_%d_%s", id, TranslateUtil.getDateString());
                         String wavFilePath = FileUtil.createFilePath(mContext, SConstant.DIR_TRANSLATION, task.getMac())
                                 + File.separator + filename + TranslateUtil.WAV_SUFFIX;
-                        if (!WavUtil.pcmToWav(data, wavFilePath)) { //保存WAV文件
+                        if (!WavUtil.pcmToWav(data, wavFilePath)) { //Save the WAV file
                             callbackTtsError(task, ErrorCode.SUB_ERR_IO_EXCEPTION, "Failed to save wav file.");
                             return;
                         }
                         filePaths.add(wavFilePath);
                         boolean isUseSpeak = task.getRoleInfo().isUseSpeaker();
                         JL_Log.d(tag, "synthesizedDestText", "isUseA2DP = " + task.isUseA2DP() + ", isUseSpeak : " + isUseSpeak);
-                        if (task.isUseA2DP() || isUseSpeak) { //使用A2DP播报
+                        if (task.isUseA2DP() || isUseSpeak) { //Play via A2DP
                             task.getTranslationResult().setTranslationTTSData(null);
                             callbackTtsSuccess(task, null);
-                            //音视频翻译模式不进行播报
+                            //Do not play back in audio/video translation mode
                             if (task.getRoleInfo().getTranslationMode() != TranslationMode.MODE_AUDIO_TRANSLATION) {
                                 JL_Log.d(tag, "synthesizedDestText", "try to play wav. wavFilePath : " + wavFilePath);
                                 if (!AudioPlayer.getInstance().play(new AudioPlayer.PlayTask(wavFilePath, isUseSpeak))) {
@@ -355,7 +355,7 @@ public class TtsManager {
                         }
                         final String pcmFilePath = FileUtil.createFilePath(mContext, SConstant.DIR_TRANSLATION, task.getMac())
                                 + File.separator + filename + TranslateUtil.PCM_SUFFIX;
-                        if (!FileUtil.bytesToFile(data, pcmFilePath)) {//保存PCM文件
+                        if (!FileUtil.bytesToFile(data, pcmFilePath)) {//Save the PCM file
                             for (String filePath : filePaths) {
                                 FileUtil.deleteFile(new File(filePath));
                             }
@@ -365,7 +365,7 @@ public class TtsManager {
                         final AudioData audioData = task.getTranslationResult().getTranslationTTSData();
                         final int audioType = audioData == null ? Constants.AUDIO_TYPE_OPUS : audioData.getType();
                         final int source = audioData == null ? AudioData.SOURCE_PHONE_MIC : audioData.getSource();
-                        if (audioType == Constants.AUDIO_TYPE_JLA_V2) { //JLA_V2编码
+                        if (audioType == Constants.AUDIO_TYPE_JLA_V2) { //JLA_V2 encoding
                             final String jlaFilePath = FileUtil.createFilePath(mContext, SConstant.DIR_TRANSLATION, task.getMac())
                                     + File.separator + filename + TranslateUtil.JLA_SUFFIX;
                             JLAV2Codec.encodeFile(pcmFilePath, jlaFilePath, new com.jieli.lib.audio.v2.callback.OnStateCallback() {
@@ -397,7 +397,7 @@ public class TtsManager {
                                             "\ncode : %d, message : %s", code, message));
                                 }
                             });
-                        } else { //OPUS编码
+                        } else { //OPUS encoding
                             final String opusFilePath = FileUtil.createFilePath(mContext, SConstant.DIR_TRANSLATION, task.getMac())
                                     + File.separator + filename + TranslateUtil.OPUS_SUFFIX;
                             OpusCodec.encodeFile(pcmFilePath, opusFilePath, new OnStateCallback() {
@@ -430,7 +430,7 @@ public class TtsManager {
                                 }
                             });
                         }
-                    } else { //TTS合成失败
+                    } else { //TTS synthesis failed
                         callbackTtsError(task, stateResult.getCode(), stateResult.getMessage());
                     }
                 }
@@ -447,7 +447,7 @@ public class TtsManager {
             }
             mTtsGenerator.start(request, stateResult -> {
                 if (stateResult.getState() == StateResult.STATE_FINISH) {
-                    if (stateResult.isSuccess()) { //TTS合成成功
+                    if (stateResult.isSuccess()) { //TTS synthesis succeeded
                         final byte[] data = stateResult.getData();
                         if (null == data || data.length == 0) {
                             callbackTtsSuccess(task, filePaths);
@@ -457,13 +457,13 @@ public class TtsManager {
                         String filename = AppUtil.formatString("tts_src_%d_%s", id, TranslateUtil.getDateString());
                         String wavFilePath = FileUtil.createFilePath(mContext, SConstant.DIR_TRANSLATION, task.getMac())
                                 + File.separator + filename + TranslateUtil.WAV_SUFFIX;
-                        if (!WavUtil.pcmToWav(data, wavFilePath)) { //保存WAV文件
+                        if (!WavUtil.pcmToWav(data, wavFilePath)) { //Save the WAV file
                             callbackTtsSuccess(task, filePaths);
                             return;
                         }
                         filePaths.add(wavFilePath);
                         callbackTtsSuccess(task, filePaths);
-                    } else { //TTS合成失败
+                    } else { //TTS synthesis failed
                         callbackTtsSuccess(task, filePaths);
                     }
                 }
@@ -471,18 +471,18 @@ public class TtsManager {
         }
 
         /**
-         * 处理TTS任务
+         * Process a TTS task
          *
          * <p>
-         * 1. 优先合成翻译文本，用于语音下发
-         * 2. 再合成原文
+         * 1. Synthesize the translated text first, for sending to the device as speech
+         * 2. Then synthesize the source text
          * </p>
          *
-         * @param task TtsTask TTS任务
+         * @param task TtsTask (TTS task)
          */
         private synchronized void handleTtsTask(TtsTask task) {
             if (null == task) return;
-            result = -1; //重置结果
+            result = -1; //Reset the result
             isCreateTts = true;
             List<String> filePaths = new ArrayList<>();
             synthesizedDestText(task, filePaths);

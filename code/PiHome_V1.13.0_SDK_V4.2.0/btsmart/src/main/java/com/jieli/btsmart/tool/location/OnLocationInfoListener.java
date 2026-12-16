@@ -7,7 +7,7 @@ import com.amap.api.services.geocoder.GeocodeResult;
 import com.amap.api.services.geocoder.RegeocodeResult;
 
 /**
- * 位置信息监听器
+ * Location info listener
  *
  * @author zqjasonZhong
  * @since 2020/7/8
@@ -15,20 +15,20 @@ import com.amap.api.services.geocoder.RegeocodeResult;
 public interface OnLocationInfoListener {
 
     /**
-     * 地址位置改变回调
+     * Address/location changed callback
      *
-     * @param location 位置信息
-     * @param device 更新信息的设备
+     * @param location location info
+     * @param device device whose info is being updated
      */
     void onLocationInfoChange(AMapLocation location, BluetoothDevice device);
 
     /**
-     * 逆地理编码回调
+     * Reverse geocoding callback
      */
     void onRegeocodeSearched(RegeocodeResult regeocodeResult, int rCode);
 
     /**
-     * 地理编码查询回调
+     * Geocoding query callback
      */
     void onGeocodeSearched(GeocodeResult geocodeResult, int rCode);
 }

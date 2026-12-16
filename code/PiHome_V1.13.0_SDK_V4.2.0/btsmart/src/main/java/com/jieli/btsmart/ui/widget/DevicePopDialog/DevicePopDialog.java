@@ -60,7 +60,7 @@ import java.util.List;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/11/4 3:44 PM
- * @desc : 弹窗服务(前台服务)
+ * @desc : Pop-up service (foreground service)
  */
 public class DevicePopDialog extends NotificationListenerService {
 
@@ -233,7 +233,7 @@ public class DevicePopDialog extends NotificationListenerService {
         lp.flags = WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL;
         lp.format = PixelFormat.RGBA_8888;
 
-        //window类型
+        //Window type
         if (canOverlays) {
             lp.type = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY : WindowManager.LayoutParams.TYPE_PHONE;
         } else {
@@ -250,7 +250,7 @@ public class DevicePopDialog extends NotificationListenerService {
     }
 
 
-    //定义处理过滤规则
+    //Define the filter rules
     private boolean shouldIgnore(BleScanMessage bleScanMessage) {
         return DevicePopDialogFilter.getInstance().shouldIgnore(bleScanMessage);
     }
@@ -311,9 +311,9 @@ public class DevicePopDialog extends NotificationListenerService {
     }
 
     /**
-     * 是否具有监听通知栏的权限
+     * Whether it has permission to listen to the notification bar
      *
-     * @return boolean 结果
+     * @return boolean result
      */
     private boolean isNeedCheckNotificationListener() {
         return NotificationUtil.isNotificationServiceEnabled(getApplicationContext())
@@ -321,9 +321,9 @@ public class DevicePopDialog extends NotificationListenerService {
     }
 
     /**
-     * 监听通知栏服务是否开启
+     * Whether the notification-listening service is enabled
      *
-     * @return boolean 结果
+     * @return boolean result
      */
     private boolean isNotificationMonitorRunning() {
         ComponentName collectorComponent = new ComponentName(this, DevicePopDialog.class);
@@ -340,13 +340,13 @@ public class DevicePopDialog extends NotificationListenerService {
         return false;
     }
 
-    //重新开启NotificationMonitor
+    //Re-enable NotificationMonitor
     private void toggleNotificationListenerService() {
-        if (!isNeedCheckNotificationListener()) { //没有授权或者服务未打开
+        if (!isNeedCheckNotificationListener()) { //Not authorized or the service is not enabled
             JL_Log.i(tag, "toggleNotificationListenerService", "No Permission or No Service.");
             return;
         }
-        if (isNotificationMonitorRunning()) { //服务已打开
+        if (isNotificationMonitorRunning()) { //Service is enabled
             JL_Log.d(tag, "toggleNotificationListenerService", "Service is running.");
             return;
         }
@@ -366,7 +366,7 @@ public class DevicePopDialog extends NotificationListenerService {
     private final BTRcspEventCallback mBtEventCallback = new BTRcspEventCallback() {
         @Override
         public void onAdapterStatus(boolean bEnabled, boolean bHasBle) {
-            //关闭蓝牙时隐藏对话框
+            //Hide the dialog when Bluetooth is turned off
             if (!bEnabled) {
                 root.dismiss();
             }
@@ -375,11 +375,11 @@ public class DevicePopDialog extends NotificationListenerService {
         @Override
         public void onConnection(BluetoothDevice device, int status) {
             if (DeviceOpHandler.getInstance().isReconnecting()) return;
-            if (status != StateCode.CONNECTION_OK) return;//非连接成功状态返回
+            if (status != StateCode.CONNECTION_OK) return;//Return if not in a connected state
 
-            if (isShowing() && BluetoothUtil.deviceEquals(device, root.device)) return;//已经在弹窗
+            if (isShowing() && BluetoothUtil.deviceEquals(device, root.device)) return;//Already showing the dialog
             if (isShowing()) {
-                dismissDialog(root.bleScanMessage);//如有已经显示，隐藏上一次显示的弹窗
+                dismissDialog(root.bleScanMessage);//If one is already showing, hide the previously shown dialog
             }
 
             BTRcspEventCallback btEventCallback = new BTRcspEventCallback() {
@@ -387,7 +387,7 @@ public class DevicePopDialog extends NotificationListenerService {
                 public void onDeviceCommand(BluetoothDevice targetDevice, CommandBase cmd) {
                     if (!BluetoothUtil.deviceEquals(targetDevice, device)) return;
                     if (cmd.getId() != Command.CMD_ADV_DEVICE_NOTIFY) return;
-                    mRCSPController.removeBTRcspEventCallback(this);//收到第一条adv命令移除回调
+                    mRCSPController.removeBTRcspEventCallback(this);//Remove the callback when the first adv command is received
                     NotifyAdvInfoCmd notifyAdvInfoCmd = (NotifyAdvInfoCmd) cmd;
                     NotifyAdvInfoParam advInfo = notifyAdvInfoCmd.getParam();
                     BleScanMessage message = UIHelper.convertBleScanMsgFromNotifyADVInfo(advInfo);
@@ -399,13 +399,13 @@ public class DevicePopDialog extends NotificationListenerService {
                 public void onConnection(BluetoothDevice targetDevice, int status) {
                     if (DeviceOpHandler.getInstance().isReconnecting()) return;
                     if (!BluetoothUtil.deviceEquals(targetDevice, device)) return;
-                    mRCSPController.removeBTRcspEventCallback(this);//状态变化时移除回调
+                    mRCSPController.removeBTRcspEventCallback(this);//Remove the callback when the state changes
                 }
             };
             mRCSPController.addBTRcspEventCallback(btEventCallback);
         }
 
-        //只关注是否要显示弹窗
+        //Only care whether the dialog should be shown
         @Override
         public void onShowDialog(BluetoothDevice device, BleScanMessage bleScanMessage) {
             super.onShowDialog(device, bleScanMessage);
@@ -434,7 +434,7 @@ public class DevicePopDialog extends NotificationListenerService {
                 case ProductAction.DEVICE_ACTION_CONNECTED:
                 case ProductAction.DEVICE_ACTION_CONNECTING:
                 case ProductAction.DEVICE_ACTION_CONNECTIONLESS:
-                    if (isConnectedDevice(device.getAddress())) { //如果设备已连接，就忽略广播包信息
+                    if (isConnectedDevice(device.getAddress())) { //If the device is already connected, ignore the advertising packet info
                         return;
                     }
                     showDialog(device, bleScanMessage);

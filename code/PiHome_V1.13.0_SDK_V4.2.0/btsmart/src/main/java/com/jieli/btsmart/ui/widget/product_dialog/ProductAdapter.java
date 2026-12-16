@@ -20,7 +20,7 @@ import java.util.List;
 import static com.bumptech.glide.request.target.Target.SIZE_ORIGINAL;
 
 /**
- * 产品展示适配器
+ * Product display adapter
  *
  * @author zqjasonZhong
  * @date 2019/7/23

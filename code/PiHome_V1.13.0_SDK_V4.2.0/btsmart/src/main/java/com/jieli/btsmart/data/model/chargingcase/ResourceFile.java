@@ -19,22 +19,22 @@ import java.util.Objects;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 资源文件
+ * @desc Resource file
  * @since 2023/12/7
  */
 public class ResourceFile implements Parcelable {
 
 
     /**
-     * 不存在状态
+     * Not-exists state
      */
     public static final int STATE_NOT_EXIST = 0;
     /**
-     * 已存在状态
+     * Exists state
      */
     public static final int STATE_ALREADY_EXIST = 1;
     /**
-     * 正在使用状态
+     * In-use state
      */
     public static final int STATE_USING = 2;
 
@@ -50,35 +50,35 @@ public class ResourceFile implements Parcelable {
     }
 
     /**
-     * 资源ID
+     * Resource ID
      */
     private final int id;
     /**
-     * 资源类型
+     * Resource type
      */
     @ChargingCaseInfo.ResourceType
     private final int type;
     /**
-     * 文件名
+     * File name
      */
     @NonNull
     private String name = "";
     /**
-     * 文件路径
+     * File path
      */
     @NonNull
     private String path = "";
     /**
-     * 文件大小
+     * File size
      */
     private long size;
     /**
-     * 设备存储状态
+     * Device storage state
      */
     @ResourceState
     private int devState = STATE_NOT_EXIST;
     /**
-     * 设备资源信息
+     * Device resource info
      */
     private ResourceInfo devFile;
 
@@ -193,9 +193,9 @@ public class ResourceFile implements Parcelable {
     }
 
     /**
-     * 是否设备正在使用的资源
+     * Whether the resource is in use by the device
      *
-     * @return 结果
+     * @return result
      */
     public boolean isDeviceUsing() {
         return devState == STATE_USING;

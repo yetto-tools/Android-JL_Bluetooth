@@ -30,7 +30,7 @@ public class GlideRoundTransform extends BitmapTransformation {
 
     @Override
     protected Bitmap transform(@NonNull BitmapPool pool, @NonNull Bitmap toTransform, int outWidth, int outHeight) {
-        //变换的时候裁切
+        //Crop during transform
         Bitmap bitmap = TransformationUtils.centerCrop(pool, toTransform, outWidth, outHeight);
         return roundCrop(pool, bitmap);
     }
@@ -55,7 +55,7 @@ public class GlideRoundTransform extends BitmapTransformation {
         paint.setAntiAlias(true);
         RectF rectF = new RectF(0f, 0f, source.getWidth(), source.getHeight());
         canvas.drawRoundRect(rectF, radius, radius, paint);
-        //左上角、右上角圆角
+        //Rounded top-left and top-right corners
 //        RectF rectRound = new RectF(0f, 100f, source.getWidth(), source.getHeight());
 //        canvas.drawRect(rectRound, paint);
         return result;

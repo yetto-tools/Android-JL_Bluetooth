@@ -3,7 +3,7 @@ package com.jieli.btsmart.data.model.basic;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 操作结果
+ * @desc Operation result
  * @since 2023/8/23
  */
 public class OpResult<T> {

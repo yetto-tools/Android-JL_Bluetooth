@@ -5,7 +5,7 @@ import androidx.annotation.NonNull;
 import com.chad.library.adapter.base.entity.MultiItemEntity;
 
 /**
- * 产品设计参数模型
+ * Product design parameter model
  *
  * @author zqjasonZhong
  * @date 2019/7/23

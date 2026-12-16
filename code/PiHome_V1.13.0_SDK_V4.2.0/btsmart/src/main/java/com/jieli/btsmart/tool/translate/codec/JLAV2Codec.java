@@ -14,23 +14,23 @@ import com.jieli.lib.audio.v2.model.CodecParam;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc JLA_V2音频编解码
+ * @desc JLA_V2 audio encoding/decoding
  * @since 2025/7/1
  */
 public class JLAV2Codec extends AudioCodec {
 
     /**
-     * 通话翻译的JLA_v2参数
+     * JLA_v2 parameters for call translation
      */
     private static final CodecParam codecParam = new CodecParam()
             .setSampleRate(16000L).setBitRate(16000L).setFrameLenIdx(11);
 
     /**
-     * PCM文件编码成JLA_V2文件
+     * Encode a PCM file into a JLA_V2 file
      *
-     * @param pcmFilePath String PCM文件路径
-     * @param jlaFilePath String JLA_v2文件路径
-     * @param callback    OnStateCallback 状态回调
+     * @param pcmFilePath String PCM file path
+     * @param jlaFilePath String JLA_v2 file path
+     * @param callback    OnStateCallback state callback
      */
     public static void encodeFile(String pcmFilePath, String jlaFilePath, OnStateCallback callback) {
         try {
@@ -67,7 +67,7 @@ public class JLAV2Codec extends AudioCodec {
     }
 
     /**
-     * JLA_v2解码器
+     * JLA_v2 decoder
      */
     private JLAudioV2Codec mDecoder;
 

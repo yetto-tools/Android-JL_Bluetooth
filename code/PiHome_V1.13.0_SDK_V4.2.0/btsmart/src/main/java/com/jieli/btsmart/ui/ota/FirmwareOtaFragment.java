@@ -45,7 +45,7 @@ import java.util.List;
 
 
 /**
- * 固件更新界面
+ * Firmware update screen
  */
 public class FirmwareOtaFragment extends BaseFragment implements IOtaContract.IOtaView {
 

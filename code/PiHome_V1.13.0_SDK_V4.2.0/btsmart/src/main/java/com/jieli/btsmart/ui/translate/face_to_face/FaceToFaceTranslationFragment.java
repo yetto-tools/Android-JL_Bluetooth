@@ -40,7 +40,7 @@ import com.jieli.jl_dialog.Jl_Dialog;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 面对面翻译界面
+ * @desc Face-to-face translation screen
  * @since 2025/6/9
  */
 public class FaceToFaceTranslationFragment extends BasicTranslationFragment {

@@ -5,7 +5,7 @@ package com.jieli.btsmart.tool.translate;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译状态
+ * @desc Translation state
  * @since 2025/8/8
  */
 public enum TranslateState {

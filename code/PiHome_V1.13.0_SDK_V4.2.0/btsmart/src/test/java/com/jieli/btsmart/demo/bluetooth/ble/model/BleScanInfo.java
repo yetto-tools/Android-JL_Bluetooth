@@ -7,23 +7,23 @@ import android.os.Parcelable;
 import com.jieli.jl_bt_ota.util.CHexConver;
 
 /**
- * BLE 设备扫描信息
+ * BLE device scan info
  * <p>
  * Created by zqjasonzhong on 2018/10/17.
  */
 
 public class BleScanInfo implements Parcelable {
     /**
-     * 原始数据
+     * Raw data
      */
     private byte[] rawData;
     /**
-     * 信号强度
+     * Signal strength
      */
     private int rssi;
     /**
-     * 是否允许连接
-     * <p>说明: 默认允许连接，特殊情况不允许</p>
+     * Whether connecting is allowed
+     * <p>Note: connecting is allowed by default; not allowed in special cases</p>
      */
     private boolean isEnableConnect = true;
 

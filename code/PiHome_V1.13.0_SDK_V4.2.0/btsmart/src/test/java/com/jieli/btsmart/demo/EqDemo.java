@@ -14,154 +14,154 @@ import com.jieli.bluetooth.interfaces.rcsp.callback.OnRcspActionCallback;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc EQ调节测试
+ * @desc EQ adjustment test
  * @since 2021/12/2
  */
 public class EqDemo {
 
 
     void getEqInfo() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //添加蓝牙RCSP事件监听器
+        //Add the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
 
             @Override
             public void onEqPresetChange(BluetoothDevice device, EqPresetInfo eqPresetInfo) {
-                //此处将会回调均衡器预设值
+                //The equalizer preset values will be called back here
             }
 
             @Override
             public void onEqChange(BluetoothDevice device, EqInfo eqInfo) {
-                //此处将会回调均衡器效果信息
+                //The equalizer effect info will be called back here
             }
         });
-        //执行获取均衡器信息功能并等待结果回调
+        //Run the get-equalizer-info feature and wait for the result callback
         controller.getEqInfo(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //结果将会在BTRcspEventCallback#onEqPresetChange、BTRcspEventCallback#onEqChange回调
+                //Success callback
+                //The result is delivered via the BTRcspEventCallback#onEqPresetChange and BTRcspEventCallback#onEqChange callbacks
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     void configEqInfo(EqInfo eqInfo) {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //添加蓝牙RCSP事件监听器
+        //Add the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
 
             @Override
             public void onEqChange(BluetoothDevice device, EqInfo eqInfo) {
-                //此处将会回调均衡器效果信息
+                //The equalizer effect info will be called back here
             }
         });
-        //执行配置均衡器效果功能并等待结果回调
+        //Run the configure-equalizer-effect feature and wait for the result callback
         controller.configEqInfo(controller.getUsingDevice(), eqInfo, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     void getExpandDataInfo() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //添加蓝牙RCSP事件监听器
+        //Add the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
 
             @Override
             public void onExpandFunction(BluetoothDevice device, int type, byte[] data) {
-                //此处将会回调额外功能信息
+                //The extended function info will be called back here
             }
         });
-        //执行获取额外功能信息功能并等待结果回调
+        //Run the get-extended-function-info feature and wait for the result callback
         controller.getExpandDataInfo(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //结果将会在BTRcspEventCallback#onExpandFunction回调
+                //Success callback
+                //The result is delivered via the BTRcspEventCallback#onExpandFunction callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     void setExpandDataInfo(int mask, byte[] data) {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //mask - 功能掩码
-        //data - 参数数据
-        //执行设置额外功能信息功能并等待结果回调
+        //mask - feature mask
+        //data - parameter data
+        //Run the set-extended-function-info feature and wait for the result callback
         controller.setExpandDataInfo(controller.getUsingDevice(), mask, data, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     void setReverberationParameter(ReverberationParam param){
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //执行设置混响功能并等待结果回调
+        //Run the set-reverberation feature and wait for the result callback
         controller.setReverberationParameter(controller.getUsingDevice(), param, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     void setDynamicLimiterParameter(DynamicLimiterParam param){
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //执行设置动态限幅功能并等待结果回调
+        //Run the set-dynamic-limiter feature and wait for the result callback
         controller.setDynamicLimiterParameter(controller.getUsingDevice(), param, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }

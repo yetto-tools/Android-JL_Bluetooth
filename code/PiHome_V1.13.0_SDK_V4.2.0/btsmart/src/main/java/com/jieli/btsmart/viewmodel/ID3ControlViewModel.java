@@ -144,13 +144,13 @@ public class ID3ControlViewModel extends BtBasicVM {
 
     private boolean isID3Play() {
         /*boolean isOtherPlayerPlay = false;
-        if (getAudioFocusManager().isHasAudioFocus()) { //本地播放器有焦点
+        if (getAudioFocusManager().isHasAudioFocus()) { //Local player has focus
             if (getPlayControl().isPlay()) {
                 return false;
-            } else if (getAudioFocusManager().isMusicPlay()) { //本地播放器暂停，但是还有其他音乐在播放
+            } else if (getAudioFocusManager().isMusicPlay()) { //Local player paused, but other music is still playing
                 isOtherPlayerPlay = true;
             }
-        } else {//本地播放器没有焦点
+        } else {//Local player has no focus
             isOtherPlayerPlay = !getPlayControl().isPlay() && getAudioFocusManager().isMusicPlay();
         }
         return isOtherPlayerPlay;*/
@@ -227,11 +227,11 @@ public class ID3ControlViewModel extends BtBasicVM {
                 }
                 return;
             }
-            if (TextUtils.isEmpty(id3MusicInfo.getTitle())) {//不合法ID3信息
+            if (TextUtils.isEmpty(id3MusicInfo.getTitle())) {//Invalid ID3 info
                 getID3AllInfo();
                 return;
             }
-            if (id3MusicInfo.getTotalTime() == 0) {//不合法ID3信息
+            if (id3MusicInfo.getTotalTime() == 0) {//Invalid ID3 info
                 getID3AllInfo();
                 return;
             }

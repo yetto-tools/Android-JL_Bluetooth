@@ -20,54 +20,54 @@ import com.jieli.component.utils.PreferencesHelper;
 import java.util.Locale;
 
 /**
- * 多语言设置
- * 使用步骤：
- * 1、Application中onCreate添加registerActivityLifecycleCallbacks(MultiLanguageUtils.callbacks);
+ * Multi-language settings
+ * Usage steps:
+ * 1. In Application.onCreate, add registerActivityLifecycleCallbacks(MultiLanguageUtils.callbacks);
  *
  * @Override protected void attachBaseContext(Context base) {
- * //系统语言等设置发生改变时会调用此方法，需要要重置app语言
+ * //This method is called when system language or similar settings change; the app language must be reset
  * super.attachBaseContext(MultiLanguageUtils.attachBaseContext(base));
  * }
- * 2、改变应用语言调用MultiLanguageUtils.changeLanguage(activity,type,type);
+ * 2. To change the app language, call MultiLanguageUtils.changeLanguage(activity,type,type);
  */
 public class MultiLanguageUtils {
-    //语言
+    //Language
     public final static String LANGUAGE_AUTO = "auto";
     public final static String LANGUAGE_EN = "en";
     public final static String LANGUAGE_ZH = "zh";
     public final static String LANGUAGE_JA = "ja";
-    //语言地区
+    //Language region
     public final static String AREA_AUTO = "AUTO";
     public final static String AREA_EN = "US";
     public final static String AREA_ZH = "CN";
     public final static String AREA_JA = "JP";
-    //缓存Key
+    //Cache key
     public final static String SP_LANGUAGE = "SP_LANGUAGE";
     public final static String SP_COUNTRY = "SP_COUNTRY";
 
     /**
-     * TODO 1、 修改应用内语言设置
+     * TODO 1: Change the in-app language setting
      *
-     * @param language 语言  zh/en
-     * @param area     地区
+     * @param language language  zh/en
+     * @param area     region
      */
     public static void changeLanguage(Context context, String language, String area) {
         if (TextUtils.equals(LANGUAGE_AUTO, language) && TextUtils.equals(AREA_AUTO, area)) {
-            //如果语言和地区都是空，那么跟随系统s
+            //If both language and region are empty, follow the system
             PreferencesHelper.putStringValue(MainApplication.getApplication(), SP_LANGUAGE, LANGUAGE_AUTO);
             PreferencesHelper.putStringValue(MainApplication.getApplication(), SP_COUNTRY, AREA_AUTO);
         } else {
-            //不为空，那么修改app语言，并true是把语言信息保存到sp中，false是不保存到sp中
+            //If not empty, change the app language; true saves the language info to SharedPreferences, false does not
             Locale newLocale = new Locale(language, area);
             changeAppLanguage(context, newLocale, true);
         }
     }
 
     /**
-     * TODO 2、更改应用语言
+     * TODO 2: Change the app language
      *
-     * @param locale      语言地区
-     * @param persistence 是否持久化
+     * @param locale      language region
+     * @param persistence whether to persist
      */
     public static void changeAppLanguage(Context context, Locale locale, boolean persistence) {
         Resources resources = context.getResources();
@@ -93,7 +93,7 @@ public class MultiLanguageUtils {
     }
 
     /**
-     * 判断sp中和app中的多语言信息是否相同
+     * Check whether the multi-language info in SharedPreferences matches the app's
      */
     public static boolean isSameWithSetting(Context context) {
         Locale locale = getAppLocale(context);
@@ -101,8 +101,8 @@ public class MultiLanguageUtils {
         String country = locale.getCountry();
         String sp_language = PreferencesHelper.getSharedPreferences(MainApplication.getApplication()).getString(SP_LANGUAGE,LANGUAGE_AUTO);
         String sp_country = PreferencesHelper.getSharedPreferences(MainApplication.getApplication()).getString(SP_COUNTRY, AREA_AUTO);
-        if (sp_language.equals(LANGUAGE_AUTO) && sp_country.equals(AREA_AUTO)) {//缓存设置是auto
-            Locale locale1 = getSystemLanguage().get(0);//系统语言
+        if (sp_language.equals(LANGUAGE_AUTO) && sp_country.equals(AREA_AUTO)) {//The cached setting is auto
+            Locale locale1 = getSystemLanguage().get(0);//System language
             sp_language = locale1.getLanguage();
             sp_country = locale1.getCountry();
         }
@@ -114,7 +114,7 @@ public class MultiLanguageUtils {
     }
 
     /**
-     * 保存多语言信息到sp中
+     * Save multi-language info to SharedPreferences
      */
     public static void saveLanguageSetting(Context context, Locale locale) {
         PreferencesHelper.putStringValue(MainApplication.getApplication(), SP_LANGUAGE, locale.getLanguage());
@@ -122,7 +122,7 @@ public class MultiLanguageUtils {
     }
 
     /**
-     * 获取应用语言
+     * Get app language
      */
     public static Locale getAppLocale(Context context) {
         Locale local;
@@ -135,7 +135,7 @@ public class MultiLanguageUtils {
     }
 
     /**
-     * 获取系统语言
+     * Get system language
      */
     public static LocaleListCompat getSystemLanguage() {
         Configuration configuration = Resources.getSystem().getConfiguration();
@@ -143,15 +143,15 @@ public class MultiLanguageUtils {
         return locales;
     }
 
-    //注册Activity生命周期监听回调，此部分一定加上，因为有些版本不加的话多语言切换不回来
+    //Register the Activity lifecycle callbacks; this must be added, because on some versions language switching does not revert without it
     //registerActivityLifecycleCallbacks(callbacks);
     public static Application.ActivityLifecycleCallbacks callbacks = new Application.ActivityLifecycleCallbacks() {
         @Override
         public void onActivityCreated(Activity activity, Bundle savedInstanceState) {
             String language = PreferencesHelper.getSharedPreferences(MainApplication.getApplication()).getString(SP_LANGUAGE,LANGUAGE_AUTO);
             String country = PreferencesHelper.getSharedPreferences(MainApplication.getApplication()).getString(SP_COUNTRY, AREA_AUTO);
-            //强制修改应用语言  ，，相对于旧版的是默认也要强行切换，旧版的默认不会去进行切换
-            if (!isSameWithSetting(activity)) {//如何区分auto
+            //Force-change the app language; unlike the old version, which did not switch by default, the language is now forcibly switched by default
+            if (!isSameWithSetting(activity)) {//How to tell "auto" apart
                 if (TextUtils.equals(LANGUAGE_AUTO, language) && TextUtils.equals(AREA_AUTO, country)) {
                     Locale locale = getSystemLanguage().get(0);
                     language = locale.getLanguage();

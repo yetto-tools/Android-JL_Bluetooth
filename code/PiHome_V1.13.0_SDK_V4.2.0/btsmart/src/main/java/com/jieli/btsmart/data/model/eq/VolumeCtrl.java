@@ -5,7 +5,7 @@ package com.jieli.btsmart.data.model.eq;
  * @author zqjasonZhong
  * @since 2025/5/8
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 音量调节
+ * @desc Volume adjustment
  */
 public class VolumeCtrl {
     private int high;

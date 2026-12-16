@@ -5,12 +5,12 @@ import com.jieli.bluetooth.constant.BluetoothConstant;
 import java.util.Arrays;
 
 /**
- * 均衡器信息
+ * Equalizer info
  */
 public class EqInfo {
 
-    private int mode;  //eq模式
-    private byte[] value = new byte[10]; //db数值(10 bytes)
+    private int mode;  //EQ mode
+    private byte[] value = new byte[10]; //dB values (10 bytes)
     private int[] freqs = BluetoothConstant.DEFAULT_EQ_FREQS;
     private boolean dynamic;
     private int count = 10;

@@ -38,7 +38,7 @@ import java.util.Map;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 查找设备逻辑实现
+ * @desc Find-device logic implementation
  * @since 2023/8/31
  */
 public class SearchDeviceViewModel extends BtBasicVM {
@@ -269,7 +269,7 @@ public class SearchDeviceViewModel extends BtBasicVM {
 
         @Override
         public void onBondStatus(BluetoothDevice device, int status) {
-            if (device != null && status == BluetoothDevice.BOND_NONE) { //更新历史记录
+            if (device != null && status == BluetoothDevice.BOND_NONE) { //Update history record
                 HistoryBluetoothDevice history = mRCSPController.findHistoryBluetoothDevice(device.getAddress());
                 if (history != null) historyRemoveMLD.postValue(history);
             }
@@ -285,7 +285,7 @@ public class SearchDeviceViewModel extends BtBasicVM {
         public void onSearchDevice(BluetoothDevice device, SearchDevParam searchDevParam) {
             JL_Log.d(tag, "[onSearchDevice] >>> " + searchDevParam);
             if (!isTargetDevice(device) || searchDevParam == null) return;
-            //查找设备的处理
+            //Find-device handling
             if (searchDevParam.getType() == Constants.SEARCH_TYPE_SYNC_STATUS) {
                 syncSearchDeviceStatus();
             } else {

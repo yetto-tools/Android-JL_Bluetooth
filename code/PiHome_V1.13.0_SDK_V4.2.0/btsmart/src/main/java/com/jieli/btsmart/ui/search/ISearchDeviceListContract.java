@@ -11,7 +11,7 @@ import java.util.List;
  * @author : HuanMing
  * @e-mail :
  * @date : 2020/8/18 14:21
- * @desc :查找历史设备列表接口
+ * @desc : Interface for the history device list lookup
  */
 public interface ISearchDeviceListContract {
     interface ISearchDeviceListPresenter extends IBluetoothBase.IBluetoothPresenter {

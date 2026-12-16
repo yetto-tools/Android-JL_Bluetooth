@@ -38,7 +38,7 @@ import com.jieli.btsmart.util.UIHelper;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 上传资源页面
+ * @desc Upload resource screen
  * @since 2023/12/8
  */
 public class UploadResourceFragment extends DeviceControlFragment {
@@ -53,11 +53,11 @@ public class UploadResourceFragment extends DeviceControlFragment {
     }
 
     /**
-     * 上传资源页面UI处理
+     * Upload resource screen UI handling
      */
     private FragmentUploadResourceBinding mBinding;
     /**
-     * 上传资源逻辑实现
+     * Upload resource logic
      */
     private UploadResourceViewModel mViewModel;
 
@@ -113,7 +113,7 @@ public class UploadResourceFragment extends DeviceControlFragment {
             if (state == UploadResourceViewModel.STATE_WORKING || state == UploadResourceViewModel.STATE_CONVERTING) {
                 mViewModel.cancelUpload();
             } else if (state == UploadResourceViewModel.STATE_STOP) {
-                if (stateResult.isSuccess()) { //上传成功
+                if (stateResult.isSuccess()) { //Upload succeeded
                     finish(300, () -> {
                         final ResourceMsg resourceMsg = mViewModel.getResourceMsg();
                         Intent intent = new Intent();
@@ -122,7 +122,7 @@ public class UploadResourceFragment extends DeviceControlFragment {
                     });
                     return;
                 }
-                //重新上传
+                //Re-upload
                 finish();
 //                requireActivity().getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 //                mViewModel.uploadResource();

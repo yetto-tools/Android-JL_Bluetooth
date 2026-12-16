@@ -30,7 +30,7 @@ import java.util.List;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 日历选择器
+ * @desc Calendar picker
  * @since 2025/9/1
  */
 public class CalendarSelector extends CommonDialog {
@@ -138,7 +138,7 @@ public class CalendarSelector extends CommonDialog {
         Calendar current = Calendar.getInstance();
         int currentYear = current.get(Calendar.YEAR);
         int currentMonth = current.get(Calendar.MONTH);
-        // 获取当天日期
+        // Get today's date
         int currentDay = current.get(Calendar.DAY_OF_MONTH);
 
         int year = calendar.get(Calendar.YEAR);
@@ -152,22 +152,22 @@ public class CalendarSelector extends CommonDialog {
         }
         mBinding.tvDate.setText(TranslateUtil.formatMonthDateString(date));
 
-        calendar.set(Calendar.DAY_OF_MONTH, 1); //设置为月份第一天
-        //获取当月第一天是星期几
+        calendar.set(Calendar.DAY_OF_MONTH, 1); //Set to the first day of the month
+        //Get the weekday of the first day of the month
         int firstDayOfWeek = calendar.get(Calendar.DAY_OF_WEEK);
 
-        // --- 计算需要在前面填充多少个上个月的日期 ---
+        // --- Calculate how many previous-month dates to pad at the beginning ---
         int prevMonthSize = (firstDayOfWeek - Calendar.SUNDAY) % 7;
 
-        if (prevMonthSize > 0) { //需要添加上个月的日期
-            // --- 创建上个月的 Calendar 实例 ---
+        if (prevMonthSize > 0) { //Need to add previous-month dates
+            // --- Create the Calendar instance for the previous month ---
             Calendar prevMonthCalendar = (Calendar) calendar.clone();
-            prevMonthCalendar.add(Calendar.MONTH, -1); //切换到上个月
+            prevMonthCalendar.add(Calendar.MONTH, -1); //Switch to the previous month
 
-            // 获取上个月的总天数
+            // Get the total number of days in the previous month
             int prevMonthDays = prevMonthCalendar.getActualMaximum(Calendar.DAY_OF_MONTH);
 
-            // 添加上个月的日期 (从上个月的最后几天开始)
+            // Add previous-month dates (starting from the last few days of the previous month)
             for (int i = (prevMonthDays - prevMonthSize + 1); i <= prevMonthDays; i++) {
                 Calendar dayCal = (Calendar) prevMonthCalendar.clone();
                 dayCal.set(Calendar.DAY_OF_MONTH, i);
@@ -175,8 +175,8 @@ public class CalendarSelector extends CommonDialog {
             }
         }
 
-        // --- 添加当月的日期 ---
-        // 获取本月的总天数
+        // --- Add the dates of the current month ---
+        // Get the total number of days in this month
         int maxDayInMonth = calendar.getActualMaximum(Calendar.DAY_OF_MONTH);
         CalendarDay selectedItem = null;
         for (int i = 1; i <= maxDayInMonth; i++) {
@@ -209,12 +209,12 @@ public class CalendarSelector extends CommonDialog {
             }
         }
 
-        // --- 填充下个月的日期  ---
+        // --- Fill in the dates of the next month ---
         int nextMonthDaySize = (days.size() % 7 == 0) ? 0 : (7 - days.size() % 7);
         if (nextMonthDaySize > 0) {
-            // --- 创建下个月的 Calendar 实例 ---
+            // --- Create the Calendar instance for the next month ---
             Calendar nextMonthCalendar = (Calendar) calendar.clone();
-            nextMonthCalendar.add(Calendar.MONTH, 1); //切换到下个月
+            nextMonthCalendar.add(Calendar.MONTH, 1); //Switch to the next month
 
             for (int i = 1; i <= nextMonthDaySize; i++) {
                 Calendar dayCal = (Calendar) nextMonthCalendar.clone();
@@ -248,25 +248,25 @@ public class CalendarSelector extends CommonDialog {
 
     public static class Builder extends CommonDialog.Builder {
         /**
-         * 翻译记录逻辑实现
+         * Translation record logic implementation
          */
         @NonNull
         private final TranslationSessionViewModel viewModel;
         /**
-         * 翻译模式
+         * Translation mode
          */
         private final int translationMode;
         /**
-         * 选中日期
+         * Selected date
          */
         private Date selectedDate;
         /**
-         * 当前月份
+         * Current month
          */
         @NonNull
         private Date date;
         /**
-         * 结果回调
+         * Result callback
          */
         private OnResultCallback<CalendarDay> callback;
 

@@ -27,80 +27,80 @@ import java.util.List;
 @Dao
 public interface NetRadioInfoDao {
     /**
-     * 查询全部用户
+     * Query all users
      */
     @Transaction
     @Query("SELECT * FROM UserEntity")
     List<UserWithRadioList> getUserWithRadioList();
 
     /**
-     * 查询单个用户（返回结果LiveData）
+     * Query a single user (returns LiveData)
      */
     @Transaction
     @Query("SELECT * FROM UserEntity WHERE userId =:userId")
     LiveData<List<UserWithRadioList>> getUserWithRadioListByUserId(int userId);
 
     /**
-     * 查询单个用户（返回结果List）
+     * Query a single user (returns a List)
      */
     @Transaction
     @Query("SELECT * FROM UserEntity WHERE userId =:userId")
     List<UserWithRadioList> getUserWithRadiosByUserId(int userId);
 
     /**
-     * 查询电台信息By  radioId
+     * Query radio info by radioId
      */
     @SuppressWarnings(RoomWarnings.CURSOR_MISMATCH)
     @Query("SELECT * FROM NetRadioInfoEntity WHERE radioInfoId =:radioInfoId")
-//此处使用SELECT radioInfoId FROM NetRadioInfoEntity WHERE radioInfoId =:radioInfoId，接收值是List<String> getNetRadioInfoByRadioInfoId(String radioInfoId);
+//Here, SELECT radioInfoId FROM NetRadioInfoEntity WHERE radioInfoId =:radioInfoId is used; the returned value is List<String> getNetRadioInfoByRadioInfoId(String radioInfoId);
     List<NetRadioInfoEntity> getNetRadioInfoByRadioInfoId(String radioInfoId);
 
 
     /**
-     * 获取网络电台收藏By userId AND radioId
+     * Get internet radio favorite by userId AND radioId
      */
     @Query("SELECT * FROM NetRadioCollectAndUserEntity WHERE userId =:userId AND radioInfoId =:radioInfoId")
     List<NetRadioCollectAndUserEntity> getNetRadioCollectAndUserEntityByUserIdAndRadioInfoId(int userId, String radioInfoId);
 
     /**
-     * 获取user的收藏列表
+     * Get the user's favorites list
      */
     @SuppressWarnings(RoomWarnings.CURSOR_MISMATCH)
     @Query("SELECT *  FROM (SELECT NetRadioInfoEntity.* , UserEntity.*  FROM NetRadioCollectAndUserEntity LEFT JOIN NetRadioInfoEntity ON NetRadioCollectAndUserEntity.radioInfoId = NetRadioInfoEntity.radioInfoId LEFT JOIN UserEntity ON NetRadioCollectAndUserEntity.userId = UserEntity.userId )a WHERE a.userId=:userId")
     LiveData<List<NetRadioInfoEntity>> getNetRadioInfoByUserId(int userId);
 
     /**
-     * 插入收藏的关联信息
+     * Insert favorite relation info
      */
     @Insert()
     void insertCollectAndUser(NetRadioCollectAndUserEntity entity);
 
     /**
-     * 删除收藏的关联信息
+     * Delete favorite relation info
      */
     @Delete()
     void deleteCollectByUserAndRadio(NetRadioCollectAndUserEntity entity);
 
     /**
-     * 插入电台收藏信息
+     * Insert radio favorite info
      */
     @Insert()
     void insertNetRadioInfo(NetRadioInfoEntity entity);
 
     /**
-     * 查询网络电台播放列表
+     * Query the internet radio playlist
      */
     @Query("SELECT * FROM NetRadioPlayInfoEntity")
     List<NetRadioPlayInfoEntity> getAllNetRadioPlayInfo();
 
     /**
-     * 查询网络电台当前播放
+     * Query the internet radio currently playing
      */
     @Query("SELECT * FROM NetRadioPlayInfoEntity WHERE selected =:play LIMIT 1")
     NetRadioPlayInfoEntity getCurrentNetRadioPlayInfo(boolean play);
 
     /**
-     * 删除网络电台播放列表
+     * Delete internet radio playlist
      */
     @Delete(entity = NetRadioPlayInfoEntity.class)
     void deleteNetRadioPlayInfo(List<NetRadioPlayInfoEntity> entitys);
@@ -109,13 +109,13 @@ public interface NetRadioInfoDao {
     void deleteAllNetRadioPlayInfo();
 
     /**
-     * 添加网络电台播放列表
+     * Add internet radio playlist
      */
     @Insert(entity = NetRadioPlayInfoEntity.class, onConflict = OnConflictStrategy.REPLACE)
     void insertNetRadioPlayInfos(List<NetRadioPlayInfoEntity> entitys);
 
     /**
-     * 更新网络电台播放列表
+     * Update internet radio playlist
      */
     @Update(entity = NetRadioPlayInfoEntity.class)
     void updateNetRadioPlayInfo(List<NetRadioUpdateSelectData> entitys);

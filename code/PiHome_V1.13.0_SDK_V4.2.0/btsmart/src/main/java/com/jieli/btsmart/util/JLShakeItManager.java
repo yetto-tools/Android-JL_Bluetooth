@@ -21,7 +21,7 @@ import java.util.List;
 
 /**
  * @ClassName: JLShakeItManager
- * @Description: java类作用描述
+ * @Description: description of the Java class's purpose
  * @Author: ZhangHuanMing
  * @CreateDate: 2021/1/30 20:58
  */
@@ -158,7 +158,7 @@ public class JLShakeItManager {
 
     private void checkIsOpenShakeIt() {
         if (enableSupportCutSong) {
-            //打开了切换歌曲
+            //Opened the song switch
             shakeItUtil.startShakeIt();
         } else {
             shakeItUtil.stopShakeIt();

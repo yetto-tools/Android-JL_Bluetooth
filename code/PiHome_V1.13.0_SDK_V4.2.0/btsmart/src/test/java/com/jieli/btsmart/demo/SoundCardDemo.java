@@ -13,34 +13,34 @@ import org.junit.Test;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 声卡功能测试
+ * @desc Sound card feature test
  * @since 2021/12/3
  */
 public class SoundCardDemo {
 
     @Test
     void getSoundCardStatusInfo() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //注册蓝牙RCSP事件监听器
+        //Register the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
             @Override
             public void onSoundCardStatusChange(BluetoothDevice device, long mask, byte[] values) {
-                //此处将会回调声卡状态
+                //The sound card state will be called back here
             }
         });
-        //执行获取声卡状态信息功能并等待结果回调
+        //Run the get-sound-card-state-info feature and wait for the result callback
         controller.getSoundCardStatusInfo(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //结果将会在BTRcspEventCallback#onSoundCardStatusChange回调
+                //Success callback
+                //The result is delivered via the BTRcspEventCallback#onSoundCardStatusChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
@@ -48,65 +48,65 @@ public class SoundCardDemo {
 
     @Test
     void getSoundCardEqInfo() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //注册蓝牙RCSP事件监听器
+        //Register the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
             @Override
             public void onSoundCardEqChange(BluetoothDevice device, EqInfo eqInfo) {
-                //此处将会回调声卡效果信息
+                //The sound card effect info will be called back here
             }
         });
-        //执行获取声卡效果信息功能并等待结果回调
+        //Run the get-sound-card-effect-info feature and wait for the result callback
         controller.getSoundCardEqInfo(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //结果将会在BTRcspEventCallback#onSoundCardEqChange回调
+                //Success callback
+                //The result is delivered via the BTRcspEventCallback#onSoundCardEqChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
     @Test
     void setSoundCardEqInf(byte[] value) {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //执行设置声卡效果功能并等待结果回调
+        //Run the set-sound-card-effect feature and wait for the result callback
         controller.setSoundCardEqInfo(controller.getUsingDevice(), value, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
     @Test
     void setSoundCardFunction(byte index, int value) {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //设置声卡功能并等待结果回调
+        //Set the sound card feature and wait for the result callback
         controller.setSoundCardFunction(controller.getUsingDevice(), index, value, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }

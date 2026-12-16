@@ -24,7 +24,7 @@ import com.jieli.btsmart.util.UIHelper;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 通用对话框
+ * @desc Generic dialog
  * @since 2023/12/6
  */
 public abstract class CommonDialog extends BaseDialogFragment {

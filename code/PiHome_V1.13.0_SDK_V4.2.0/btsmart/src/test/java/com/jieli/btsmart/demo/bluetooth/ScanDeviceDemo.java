@@ -13,43 +13,43 @@ import com.jieli.btsmart.tool.bluetooth.BTEventCallback;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 扫描设备示例代码
+ * @desc Device scan example code
  * @since 2024/12/7
  */
 class ScanDeviceDemo {
 
     void scanDevice() {
-        //获取蓝牙操作对象
+        //Get the Bluetooth operation object
         final JL_BluetoothManager btManager = RCSPController.getInstance().getBluetoothManager();
-        if (null == btManager) return; //自定义蓝牙实现，btManager为空
-        //蓝牙事件监听器
+        if (null == btManager) return; //Custom Bluetooth implementation; btManager is null
+        //Bluetooth event listener
         final BTEventCallback btEventCallback = new BTEventCallback() {
             @Override
             public void onDiscoveryStatus(boolean bBle, boolean bStart) {
-                //回调发现设备状态
+                //Callback: device discovery state
             }
 
             @Override
             public void onDiscovery(BluetoothDevice device, BleScanMessage bleScanMessage) {
-                //回调发现的设备
+                //Callback: discovered device
             }
         };
-        //注册蓝牙事件监听器
+        //Register the Bluetooth event listener
         btManager.addEventListener(btEventCallback);
-        int scanType = BluetoothConstant.SCAN_TYPE_BLE; //扫描设备类型 --- BLE设备
-        // BluetoothConstant.SCAN_TYPE_CLASSIC --- 经典蓝牙设备
-        int timeout = 30 * 1000; //搜索超时 --- 30秒
-        //执行扫描设备
+        int scanType = BluetoothConstant.SCAN_TYPE_BLE; //scan device type --- BLE device
+        // BluetoothConstant.SCAN_TYPE_CLASSIC --- classic Bluetooth device
+        int timeout = 30 * 1000; //scan timeout --- 30 seconds
+        //Run the device scan
         btManager.scan(scanType, timeout);
-        //注销蓝牙事件监听器
+        //Unregister the Bluetooth event listener
 //        btManager.removeEventListener(btEventCallback);
     }
 
     void stopScan() {
-        //获取蓝牙操作对象
+        //Get the Bluetooth operation object
         final JL_BluetoothManager btManager = RCSPController.getInstance().getBluetoothManager();
-        if (null == btManager) return; //自定义蓝牙实现，btManager为空
-        //执行停止扫描设备
+        if (null == btManager) return; //Custom Bluetooth implementation; btManager is null
+        //Run stop device scan
         btManager.stopScan();
     }
 

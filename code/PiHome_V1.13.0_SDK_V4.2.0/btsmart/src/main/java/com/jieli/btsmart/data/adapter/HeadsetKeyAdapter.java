@@ -8,7 +8,7 @@ import com.jieli.btsmart.data.model.settings.KeyBean;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * 按键设置适配器
+ * Key settings adapter
  *
  * @author zqjasonZhong
  * @since 2020/5/15

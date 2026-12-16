@@ -39,14 +39,14 @@ import java.util.List;
  * @author zqjasonZhong
  * @since 2025/5/7
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 闹钟管理界面
+ * @desc Alarm management screen
  */
 public class AlarmListFragment extends BaseFragment {
     private RecyclerView mRvAlarmList;
     private Button btnSyncTime;
 
     static final String KEY_ALARM_EDIT = "edit_alarm";
-    static final String KEY_ALARM_EDIT_FLAG = "key_edit_flag"; //true:增加 false：编辑
+    static final String KEY_ALARM_EDIT_FLAG = "key_edit_flag"; //true: add  false: edit
     private final String tag = getClass().getSimpleName();
     private final static int RESULT_CODE = 1111;
     private AlarmAdapter mAlarmAdapter;
@@ -74,7 +74,7 @@ public class AlarmListFragment extends BaseFragment {
         btnSyncTime = root.findViewById(R.id.btn_sync_time);
         mRCSPController.addBTRcspEventCallback(callback);
         mTargetDevice = mRCSPController.getUsingDevice();
-        //导航栏处理
+        //Navigation bar handling
         initTopView();
         initListView();
         btnSyncTime.setOnClickListener(mOnClickListener);
@@ -131,7 +131,7 @@ public class AlarmListFragment extends BaseFragment {
         mAlarmAdapter.setOnAlarmEventListener(new AlarmAdapter.OnAlarmEventListener() {
             @Override
             public void onAlarmOpen(View view, AlarmBean alarmBean, boolean isOpen) {
-                JL_Log.d(TAG, "关闭或者修改闹钟--->" + alarmBean);
+                JL_Log.d(TAG, "Close or modify alarm --->" + alarmBean);
                 mRCSPController.addOrModifyAlarm(mTargetDevice, alarmBean, new OnRcspActionCallback<Boolean>() {
                     @Override
                     public void onSuccess(BluetoothDevice device, Boolean message) {
@@ -147,14 +147,14 @@ public class AlarmListFragment extends BaseFragment {
 
             @Override
             public void onAlarmDelete(View view, AlarmBean alarmBean, int position) {
-                JL_Log.d(TAG, "删除闹钟--->" + mAlarmAdapter.getItem(position));
+                JL_Log.d(TAG, "Delete alarm --->" + mAlarmAdapter.getItem(position));
                 showDeleteDialog(position);
             }
 
             @Override
             public void onAlarmClick(View view, AlarmBean alarmBean, int position) {
-                //编辑闹钟
-                JL_Log.d(TAG, "编辑闹钟--->" + mAlarmAdapter.getItem(position));
+                //Edit alarm
+                JL_Log.d(TAG, "Edit alarm --->" + mAlarmAdapter.getItem(position));
                 toAlarmSettingFragment(mAlarmAdapter.getItem(position));
             }
         });
@@ -194,7 +194,7 @@ public class AlarmListFragment extends BaseFragment {
         });
     }
 
-    //跳转编辑闹钟
+    //Navigate to edit alarm
     protected void toAlarmSettingFragment(AlarmBean alarmBean) {
         if (getContext() == null || !isAdded() || isDetached()) {
             return;
@@ -209,7 +209,7 @@ public class AlarmListFragment extends BaseFragment {
         ContentActivity.startActivity(getContext(), AlarmSettingFragment.class.getCanonicalName(), getString(isAdd ? R.string.alarm_create_title : R.string.alarm_edit_title), bundle);
     }
 
-    //新建一个闹钟
+    //Create a new alarm
     private AlarmBean createNewAlarm() {
         AlarmBean alarmBean = new AlarmBean();
         alarmBean.setIndex(getAddIndex());
@@ -221,10 +221,10 @@ public class AlarmListFragment extends BaseFragment {
             if (mRCSPController.getDeviceInfo(mTargetDevice).getAlarmListInfo() != null) {
                 alarmBean.setVersion(mRCSPController.getDeviceInfo(mTargetDevice).getAlarmListInfo().getVersion());
             }
-            //版本为1的是否设置铃声
+            //Whether to set the ringtone for version 1
             if (alarmBean.getVersion() == 1) {
                 String bellName = getString(R.string.alarm_bell_1);
-                //根据默认铃声列表设置默认铃声
+                //Set the default ringtone from the default ringtone list
                 List<DefaultAlarmBell> bells = mRCSPController.getDeviceInfo(mTargetDevice).getAlarmDefaultBells();
                 if (bells != null && bells.size() > 0) {
                     bellName = bells.get(0).getName();
@@ -237,14 +237,14 @@ public class AlarmListFragment extends BaseFragment {
         return alarmBean;
     }
 
-    //因为固件端闹钟索引是固定1-5的，所以新增是需要判断插入
+    //Because the firmware's alarm indexes are fixed at 1-5, a new alarm must check where to insert
     private byte getAddIndex() {
         byte index = 0;
         List<AlarmBean> list = mAlarmAdapter.getData();
         if (list.size() == 0) {
             return index;
         } else {
-            //按序号排序
+            //Sort by index
             Collections.sort(list, (o1, o2) -> Byte.compare(o1.getIndex(), o2.getIndex()));
         }
         for (AlarmBean alarmBean : list) {
@@ -287,7 +287,7 @@ public class AlarmListFragment extends BaseFragment {
 
 
     private void refreshAlarms(List<AlarmBean> list) {
-        //按时间排序
+        //Sort by time
         Collections.sort(list, (o1, o2) -> {
             int time1 = o1.getHour() * 60 + o1.getMin();
             int time2 = o2.getHour() * 60 + o2.getMin();
@@ -306,7 +306,7 @@ public class AlarmListFragment extends BaseFragment {
                 .leftColor(getResources().getColor(R.color.gray_A3A3A3))
                 .leftClickListener((v, dialogFragment) -> dialogFragment.dismiss())
                 .rightClickListener((v, dialogFragment) -> {
-                    //删除闹钟
+                    //Delete alarm
                     AlarmBean alarmBean = mAlarmAdapter.getData().get(position);
                     mRCSPController.deleteAlarm(mTargetDevice, alarmBean, null);
                     mAlarmAdapter.getData().remove(position);

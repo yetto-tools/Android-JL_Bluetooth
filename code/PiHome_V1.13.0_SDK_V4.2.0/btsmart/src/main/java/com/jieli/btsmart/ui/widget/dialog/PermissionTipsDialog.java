@@ -16,7 +16,7 @@ import com.jieli.btsmart.databinding.DialogPermissionTipsBinding;
  * @author zqjasonZhong
  * @since 2025/4/22
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 权限申请说明弹窗
+ * @desc Permission request explanation dialog
  */
 public class PermissionTipsDialog extends CommonDialog {
 

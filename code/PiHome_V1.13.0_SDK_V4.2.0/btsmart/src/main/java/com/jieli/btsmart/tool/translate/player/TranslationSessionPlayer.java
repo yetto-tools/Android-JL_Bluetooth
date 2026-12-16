@@ -20,52 +20,52 @@ import com.jieli.component.utils.FileUtil;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译记录播放器
+ * @desc Translation record player
  * @since 2025/8/18
  */
 public class TranslationSessionPlayer {
 
     private static final String TAG = TranslationSessionPlayer.class.getSimpleName();
     /**
-     * 计算进度间隔
+     * Calculate progress interval
      */
     private static final long INTERVAL = 500L;
     /**
-     * 计算进度消息
+     * Calculate progress message
      */
     private static final int MSG_CALC_PROGRESS = 0x6549;
 
     /**
-     * 单例对象
+     * Singleton instance
      */
     private static volatile TranslationSessionPlayer instance;
     /**
-     * 音乐播放器
+     * Music player
      */
     @NonNull
     private final MediaPlayer mMediaPlayer;
     /**
-     * 翻译会议记录
+     * Translation meeting record
      */
     private TranslationSessionRecord mSessionRecord;
     /**
-     * 播放器状态回调
+     * Player state callback
      */
     private OnPlayerStateCallback mCallback;
     /**
-     * 播放状态
+     * Playback state
      */
     private int state;
     /**
-     * 翻译记录播放索引
+     * Translation record playback index
      */
     private int index;
     /**
-     * 播放类型
+     * Playback type
      */
     private int playType;
     /**
-     * 偏移进度
+     * Offset progress
      */
     private int seekProgress;
 
@@ -320,7 +320,7 @@ public class TranslationSessionPlayer {
             }
             return;
         }
-        int position = index + 1;//递增
+        int position = index + 1;//int position = index + 1;//Increment
         boolean ret = play(playType, position);
         if (!ret) {
             handlePlayerError(position, ErrorCode.SUB_ERR_OP_FAILED);
@@ -353,13 +353,13 @@ public class TranslationSessionPlayer {
         int progress = mMediaPlayer.getCurrentPosition();
         int duration = mMediaPlayer.getDuration();
         if (progress >= duration) {
-            //播放完成
+            //Playback complete
             JL_Log.d(TAG, "handlePlayerProgress", "Play finish.");
             return;
         }
         TranslationRecord record = getCurrentRecord();
         if (null == record) return;
-        //回调进度
+        //Progress callback
         final OnPlayerStateCallback callback = mCallback;
         if (null != callback) {
             int startTime = mSessionRecord.getStartTimeByRecord(playType, record);

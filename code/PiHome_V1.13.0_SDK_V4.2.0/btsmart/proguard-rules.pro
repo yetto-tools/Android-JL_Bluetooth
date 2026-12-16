@@ -20,19 +20,19 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 -optimizationpasses 5
-#关闭混淆优化
+#Disable obfuscation optimization
 -dontoptimize
-#配置不混淆类型
+#Configure types excluded from obfuscation
 -keepattributes Exceptions,InnerClasses,Signature,Deprecated,SourceFile,LineNumberTable,*Annotation*,EnclosingMethod
-# 指定混淆是采用的算法，后面的参数是一个过滤器
-# 这个过滤器是谷歌推荐的算法，一般不做更改
+# Specifies the obfuscation algorithm; the following parameter is a filter
+# This filter is the algorithm recommended by Google; normally do not change it
 -optimizations !code/simplification/arithmetic,!field/*,!class/merging/*
-#重命名抛出异常时的文件名称
+#Rename the file name shown in exception stack traces
 -renamesourcefileattribute SourceFile
-#抛出异常时保留代码行号
+#Keep line numbers in exception stack traces
 -keepattributes SourceFile,LineNumberTable
 
-#butterknife 混淆
+#ButterKnife obfuscation rules
 -keep class butterknife.* { *; }
 -dontwarn butterknife.internal.*
 -keep class **$$ViewBinder { *; }
@@ -43,27 +43,27 @@
     @butterknife.* <methods>;
 }
 
-#avLoading 混淆
+#avLoading obfuscation rules
 -keep class com.wang.avi.* { *; }
 -keep class com.wang.avi.indicators.* { *; }
 
-# 枚举类不能被混淆
+# Enum classes must not be obfuscated
 -keepclassmembers enum * {
     public static **[] values();
     public static ** valueOf(java.lang.String);
 }
-# native方法不混淆
+# Do not obfuscate native methods
 -keepclasseswithmembernames class *{
  native <methods>;
 }
 -keepattributes EnclosingMethod
-# 这指定了继承Serizalizable的类的如下成员不被移除混淆
+# This keeps the following members of classes that implement Serializable from being removed or obfuscated
 -keepclassmembers class * implements java.io.Serializable {
    *;
 }
 
 -keepclassmembers class * implements android.os.Parcelable {
-   # 保持Parcelable不被混淆
+   # Keep Parcelable unobfuscated
     public static final android.os.Parcelable$Creator *;
 }
 

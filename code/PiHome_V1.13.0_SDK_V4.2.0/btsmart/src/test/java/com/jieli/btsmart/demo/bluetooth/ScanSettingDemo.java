@@ -14,16 +14,16 @@ import com.jieli.bluetooth.utils.ParseDataUtil;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 搜索设备设置示例代码
+ * @desc Device search settings example code
  * @since 2024/12/9
  */
 class ScanSettingDemo {
 
     void setNoFilterScan() {
         BluetoothOption option = BluetoothOption.createDefaultOption();
-        option.setBleScanStrategy(BluetoothConstant.NONE_FILTER); //设置无过滤规则
-//        option.setSkipNoNameDev(false); //是否跳过无名称的设备
-        //配置SDK参数
+        option.setBleScanStrategy(BluetoothConstant.NONE_FILTER); //Set no filter rules
+//        option.setSkipNoNameDev(false); //whether to skip devices without a name
+        //Configure SDK parameters
 //        Context context = null;
 //        RCSPController.init(context, option);
         RCSPController.getInstance().configure(option);
@@ -32,18 +32,18 @@ class ScanSettingDemo {
 
     void filterDeviceByOtherWay() {
         BluetoothOption option = BluetoothOption.createDefaultOption()
-                .setBleScanStrategy(BluetoothConstant.NONE_FILTER) //设置无过滤规则
-                .setSkipNoNameDev(false); //是否跳过无名称的设备
-        //配置SDK参数
+                .setBleScanStrategy(BluetoothConstant.NONE_FILTER) //Set no filter rules
+                .setSkipNoNameDev(false); //whether to skip devices without a name
+        //Configure SDK parameters
 //        Context context = null;
 //        RCSPController.init(context, option);
         RCSPController.getInstance().configure(option);
 
-        //添加事件监听
+        //Add event listener
         RCSPController.getInstance().addBTRcspEventCallback(new BTRcspEventCallback() {
             @Override
             public void onDiscoveryStatus(boolean bBle, boolean bStart) {
-                //回调搜索状态
+                //Callback: search state
                 if (!bStart) {
                     RCSPController.getInstance().removeBTRcspEventCallback(this);
                 }
@@ -52,17 +52,17 @@ class ScanSettingDemo {
             @Override
             public void onDiscovery(BluetoothDevice device, BleScanMessage bleScanMessage) {
                 if (null == bleScanMessage) return;
-                final byte[] rawData = bleScanMessage.getRawData(); //广播数据
-                //TODO: 自行实现过滤规则
-                //搜索杰理设备
+                final byte[] rawData = bleScanMessage.getRawData(); //advertising data
+                //TODO: implement the filter rules yourself
+                //Search for JieLi devices
                 BluetoothOption bluetoothOption = BluetoothOption.createDefaultOption();
                 BleScanMessage message = ParseDataUtil.isFilterBleDevice(bluetoothOption, rawData);
                 if(null == message){
-                    //解析其他设备数据
+                    //Parse other devices' data
                 }
             }
         });
-        //执行扫描BLE设备
+        //Run the BLE device scan
         RCSPController.getInstance().startBleScan(30 * 1000);
     }
 }

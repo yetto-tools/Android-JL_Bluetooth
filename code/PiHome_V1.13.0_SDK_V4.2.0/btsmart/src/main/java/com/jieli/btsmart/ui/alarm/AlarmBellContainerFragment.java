@@ -35,7 +35,7 @@ import java.util.List;
  * @author zqjasonZhong
  * @since 2025/5/7
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 闹钟铃声界面
+ * @desc Alarm ringtone screen
  */
 public class AlarmBellContainerFragment extends BaseFragment implements FileObserver, TabLayout.OnTabSelectedListener {
     private final RCSPController mRCSPController = RCSPController.getInstance();
@@ -110,9 +110,9 @@ public class AlarmBellContainerFragment extends BaseFragment implements FileObse
     private void refreshView() {
         tlDevice.removeAllTabs();
         AlarmBean alarmBean = getAlarmBean();
-        //默认铃声tab
+        //Default ringtone tab
         tlDevice.addTab(createDefaultTab(), alarmBean == null || alarmBean.getBellType() == 0);
-        //设备铃声tab
+        //Device ringtone tab
         List<SDCardBean> list = FileBrowseManager.getInstance().getOnlineDev();
         for (SDCardBean sdCardBean : list) {
             if (sdCardBean.getType() < 3) {
@@ -128,12 +128,12 @@ public class AlarmBellContainerFragment extends BaseFragment implements FileObse
         }
     }
 
-    //设备类型铃声选择tab
+    //Device-type ringtone selection tab
     private TabLayout.Tab createFileTab(SDCardBean bean) {
         TabLayout.Tab tab = tlDevice.newTab();
         int cluster = -1;
         int dev = -1;
-        //设置选中文件
+        //Set the selected file
         AlarmBean alarmBean = getAlarmBean();
         if (alarmBean != null && alarmBean.getBellType() == 1 && alarmBean.getDevIndex() == bean.getIndex()) {
             cluster = alarmBean.getBellCluster();
@@ -156,7 +156,7 @@ public class AlarmBellContainerFragment extends BaseFragment implements FileObse
     }
 
 
-    //默认类型铃声选择tab
+    //Default-type ringtone selection tab
     private TabLayout.Tab createDefaultTab() {
         TabLayout.Tab tab = tlDevice.newTab();
         DefaultBellFragment bellFragment = new DefaultBellFragment();
@@ -211,7 +211,7 @@ public class AlarmBellContainerFragment extends BaseFragment implements FileObse
     };
 
 
-    //忽略处理的回调 放文件末端
+    //Callback to ignore processing; placed at the end of the file
     @Override
     public void onFileReceiver(List<FileStruct> fileStructs) {
 

@@ -23,27 +23,27 @@ import java.util.List;
 
 /**
  * @ClassName: FittingChart
- * @Description: 辅听图表
+ * @Description: Assistive-listening chart
  * @Author: ZhangHuanMing
  * @CreateDate: 2022/6/29 11:42
- * 需求：
- * 1.小于6条自适应，大于6条在屏幕外面
- * 2.两种数据类型，柱状图，一种折线图
+ * Requirements:
+ * 1. Adapt to the screen when there are fewer than 6 entries; more than 6 extend beyond the screen
+ * 2. Two data types: bar chart and line chart
  */
 public class FittingChart extends View {
     private String TAG = "ZHM";
-    private float mHorizontalPadding = 6;//水平内间距
-    private int mScreenDataNum = 6;//屏幕内显示数据的
-    private float mItemIntervalWidth = 20;//间隔的大小
-    private float mItemPartWidth = 20;//每一部分的宽度
-    private float mItemPartHeight = 200;//每一部分的高度
-    private float mMarginTop = 10;//顶部间隔 --等分线的粗细
-    private float mBottomScaleHeight = 20;//下方刻度尺子高度
-    private float mScaleTextSize = 20;//刻度尺的字大小
-    private float mWidth = 200;//可视界面大小
-    private float mHeight = 200;//可视界面大小
-    private float mRealWidth = 200;//真实界面大小
-    private boolean mIsHighLightLast = false;//是否高亮最后一个
+    private float mHorizontalPadding = 6;//Horizontal inner spacing
+    private int mScreenDataNum = 6;//Number of data items shown on screen
+    private float mItemIntervalWidth = 20;//Spacing size
+    private float mItemPartWidth = 20;//Width of each part
+    private float mItemPartHeight = 200;//Height of each part
+    private float mMarginTop = 10;//Top spacing -- thickness of the divider lines
+    private float mBottomScaleHeight = 20;//Height of the bottom scale ruler
+    private float mScaleTextSize = 20;//Font size of the scale ruler
+    private float mWidth = 200;//Visible area size
+    private float mHeight = 200;//Visible area size
+    private float mRealWidth = 200;//Actual content size
+    private boolean mIsHighLightLast = false;//Whether to highlight the last item
     private int mDataLen = 6;
     private List<BarChartData> mBarData = new ArrayList<>();
     private List<List<LineChartData>> mLineData = new ArrayList<>();
@@ -51,11 +51,11 @@ public class FittingChart extends View {
     private int mRange = 100;
     private GestureDetector mGestureDetectorCompat;
 
-    private Paint mItemBackgroundColorsPaint;//item的背景图
-    private Paint mScaleTextPaint;//刻度值的
-    private Paint mBarPaint;//柱状图
+    private Paint mItemBackgroundColorsPaint;//Item background image
+    private Paint mScaleTextPaint;//Scale value
+    private Paint mBarPaint;//Bar chart
 
-    // FIXME: 2022/7/5 顶部要留画圆点的padding,当前的实现方式无解
+    // FIXME: 2022/7/5 the top needs padding for drawing the dots; the current implementation has no solution
     public FittingChart(Context context) {
         super(context);
         init(null, 0);
@@ -82,7 +82,7 @@ public class FittingChart extends View {
 
     public void setDataLen(int dataLen) {
         this.mDataLen = dataLen;
-        invalidate();//会触发onMeasure吗？
+        invalidate();//Will this trigger onMeasure?
     }
 
     public int getDataLen() {
@@ -94,17 +94,17 @@ public class FittingChart extends View {
     }
 
     /**
-     * 将不在可视范围内的item移到可视范围内
+     * Move items outside the visible range into the visible range
      */
     public void scrollToPosition(int position) {
         if (position < 0 || position >= mDataLen) return;
         float positionViewOffsetX = (mItemIntervalWidth + mItemPartWidth) * (position) + mHorizontalPadding;
-        if (positionViewOffsetX < -offsetX) {//在屏幕的左边
+        if (positionViewOffsetX < -offsetX) {//On the left of the screen
             offsetX = -(positionViewOffsetX - mHorizontalPadding);
-        } else if (positionViewOffsetX > mWidth - offsetX) {// 在屏幕的右边
-            //偏移进屏幕
+        } else if (positionViewOffsetX > mWidth - offsetX) {// On the right of the screen
+            //Offset into the screen
             offsetX = -(positionViewOffsetX + mItemPartWidth - mWidth + mHorizontalPadding);
-        } else {//在屏幕内
+        } else {//Inside the screen
             return;
         }
         postInvalidate();
@@ -114,7 +114,7 @@ public class FittingChart extends View {
     public boolean onTouchEvent(MotionEvent event) {
         int action = event.getAction();
         if (action == MotionEvent.ACTION_DOWN) {
-            setViewPager2InputEnable(false);//禁止viewPager2的滑动处理
+            setViewPager2InputEnable(false);//Disable swipe handling of viewPager2
         } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
             setViewPager2InputEnable(true);
         }
@@ -123,11 +123,11 @@ public class FittingChart extends View {
     }
 
     /**
-     * 计算item的宽高
+     * Calculate item width and height
      */
     private void calculationItemWidthAndHeight(int dataLen) {
-        int intervalWithItemMultiple = 1;//间隔与item的宽度倍数关系 1:1
-        if (dataLen <= mScreenDataNum) {//小于6条在屏幕内等分
+        int intervalWithItemMultiple = 1;//Multiple relationship between spacing and item width: 1:1
+        if (dataLen <= mScreenDataNum) {//Fewer than 6 entries: divide equally within the screen
             mItemPartWidth = (mWidth - mHorizontalPadding * 2) / (dataLen + intervalWithItemMultiple * (dataLen - 1));
             mItemIntervalWidth = mItemPartWidth * intervalWithItemMultiple;
             mRealWidth = (mWidth);
@@ -136,11 +136,11 @@ public class FittingChart extends View {
             mItemIntervalWidth = mItemPartWidth * intervalWithItemMultiple;
             mRealWidth = mItemIntervalWidth * (dataLen - 1) + mItemPartWidth * dataLen + mHorizontalPadding * 2;
         }
-        mItemPartHeight = mHeight - mBottomScaleHeight - 2 * mMarginTop;//减去 一个刻度尺的高度 和 两个等分线的高度
+        mItemPartHeight = mHeight - mBottomScaleHeight - 2 * mMarginTop;//Subtract the height of one scale ruler and the height of two divider lines
     }
 
     /**
-     * 设置是否高亮最后一个值(BarData)
+     * Set whether to highlight the last value (BarData)
      */
     public void setHighLightLast(boolean isHighLightLast) {
         this.mIsHighLightLast = isHighLightLast;
@@ -148,7 +148,7 @@ public class FittingChart extends View {
     }
 
     /**
-     * 设置柱状图数据
+     * Set bar chart data
      */
     public void setBarData(List<BarChartData> barData) {
         mBarData = barData;
@@ -156,7 +156,7 @@ public class FittingChart extends View {
     }
 
     /**
-     * 设置折线图数据
+     * Set line chart data
      */
     public void setLineData(List<List<LineChartData>> data) {
         mLineData = data;
@@ -193,25 +193,25 @@ public class FittingChart extends View {
         super.onDraw(canvas);
         canvas.save();
         canvas.translate(offsetX, 0);
-        //上一个折线点的坐标
+        //Coordinates of the previous line point
         int mLastLineDatOffsetX = 0;
         int mLastLineDatOffsetY = 0;
         int mCornerRadius = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 4f,
                 getContext().getResources().getDisplayMetrics());
 
-        //缓存需要绘画的折线点
+        //Cache the line points to draw
         List<List<Point>> lineDatList = new ArrayList<>();
         for (int j = 0; j < mLineData.size(); j++) {
             lineDatList.add(new ArrayList<>());
         }
 
         for (int i = 0; i < mDataLen; i++) {
-            //先绘画背景图
+            //Draw the background image first
             float itemOriginX = (i * (mItemIntervalWidth + mItemPartWidth)) + mHorizontalPadding;
             float itemOriginY = mMarginTop;
             RectF itemRectF = new RectF(itemOriginX, itemOriginY, itemOriginX + mItemPartWidth, itemOriginY + mItemPartHeight);
             canvas.drawRoundRect(itemRectF, mCornerRadius, mCornerRadius, mItemBackgroundColorsPaint);
-            //绘画柱状图
+            //Draw the bar chart
             boolean isSignLastData = false;
             float currentDataValue = i;
             if (mBarData.size() > i) {
@@ -226,9 +226,9 @@ public class FittingChart extends View {
                 RectF barRectF = new RectF(itemOriginX, itemOriginY + mItemPartHeight - partHeight, itemOriginX + mItemPartWidth, itemOriginY + mItemPartHeight);
                 mBarPaint.setShader(new LinearGradient(0, 0, 0, barRectF.bottom, Color.parseColor("#805BEB"), Color.parseColor("#A896DD"), Shader.TileMode.CLAMP));
                 canvas.drawRoundRect(barRectF, mCornerRadius, mCornerRadius, mBarPaint);
-                if (isSignLastData) {//标识
+                if (isSignLastData) {//Flag
                     int offsetX = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 3f,
-                            getContext().getResources().getDisplayMetrics());//偏移
+                            getContext().getResources().getDisplayMetrics());//Offset
                     Paint highLightBgPaint = new Paint();
                     highLightBgPaint.setStyle(Paint.Style.FILL_AND_STROKE);
                     highLightBgPaint.setColor(Color.parseColor("#F8B64B"));
@@ -236,7 +236,7 @@ public class FittingChart extends View {
                     int radius = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 2f,
                             getContext().getResources().getDisplayMetrics());
                     int highLightHeight = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 4f,
-                            getContext().getResources().getDisplayMetrics());//偏移
+                            getContext().getResources().getDisplayMetrics());//Offset
                     RectF highLightRectF = new RectF(itemOriginX - offsetX
                             , itemOriginY + mItemPartHeight - partHeight
                             , itemOriginX + mItemPartWidth + offsetX
@@ -244,14 +244,14 @@ public class FittingChart extends View {
                     canvas.drawRoundRect(highLightRectF, radius, radius, highLightBgPaint);
                 }
             }
-            //绘画折线图
+            //Draw the line chart
             if (mLineData.size() > 0) {
                 for (int j = 0; j < mLineData.size(); j++) {
                     List<LineChartData> lineChartDataList = mLineData.get(j);
                     if (lineChartDataList.size() > i) {
                         LineChartData chartData = lineChartDataList.get(i);
                         Point point = new Point();
-                        point.x = (int) (itemOriginX + mItemPartWidth / 2);//圆点中心
+                        point.x = (int) (itemOriginX + mItemPartWidth / 2);//Dot center
                         float partHeight = (mItemPartHeight * (chartData.y / mRange));
                         if (partHeight > mItemPartHeight) {
                             partHeight = mItemPartHeight;
@@ -263,17 +263,17 @@ public class FittingChart extends View {
                     }
                 }
             }
-            //绘画刻度值
+            //Draw scale values
             String scaleStr = mValueFormatter.getFormattedValue(currentDataValue);
             int highLightBgHeight = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 16f,
-                    getContext().getResources().getDisplayMetrics());//偏移
+                    getContext().getResources().getDisplayMetrics());//Offset
             float scaleOffsetX = itemOriginX + (mItemPartWidth / 2) - (mScaleTextPaint.measureText(scaleStr) / 2);
-            if (isSignLastData) {// 需要标记
-                //高亮背景
+            if (isSignLastData) {// Needs marking
+                //Highlight background
                 int radius = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 8f,
                         getContext().getResources().getDisplayMetrics());
                 int offsetX = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 3f,
-                        getContext().getResources().getDisplayMetrics());//偏移
+                        getContext().getResources().getDisplayMetrics());//Offset
                 Paint highLightBgPaint = new Paint();
                 highLightBgPaint.setStyle(Paint.Style.FILL_AND_STROKE);
                 highLightBgPaint.setColor(Color.parseColor("#805BEB"));
@@ -285,7 +285,7 @@ public class FittingChart extends View {
                 highLightRectF.right = highLightOriginX + mItemPartWidth + 2 * offsetX;
                 highLightRectF.bottom = mHeight;
                 canvas.drawRoundRect(highLightRectF, radius, radius, highLightBgPaint);
-                //高亮text
+                //Highlight text
                 Paint highLightTextPaint = new Paint();
                 highLightTextPaint.setColor(Color.parseColor("#FFFFFF"));
                 highLightTextPaint.setTextSize(mScaleTextSize);
@@ -294,11 +294,11 @@ public class FittingChart extends View {
                 canvas.drawText(scaleStr, scaleOffsetX, mHeight - (highLightBgHeight - mScaleTextSize), mScaleTextPaint);
             }
         }
-        int[] lineDatColorArray = new int[]{Color.parseColor("#4E89F4"), Color.parseColor("#E7933B")};//先左耳，后右耳
+        int[] lineDatColorArray = new int[]{Color.parseColor("#4E89F4"), Color.parseColor("#E7933B")};//Left ear first, then right ear
         int[] lineColorArray = new int[]{Color.parseColor("#8DB3FA"), Color.parseColor("#F7C189")};
-        //绘画折线图
+        //Draw the line chart
         int listIndex = 0;
-        for (List<Point> pointList : lineDatList) {//画折线
+        for (List<Point> pointList : lineDatList) {//Draw line
             float lastDatx = 0;
             float lastDaty = 0;
             for (int i = 0; i < pointList.size(); i++) {
@@ -320,7 +320,7 @@ public class FittingChart extends View {
             listIndex++;
         }
         listIndex = 0;
-        for (List<Point> pointList : lineDatList) {//画圆点
+        for (List<Point> pointList : lineDatList) {//Draw dot
             for (int i = 0; i < pointList.size(); i++) {
                 Point point = pointList.get(i);
                 Paint paint = new Paint();
@@ -376,11 +376,11 @@ public class FittingChart extends View {
             offsetX += -v;
             if (offsetX >= 0) {
                 offsetX = 0;
-                setViewPager2InputEnable(true);//碰到左边界
+                setViewPager2InputEnable(true);//Hit the left boundary
             }
             if (offsetX <= mWidth - mRealWidth) {
                 offsetX = mWidth - mRealWidth;
-                setViewPager2InputEnable(true);//碰到右边界
+                setViewPager2InputEnable(true);//Hit the right boundary
             }
             invalidate();
             return true;

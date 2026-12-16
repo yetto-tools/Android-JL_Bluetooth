@@ -41,15 +41,15 @@ public class MyDeviceInfoAdapter extends BaseQuickAdapter<HistoryDevice, BaseVie
         if (null == item) return;
         HistoryBluetoothDevice history = item.getDevice();
         boolean isUsingDevice = isUsingDevice(item);
-        //更新背景
+        //Update background
         helper.setBackgroundResource(R.id.cl_device_connect_info_container, isUsingDevice ? R.drawable.bg_device_connect_info_selected : R.drawable.bg_device_connect_info_unselect);
-        //更新设备名
+        //Update device name
         helper.setText(R.id.tv_device_connect_info_name, UIHelper.getCacheDeviceName(history));
-        //更新产品图
+        //Update product image
         int failedRes = DefaultResFactory.createBySdkType(history.getAddress(), history.getChipType(), history.getAdvVersion()).getLogoImg();
         String url = ProductUtil.findCacheDesign(getContext(), history.getVid(), history.getUid(), history.getPid(), ProductModel.MODEL_PRODUCT_LOGO.getValue());
         updateImageView(helper.getView(R.id.iv_device_connect_info_logo), ProductUtil.isGifFile(url), url, failedRes);
-        //更新状态
+        //Update status
         int stateRes;
         int textColor;
         if (isUsingDevice) {

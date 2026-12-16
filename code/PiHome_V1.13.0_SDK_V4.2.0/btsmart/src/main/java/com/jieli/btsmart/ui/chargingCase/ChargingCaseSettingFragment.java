@@ -41,44 +41,44 @@ import java.util.List;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 智能充电仓设置页面
+ * @desc Smart charging case settings page
  * @since 2023/12/5
  */
 public class ChargingCaseSettingFragment extends SelectPhotoFragment {
 
     /**
-     * 更新屏幕亮度
+     * Update screen brightness
      */
     private static final int MSG_UPDATE_BRIGHTNESS = 0x1230;
 
     /**
-     * 彩屏仓功能逻辑实现
+     * Color-screen charging case feature logic
      */
     private ChargingCaseSettingViewModel mViewModel;
     /**
-     * 彩屏仓功能UI处理
+     * Color-screen charging case feature UI handling
      */
     private FragmentChargingCaseSettingBinding mBinding;
     /**
-     * 屏保适配器
+     * Screensaver adapter
      */
     private ResourceFileAdapter mScreenSaversAdapter;
     /**
-     * 开机动画适配器
+     * Boot animation adapter
      */
     private ResourceFileAdapter mBootAnimAdapter;
     /**
-     * 墙纸适配器
+     * Wallpaper adapter
      */
     private ResourceFileAdapter mWallpaperAdapter;
 
     /**
-     * 事件接收器
+     * Event receiver
      */
     private EventReceiver mReceiver;
 
     /**
-     * UI事件处理
+     * UI event handling
      */
     private final Handler uiHandler = new Handler(Looper.getMainLooper(), new Handler.Callback() {
         @Override
@@ -374,7 +374,7 @@ public class ChargingCaseSettingFragment extends SelectPhotoFragment {
             if (null == intent) return;
             final String action = intent.getAction();
             if (TextUtils.isEmpty(action)) return;
-            if (SConstant.ACTION_USING_RESOURCE_CHANGE.equals(action)) { //上传成功，更新当前屏幕信息
+            if (SConstant.ACTION_USING_RESOURCE_CHANGE.equals(action)) { //Upload succeeded; update the current screen info
                 int resourceType = intent.getIntExtra(SConstant.KEY_RESOURCE_TYPE, ChargingCaseInfo.TYPE_SCREEN_SAVER);
                 JL_Log.d(TAG, "ACTION_USING_RESOURCE_CHANGE", "resourceType : " + ChargingCaseInfo.printResourceType(resourceType));
                 syncResource(mViewModel, resourceType);

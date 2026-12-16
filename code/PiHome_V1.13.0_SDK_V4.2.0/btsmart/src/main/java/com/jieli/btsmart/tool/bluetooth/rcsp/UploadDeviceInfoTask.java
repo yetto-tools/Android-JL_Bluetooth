@@ -22,7 +22,7 @@ import com.jieli.jl_http.bean.LogResponse;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 上传用户信息任务
+ * @desc Upload user info task
  * @since 2021/12/9
  */
 public class UploadDeviceInfoTask extends BTRcspEventCallback {

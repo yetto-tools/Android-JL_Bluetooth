@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!--ArcView 弧形的界面属性-->
+    <!--ArcView arc-shaped UI attributes-->
     <declare-styleable name="ArcView">
         <attr name="arcHeight" format="dimension" />
         <attr name="lgColor" format="color" />
@@ -89,30 +89,30 @@
     </declare-styleable>
 
     <declare-styleable name="RulerView">
-        <attr name="rulerHeight" format="dimension" />               <!--尺子的高度-->
-        <attr name="rulerToResultgap" format="dimension" />          <!--尺子距离结果的高度-->
-        <attr name="scaleGap" format="dimension" />                  <!--刻度间距-->
-        <attr name="scaleCount" format="integer" />                  <!--刻度数-->
-        <attr name="firstScale" format="float" />                    <!--默认选中的刻度-->
-        <attr name="maxScale" format="float" />                    <!--最大刻度-->
-        <attr name="minScale" format="integer" />                    <!--最小刻度-->
-        <attr name="rulerBgColor" format="color" />                  <!--背景色-->
-        <attr name="rulerSmallScaleColor" format="color" />          <!--小刻度的颜色-->
-        <attr name="midScaleColor" format="color" />                 <!--中刻度的颜色-->
-        <attr name="largeScaleColor" format="color" />               <!--大刻度的颜色-->
-        <attr name="scaleNumColor" format="color" />                 <!--刻度数的颜色-->
-        <attr name="resultNumColor" format="color" />                <!--结果字体的颜色-->
-        <attr name="unit" format="string" />                         <!--单位-->
-        <attr name="unitColor" format="color" />                     <!--单位颜色-->
-        <attr name="smallScaleStroke" format="dimension" />          <!--小刻度的宽度-->
-        <attr name="midScaleStroke" format="dimension" />            <!--中刻度的宽度-->
-        <attr name="largeScaleStroke" format="dimension" />          <!--大刻度的宽度-->
-        <attr name="resultNumTextSize" format="dimension" />         <!--结果字体大小-->
-        <attr name="scaleNumTextSize" format="dimension" />          <!--刻度字体大小-->
-        <attr name="unitTextSize" format="dimension" />              <!--单位字体大小-->
-        <attr name="showScaleResult" format="boolean" />             <!--是否显示结果值-->
-        <attr name="isBgRoundRect" format="boolean" />               <!--背景是否圆角-->
-        <attr name="scaleLimit" format="integer" />                <!--相邻2个刻度之间的数量-->
+        <attr name="rulerHeight" format="dimension" />               <!--Ruler height-->
+        <attr name="rulerToResultgap" format="dimension" />          <!--Height from the ruler to the result-->
+        <attr name="scaleGap" format="dimension" />                  <!--Tick spacing-->
+        <attr name="scaleCount" format="integer" />                  <!--Number of ticks-->
+        <attr name="firstScale" format="float" />                    <!--Default selected tick-->
+        <attr name="maxScale" format="float" />                    <!--Maximum tick-->
+        <attr name="minScale" format="integer" />                    <!--Minimum tick-->
+        <attr name="rulerBgColor" format="color" />                  <!--Background color-->
+        <attr name="rulerSmallScaleColor" format="color" />          <!--Minor tick color-->
+        <attr name="midScaleColor" format="color" />                 <!--Medium tick color-->
+        <attr name="largeScaleColor" format="color" />               <!--Major tick color-->
+        <attr name="scaleNumColor" format="color" />                 <!--Tick number color-->
+        <attr name="resultNumColor" format="color" />                <!--Result font color-->
+        <attr name="unit" format="string" />                         <!--Unit-->
+        <attr name="unitColor" format="color" />                     <!--Unit color-->
+        <attr name="smallScaleStroke" format="dimension" />          <!--Minor tick width-->
+        <attr name="midScaleStroke" format="dimension" />            <!--Medium tick width-->
+        <attr name="largeScaleStroke" format="dimension" />          <!--Major tick width-->
+        <attr name="resultNumTextSize" format="dimension" />         <!--Result font size-->
+        <attr name="scaleNumTextSize" format="dimension" />          <!--Tick font size-->
+        <attr name="unitTextSize" format="dimension" />              <!--Unit font size-->
+        <attr name="showScaleResult" format="boolean" />             <!--Whether to show the result value-->
+        <attr name="isBgRoundRect" format="boolean" />               <!--Whether the background has rounded corners-->
+        <attr name="scaleLimit" format="integer" />                <!--Number of items between two adjacent ticks-->
     </declare-styleable>
 
     <!--VisualizeView-->

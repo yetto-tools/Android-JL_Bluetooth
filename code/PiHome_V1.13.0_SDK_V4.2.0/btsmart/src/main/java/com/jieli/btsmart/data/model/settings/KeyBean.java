@@ -9,7 +9,7 @@ import com.chad.library.adapter.base.entity.JSectionEntity;
 import com.jieli.bluetooth.constant.AttrAndFunCode;
 
 /**
- * 按键数据
+ * Key data
  *
  * @author zqjasonZhong
  * @since 2020/5/15
@@ -19,8 +19,8 @@ public class KeyBean extends JSectionEntity implements Parcelable {
     private int keyId;
     private int actionId;
     private int funcId;
-    private String keyName;// 真实按键名字
-    private String key;//按键描述
+    private String keyName;// Actual key name
+    private String key;//Key description
     private String action;
     private String function;
     private int resId;

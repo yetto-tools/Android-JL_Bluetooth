@@ -16,7 +16,7 @@ import java.util.Date;
 
 /**
  * @ClassName: FittingHistoryAdapter
- * @Description: 验配记录
+ * @Description: Fitting record
  * @Author: ZhangHuanMing
  * @CreateDate: 2022/6/27 10:14
  */

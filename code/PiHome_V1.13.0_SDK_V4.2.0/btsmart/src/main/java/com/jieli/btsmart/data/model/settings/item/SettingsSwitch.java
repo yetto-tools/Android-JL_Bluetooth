@@ -7,7 +7,7 @@ import android.widget.CompoundButton;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc  设置选择开关布局
+ * @desc  Settings switch layout
  * @since 2025/2/28
  */
 public class SettingsSwitch extends BaseItem {

@@ -53,7 +53,7 @@ public final class EqSeekBarAdapter extends BaseQuickAdapter<EqSeekBarBean, Base
             int itemWidth = 0;
             ViewGroup relativeLayout = helper.getView(R.id.cl_main);
             ViewGroup.LayoutParams params = relativeLayout.getLayoutParams();
-            //小于7段
+            //Fewer than 7 segments
             if (getData().size() < 7) {
                 if (getRecyclerView().getWidth() != 0) {
                     itemWidth = getRecyclerView().getWidth() / getData().size();
@@ -61,10 +61,10 @@ public final class EqSeekBarAdapter extends BaseQuickAdapter<EqSeekBarBean, Base
                     itemWidth = (AppUtil.getScreenWidth(getContext()) - ValueUtil.dp2px(getContext(), 60)) / getData().size();
                 }
             } else {
-                //超过6段
+                //More than 6 segments
                 params.width = ValueUtil.dp2px(getContext(), 50);
             }
-            //如果计算到的宽度是0，则忽略
+            //If the calculated width is 0, ignore it
             if (itemWidth != 0) {
                 params.width = itemWidth;
                 relativeLayout.setLayoutParams(params);
@@ -110,12 +110,12 @@ public final class EqSeekBarAdapter extends BaseQuickAdapter<EqSeekBarBean, Base
 
     @SuppressLint("NotifyDataSetChanged")
     public void updateSeekBar(int[] value) {
-        //有拖动时不更新
+        //Do not update while dragging
         if (mHasHoverView) {
             return;
         }
         List<EqSeekBarBean> list = getData();
-        //先检测是否有数据变化，有变化才更新。没有就不更新，防止recycleView view缓存导致的抖动问题
+        //First check whether the data changed and update only if it did, to prevent jitter caused by RecyclerView view caching
         int changeCount = 0;
         int changeIndex = -1;
         for (int i = 0; i < list.size() && i < value.length; i++) {
@@ -136,7 +136,7 @@ public final class EqSeekBarAdapter extends BaseQuickAdapter<EqSeekBarBean, Base
     @SuppressLint("NotifyDataSetChanged")
     public void reset() {
         List<EqSeekBarBean> list = getData();
-        //先检测是否有数据变化，有变化才更新。没有就不更新，防止recycleView view缓存导致的抖动问题
+        //First check whether the data changed and update only if it did, to prevent jitter caused by RecyclerView view caching
         for (EqSeekBarBean barBean : list) {
             barBean.setValue(0);
         }

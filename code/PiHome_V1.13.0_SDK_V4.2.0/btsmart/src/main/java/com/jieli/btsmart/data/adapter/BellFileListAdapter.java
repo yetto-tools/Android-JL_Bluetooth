@@ -8,7 +8,7 @@ import com.jieli.filebrowse.bean.FileStruct;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/9/3 9:43 AM
- * @desc :  铃声文件适配器
+ * @desc : Ringtone file adapter
  */
 public class BellFileListAdapter extends FileListAdapter {
     public BellFileListAdapter() {

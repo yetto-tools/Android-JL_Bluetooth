@@ -8,7 +8,7 @@ import com.jieli.btsmart.R;
 import com.jieli.btsmart.data.model.settings.LedBean;
 
 /**
- * 灯设置适配器
+ * Light settings adapter
  *
  * @author zqjasonZhong
  * @since 2020/5/18

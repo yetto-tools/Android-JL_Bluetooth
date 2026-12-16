@@ -18,7 +18,7 @@ import com.jieli.component.utils.ToastUtil;
 
 /**
  * Created by chensenhua on 2018/1/17.
- * 设备模式下的播放控制类
+ * Playback control class in device mode
  */
 
 class LineInPlayControlImpl implements PlayControl {

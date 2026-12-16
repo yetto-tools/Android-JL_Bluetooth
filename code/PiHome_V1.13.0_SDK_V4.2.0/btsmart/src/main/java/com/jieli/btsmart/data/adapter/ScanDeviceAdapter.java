@@ -16,7 +16,7 @@ import com.jieli.btsmart.util.UIHelper;
 import com.wang.avi.AVLoadingIndicatorView;
 
 /**
- * 搜索设备适配器
+ * Device search adapter
  *
  * @author zqjasonZhong
  * @since 2020/5/16

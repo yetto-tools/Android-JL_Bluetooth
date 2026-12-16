@@ -34,7 +34,7 @@ import static com.jieli.btsmart.ui.settings.device.assistivelistening.FittingRes
 import static com.jieli.btsmart.ui.settings.device.assistivelistening.FittingResultFragment.KEY_FITTING_RESULT_TYPE;
 
 /**
- * 辅听验配-界面
+ * Assistive-listening fitting screen
  */
 public class AssistiveListeningFragment extends DeviceControlFragment implements DevicePopDialogFilter.IgnoreFilter {
     public static String KEY_HEARING_ASSIST_INFO = "key_hearing_assist_info";
@@ -69,7 +69,7 @@ public class AssistiveListeningFragment extends DeviceControlFragment implements
         mAdapter = new FittingHistoryAdapter();
         fittingRecyclerView.setAdapter(mAdapter);
         fittingView.setOnClickListener(v -> {
-            if (mHearingAssistInfo == null) {//处理未拿到
+            if (mHearingAssistInfo == null) {//Handle the case where no value was obtained
                 showTips(R.string.msg_read_file_err_reading);
                 return;
             }
@@ -129,25 +129,25 @@ public class AssistiveListeningFragment extends DeviceControlFragment implements
             finish();
         });
         mViewModel.mHearingChannelsStatusMLD.observe(getViewLifecycleOwner(), hearingChannelsStatus -> {
-            //todo 监听当前验配的耳和断线的是不是同一个
-            boolean isInterrupt = false;//是否结束验配
+            //todo Check whether the ear being fitted and the disconnected device are the same
+            boolean isInterrupt = false;//Whether to end the fitting
             switch (AppUtil.getCurrentFittingGainType()) {
-                case 0://验配左耳
-                    if (!hearingChannelsStatus.getLeftChannelStatus()) {//左声道关闭
+                case 0://Fit left ear
+                    if (!hearingChannelsStatus.getLeftChannelStatus()) {//Left channel off
                         isInterrupt = true;
                     }
                     break;
-                case 1://验配右耳
-                    if (!hearingChannelsStatus.getRightChannelStatus()) {//左声道关闭
+                case 1://Fit right ear
+                    if (!hearingChannelsStatus.getRightChannelStatus()) {//Left channel off
                         isInterrupt = true;
                     }
                     break;
-                case 2://验配左右耳
-                    if (!hearingChannelsStatus.getRightChannelStatus()) {//右声道关闭，右声道最后验配
+                case 2://Fit both ears
+                    if (!hearingChannelsStatus.getRightChannelStatus()) {//Right channel off; right channel is fitted last
                         isInterrupt = true;
                     }
-                    if (!hearingChannelsStatus.getLeftChannelStatus()) {//左声道关闭
-//                        if (currentFittingPosition == 0) {//当前是否已验配完左声道
+                    if (!hearingChannelsStatus.getLeftChannelStatus()) {//Left channel off
+//                        if (currentFittingPosition == 0) {//Whether the left channel fitting is already complete
                         isInterrupt = true;
 //                        }
                     }

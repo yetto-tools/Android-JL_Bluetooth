@@ -27,7 +27,7 @@ import com.jieli.jl_http.bean.ProductModel;
 import static com.bumptech.glide.request.target.Target.SIZE_ORIGINAL;
 
 /**
- * 设备使用说明
+ * Device user manual
  */
 public class DeviceInstructionFragment extends BaseFragment {
 
@@ -139,7 +139,7 @@ public class DeviceInstructionFragment extends BaseFragment {
             if (ivDeviceInstruction != null) {
                 ivDeviceInstruction.setVisibility(View.GONE);
             }
-            if (type == 1) { //没有网络
+            if (type == 1) { //No network
                 if (mNoDataView != null) {
                     mNoDataView.setVisibility(View.GONE);
                 }

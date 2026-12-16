@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 语音检测灵敏度设置
+ * Voice detection sensitivity setting
  */
 public class VoiceCheckSensitivityFragment extends DeviceControlFragment {
     private FragmentVoiceCheckSensitivityBinding mBinding;

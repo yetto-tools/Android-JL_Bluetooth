@@ -72,7 +72,7 @@ public class MultiMediaPresenterImpl extends BluetoothBasePresenter implements I
     public static final byte FRAGMENT_NET_RADIO = (byte) 0xf1;
     public static final byte FRAGMENT_ID3_EMPTY = (byte) 0xf2;
 
-    private final static int SWITCH_MODE_TIMEOUT = 6 * 1000; //6秒超时
+    private final static int SWITCH_MODE_TIMEOUT = 6 * 1000; //6-second timeout
     private final static int MSG_DEV_SWITCH_MODE_TIMEOUT = 1111;
     private final Handler mHandler = new Handler(Looper.getMainLooper(), msg -> {
         if (msg.what == MSG_DEV_SWITCH_MODE_TIMEOUT) {
@@ -178,13 +178,13 @@ public class MultiMediaPresenterImpl extends BluetoothBasePresenter implements I
             if (deviceInfo.isSupportSoundCard()) {
                 addFunctionItem(result, getFunctionItem(allList, FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_SOUND_CARD));
             }
-//            @note 暂时关闭支持SPDIF功能
+//            @note SPDIF support is temporarily disabled
 //            if (deviceInfo.isSPDIFEnable()) {
 //                itemData = allList.get(FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_SPDIF);
 //                itemData.setSupport(true);
 //                result.add(itemData);
 //            }
-//            @note 暂时关闭支持PC从机功能
+//            @note PC slave-mode support is temporarily disabled
 //            if (deviceInfo.isPCSlaveEnable()) {
 //                itemData = allList.get(FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_PC_SLAVE);
 //                itemData.setSupport(true);
@@ -193,7 +193,7 @@ public class MultiMediaPresenterImpl extends BluetoothBasePresenter implements I
             final DeviceConfiguration configuration = getDeviceConfiguration(device);
             if(null == configuration){
                 readDeviceConfiguration(device);
-            }else if(isSupportTranslation(device)){  //是否支持翻译功能
+            }else if(isSupportTranslation(device)){  //Whether translation is supported
                 addFunctionItem(result, getFunctionItem(allList, FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_TRANSLATE));
                 addFunctionItem(result, getFunctionItem(allList, FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_TRANSLATE_RECORD));
             }
@@ -265,8 +265,8 @@ public class MultiMediaPresenterImpl extends BluetoothBasePresenter implements I
         mRCSPController.switchDeviceMode(mRCSPController.getUsingDevice(), AttrAndFunCode.SYS_INFO_FUNCTION_AUX, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //命令成功不代表进来LineIn模式成功，需要等待设备发送0x09命令推送模式信息确认是否进入该模式，
-                //先增加超时限制，限制切换模式2秒内回复
+                //A successful command does not mean LineIn mode was entered; wait for the device to push mode info via command 0x09 to confirm,
+                //First add a timeout limit: the mode switch must be answered within 2 seconds
 //                    getBluetoothHelper().getAuxStatusInfo(null);
 //                    mView.switchTopControlFragment(true, AttrAndFunCode.SYS_INFO_FUNCTION_AUX);
                 tryToSwitchDevMode(AttrAndFunCode.SYS_INFO_FUNCTION_AUX);
@@ -396,7 +396,7 @@ public class MultiMediaPresenterImpl extends BluetoothBasePresenter implements I
     }
 
     /**
-     * 打开ID3推流
+     * Start ID3 streaming
      */
     private void syncID3Info() {
         if (!isDevConnected() || getDeviceInfo().getSdkType() < JLChipFlag.JL_CHIP_FLAG_693X_TWS_HEADSET)
@@ -420,7 +420,7 @@ public class MultiMediaPresenterImpl extends BluetoothBasePresenter implements I
     }
 
     /**
-     * 关闭ID3推流
+     * Stop ID3 streaming
      */
     private void closeID3InfoStream() {
         if (!isDevConnected() || getDeviceInfo().getSdkType() < JLChipFlag.JL_CHIP_FLAG_693X_TWS_HEADSET)
@@ -470,7 +470,7 @@ public class MultiMediaPresenterImpl extends BluetoothBasePresenter implements I
         return playControl.isPlay();
     }
 
-    private boolean isID3Play() {//满足的条件：本地没播放 且 没有焦点 且 查找设备的响铃没响
+    private boolean isID3Play() {//Conditions: nothing is playing locally, no audio focus, and the find-device ringtone is not ringing
         boolean isPlay = isPlay();
         JL_Log.d(TAG, "isID3Play", "isMusicPlay " + !getAudioFocusManager().isHasAudioFocus() + "     " + getAudioFocusManager().isMusicPlay() + "     " + !isPlay + "     " + !RingHandler.getInstance().isPlayAlarmRing());
         return !isPlay && !getAudioFocusManager().isHasAudioFocus() && getAudioFocusManager().isMusicPlay() && !RingHandler.getInstance().isPlayAlarmRing();
@@ -482,7 +482,7 @@ public class MultiMediaPresenterImpl extends BluetoothBasePresenter implements I
         return playControl == null ? -1 : playControl.getMode();
     }
 
-    //获取当前模式
+    //Get the current mode
     private byte getCurrentFunc(int func) {
         if (func == -1) {
             func = getDeviceInfo() == null ? 0 : getDeviceInfo().getCurFunction();
@@ -603,7 +603,7 @@ public class MultiMediaPresenterImpl extends BluetoothBasePresenter implements I
             if (mRCSPController.getUsingDevice() != null && !mRCSPController.isUsingDevice(device))
                 return;
             JL_Log.d(TAG, "onDeviceMusic status--->" + statusInfo);
-            //设置插拔卡的选中状态
+            //Set the selected state of the plug/unplug card
             if (mRCSPController.getDeviceInfo(device).getCurFunction() == AttrAndFunCode.SYS_INFO_FUNCTION_MUSIC) {
                 mView.switchTopControlFragment(isDevConnected(), AttrAndFunCode.SYS_INFO_FUNCTION_MUSIC);
             }
@@ -615,11 +615,11 @@ public class MultiMediaPresenterImpl extends BluetoothBasePresenter implements I
                 return;
             final boolean isID3Play = isID3Play();
             JL_Log.d(TAG, "onID3MusicInfo", "showPlayerFlag : " + showPlayerFlag + ", isID3Play : " + isID3Play + "\n" + id3MusicInfo);
-            if ((id3MusicInfo.getTitle() == null) && (id3MusicInfo.getAlbum() == null) && (id3MusicInfo.getArtist() == null) && isID3Play) {//ID3播放且数据为空
+            if ((id3MusicInfo.getTitle() == null) && (id3MusicInfo.getAlbum() == null) && (id3MusicInfo.getArtist() == null) && isID3Play) {//ID3 playing and data is empty
                 onChangePlayerFlag(ID3ControlPresenterImpl.PLAYER_FLAG_OTHER_EMPTY);
                 return;
             }
-            if (TextUtils.isEmpty(id3MusicInfo.getArtist()) || id3MusicInfo.getTotalTime() == 0) {//不合法ID3信息
+            if (TextUtils.isEmpty(id3MusicInfo.getArtist()) || id3MusicInfo.getTotalTime() == 0) {//Invalid ID3 info
                 return;
             }
             if (id3MusicInfo.getCurrentTime() == 0 || id3MusicInfo.getCurrentTime() <= id3MusicInfo.getTotalTime() + 1) {
@@ -639,9 +639,9 @@ public class MultiMediaPresenterImpl extends BluetoothBasePresenter implements I
                 }
             }
 
-            //本地播放器暂时不会传递播放信息
+            //The local player does not pass playback info for now
 //            if (JL_MediaPlayerServiceManager.getInstance().getJl_mediaPlayer().getCurrentMusicName().equals(id3MusicInfo.getTitle())
-//                    && JL_MediaPlayerServiceManager.getInstance().getJl_mediaPlayer().getCurrentMusicArtist().equals(id3MusicInfo.getArtist()) && isID3Play()) {//为处理快应用音乐ID3错误，暂且只过滤本地音乐这一情况
+//                    && JL_MediaPlayerServiceManager.getInstance().getJl_mediaPlayer().getCurrentMusicArtist().equals(id3MusicInfo.getArtist()) && isID3Play()) {//To handle the ID3 error in quick-app music, only filter local music for now
 //                onChangePlayerFlag(ID3ControlPresenterImpl.PLAYER_FLAG_OTHER_EMPTY);
 //                return;
 //            }
@@ -690,7 +690,7 @@ public class MultiMediaPresenterImpl extends BluetoothBasePresenter implements I
     private final NetRadioPlayControlImpl mNetRadioPlayControl = NetRadioPlayControlImpl.getInstance(AppUtil.getContext());
     private final AudioFocusManager.OnAudioFocusChangeCallback mOnAudioFocusChangeCallback = new AudioFocusManager.OnAudioFocusChangeCallback() {
         @Override
-        public void onAudioFocusLossTransient() {//短暂失去焦点
+        public void onAudioFocusLossTransient() {//Transient loss of audio focus
             JL_Log.w(TAG, "onAudioFocusLossTransient", "");
             syncID3Info();
 //            onChangePlayerFlag(ID3ControlPresenterImpl.PLAYER_FLAG_OTHER);
@@ -701,7 +701,7 @@ public class MultiMediaPresenterImpl extends BluetoothBasePresenter implements I
         }
 
         @Override
-        public void onAudioFocusGain() {//获得焦点
+        public void onAudioFocusGain() {//Gained audio focus
             JL_Log.w(TAG, "onAudioFocusLossTransient", "");
             if (getPlayMode() == MODE_NET_RADIO) {
                 onChangePlayerFlag(ID3ControlPresenterImpl.PLAYER_FLAG_NET_RADIO);
@@ -721,8 +721,8 @@ public class MultiMediaPresenterImpl extends BluetoothBasePresenter implements I
         @Override
         public void onAudioLoss() {
             JL_Log.w(TAG, "onAudioLoss", "mIsBuffering : " + mNetRadioPlayControl.isBuffering());
-//            if (mNetRadioPlayControl.()) return;//网络电台正在播放就不切换
-            if (mNetRadioPlayControl.isBuffering()) return;//没改变为false
+//            if (mNetRadioPlayControl.()) return;//The internet radio is playing, so do not switch
+            if (mNetRadioPlayControl.isBuffering()) return;//Unchanged, set to false
             syncID3Info();
 //            onChangePlayerFlag(ID3ControlPresenterImpl.PLAYER_FLAG_OTHER);
             if (mNetRadioPlayControl.isPlay()) {

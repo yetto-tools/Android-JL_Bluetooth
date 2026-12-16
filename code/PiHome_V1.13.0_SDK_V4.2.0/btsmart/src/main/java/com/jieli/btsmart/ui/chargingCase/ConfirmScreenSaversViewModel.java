@@ -28,19 +28,19 @@ import java.util.concurrent.Executors;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 确认屏幕保护程序逻辑实现
+ * @desc Confirm screensaver logic
  * @since 2024/1/26
  */
 public class ConfirmScreenSaversViewModel extends BtBasicVM {
 
     /**
-     * 资源信息
+     * Resource info
      */
     @NonNull
     private final ResourceMsg resourceMsg;
 
     /**
-     * 转码状态回调
+     * Transcoding state callback
      */
     public final MutableLiveData<StateResult<Boolean>> convertStateMLD = new MutableLiveData<>();
 
@@ -78,14 +78,14 @@ public class ConfirmScreenSaversViewModel extends BtBasicVM {
             final String inFilePath = resourceMsg.getSrcFilePath();
             final int width = resourceMsg.getScreenWidth();
             final int height = resourceMsg.getScreenHeight();
-            if (ChargingBinUtil.isGif(inFilePath)) { //GIF处理
+            if (ChargingBinUtil.isGif(inFilePath)) { //GIF processing
                 final String outputPath = ChargingBinUtil.findGifPath(inFilePath, isMerge);
                 resourceMsg.setSrcFilePath(outputPath);
                 convertStateMLD.postValue(new StateResult<Boolean>().setState(StateResult.STATE_FINISH)
                         .setCode(0).setData(true));
                 return;
             }
-            //图像处理
+            //Image processing
             String outputPath = ChargingBinUtil.getOutputDir(ChargingBinUtil.getFolderPathByPath(inFilePath));
             if (isMerge) {
                 Bitmap srcBmp = BitmapFactory.decodeFile(inFilePath);

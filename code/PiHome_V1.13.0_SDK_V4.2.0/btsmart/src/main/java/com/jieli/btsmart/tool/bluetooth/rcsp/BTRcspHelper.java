@@ -36,7 +36,7 @@ import java.util.List;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 辅助类
+ * @desc Helper class
  * @since 2021/12/8
  */
 public class BTRcspHelper {
@@ -44,17 +44,17 @@ public class BTRcspHelper {
     private final static String TAG = BTRcspHelper.class.getSimpleName();
 
     /**
-     * 连接设备参数
+     * Connection device parameters
      */
     private static ConnectDeviceParam connectDeviceParam;
 
     /**
-     * 音量调节
+     * Volume adjustment
      *
-     * @param controller 控制器
-     * @param context    上下文
-     * @param value      音量
-     * @param callback   回调
+     * @param controller controller
+     * @param context    context
+     * @param value      volume
+     * @param callback   callback
      */
     public static void adjustVolume(RCSPController controller, Context context, int value, OnRcspActionCallback<Boolean> callback) {
         if (!controller.isDeviceConnected()) {
@@ -69,11 +69,11 @@ public class BTRcspHelper {
     }
 
     /**
-     * 通过广播信息连接设备
+     * Connect a device using advertising info
      *
-     * @param controller     控制器
-     * @param device         待连接的设备
-     * @param bleScanMessage 广播信息
+     * @param controller     controller
+     * @param device         device to connect
+     * @param bleScanMessage advertising info
      */
     public static void connectDeviceByMessage(RCSPController controller, BluetoothDevice device, BleScanMessage bleScanMessage) {
         int way = -1;
@@ -90,11 +90,11 @@ public class BTRcspHelper {
                 way = bleScanMessage.getConnectWay();
                 boolean isSupportBrEdr = bleScanMessage.getEdrStatus() != StateCode.TWS_HEADSET_STATUS_NOT_SUPPORTED_BR_EDR;
                 if (isSupportBrEdr) {
-                    if (devType == JL_DeviceType.JL_DEVICE_TYPE_TWS_HEADSET_V1) { //TWS耳机
-                        if (!bleScanMessage.isSupportLeAudio() || !bleScanMessage.isLeAudioConnected()) { //不支持LE Audio 或者 LE Audio未连接
+                    if (devType == JL_DeviceType.JL_DEVICE_TYPE_TWS_HEADSET_V1) { //TWS earbuds
+                        if (!bleScanMessage.isSupportLeAudio() || !bleScanMessage.isLeAudioConnected()) { //LE Audio is not supported or LE Audio is not connected
                             final int action = bleScanMessage.getAction();
                             if (action == StateCode.TWS_HEADSET_STATUS_DISCONNECTED || action == StateCode.TWS_HEADSET_STATUS_DIMISS) {
-                            /*if (bleScanMessage.getAction() == StateCode.TWS_HEADSET_STATUS_CONNECTED) { //经典蓝牙被其他手机连接了
+                            /*if (bleScanMessage.getAction() == StateCode.TWS_HEADSET_STATUS_CONNECTED) { //Classic Bluetooth is connected to another phone
                                 ToastUtil.showToastShort("设备已被连接");
                                 return;
                             }*/
@@ -102,7 +102,7 @@ public class BTRcspHelper {
                                 BluetoothDevice edrDevice = BluetoothUtil.getRemoteDevice(bleScanMessage.getEdrAddr());
                                 boolean isEdrConnect = UIHelper.isEdrConnect(bleScanMessage.getEdrAddr());
                                 if (null != bluetoothOperation && edrDevice != null && !isEdrConnect) {
-                                    if (connectDeviceParam != null) { //正在连接
+                                    if (connectDeviceParam != null) { //Connecting
 //                                        ToastUtil.showToastShort(context.getString(R.string.device_connecting_tips));
                                         JL_Log.i(TAG, "connectDeviceByMessage", "(Connect BR/EDR) Device is connecting. " + connectDeviceParam);
 //                                        return;
@@ -111,7 +111,7 @@ public class BTRcspHelper {
                                         @Override
                                         public void onBrEdrConnection(BluetoothDevice device, int status) {
                                             JL_Log.d(TAG, "connectDeviceByMessage", "onBrEdrConnection ---> device : " + device + ", status : " + BluetoothUtil.printBtConnection(status));
-                                            if (!isConnectingDevice(device)) return;//是否正在连接的设备
+                                            if (!isConnectingDevice(device)) return;//Whether the device is being connected
                                             postConnectionChange(device, convertConnectionState(status));
                                             if (status == BluetoothProfile.STATE_CONNECTING) return;
                                             final BluetoothDevice bleDevice = connectDeviceParam.getDevice();
@@ -130,14 +130,14 @@ public class BTRcspHelper {
                                     if (bluetoothOperation.startConnectByBreProfiles(edrDevice) != ErrorCode.ERR_NONE) {
                                         connectDeviceParam = null;
                                         bluetoothOperation.unregisterBluetoothCallback(bluetoothCallback);
-                                        //连接经典蓝牙失败
+                                        //Classic Bluetooth connection failed
                                         postConnectionChange(edrDevice, StateCode.CONNECTION_DISCONNECT);
                                     }
                                     return;
                                 }
                             }
                         }
-                    } else if (devType == JL_DeviceType.JL_DEVICE_TYPE_SOUND_CARD) { //声卡设备，强制连接BLE
+                    } else if (devType == JL_DeviceType.JL_DEVICE_TYPE_SOUND_CARD) { //Sound-card device: force a BLE connection
                         way = BluetoothConstant.PROTOCOL_TYPE_BLE;
                     }
                 }
@@ -152,7 +152,7 @@ public class BTRcspHelper {
             }
 
             if(way == BluetoothConstant.PROTOCOL_TYPE_GATT_OVER_BR_EDR && MainApplication.isHarmonyOSNext()){
-                //目前纯血鸿蒙暂不支持Gatt Over BR/EDR, 所以改成SPP方式连接
+                //Native HarmonyOS does not currently support GATT over BR/EDR, so connect via SPP instead
                 way = BluetoothConstant.PROTOCOL_TYPE_SPP;
             }
 
@@ -168,24 +168,24 @@ public class BTRcspHelper {
             JL_Log.d(TAG, "connectDeviceByMessage", "targetDevice : " + targetDevice + ", way : " + BluetoothConstant.printProtocolType(way));
             DeviceAddrManager.getInstance().saveDeviceConnectWay(targetDevice, way);
         } else {
-            if (isSystemConnectedDevice(context, targetDevice)) { //系统已连接
+            if (isSystemConnectedDevice(context, targetDevice)) { //Already connected at the system level
                 if (BluetoothUtil.deviceHasProfile(context, targetDevice, BluetoothConstant.UUID_JIE_LI_SPP)
-                        && !MainApplication.isHarmonyOSNext()) {  //目前纯血鸿蒙暂不支持Gatt Over BR/EDR, 所以改成SPP方式连接
-                    //具有私有AE00协议，判断连接Gatt Over BR/EDR
+                        && !MainApplication.isHarmonyOSNext()) {  //Native HarmonyOS does not currently support GATT over BR/EDR, so connect via SPP instead
+                    //Has the private AE00 protocol; decide whether to connect via GATT over BR/EDR
                     way = BluetoothConstant.PROTOCOL_TYPE_GATT_OVER_BR_EDR;
                 } else if (BluetoothUtil.deviceHasProfile(context, targetDevice, BluetoothConstant.UUID_SPP)) {
-                    //具有标准SPP通道，优先连接SPP
+                    //Has a standard SPP channel; prefer connecting via SPP
                     way = BluetoothConstant.PROTOCOL_TYPE_SPP;
                 }
             }
         }
         if (checkCanConnectToDevice(controller, context, targetDevice)) {
-            if (controller.isDeviceConnected(targetDevice)) return; //设备已连接
-            if (connectDeviceParam != null) { //正在连接
+            if (controller.isDeviceConnected(targetDevice)) return; //Device connected
+            if (connectDeviceParam != null) { //Connecting
                 JL_Log.i(TAG, "connectDeviceByMessage", "Device is connecting. " + connectDeviceParam);
 //                return;
             }
-            //当没有设备连接的时候才暂停播放，有设备连接的情况下不暂停
+            //Pause playback only when no device is connected; do not pause when a device is connected
             if (!controller.isDeviceConnected() && PlayControlImpl.getInstance().isPlay()) {
                 PlayControlImpl.getInstance().pause();
             }
@@ -196,7 +196,7 @@ public class BTRcspHelper {
                         return;
                     if (status == StateCode.CONNECTION_OK) {
                         final BleScanMessage scanMessage = connectDeviceParam.getScanMessage();
-                        if (null != scanMessage) { //更新广播包信息
+                        if (null != scanMessage) { //Update advertising packet info
                             DeviceAddrManager.getInstance().updateHistoryBtDeviceInfo(device, scanMessage.getVersion(),
                                     scanMessage.getDeviceType());
                         }
@@ -217,10 +217,10 @@ public class BTRcspHelper {
 
 
     /**
-     * 获取闹钟信息的重复模式描述
+     * Get the repeat-mode description of the alarm info
      *
-     * @param alarmBean 闹钟信息
-     * @return 重复模式描述
+     * @param alarmBean alarm info
+     * @return repeat-mode description
      */
     public static String getRepeatDescModify(Context context, AlarmBean alarmBean) {
         if (context == null) return null;
@@ -269,7 +269,7 @@ public class BTRcspHelper {
         for (BluetoothDevice edrDevice : devices) {
             if (edrDevice.getType() == BluetoothDevice.DEVICE_TYPE_CLASSIC ||
                     edrDevice.getType() == BluetoothDevice.DEVICE_TYPE_UNKNOWN) {
-                //是相同设备，但是未连接通讯协议
+                //Same device, but the communication protocol is not connected
                 if (DeviceAddrManager.getInstance().isMatchDevice(edrDevice, device) && !controller.isDeviceConnected(device)) {
                     return false;
                 }
@@ -280,7 +280,7 @@ public class BTRcspHelper {
         return ret;
     }
 
-    //检测是否可以去连接设备
+    //Check whether the device can be connected
     private static boolean checkCanConnectToDevice(RCSPController controller, Context context, BluetoothDevice device) {
         if (device == null) {
             return false;
@@ -290,7 +290,7 @@ public class BTRcspHelper {
         } else if (controller.isConnecting()) {
             ToastUtil.showToastShort(context.getString(R.string.device_connecting_tips));
             return false;
-        } else if (checkConnectedEdrIsOverLimit(controller, device)) { //连接设备已达到上限
+        } else if (checkConnectedEdrIsOverLimit(controller, device)) { //Connected devices have reached the limit
             ToastUtil.showToastShort(context.getString(R.string.connect_device_over_limit));
             return false;
         }
@@ -303,11 +303,11 @@ public class BTRcspHelper {
     }
 
     /**
-     * 是否系统已连接设备
+     * Whether the device is connected at the system level
      *
-     * @param context Context 上下文
-     * @param device BluetoothDevice 蓝牙设备
-     * @return boolean 结果
+     * @param context Context context
+     * @param device BluetoothDevice Bluetooth device
+     * @return boolean result
      */
     private static boolean isSystemConnectedDevice(@NonNull Context context, BluetoothDevice device) {
         if (null == device) return false;
@@ -341,16 +341,16 @@ public class BTRcspHelper {
 
     private static class ConnectDeviceParam {
         /**
-         * BLE设备
+         * BLE device
          */
         @NonNull
         private final BluetoothDevice device;
         /**
-         * 需要连接设备
+         * Device to connect
          */
         private BluetoothDevice connectingDevice;
         /**
-         * 广播信息
+         * Advertising info
          */
         private final BleScanMessage scanMessage;
 

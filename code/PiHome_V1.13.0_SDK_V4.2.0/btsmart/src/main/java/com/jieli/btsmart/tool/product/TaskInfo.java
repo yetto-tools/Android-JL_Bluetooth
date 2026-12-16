@@ -12,7 +12,7 @@ import java.io.IOException;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/12/9 8:53 AM
- * @desc :网络任务基础类
+ * @desc : Base class for network tasks
  */
 abstract class TaskInfo implements Runnable {
 
@@ -66,7 +66,7 @@ abstract class TaskInfo implements Runnable {
         } catch (IOException e) {
             setState(STATE_FAILED);
             e.printStackTrace();
-            //是否有必要持久化到磁盘，在下次打开app的是否重新开始任务
+            //Whether it is necessary to persist to disk so that tasks restart the next time the app is opened
         }
 
     }

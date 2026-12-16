@@ -42,11 +42,11 @@ import static com.jieli.btsmart.ui.settings.device.assistivelistening.FittingRes
 import static com.jieli.btsmart.ui.settings.device.assistivelistening.FittingResultFragment.KEY_FITTING_RESULT_TYPE;
 
 /**
- * 验配-界面
- * 特殊情况处理：
- * 一、设备全部断开，退出且是否保存记录
- * 二、部分声道关闭，影响接下来的验配，退出且是否保存记录
- * 三、部分声道关闭，不影响接下来的验配，继续验配
+ * Fitting screen
+ * Special case handling:
+ * 1. All devices disconnected: exit and decide whether to save the record
+ * 2. Some channels off, affecting the rest of the fitting: exit and decide whether to save the record
+ * 3. Some channels off, not affecting the rest of the fitting: continue fitting
  */
 public class FittingFragment extends DeviceControlFragment implements DevicePopDialogFilter.IgnoreFilter {
     public static final String KEY_FITTING_CONFIGURE = "KEY_FITTING_CONFIGURE";
@@ -56,12 +56,12 @@ public class FittingFragment extends DeviceControlFragment implements DevicePopD
     private ViewPager2 mFittingViewPager2;
     private HearingAssistInfo mHearingAssistInfo;
     private TextView mBackLastStepTv;
-    private LinearLayout mBtnInaudibility;//听不见按钮
-    private LinearLayout mBtnHear;//听得见按钮
+    private LinearLayout mBtnInaudibility;//Can't hear button
+    private LinearLayout mBtnHear;//Can hear button
     private FittingViewModel mViewModel;
     private int currentFittingPosition = 0;
     private BluetoothDevice mTargetDevice;
-    private int mFittingGainType = -1;//0:左，1：右，2：左右
+    private int mFittingGainType = -1;//0: left, 1: right, 2: both
     private final BaseActivity.CustomBackPress mCustomBackPress = () -> {
         boolean result = mViewModel.isFinishedFitting();
         if (!result) {
@@ -101,7 +101,7 @@ public class FittingFragment extends DeviceControlFragment implements DevicePopD
             String hearingAssistInfoStr = bundle.getString(KEY_FITTING_CONFIGURE);
             mHearingAssistInfo = new Gson().fromJson(hearingAssistInfoStr, HearingAssistInfo.class);
         }
-        if (mHearingAssistInfo != null) {// 根据Fitting 配置显示 chart 多少条
+        if (mHearingAssistInfo != null) {// Show the number of chart entries based on the fitting config
             if (mFittingChartLeft != null) {
                 mFittingChartLeft.setDataLen(mHearingAssistInfo.getChannels());
             }
@@ -124,7 +124,7 @@ public class FittingFragment extends DeviceControlFragment implements DevicePopD
         mViewModel.mDeviceDisconnectMLD.observe(getViewLifecycleOwner(), isDisconnect -> {
             requireActivity().onBackPressed();
         });
-        mViewModel.mCurrentFittingPositionMLD.observe(getViewLifecycleOwner(), position -> {//当前验配position
+        mViewModel.mCurrentFittingPositionMLD.observe(getViewLifecycleOwner(), position -> {//Current fitting position
             currentFittingPosition = position;
             mFittingViewPager2.setCurrentItem(currentFittingPosition, false);
             if (mFittingChartLeft != null) {
@@ -147,24 +147,24 @@ public class FittingFragment extends DeviceControlFragment implements DevicePopD
             toFittingResultFragment();
         });
         mViewModel.mHearingChannelsStatusMLD.observe(getViewLifecycleOwner(), hearingChannelsStatus -> {
-            boolean isInterrupt = false;//是否中断结束验配
+            boolean isInterrupt = false;//Whether to interrupt and end the fitting
             switch (mFittingGainType) {
-                case 0://验配左耳
-                    if (!hearingChannelsStatus.getLeftChannelStatus()) {//左声道关闭
+                case 0://Fit left ear
+                    if (!hearingChannelsStatus.getLeftChannelStatus()) {//Left channel off
                         isInterrupt = true;
                     }
                     break;
-                case 1://验配右耳
-                    if (!hearingChannelsStatus.getRightChannelStatus()) {//左声道关闭
+                case 1://Fit right ear
+                    if (!hearingChannelsStatus.getRightChannelStatus()) {//Left channel off
                         isInterrupt = true;
                     }
                     break;
-                case 2://验配左右耳
-                    if (!hearingChannelsStatus.getRightChannelStatus()) {//右声道关闭，右声道最后验配
+                case 2://Fit both ears
+                    if (!hearingChannelsStatus.getRightChannelStatus()) {//Right channel off; right channel is fitted last
                         isInterrupt = true;
                     }
-                    if (!hearingChannelsStatus.getLeftChannelStatus()) {//左声道关闭
-//                        if (currentFittingPosition == 0) {//当前是否已验配完左声道
+                    if (!hearingChannelsStatus.getLeftChannelStatus()) {//Left channel off
+//                        if (currentFittingPosition == 0) {//Whether the left channel fitting is already complete
                         isInterrupt = true;
 //                        }
                     }
@@ -198,11 +198,11 @@ public class FittingFragment extends DeviceControlFragment implements DevicePopD
             scrollViewFitting.setBackgroundResource(R.color.gray_F8FAFC);
             ADVInfoResponse advInfoResponse = mViewModel.getADVInfoResponse();
             if (advInfoResponse != null) {
-                if (advInfoResponse.getLeftDeviceQuantity() <= 0) {//左设备下线
+                if (advInfoResponse.getLeftDeviceQuantity() <= 0) {//Left device offline
                     tvGainTypeBoth.setVisibility(View.GONE);
                     tvGainTypeLeft.setVisibility(View.GONE);
                 }
-                if (advInfoResponse.getRightDeviceQuantity() <= 0) {//右设备下线
+                if (advInfoResponse.getRightDeviceQuantity() <= 0) {//Right device offline
                     tvGainTypeBoth.setVisibility(View.GONE);
                     tvGainTypeRight.setVisibility(View.GONE);
                 }
@@ -232,17 +232,17 @@ public class FittingFragment extends DeviceControlFragment implements DevicePopD
             mViewModel.startFitting();
         });
         mBackLastStepTv.setOnClickListener(v -> {
-            if (!mViewModel.backLastStep()) {// 返回上一步
+            if (!mViewModel.backLastStep()) {// Go back one step
                 ToastUtil.showToastShort(R.string.msg_read_file_err_reading);
             }
         });
         mBtnHear.setOnClickListener(v -> {
-            if (!mViewModel.fittingFreqHear()) {//听得见
+            if (!mViewModel.fittingFreqHear()) {//Can hear
                 ToastUtil.showToastShort(R.string.msg_read_file_err_reading);
             }
         });
         mBtnInaudibility.setOnClickListener(v -> {
-            if (!mViewModel.fittingFreqInaudibility()) {//听不见
+            if (!mViewModel.fittingFreqInaudibility()) {//Can't hear
                 ToastUtil.showToastShort(R.string.msg_read_file_err_reading);
             }
         });
@@ -340,7 +340,7 @@ public class FittingFragment extends DeviceControlFragment implements DevicePopD
     }
 
     /**
-     * 检查是否有未完成记录
+     * Check whether there is an unfinished record
      */
     private void checkNoFinishRecord() {
         SharedPreferences sharedPreferences = PreferencesHelper.getSharedPreferences(getContext());
@@ -348,7 +348,7 @@ public class FittingFragment extends DeviceControlFragment implements DevicePopD
         String cacheFittingString = sharedPreferences.getString(key, null);
         HearingAidFittingRecordEntity lastRecordEntity = new Gson().fromJson(cacheFittingString, HearingAidFittingRecordEntity.class);
         if (lastRecordEntity != null) {
-            PreferencesHelper.putStringValue(getContext(), key, null);//清除记录
+            PreferencesHelper.putStringValue(getContext(), key, null);//Clear record
             TipDialog tipDialog = new TipDialog.Builder()
                     .setWidth(0.95f)
                     .setTitle(getString(R.string.tips))
@@ -369,7 +369,7 @@ public class FittingFragment extends DeviceControlFragment implements DevicePopD
                         public void onRightBtnClick(TipDialog dialog) {
                             dialog.dismiss();
                             refreshUIByGainsType(lastRecordEntity.gainsType);
-                            mViewModel.importRecord(lastRecordEntity);// 导入记录
+                            mViewModel.importRecord(lastRecordEntity);// Import record
                             mViewModel.startFitting();
                         }
 
@@ -421,7 +421,7 @@ public class FittingFragment extends DeviceControlFragment implements DevicePopD
     }
 
     /**
-     * 保存当前记录
+     * Save current record
      */
     private void showExitAndSaveCurrentFittingRecord() {
         if (mTargetDevice == null) return;
@@ -444,7 +444,7 @@ public class FittingFragment extends DeviceControlFragment implements DevicePopD
                     @Override
                     public void onRightBtnClick(TipDialog dialog) {
                         dialog.dismiss();
-                        HearingAidFittingRecordEntity noFinishEdEntity = mViewModel.export();// 保存记录
+                        HearingAidFittingRecordEntity noFinishEdEntity = mViewModel.export();// Save record
                         String key = HearingAidFittingRecordEntity.createKey("test"/*mTargetDevice.getAddress()*/, mHearingAssistInfo.getChannels());
                         PreferencesHelper.putStringValue(getContext(), key, new Gson().toJson(noFinishEdEntity));
                         mViewModel.stopFitting();
@@ -472,7 +472,7 @@ public class FittingFragment extends DeviceControlFragment implements DevicePopD
     }
 
     /**
-     * 更新图表数据
+     * Update chart data
      */
     private void updateFittingChart(float[] channelsValue, FittingChart chart) {
         if (channelsValue == null || chart == null) return;

@@ -25,7 +25,7 @@ import com.jieli.bluetooth.utils.BluetoothUtil;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc LE Audio连接状态处理示例
+ * @desc LE Audio connection state handling example
  * @since 2025/8/13
  */
 class LEAudioDemo {
@@ -36,8 +36,8 @@ class LEAudioDemo {
         BluetoothManager btManager = (BluetoothManager) context.getSystemService(Context.BLUETOOTH_SERVICE);
         BluetoothAdapter btAdapter = btManager == null ? BluetoothAdapter.getDefaultAdapter() : btManager.getAdapter();
         if (btAdapter.isLeAudioSupported() != BluetoothStatusCodes.FEATURE_SUPPORTED)
-            return; //不支持 LEA功能
-        if (null != mReceiver) return; //广播已注册
+            return; //LEA feature not supported
+        if (null != mReceiver) return; //Broadcast registered
         mReceiver = new LEAReceiver();
         context.registerReceiver(mReceiver,
                 new IntentFilter(BluetoothLeAudio.ACTION_LE_AUDIO_CONNECTION_STATE_CHANGED));
@@ -50,7 +50,7 @@ class LEAudioDemo {
     }
 
     private static String getLEAMac(BluetoothDevice device){
-        //返回映射的通讯BLE地址
+        //Return the mapped communication BLE address
         return device.getAddress();
     }
 
@@ -66,26 +66,26 @@ class LEAudioDemo {
                 if (null == device) return;
                 int previousState = intent.getIntExtra(BluetoothLeAudio.EXTRA_PREVIOUS_STATE, -1);
                 int state = intent.getIntExtra(BluetoothLeAudio.EXTRA_STATE, -1);
-                if (state == -1 || previousState == state) return; //状态没有更新
+                if (state == -1 || previousState == state) return; //State not updated
                 switch (state) {
-                    case BluetoothProfile.STATE_DISCONNECTED: { //已断开
+                    case BluetoothProfile.STATE_DISCONNECTED: { //Disconnected
                         break;
                     }
-                    case BluetoothProfile.STATE_CONNECTING: { //连接中
+                    case BluetoothProfile.STATE_CONNECTING: { //Connecting
                         break;
                     }
-                    case BluetoothProfile.STATE_CONNECTED: { //已连接
-                        //TODO: 处理通讯BLE回连情况
-                        //Case1: LEA 地址与通讯BLE地址一样
+                    case BluetoothProfile.STATE_CONNECTED: { //Connected
+                        //TODO: handle the communication BLE reconnect case
+                        //Case 1: LEA address is the same as the communication BLE address
                         RCSPController.getInstance().getBluetoothManager().connect(device, BluetoothConstant.PROTOCOL_TYPE_BLE);
-                        //Case2: LEA 地址与通讯BLE地址不一样，需要第一次连接上时记录，或者通过记录广播包源地址
+                        //Case 2: LEA address differs from the communication BLE address; record it at the first connection, or record the source address of the advertising packet
                         String mappedAddress = getLEAMac(device);
                         BluetoothDevice bleDevice = BluetoothUtil.getRemoteDevice(mappedAddress);
                         if(null == bleDevice) return;
                         RCSPController.getInstance().getBluetoothManager().connect(bleDevice, BluetoothConstant.PROTOCOL_TYPE_BLE);
                         break;
                     }
-                    case BluetoothProfile.STATE_DISCONNECTING: { //正在断开
+                    case BluetoothProfile.STATE_DISCONNECTING: { //Disconnecting
                         break;
                     }
                 }

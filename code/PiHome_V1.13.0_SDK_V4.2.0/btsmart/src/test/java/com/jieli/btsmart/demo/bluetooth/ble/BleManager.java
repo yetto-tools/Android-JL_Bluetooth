@@ -49,7 +49,7 @@ import java.util.UUID;
 import static android.os.Build.VERSION_CODES.LOLLIPOP;
 
 /**
- * Ble连接管理类
+ * BLE connection management class
  *
  * @author zqjasonZhong
  * @since 2020/7/16
@@ -68,7 +68,7 @@ public class BleManager {
     private final BluetoothAdapter mBluetoothAdapter;
     private BluetoothLeScanner mBluetoothLeScanner;
 
-    private volatile BluetoothDevice mUsingDevice;            //正在通讯的设备
+    private volatile BluetoothDevice mUsingDevice;            //Devices currently communicating
 
     private final Map<String, BleDevice> mBleDeviceMap = new HashMap<>();
     private final List<BluetoothDevice> mDiscoveredBleDevices = new ArrayList<>();
@@ -78,21 +78,21 @@ public class BleManager {
     private NotifyCharacteristicRunnable mNotifyCharacteristicRunnable;
 
 
-    private final static int MIN_CONNECT_TIME = 8 * 1000; //连接最小时间超时
-    //BLE服务UUID
+    private final static int MIN_CONNECT_TIME = 8 * 1000; //Minimum connection time timeout
+    //BLE service UUID
     public final static UUID BLE_UUID_SERVICE = BluetoothConstant.UUID_SERVICE;
-    //BLE的写特征UUID
+    //BLE write characteristic UUID
     public final static UUID BLE_UUID_WRITE = BluetoothConstant.UUID_WRITE;
-    //BLE的通知特征UUID
+    //BLE notification characteristic UUID
     public final static UUID BLE_UUID_NOTIFICATION = BluetoothConstant.UUID_NOTIFICATION;
-    //BLE的通知特征的描述符UUID
+    //UUID of the descriptor for the BLE notification characteristic
     public final static UUID BLE_UUID_NOTIFICATION_DESCRIPTOR = UUID.fromString("00002902-0000-1000-8000-00805F9B34FB");
 
     /**
-     * 发送数据最大超时 - 8 秒
+     * Maximum send-data timeout - 8 seconds
      */
     public final static int SEND_DATA_MAX_TIMEOUT = 8000; //8 s
-    private final static int SCAN_BLE_TIMEOUT = 12 * 1000;  //建议搜索BLE最小时间
+    private final static int SCAN_BLE_TIMEOUT = 12 * 1000;  //Recommended minimum BLE scan time
     private final static int CONNECT_BLE_TIMEOUT = 40 * 1000;
 
     private final static int CALLBACK_TIMEOUT = 6000;
@@ -210,10 +210,10 @@ public class BleManager {
     }
 
     /**
-     * 获取已连接的BLE设备列表
+     * Get the list of connected BLE devices
      *
-     * @param context 上下文
-     * @return 已连接的BLE设备列表
+     * @param context context
+     * @return list of connected BLE devices
      */
     @SuppressLint("MissingPermission")
     public static List<BluetoothDevice> getConnectedBleDeviceList(Context context) {
@@ -279,7 +279,7 @@ public class BleManager {
         boolean ret;
         if (Build.VERSION.SDK_INT >= LOLLIPOP && mBluetoothLeScanner != null) {
             ScanSettings scanSettings;
-            int scanMode = ScanSettings.SCAN_MODE_LOW_LATENCY; //修改搜索BLE模式 -- 均衡模式
+            int scanMode = ScanSettings.SCAN_MODE_LOW_LATENCY; //Change the BLE scan mode -- balanced mode
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 ScanSettings.Builder builder = new ScanSettings.Builder()
                         .setScanMode(scanMode)
@@ -353,12 +353,12 @@ public class BleManager {
     }
 
     /**
-     * 获取已连接设备列表
+     * Get the connected device list
      * <p>
-     * 按照连接时间倒序
+     * Sorted by connection time, newest first
      * </p>
      *
-     * @return 设备列表
+     * @return device list
      */
     public List<BluetoothDevice> getConnectedDeviceList() {
         if (mBleDeviceMap.isEmpty()) return new ArrayList<>();
@@ -439,7 +439,7 @@ public class BleManager {
         if (isBleScanning()) {
             stopLeScan();
         }
-        //回调BLE连接中状态
+        //Callback: BLE connecting state
         final BleDevice bleDevice = addBleDevice(device);
         startConnectTimeout(device);
         handleBleConnection(device, BluetoothProfile.STATE_CONNECTING);
@@ -617,7 +617,7 @@ public class BleManager {
     private void closeGatt(BluetoothGatt gatt) {
         if (null == gatt) return;
         JL_Log.i(TAG, "closeGatt", "gatt : " + gatt);
-        //AppUtil.refreshBleDeviceCache(mContext, gatt); //强制更新缓存
+        //AppUtil.refreshBleDeviceCache(mContext, gatt); //force-refresh the cache
         gatt.close();
     }
 
@@ -694,7 +694,7 @@ public class BleManager {
         int prevState = bleDevice.getConnection();
         JL_Log.i(TAG, "handleBleConnection", CommonUtil.formatString("device : " + printDeviceInfo(device)
                 + ", prevState : " + prevState + ", status : " + status));
-        if (prevState == status) return; //相同连接状态
+        if (prevState == status) return; //Same connection state
         bleDevice.setConnection(status);
         switch (status) {
             case BluetoothProfile.STATE_CONNECTED: {
@@ -739,12 +739,12 @@ public class BleManager {
     }
 
     /**
-     * 用于开启蓝牙BLE设备Notification服务
+     * Used to enable the Notification service of the Bluetooth BLE device
      *
-     * @param gatt               被连接的ble Gatt服务对象
-     * @param serviceUUID        服务UUID
+     * @param gatt               the connected BLE GATT service object
+     * @param serviceUUID        service UUID
      * @param characteristicUUID characteristic UUID
-     * @return 结果 true 则等待系统回调BLE服务
+     * @return result; true means wait for the system callback of the BLE service
      */
     @SuppressLint("MissingPermission")
     private boolean enableBLEDeviceNotification(BluetoothGatt gatt, UUID serviceUUID, UUID
@@ -769,15 +769,15 @@ public class BleManager {
         }
         boolean bRet = gatt.setCharacteristicNotification(characteristic, true);
         if (bRet) {
-            bRet = false; //重置标识
+            bRet = false; //Reset the flag
             List<BluetoothGattDescriptor> descriptors = characteristic.getDescriptors();
             for (BluetoothGattDescriptor descriptor : descriptors) {
                 if (!BLE_UUID_NOTIFICATION_DESCRIPTOR.equals(descriptor.getUuid()))
-                    continue; //跳过不相关描述符
+                    continue; //Skip unrelated descriptors
                 bRet = tryToWriteDescriptor(gatt, descriptor, 0, false);
                 if (!bRet) {
                     JL_Log.w(TAG, "enableBLEDeviceNotification", "(tryToWriteDescriptor) ---> failed");
-                } else { //正常只有一个描述符，使能即可
+                } else { //Normally there is only one descriptor; enabling it is enough
                     break;
                 }
             }
@@ -827,7 +827,7 @@ public class BleManager {
     }
 
 
-    //开始调整BLE协议MTU
+    //Start adjusting the BLE protocol MTU
     @SuppressLint("MissingPermission")
     private void startChangeMtu(BluetoothGatt gatt, int mtu) {
         if (gatt == null || !CommonUtil.checkHasConnectPermission(mContext)) {
@@ -850,14 +850,14 @@ public class BleManager {
             }
         }
         JL_Log.d(TAG, "startChangeMtu", "requestMtu : " + ret + ", mtu : " + mtu);
-        if (ret) { //调整成功，开始超时任务
+        if (ret) { //Adjustment succeeded; start the timeout task
             mHandler.sendMessageDelayed(mHandler.obtainMessage(MSG_CHANGE_BLE_MTU_TIMEOUT, device), CALLBACK_TIMEOUT);
         } else {
             handleBleConnection(device, BluetoothProfile.STATE_CONNECTED);
         }
     }
 
-    //回收调整MTU的超时任务
+    //Cancel the MTU adjustment timeout task
     private void stopChangeMtu() {
         mHandler.removeMessages(MSG_CHANGE_BLE_MTU_TIMEOUT);
     }
@@ -917,7 +917,7 @@ public class BleManager {
             if (newState == BluetoothProfile.STATE_DISCONNECTED || newState == BluetoothProfile.STATE_DISCONNECTING
                     || newState == BluetoothProfile.STATE_CONNECTED) {
                 stopConnectTimeout();
-                if (newState == BluetoothProfile.STATE_CONNECTED) {  //BLE连接成功
+                if (newState == BluetoothProfile.STATE_CONNECTED) {  //BLE connection succeeded
                     bleDevice.setGatt(gatt);
                     boolean ret = gatt.discoverServices();
                     JL_Log.d(TAG, "onConnectionStateChange", "discoverServices : " + ret);
@@ -932,11 +932,11 @@ public class BleManager {
                     mHandler.removeMessages(MSG_DISCONNECT_BLE_TIMEOUT);
                     closeGatt(gatt);
 
-                    long usedConnectTime = System.currentTimeMillis() - bleDevice.getConnectedTime(); //连接已耗费时间
+                    long usedConnectTime = System.currentTimeMillis() - bleDevice.getConnectedTime(); //Time already spent connecting
                     boolean isNeedReconnect = bleDevice.isNeedReconnect() || (/*status == 133 && */usedConnectTime > 0 && usedConnectTime < MIN_CONNECT_TIME);
                     JL_Log.d(TAG, "onConnectionStateChange", "usedConnectTime = " + usedConnectTime + ", limit time = " + MIN_CONNECT_TIME
                             + ", isNeedReconnect : " + isNeedReconnect);
-                    if (isNeedReconnect) { //Todo: 遇到了异常断开情况, 尝试重连设备
+                    if (isNeedReconnect) { //Todo: an abnormal disconnect occurred; try to reconnect the device
                         if (!bleDevice.isOverReconnectLimit()) {
                             JL_Log.i(TAG, "onConnectionStateChange", "Ready to reconnect device.");
                             bleDevice.setConnection(BluetoothProfile.STATE_DISCONNECTED)
@@ -1044,8 +1044,8 @@ public class BleManager {
                     && descriptor.getUuid() != null && descriptor.getUuid().equals(mNotifyCharacteristicRunnable.mDescriptorUUID)) {
                 if (status == BluetoothGatt.GATT_SUCCESS) {
                     mNotifyCharacteristicRunnable = null;
-                    // TODO: 2022/6/28 由于部分手机(小米11 Lite)的兼容性问题，MTU不能调整到最大，建议适当减小MTU
-//                    startChangeMtu(gatt, 128); //调整MTU最大为128
+                    // TODO: 2022/6/28 because of compatibility issues on some phones (Xiaomi 11 Lite), the MTU cannot be raised to the maximum; it is recommended to reduce the MTU somewhat
+//                    startChangeMtu(gatt, 128); //set the maximum MTU to 128
                     int requestMTU = REQUEST_MTU;
                     if (requestMTU > 509) {
                         requestMTU = 509;
@@ -1074,8 +1074,8 @@ public class BleManager {
             mCallbackManager.onBleDataBlockChanged(device, mtu, status);
             final BleDevice bleDevice = getBleDevice(device);
             if (null == bleDevice) return;
-            if (mHandler.hasMessages(MSG_CHANGE_BLE_MTU_TIMEOUT)) { //调整MTU的回调
-                // 需要减去3个字节的数据包头部信息
+            if (mHandler.hasMessages(MSG_CHANGE_BLE_MTU_TIMEOUT)) { //Callback for MTU adjustment
+                // The 3-byte packet header must be subtracted
                 int bleMtu = status == BluetoothGatt.GATT_SUCCESS ? mtu - 3 : BluetoothConstant.BLE_MTU_MIN;
                 stopChangeMtu();
                 bleDevice.setMtu(bleMtu);

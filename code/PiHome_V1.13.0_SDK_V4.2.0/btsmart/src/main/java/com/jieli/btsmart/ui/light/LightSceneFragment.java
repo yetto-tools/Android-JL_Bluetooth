@@ -29,7 +29,7 @@ import java.util.List;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/6/29 1:56 PM
- * @desc : 灯光情景模式
+ * @desc : Light scene mode
  */
 public class LightSceneFragment extends BaseFragment {
     private final RCSPController mRCSPController = RCSPController.getInstance();
@@ -50,7 +50,7 @@ public class LightSceneFragment extends BaseFragment {
         String[] scenes = AppUtil.getContext().getResources().getStringArray(R.array.light_scene_name);
         TypedArray sceneRes = getResources().obtainTypedArray(R.array.light_scene_res);
 
-        //初始化数据
+        //Initialize data
         List<Scene> list = new ArrayList<>();
         for (int i = 0; i < sceneRes.length() && i < scenes.length; i++) {
             Scene scene = new Scene();

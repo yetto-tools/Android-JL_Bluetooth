@@ -134,7 +134,7 @@ public class FMTXControlFragment extends BaseViewModelFragment<FragmentFmtxContr
                             }
                             if (value.contains(".")) {
                                 String[] list = value.split("\\.");
-                                if (list.length == 2) {//带小数点
+                                if (list.length == 2) {//With decimal point
                                     if (list[1].length() > 1) {
                                         ToastUtil.showToastShort(R.string.fm_only_one_decimal);
                                         return;

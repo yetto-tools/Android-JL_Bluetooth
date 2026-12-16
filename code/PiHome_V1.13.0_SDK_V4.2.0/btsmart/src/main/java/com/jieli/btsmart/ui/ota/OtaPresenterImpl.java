@@ -34,7 +34,7 @@ import com.jieli.jl_http.interfaces.IDownloadListener;
 import com.jieli.jl_http.util.Constant;
 
 /**
- * OTA逻辑实现
+ * OTA logic implementation
  *
  * @author zqjasonZhong
  * @since 2020/5/19

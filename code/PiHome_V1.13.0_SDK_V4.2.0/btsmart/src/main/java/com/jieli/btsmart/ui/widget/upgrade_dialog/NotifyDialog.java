@@ -27,7 +27,7 @@ import com.jieli.btsmart.R;
 import java.io.Serializable;
 
 /**
- * 提示窗口
+ * Prompt dialog
  *
  * @author zqjasonZhong
  * @date 2019/9/10
@@ -220,30 +220,30 @@ public class NotifyDialog extends DialogFragment {
     }
 
     public static class Builder implements Serializable {
-        //dialog的宽度比例(范围[0, 1]）
+        //Dialog width ratio (range [0, 1])
         private float width;
-        //dialog的高度比例(范围[0, 1]）
+        //Dialog height ratio (range [0, 1])
         private float height;
-        //是否允许点击外部消失
+        //Whether tapping outside dismisses it
         private boolean cancel;
 
-        //头部Image
+        //Header image
         private int titleImg;
-        //标题
+        //Title
         private String title;
-        //标题颜色
+        //Title color
         private int titleColor;
-        //展示内容
+        //Display content
         private String message;
-        //内容颜色
+        //Content color
         private int messageColor;
-        //是否显示关闭按钮
+        //Whether to show the close button
         private boolean isHasCloseBtn;
-        //左按钮的内容
+        //Left button text
         private String leftText;
-        //左按钮的内容颜色
+        //Left button text color
         private int leftTextColor;
-        //左按钮的点击事件
+        //Left button click event
         private View.OnClickListener mLeftClickListener;
 
 

@@ -13,17 +13,17 @@ import java.util.List;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc  翻译文本请求
+ * @desc  Translation text request
  * @since 2025/9/9
  */
 public class TranslateTextRequest implements Parcelable {
     /**
-     * 目标语言
+     * Target language
      */
     @SerializedName("TargetLanguage")
     private final String targetLanguage;
     /**
-     * 原文
+     * Source text
      */
     @SerializedName("TextList")
     private final List<String> textList;

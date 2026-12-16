@@ -28,7 +28,7 @@ import com.jieli.btsmart.ui.widget.dialog.InputCodeDialog;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/11/24
- * note: 设置Auracast广播密钥界面
+ * note: Auracast broadcast key settings screen
  */
 public class SetBroadcastCodeFragment extends DeviceControlFragment {
 
@@ -36,7 +36,7 @@ public class SetBroadcastCodeFragment extends DeviceControlFragment {
     private AuracastTransmitterViewModel viewModel;
 
     /**
-     * 是否显示密钥
+     * Whether to show the key
      */
     private boolean isShowPwd;
 
@@ -118,7 +118,7 @@ public class SetBroadcastCodeFragment extends DeviceControlFragment {
         viewModel.opResultMLD.observe(getViewLifecycleOwner(), opResult -> {
             if (null == opResult || opResult.getOp() != AuracastAssistantViewModel.OP_SET_ENCRYPTION_SETTINGS)
                 return;
-            if (opResult.isSuccess()) { //设置成功
+            if (opResult.isSuccess()) { //Setting succeeded
                 finish();
                 return;
             }

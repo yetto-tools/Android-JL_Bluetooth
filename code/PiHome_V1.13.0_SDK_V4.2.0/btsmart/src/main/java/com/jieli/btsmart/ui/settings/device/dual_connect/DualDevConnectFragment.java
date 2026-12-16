@@ -32,7 +32,7 @@ import java.util.List;
 
 /**
  * @ClassName: DualDevConnectFragment
- * @Description: 双设备连接
+ * @Description: Dual-device connection
  * @Author: ZhangHuanMing
  * @CreateDate: 2023/8/16 10:30
  */

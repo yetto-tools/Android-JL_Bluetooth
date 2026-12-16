@@ -13,7 +13,7 @@ import com.jieli.btsmart.data.model.translation.TranslationModeInfo;
  * @author zqjasonZhong
  * @since 2025/5/27
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译模式适配器
+ * @desc Translation mode adapter
  */
 public class TranslationModeAdapter extends BaseQuickAdapter<TranslationModeInfo, BaseViewHolder> {
 

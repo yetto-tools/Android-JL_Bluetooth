@@ -9,16 +9,16 @@ import com.jieli.bluetooth.constant.ErrorCode;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc PCM编解码
+ * @desc PCM encoding/decoding
  * @since 2025/8/12
  */
 public class PcmCodec extends AudioCodec {
     /**
-     * 音频流回调
+     * Audio stream callback
      */
     private OnAudioStreamCallback mCallback;
     /**
-     * 是否工作中
+     * Whether working
      */
     private boolean isWorking;
 

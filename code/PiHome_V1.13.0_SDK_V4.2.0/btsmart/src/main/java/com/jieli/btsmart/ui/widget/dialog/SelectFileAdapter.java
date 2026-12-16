@@ -14,7 +14,7 @@ import java.io.File;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 选择文件适配器
+ * @desc File selection adapter
  * @since 2024/1/25
  */
 public class SelectFileAdapter extends BaseQuickAdapter<File, BaseViewHolder> {

@@ -18,7 +18,7 @@ import com.jieli.component.utils.ToastUtil;
  * @author zqjasonZhong
  * @since 2025/5/7
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 检查网络的界面
+ * @desc Network check screen
  */
 public class NetworkActivity extends BaseActivity {
     protected final NetworkDetectionHelper mNetworkDetectionHelper = NetworkDetectionHelper.getInstance();

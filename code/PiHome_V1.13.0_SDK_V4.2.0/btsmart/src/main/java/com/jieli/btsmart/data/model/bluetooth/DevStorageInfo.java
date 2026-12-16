@@ -3,20 +3,20 @@ package com.jieli.btsmart.data.model.bluetooth;
 import androidx.annotation.NonNull;
 
 /**
- * 设备外接存储信息
+ * External storage info of the device
  *
  * @author zqjasonZhong
  * @since 2020/5/13
  */
 public class DevStorageInfo {
-    private int ubsStatus;  //外部存储器状态( 0 -- 不在线  1 -- 在线)
+    private int ubsStatus;  //External storage status (0 -- offline, 1 -- online)
     private int sd0Status;
     private int sd1Status;
     private int flashStatus;
-    private int usbHandler; //usb句柄
-    private int sd0Handler;  //sd0句柄
-    private int sd1Handler;  //sd1句柄
-    private int flashHandler; //flash句柄
+    private int usbHandler; //USB handle
+    private int sd0Handler;  //SD0 handle
+    private int sd1Handler;  //SD1 handle
+    private int flashHandler; //Flash handle
 
 
     public int getUbsStatus() {

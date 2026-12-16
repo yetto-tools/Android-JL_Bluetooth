@@ -28,10 +28,10 @@ import java.util.List;
  */
 
 public class PlayControlImpl implements PlayControl {
-    public static final byte MODE_MUSIC = 1; //播放USB/TF Card模式，说明正在操作设备
-    public static final byte MODE_BT = 0; //蓝牙模式，说明蓝牙设备已连接
-    public static final byte MODE_AUX = 3; //扩音器模式
-    public static final byte MODE_NET_RADIO = 4; //网络电台
+    public static final byte MODE_MUSIC = 1; //USB/TF card playback mode; the device is being operated
+    public static final byte MODE_BT = 0; //Bluetooth mode; a Bluetooth device is connected
+    public static final byte MODE_AUX = 3; //Amplifier (AUX) mode
+    public static final byte MODE_NET_RADIO = 4; //Internet radio
     private static volatile PlayControlImpl mInstance;
     private MusicPlayControlImpl mBluetoothPlayControl;
     private final LocalPlayControlImpl mLocalPlayControl;
@@ -193,9 +193,9 @@ public class PlayControlImpl implements PlayControl {
     }
 
     /**
-     * 该函数在此无效
+     * This function has no effect here
      *
-     * @param callback 回调
+     * @param callback callback
      */
     @Override
     public void setPlayControlCallback(PlayControlCallback callback) {
@@ -446,19 +446,19 @@ public class PlayControlImpl implements PlayControl {
         }
         StringBuilder sb = new StringBuilder();
         time /= 1000;
-        //小时
+        //Hour
         if (time / 3600 > 0) {
             sb.append(AppUtil.formatString("%02d", time / 3600));
             sb.append(":");
         }
-        //分钟
+        //Minutes
         if (time / 60 > 0) {
             sb.append(AppUtil.formatString("%02d", time % 3600 / 60));
             sb.append(":");
         } else {
             sb.append("00:");
         }
-        //秒
+        //Seconds
         sb.append(AppUtil.formatString("%02d", time % 60));
         return sb.toString();
     }

@@ -1,20 +1,20 @@
 package com.jieli.btsmart.data.model.search;
 
 /**
- * 位置信息
+ * Location info
  *
  * @author zqjasonZhong
  * @since 2020/11/3
  */
 public class LocationInfo {
-    private double latitude; //纬度
-    private double longitude; //经度
-    private long updateTime; //更新时间
-    private int deviceFlag; //设备标识
+    private double latitude; //Latitude
+    private double longitude; //Longitude
+    private long updateTime; //Update time
+    private int deviceFlag; //Device identifier
 
-    public final static int DEVICE_FLAG_NONE = 0; //无设备标识
-    public final static int DEVICE_FLAG_LEFT = 1; //左设备标识
-    public final static int DEVICE_FLAG_RIGHT = 2; //右设备标识
+    public final static int DEVICE_FLAG_NONE = 0; //No device identifier
+    public final static int DEVICE_FLAG_LEFT = 1; //Left device identifier
+    public final static int DEVICE_FLAG_RIGHT = 2; //Right device identifier
 
     public LocationInfo(){
 

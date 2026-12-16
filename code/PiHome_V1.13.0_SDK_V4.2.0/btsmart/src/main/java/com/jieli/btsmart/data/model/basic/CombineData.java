@@ -3,7 +3,7 @@ package com.jieli.btsmart.data.model.basic;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 组合数据
+ * @desc Combined data
  * @since 2023/8/31
  */
 public class CombineData<T, R> {

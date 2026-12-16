@@ -10,15 +10,15 @@ import com.jieli.btsmart.tool.ai.doubao.basic.AIConfig;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 用户信息
+ * @desc User info
  * @since 2025/6/25
  */
 public class User implements Parcelable {
 
     /**
-     * 用户标识
+     * User ID
      *
-     * <p>必要项</p>
+     * <p>Required</p>
      */
     private final String uid;
 

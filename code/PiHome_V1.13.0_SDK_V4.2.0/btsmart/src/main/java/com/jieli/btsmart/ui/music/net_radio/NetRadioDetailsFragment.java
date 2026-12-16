@@ -150,14 +150,14 @@ public class NetRadioDetailsFragment extends Fragment {
     }
 
     /**
-     * 设置顶级父view，用于做点击动画
+     * Set the top-level parent view, used for the tap animation
      */
     public void setParentView(ViewGroup parentView) {
         mUpperParentView = parentView;
     }
 
     /**
-     * 设置顶级父view，用于做点击动画
+     * Set the top-level parent view, used for the tap animation
      */
     public void setTargetView(View targetView) {
         mTargetView = targetView;

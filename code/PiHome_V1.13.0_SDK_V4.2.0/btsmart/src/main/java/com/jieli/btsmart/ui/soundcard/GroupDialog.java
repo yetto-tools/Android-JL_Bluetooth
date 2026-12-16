@@ -122,15 +122,15 @@ public class GroupDialog extends DialogFragment {
         }
         RecyclerView recyclerView = requireView().findViewById(R.id.rv_sound_card_group);
         if (selected) {
-            //有选中项才需要滑动到对应的位置
+            //Only scroll to the corresponding position when an item is selected
             LinearLayoutManager linearLayoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
             int lastPos = linearLayoutManager.findLastCompletelyVisibleItemPosition();
             int firstPos = linearLayoutManager.findFirstCompletelyVisibleItemPosition();
             if (pos > lastPos) {
-                //如果选中项pos大于最后一个可见view，则滑动pos
+                //If the selected pos is greater than the last visible view, scroll to pos
                 recyclerView.scrollToPosition(pos);
             } else if (pos < firstPos) {
-                //如果选中项pos小于第一个可见view，则滑动到pos
+                //If the selected pos is less than the first visible view, scroll to pos
                 recyclerView.scrollToPosition(pos);
             }
         }

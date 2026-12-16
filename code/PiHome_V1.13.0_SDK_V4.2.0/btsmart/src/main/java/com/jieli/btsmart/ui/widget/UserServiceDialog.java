@@ -26,7 +26,7 @@ import com.jieli.btsmart.ui.base.BaseDialogFragment;
 import com.jieli.component.utils.SystemUtil;
 
 /**
- * 用户服务协议弹窗
+ * User service agreement dialog
  *
  * @author zqjasonZhong
  * @since 2020/5/20
@@ -43,17 +43,17 @@ public class UserServiceDialog extends BaseDialogFragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        //设置dialog的基本样式参数
+        //Set the basic style parameters of the dialog
         requireDialog().requestWindowFeature(Window.FEATURE_NO_TITLE);
         Window window = requireDialog().getWindow();
         if (window != null) {
-            //去掉dialog默认的padding
+            //Remove the dialog's default padding
             window.getDecorView().setPadding(0, 0, 0, 0);
             WindowManager.LayoutParams lp = window.getAttributes();
             lp.width = WindowManager.LayoutParams.WRAP_CONTENT;
             lp.height = WindowManager.LayoutParams.WRAP_CONTENT;
             lp.gravity = Gravity.CENTER;
-            //设置dialog的动画
+            //Set the dialog animation
             lp.windowAnimations = R.style.BottomToTopAnim;
             window.setAttributes(lp);
             window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));

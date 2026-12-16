@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 处理蓝牙事件回调
+ * Handle Bluetooth event callbacks
  *
  * @author zqjasonZhong
  * @since 2020/5/13

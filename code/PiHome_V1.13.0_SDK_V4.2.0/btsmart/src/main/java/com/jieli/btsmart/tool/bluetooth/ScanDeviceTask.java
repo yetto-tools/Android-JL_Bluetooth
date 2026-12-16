@@ -16,7 +16,7 @@ import java.util.Objects;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/11/9 5:39 PM
- * @desc : 定时扫描类
+ * @desc : Periodic scan class
  */
 public class ScanDeviceTask extends BTEventCallback {
 
@@ -59,7 +59,7 @@ public class ScanDeviceTask extends BTEventCallback {
         if (bBle && !bStart) {
             mHandler.removeCallbacks(scanTask);
             PowerManager manager = (PowerManager) context.getSystemService(Context.POWER_SERVICE);
-            //亮屏时持续扫描
+            //Keep scanning while the screen is on
             if (manager.isInteractive()) {
                 mHandler.postDelayed(scanTask, SCAN_BT_DEVICE_DELAY);
             }

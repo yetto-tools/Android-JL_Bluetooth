@@ -102,26 +102,26 @@ public class NumSeekBar extends View {
 
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-        int w = getDefaultSize(getSuggestedMinimumWidth(), widthMeasureSpec);//宽度
+        int w = getDefaultSize(getSuggestedMinimumWidth(), widthMeasureSpec);//Width
 
         float space = dp2px(7);
         Paint.FontMetricsInt fontMetrics = textPaint.getFontMetricsInt();
         float textH = (textPaint.getFontMetricsInt().bottom - textPaint.getFontMetricsInt().top);
-        float h = bmpThumb.getHeight() + space + textH; //高度
+        float h = bmpThumb.getHeight() + space + textH; //Height
 
         halfThumbW = bmpThumb.getWidth() >> 1;
-        lineCenterY = (bmpThumb.getHeight() - bgPaint.getStrokeWidth()) / 2f;//拖动条y轴位置
+        lineCenterY = (bmpThumb.getHeight() - bgPaint.getStrokeWidth()) / 2f;//Y-axis position of the slider
 
-        //文字基线计算
+        //Text baseline calculation
         baseLine = ((fontMetrics.descent - fontMetrics.ascent) >> 1) - fontMetrics.descent;
         float textY = h - textH / 2f;
         baseLine = baseLine + textY;
 
 
         float size = data.length;
-        step = (w - bmpThumb.getWidth()) / (size - 1); //文字间隔
+        step = (w - bmpThumb.getWidth()) / (size - 1); //Text spacing
 
-        currentPos = currentIndex * step + halfThumbW;//当前位置
+        currentPos = currentIndex * step + halfThumbW;//Current position
         setMeasuredDimension(w, (int) Math.floor(h));
     }
 
@@ -129,9 +129,9 @@ public class NumSeekBar extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        //背景条
+        //Background bar
         canvas.drawLine(halfThumbW, lineCenterY, getWidth() - halfThumbW, lineCenterY, bgPaint);
-        //进度
+        //Progress
         canvas.drawLine(halfThumbW, lineCenterY, currentPos, lineCenterY, progressPaint);
 
         //thumb

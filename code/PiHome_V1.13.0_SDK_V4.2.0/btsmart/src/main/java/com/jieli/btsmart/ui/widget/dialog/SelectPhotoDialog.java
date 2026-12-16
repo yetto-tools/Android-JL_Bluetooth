@@ -14,7 +14,7 @@ import com.jieli.btsmart.databinding.DialogSelectPhotoBinding;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 选择照片方式对话框
+ * @desc Photo selection method dialog
  * @since 2023/12/6
  */
 public class SelectPhotoDialog extends CommonDialog {

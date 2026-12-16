@@ -6,7 +6,7 @@ import android.os.Parcelable;
 import androidx.annotation.NonNull;
 
 /**
- * 设置文字布局
+ * Text-setting layout
  *
  * @author zqjasonZhong
  * @since 2020/5/15

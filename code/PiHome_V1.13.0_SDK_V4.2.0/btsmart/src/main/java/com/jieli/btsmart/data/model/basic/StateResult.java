@@ -3,7 +3,7 @@ package com.jieli.btsmart.data.model.basic;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 状态结果
+ * @desc Status result
  * @since 2023/8/23
  */
 public class StateResult<T> extends OpResult<T> {

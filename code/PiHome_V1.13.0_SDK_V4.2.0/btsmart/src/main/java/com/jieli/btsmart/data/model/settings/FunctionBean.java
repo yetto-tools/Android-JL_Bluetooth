@@ -3,7 +3,7 @@ package com.jieli.btsmart.data.model.settings;
 import androidx.annotation.NonNull;
 
 /**
- * 功能数据
+ * Feature data
  *
  * @author zqjasonZhong
  * @since 2020/5/16

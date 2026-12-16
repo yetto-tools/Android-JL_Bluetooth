@@ -42,10 +42,10 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * 定位辅助类
+ * Location helper class
  *
  * <p>
- * 使用高德定位SDK
+ * Uses the AMap location SDK
  * </p>
  *
  * @author zqjasonZhong
@@ -72,21 +72,21 @@ public class LocationHelper {
             if (MSG_UPDATE_DEVICE_LOCATION == msg.what) {
                 if (!mRCSPController.isDeviceConnected() && !isStopLocation) return false;
                 final List<BluetoothDevice> deviceList = getDeviceListWithSearchFunc();
-                if (null != mAMapLocation && (mAMapLocation.getLatitude() != 0 && mAMapLocation.getLongitude() != 0)) { //更新位置信息
+                if (null != mAMapLocation && (mAMapLocation.getLatitude() != 0 && mAMapLocation.getLongitude() != 0)) { //Update location info
 
                     for (BluetoothDevice device : deviceList) {
                         long currentTime = System.currentTimeMillis();
                         ADVInfoResponse advInfo = DeviceStatusManager.getInstance().getAdvInfo(device);
                         boolean isChangeGps;
                         if (advInfo != null) {
-                            if (advInfo.getLeftDeviceQuantity() > 0 && advInfo.getRightDeviceQuantity() > 0) { //TWS设备连接
+                            if (advInfo.getLeftDeviceQuantity() > 0 && advInfo.getRightDeviceQuantity() > 0) { //TWS device connected
                                 isChangeGps = mDeviceAddrManager.updateHistoryBtDeviceInfo(device, DeviceFlag.DEVICE_FLAG_MAIN,
                                         mAMapLocation.getLatitude(), mAMapLocation.getLongitude(), currentTime);
                                 mDeviceAddrManager.updateHistoryBtDeviceInfo(device, DeviceFlag.DEVICE_FLAG_SUB,
                                         mAMapLocation.getLatitude(), mAMapLocation.getLongitude(), currentTime);
                                 callbackUpdateGps(device, isChangeGps);
                                 continue;
-                            } else if (advInfo.getLeftDeviceQuantity() == 0 && advInfo.getRightDeviceQuantity() > 0) { //仅右设备连接
+                            } else if (advInfo.getLeftDeviceQuantity() == 0 && advInfo.getRightDeviceQuantity() > 0) { //Only the right device is connected
                                 isChangeGps = mDeviceAddrManager.updateHistoryBtDeviceInfo(device, DeviceFlag.DEVICE_FLAG_SUB,
                                         mAMapLocation.getLatitude(), mAMapLocation.getLongitude(), currentTime);
                                 callbackUpdateGps(device, isChangeGps);
@@ -100,7 +100,7 @@ public class LocationHelper {
                 } else if (needUpdateGpsDev != null) {
                     setNeedUpdateGpsDev(null);
                 }
-                if (!deviceList.isEmpty()) { //支持查找设备功能的设备列表不为空，继续更新设备位置信息
+                if (!deviceList.isEmpty()) { //The device list that supports find-device is not empty; continue updating device locations
                     mHandler.sendEmptyMessageDelayed(MSG_UPDATE_DEVICE_LOCATION, UPDATE_DEVICE_LOCATION_INFO_INTERVAL);
                 }
             }
@@ -115,23 +115,23 @@ public class LocationHelper {
             throw new RuntimeException("RCSPController has not been initialized yet.");
         mRCSPController = RCSPController.getInstance();
         AMapLocationClientOption locationClientOption = new AMapLocationClientOption();
-        //设置为高精度定位模式
+        //Set high-accuracy location mode
         locationClientOption.setLocationMode(AMapLocationClientOption.AMapLocationMode.Hight_Accuracy);
-        //设置定位间隔
+        //Set the location interval
         locationClientOption.setInterval(5000);
-        //设置定位监听
+        //Set the location listener
         mLocationClient.setLocationListener(mMapLocationListener);
-        //设置定位参数
+        //Set the location options
         mLocationClient.setLocationOption(locationClientOption);
-        //设置场景模式后最好调用一次stop，再调用start以保证场景模式生效
+        //After setting the scene mode, it is best to call stop once and then start to make sure the scene mode takes effect
         JL_Log.i(TAG, "init", "clazz : " + this);
         mGeocodeSearch = new GeocodeSearch(AppUtil.getContext());
         /**
-         * 地理编码查询回调
+         * Geocoding query callback
          */
         GeocodeSearch.OnGeocodeSearchListener onGeocodeSearchListener = new GeocodeSearch.OnGeocodeSearchListener() {
             /**
-             * 逆地理编码回调
+             * Reverse geocoding callback
              */
             @Override
             public void onRegeocodeSearched(RegeocodeResult regeocodeResult, int rCode) {
@@ -139,7 +139,7 @@ public class LocationHelper {
             }
 
             /**
-             * 地理编码查询回调
+             * Geocoding query callback
              */
             @Override
             public void onGeocodeSearched(GeocodeResult geocodeResult, int rCode) {
@@ -206,10 +206,10 @@ public class LocationHelper {
     }
 
     public void startLocation() {
-        // 此方法为每隔固定时间会发起一次定位请求，为了减少电量消耗或网络流量消耗，
-        // 注意设置合适的定位时间的间隔（最小间隔支持为2000ms），并且在合适时间调用stopLocation()方法来取消定位请求
-        // 在定位结束后，在合适的生命周期调用onDestroy()方法
-        // 在单次定位情况下，定位无论成功与否，都无需调用stopLocation()方法移除请求，定位sdk内部会移除
+        // This method issues a location request at a fixed interval; to reduce battery and network usage,
+        // Set an appropriate location interval (minimum 2000 ms), and call stopLocation() at a suitable time to cancel the location request
+        // After location ends, call onDestroy() at an appropriate point in the lifecycle
+        // For a single location request, whether it succeeds or not, there is no need to call stopLocation() to remove the request; the location SDK removes it internally
         final boolean isStartLocation = isStartLocation();
         JL_Log.d(TAG, "startLocation", "isStartLocation : " + isStartLocation);
         if (isStartLocation) {
@@ -245,7 +245,7 @@ public class LocationHelper {
         instance = null;
     }
 
-    //获取具有查找设备功能的设备列表
+    //Get the list of devices that support find-device
     private List<BluetoothDevice> getDeviceListWithSearchFunc() {
         List<BluetoothDevice> devices = new ArrayList<>();
         if (!mRCSPController.isDeviceConnected()) return devices;
@@ -373,10 +373,10 @@ public class LocationHelper {
         public void onReceive(Context context, Intent intent) {
             if (null == intent || null == intent.getAction()) return;
             switch (intent.getAction()) {
-                case Intent.ACTION_SCREEN_OFF: //锁屏
+                case Intent.ACTION_SCREEN_OFF: //Screen off
                     stopLocation();
                     break;
-                case Intent.ACTION_SCREEN_ON:  //亮屏
+                case Intent.ACTION_SCREEN_ON:  //Screen on
                     checkDeviceState();
                     break;
             }

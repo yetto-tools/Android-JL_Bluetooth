@@ -13,16 +13,16 @@ import java.util.UUID;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 连接设备设置示例代码
+ * @desc Device connection settings example code
  * @since 2024/12/9
  */
 class ConnectionSettingDemo {
 
     void onlyConnectBle() {
         BluetoothOption option = BluetoothOption.createDefaultOption();
-        option.setEnterLowPowerMode(true) //设置无过滤规则
-                .setMandatoryUseBLE(true); //设置无过滤规则
-        //配置SDK参数
+        option.setEnterLowPowerMode(true) //Set no filter rules
+                .setMandatoryUseBLE(true); //Set no filter rules
+        //Configure SDK parameters
 //        Context context = null;
 //        RCSPController.init(context, option);
         RCSPController.getInstance().configure(option);
@@ -30,10 +30,10 @@ class ConnectionSettingDemo {
 
     void modifyBleUUID() {
         BluetoothOption option = BluetoothOption.createDefaultOption();
-        option.setBleUUID(UUID.fromString("你的服务UUID"),
-                UUID.fromString("你的写特征UUID"),
-                UUID.fromString("你的通知特征UUID"));
-        //配置SDK参数
+        option.setBleUUID(UUID.fromString("your service UUID"),
+                UUID.fromString("your write characteristic UUID"),
+                UUID.fromString("your notify characteristic UUID"));
+        //Configure SDK parameters
 //        Context context = null;
 //        RCSPController.init(context, option);
         RCSPController.getInstance().configure(option);
@@ -41,8 +41,8 @@ class ConnectionSettingDemo {
 
     void modifySppUUID() {
         BluetoothOption option = BluetoothOption.createDefaultOption();
-        option.setSppUUID(UUID.fromString("你的自定义SPP UUID"));
-        //配置SDK参数
+        option.setSppUUID(UUID.fromString("your custom SPP UUID"));
+        //Configure SDK parameters
 //        Context context = null;
 //        RCSPController.init(context, option);
         RCSPController.getInstance().configure(option);
@@ -50,20 +50,20 @@ class ConnectionSettingDemo {
 
 
     void getClassicDeviceConnection() {
-        BluetoothDevice device = BluetoothUtil.getRemoteDevice("设备的经典蓝牙地址");
+        BluetoothDevice device = BluetoothUtil.getRemoteDevice("device classic Bluetooth address");
         if (null == device) return;
         int state = RCSPController.getInstance().getBtOperation().isConnectedByProfile(device);
-        //state有如下值:
-//        BluetoothProfile.STATE_DISCONNECTED  --- 未连接
-//        BluetoothProfile.STATE_CONNECTING    --- 连接中
-//        BluetoothProfile.STATE_CONNECTED     --- 已连接
-//        BluetoothProfile.STATE_DISCONNECTING --- 正在断开
+        //state can have the following values:
+//        BluetoothProfile.STATE_DISCONNECTED  --- not connected
+//        BluetoothProfile.STATE_CONNECTING    --- connecting
+//        BluetoothProfile.STATE_CONNECTED     --- connected
+//        BluetoothProfile.STATE_DISCONNECTING --- disconnecting
     }
 
     void supportCTKDConnection() {
         BluetoothOption option = BluetoothOption.createDefaultOption();
-        option.setSupportCTKD(true); //设置支持一键连接功能
-        //配置SDK参数
+        option.setSupportCTKD(true); //Enable one-tap connection support
+        //Configure SDK parameters
 //        Context context = null;
 //        RCSPController.init(context, option);
         RCSPController.getInstance().configure(option);

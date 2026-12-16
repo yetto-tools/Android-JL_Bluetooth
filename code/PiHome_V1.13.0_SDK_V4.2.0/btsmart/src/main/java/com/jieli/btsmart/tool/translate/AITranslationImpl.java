@@ -47,7 +47,7 @@ import java.util.concurrent.Executors;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc AI云翻译实现
+ * @desc AI cloud translation implementation
  * @since 2025/6/24
  */
 public class AITranslationImpl implements IAITranslationApi {
@@ -58,58 +58,58 @@ public class AITranslationImpl implements IAITranslationApi {
 
     private final String tag = getClass().getSimpleName();
     /**
-     * 设备地址
+     * Device address
      */
     @NonNull
     private final String mac;
     /**
-     * 工作状态
+     * Work state
      */
     private TranslateState workState = TranslateState.STATE_IDLE;
     /**
-     * AI云翻译事件回调
+     * AI cloud translation event callback
      */
     private TranslationStateCallback mTranslateCallback;
     /**
-     * AI云翻译事件回调
+     * AI cloud translation event callback
      */
     private Wrapper mCallback;
     /**
-     * 音频解码器
+     * Audio decoder
      */
     private AudioCodec mDecoder;
     /**
-     * 第二个音频解码器
+     * Second audio decoder
      */
     private AudioCodec mSecondDecoder;
     /**
-     * 源语言
+     * Source language
      */
     @NonNull
     private String srcLanguage = Language.LANG_ZH;
     /**
-     * 翻译语言
+     * Translation language
      */
     @NonNull
     private final List<String> destLanguage;
     /**
-     * 会议ID
+     * Meeting ID
      */
     private int sessionId;
     /**
-     * 是否使用A2DP播报
+     * Whether to play via A2DP
      */
     private boolean isUseA2DP;
     /**
-     * 任务线程池
+     * Task thread pool
      */
     private volatile ExecutorService mThreadPool;
     /**
-     * 倒计时阻塞
+     * Countdown blocking
      */
     private volatile CountDownLatch mDownLatch;
     /**
-     * 文本翻译器
+     * Text translator
      */
     private volatile MachineTranslation textTranslation;
 
@@ -139,7 +139,7 @@ public class AITranslationImpl implements IAITranslationApi {
 
     @Override
     public void stopTranslating() {
-        //停止云翻译流程
+        //Stop the cloud translation process
         releaseDecoder();
         AudioPlayer.getInstance().release();
         postTranslateState(TranslateState.STATE_IDLE);
@@ -188,18 +188,18 @@ public class AITranslationImpl implements IAITranslationApi {
     }
 
     /**
-     * 暂停翻译
+     * Pause translation
      */
     public boolean pauseTranslate() {
         if (!isWorking()) return false;
-        //停止云翻译流程
+        //Stop the cloud translation process
         releaseDecoder();
         postTranslateState(TranslateState.STATE_PAUSE);
         return true;
     }
 
     /**
-     * 恢复翻译
+     * Resume translation
      */
     public boolean resumeTranslate() {
         if (!isPaused()) return false;
@@ -211,22 +211,22 @@ public class AITranslationImpl implements IAITranslationApi {
     }
 
     /**
-     * 写入音频文件(默认是麦克风输入，PCM音频)
+     * Write audio data (default is microphone input, PCM audio)
      *
-     * @param roleInfo    RoleInfo 角色
-     * @param pcmFilePath String 音频文件路径
+     * @param roleInfo    RoleInfo role
+     * @param pcmFilePath String audio file path
      */
     public void writeAudioFile(@NonNull RoleInfo roleInfo, String pcmFilePath) {
         writeAudioFile(roleInfo, AudioData.SOURCE_PHONE_MIC, Constants.AUDIO_TYPE_PCM, pcmFilePath);
     }
 
     /**
-     * 写入音频文件
+     * Write audio file
      *
-     * @param roleInfo RoleInfo 角色
-     * @param source   int 音频来源
-     * @param type     int 音频类型
-     * @param filePath String 音频文件路径
+     * @param roleInfo RoleInfo role
+     * @param source   int audio source
+     * @param type     int audio type
+     * @param filePath String audio file path
      */
     public void writeAudioFile(@NonNull RoleInfo roleInfo, @AudioSource int source, @AudioType int type, String filePath) {
         if (null == mThreadPool || mThreadPool.isShutdown() || !isWorking()) {
@@ -299,10 +299,10 @@ public class AITranslationImpl implements IAITranslationApi {
     }
 
     /**
-     * 开始设备录音解码
+     * Start decoding device recording
      *
-     * @param roleInfo RoleInfo 角色
-     * @return boolean 结果
+     * @param roleInfo RoleInfo role
+     * @return boolean result
      */
     public boolean startDeviceRecordDecoder(@NonNull RoleInfo roleInfo) {
         if (mSecondDecoder == null) return false;
@@ -318,9 +318,9 @@ public class AITranslationImpl implements IAITranslationApi {
     }
 
     /**
-     * 停止设备录音解码
+     * Stop decoding device recording
      *
-     * @return boolean 结果
+     * @return boolean result
      */
     public boolean stopDeviceRecordDecoder() {
         if (mSecondDecoder == null) return false;
@@ -332,20 +332,20 @@ public class AITranslationImpl implements IAITranslationApi {
     }
 
     /**
-     * 是否正在翻译文本
+     * Whether text is being translated
      *
-     * @return boolean 结果
+     * @return boolean result
      */
     public boolean isTextTranslating() {
         return textTranslation != null && textTranslation.isWorking();
     }
 
     /**
-     * 翻译文本
+     * Translated text
      *
-     * @param roleInfo RoleInfo 角色
-     * @param texts    List\<String\> 文本信息
-     * @return boolean 操作结果
+     * @param roleInfo RoleInfo role
+     * @param texts    List\<String\> text info
+     * @return boolean operation result
      */
     public boolean translateText(@NonNull RoleInfo roleInfo, @NonNull List<String> texts) {
         if (null == textTranslation) {
@@ -415,7 +415,7 @@ public class AITranslationImpl implements IAITranslationApi {
         final int translationMode = mode.getMode();
         switch (translationMode) {
             case TranslationMode.MODE_IDLE:
-            case TranslationMode.MODE_RECORD: //不处理
+            case TranslationMode.MODE_RECORD: //Do not process
                 break;
             case TranslationMode.MODE_CALL_TRANSLATION:
             case TranslationMode.MODE_CALL_RECORD: {
@@ -448,7 +448,7 @@ public class AITranslationImpl implements IAITranslationApi {
                 break;
             }
             case TranslationMode.MODE_FACE_TO_FACE_TRANSLATION:
-                //创建任务线程池
+                //Create the task thread pool
                 initThreadPool();
                 mDecoder = new PcmCodec();
                 if (mode.getAudioType() == Constants.AUDIO_TYPE_OPUS) {
@@ -480,7 +480,7 @@ public class AITranslationImpl implements IAITranslationApi {
                 break;
             }
             case TranslationMode.MODE_CALL_TRANSLATION_WITH_STEREO: {
-                //暂时只支持立体声OPUS格式
+                //Currently only stereo OPUS format is supported
                 if (mode.getAudioType() == Constants.AUDIO_TYPE_OPUS) {
                     mDecoder = new OpusCodec();
                 }
@@ -542,50 +542,50 @@ public class AITranslationImpl implements IAITranslationApi {
     }
 
     /**
-     * 自定义编解码回调
+     * Custom codec callback
      */
     private static class CustomAudioStreamCallback implements AudioCodec.OnAudioStreamCallback {
         /**
-         * 设备地址
+         * Device address
          */
         @NonNull
         private final String mac;
         /**
-         * 解码器
+         * Decoder
          */
         @NonNull
         private final AudioCodec decoder;
         /**
-         * 角色信息
+         * Role info
          */
         @NonNull
         private final RoleInfo roleInfo;
         /**
-         * 源语言
+         * Source language
          */
         private final String srcLanguage;
         /**
-         * 目标语言
+         * Target language
          */
         private final List<String> destLanguage;
         /**
-         * AI云翻译回调
+         * AI cloud translation callback
          */
         private final OnTranslateResultCallback callback;
         /**
-         * 记录ID是否自增
+         * Whether the record ID auto-increments
          */
         private final boolean isIdAutoInc;
         /**
-         * 记录ID
+         * Record ID
          */
         private final int recordId;
         /**
-         * 机器翻译
+         * Machine translation
          */
         private MachineTranslation aiTranslation;
         /**
-         * 第二声道机器翻译
+         * Second-channel machine translation
          */
         private MachineTranslation secondAiTranslation;
 
@@ -638,14 +638,14 @@ public class AITranslationImpl implements IAITranslationApi {
         private void initAITranslation(int sessionId, boolean isUseA2DP) {
             final int mode = getTranslationMode();
             if (mode == TranslationMode.MODE_RECORD || mode == TranslationMode.MODE_CALL_RECORD) {
-                //录音功能，不初始化AI翻译服务
+                //Recording function; does not initialize the AI translation service
                 return;
             }
             aiTranslation = new MachineTranslation();
             aiTranslation.setSessionId(sessionId);
             aiTranslation.setUseA2DP(isUseA2DP);
 
-            //通话翻译立体声模式，初始化第二声道AI翻译服务
+            //Call-translation stereo mode; initialize the second-channel AI translation service
             if (mode == TranslationMode.MODE_CALL_TRANSLATION_WITH_STEREO) {
                 secondAiTranslation = new MachineTranslation();
                 secondAiTranslation.setSessionId(sessionId);
@@ -656,7 +656,7 @@ public class AITranslationImpl implements IAITranslationApi {
         private void startAITranslate(int audioType) {
             final OnTranslateResultCallback translateResultCallback = new OnTranslateResultCallback() {
                 /**
-                 * 失败重试次数
+                 * Number of retries on failure
                  */
                 private int count;
 
@@ -703,10 +703,10 @@ public class AITranslationImpl implements IAITranslationApi {
                         new Configuration(srcLanguage, destLanguage), audioType), translateResultCallback);
             }
             if (secondAiTranslation != null && !secondAiTranslation.isWorking()) {
-                //第二个角色，就是第二声道的角色，下行数据，就是远端用户
+                //The second role is the second-channel role; downlink data comes from the remote user
                 RoleInfo secondRole = new RoleInfo(roleInfo.getTranslationMode(), roleInfo.getRole() == RoleInfo.ROLE_DEVICE ?
                         RoleInfo.ROLE_PHONE : RoleInfo.ROLE_DEVICE);
-                //角色对调，翻译语种也要对调
+                //Swap roles; the translation languages must also be swapped
                 String sourceLang = destLanguage.get(0);
                 List<String> targetLang = new ArrayList<>();
                 targetLang.add(srcLanguage);
@@ -717,14 +717,14 @@ public class AITranslationImpl implements IAITranslationApi {
 
         private void stopAiTranslation(int code, String message) {
             if (aiTranslation != null) {
-                if (code != ErrorCode.ERR_NONE) { //失败，就回调错误码
+                if (code != ErrorCode.ERR_NONE) { //On failure, call back the error code
                     aiTranslation.callbackTranslationStop(code, message);
                 }
                 aiTranslation.stop();
                 aiTranslation = null;
             }
             if (secondAiTranslation != null) {
-                if (code != ErrorCode.ERR_NONE) { //失败，就回调错误码
+                if (code != ErrorCode.ERR_NONE) { //On failure, call back the error code
                     secondAiTranslation.callbackTranslationStop(code, message);
                 }
                 secondAiTranslation.stop();
@@ -736,11 +736,11 @@ public class AITranslationImpl implements IAITranslationApi {
             if (null == data || data.length == 0) return;
             final AudioData audioData = decoder.getLastAudioData();
             int source = audioData == null ? AudioData.SOURCE_PHONE_MIC : audioData.getSource();
-            if (source == AudioData.SOURCE_E_SCO_MIX) { //如果是混合上下行的立体声，说明是通话翻译立体声模式
+            if (source == AudioData.SOURCE_E_SCO_MIX) { //If it is mixed uplink/downlink stereo, this is call-translation stereo mode
                 byte[][] dataArray = PcmKit.splitStereoPcmData(data);
-                //第一个是左声道，固定是上行数据
+                //The first is the left channel, fixed to uplink data
                 byte[] leftPcm = dataArray[0];
-                //第二个是右声道，固定是下行数据
+                //The second is the right channel, fixed to downlink data
                 byte[] rightPcm = dataArray[1];
                 if (leftPcm.length > 0) {
                     if (aiTranslation != null && aiTranslation.isWorking()) {
@@ -767,7 +767,7 @@ public class AITranslationImpl implements IAITranslationApi {
         private final TranslationStateCallback globalCallback;
         private final AITranslationCallback callback;
         /**
-         * 记录ID
+         * Record ID
          */
         private int recordId;
 

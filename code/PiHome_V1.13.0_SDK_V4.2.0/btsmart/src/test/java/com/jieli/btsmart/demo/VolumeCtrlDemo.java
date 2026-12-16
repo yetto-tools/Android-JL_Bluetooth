@@ -21,7 +21,7 @@ import org.junit.Test;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 音量控制测试
+ * @desc Volume control test
  * @since 2021/12/2
  */
 public class VolumeCtrlDemo {
@@ -29,168 +29,168 @@ public class VolumeCtrlDemo {
 
     @Test
     public void getCurrentVolume() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //添加蓝牙RCSP事件监听器
+        //Add the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
             @Override
             public void onVolumeChange(BluetoothDevice device, VolumeInfo volume) {
-                //此处将回调设备音量信息
+                //The device volume info will be called back here
             }
         });
-        //执行获取当前音量功能并等待结果回调
+        //Run the get-current-volume feature and wait for the result callback
         controller.getCurrentVolume(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //结果将会在BTRcspEventCallback#onVolumeChange回调
+                //Success callback
+                //The result is delivered via the BTRcspEventCallback#onVolumeChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
     public void getCurrentVolumeV0(Context context) {
-        //参考【查询设备系统信息】的命令发送代码
-        //Step0: 获取JL_BluetoothManager对象
+        //See the command-sending code in [Query device system info]
+        //Step0: get the JL_BluetoothManager object
         JL_BluetoothManager manager = JL_BluetoothManager.getInstance(context);
-        //Step1: 构建命令 --- 查询设备当前音量
+        //Step1: build the command --- query the current device volume
         CommandBase getCurrentVolumeCmd = CommandBuilder.buildGetSysInfoCmd(AttrAndFunCode.SYS_INFO_FUNCTION_PUBLIC,
                 0x01 << AttrAndFunCode.SYS_INFO_ATTR_VOLUME);
-        //Step2: 执行操作命令并等待结果回调
+        //Step2: run the operation command and wait for the result callback
     }
 
     @Test
     public void setVolume(int volume) {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //添加蓝牙RCSP事件监听器
+        //Add the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
             @Override
             public void onVolumeChange(BluetoothDevice device, VolumeInfo volume) {
-                //此处将回调设备音量信息
+                //The device volume info will be called back here
             }
         });
-        //执行调节音量功能并等待结果回调
+        //Run the adjust-volume feature and wait for the result callback
         controller.adjustVolume(controller.getUsingDevice(), volume, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //结果将会在BTRcspEventCallback#onVolumeChange回调
+                //Success callback
+                //The result is delivered via the BTRcspEventCallback#onVolumeChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
     public void setVolumeV0(Context context, int volume) {
-        //参考【设置设备系统信息】的命令发送代码
-        //Step0: 获取JL_BluetoothManager对象
+        //See the command-sending code in [Set device system info]
+        //Step0: get the JL_BluetoothManager object
         JL_BluetoothManager manager = JL_BluetoothManager.getInstance(context);
-        //Step1: 构建命令 --- 设置系统音量
+        //Step1: build the command --- set system volume
         CommandBase setVolumeCmd = CommandBuilder.buildSetVolumeCmd(volume);
-        //Step2: 执行操作命令并等待结果回调
+        //Step2: run the operation command and wait for the result callback
         manager.sendCommandAsync(manager.getConnectedDevice(), setVolumeCmd, manager.getBluetoothOption().getTimeoutMs(), new RcspCommandCallback() {
-            //回调回复命令
-            //注意: 无回复命时，回复命令本身
+            //Callback: reply command
+            //Note: when there is no reply, the command itself is returned
             @Override
             public void onCommandResponse(BluetoothDevice device, CommandBase cmd) {
-                //Step3: 检查设备状态
-                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //设备状态异常，进行异常处理
+                //Step3: check the device state
+                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //Abnormal device state; handle the exception
                     onErrCode(device, new BaseError(ErrorCode.SUB_ERR_RESPONSE_BAD_STATUS, "Device reply an bad status: " + cmd.getStatus()));
                     return;
                 }
-                //成功回调
-                //等待系统调整成功后，通过更新设备系统信息命令通知
+                //Success callback
+                //After the system adjustment succeeds, notify via the update-device-system-info command
             }
 
             @Override
             public void onErrCode(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
     @Test
     public void getHighAndBassValue() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //添加蓝牙RCSP事件监听器
+        //Add the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
             @Override
             public void onHighAndBassChange(BluetoothDevice device, int high, int bass) {
-                //此处将会回调高低音信息
+                //The treble/bass info will be called back here
             }
         });
-        //执行获取高低音信息功能并等待结果回调
+        //Run the get-treble/bass-info feature and wait for the result callback
         controller.getHighAndBassValue(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //结果将会在BTRcspEventCallback#onHighAndBassChange回调
+                //Success callback
+                //The result is delivered via the BTRcspEventCallback#onHighAndBassChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
     public void getHighAndBassValueV0(Context context) {
-        //参考【查询设备系统信息】的命令发送代码
-        //Step0: 获取JL_BluetoothManager对象
+        //See the command-sending code in [Query device system info]
+        //Step0: get the JL_BluetoothManager object
         JL_BluetoothManager manager = JL_BluetoothManager.getInstance(context);
-        //Step1: 构建命令 --- 查询高低音设置
+        //Step1: build the command --- query treble/bass settings
         CommandBase getHighAndBassCmd = CommandBuilder.buildGetSysInfoCmd(AttrAndFunCode.SYS_INFO_FUNCTION_PUBLIC,
                 0x01 << AttrAndFunCode.SYS_INFO_ATTR_HIGH_AND_BASS);
-        //Step2: 执行操作命令并等待结果回调
+        //Step2: run the operation command and wait for the result callback
     }
 
     @Test
     public void setHighAndBassValue(int high, int bass) {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //添加蓝牙RCSP事件监听器
+        //Add the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
             @Override
             public void onHighAndBassChange(BluetoothDevice device, int high, int bass) {
-                //此处将会回调高低音信息
+                //The treble/bass info will be called back here
             }
         });
-        //执行设置高低音功能并等待结果回调
+        //Run the set-treble/bass feature and wait for the result callback
         controller.setHighAndBassValue(controller.getUsingDevice(), high, bass, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //结果将会在BTRcspEventCallback#onHighAndBassChange回调
+                //Success callback
+                //The result is delivered via the BTRcspEventCallback#onHighAndBassChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
     public void setHighAndBassValueV0(Context context, int high, int bass) {
-        //参考【设置设备系统信息】的命令发送代码
-        //Step0: 获取JL_BluetoothManager对象
+        //See the command-sending code in [Set device system info]
+        //Step0: get the JL_BluetoothManager object
         JL_BluetoothManager manager = JL_BluetoothManager.getInstance(context);
-        //Step1: 构建命令 --- 设置高低音设置
+        //Step1: build the command --- set treble/bass settings
         CommandBase setHighAndBassCmd = CommandBuilder.buildSetHighAndBassCmd(high, bass);
-        //Step2: 执行操作命令并等待结果回调
+        //Step2: run the operation command and wait for the result callback
     }
 
 }

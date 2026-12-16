@@ -5,40 +5,40 @@ package com.jieli.btsmart.tool.translate.player;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 音乐状态回调
+ * @desc Music state callback
  * @since 2025/8/18
  */
 public interface OnMusicStateCallback {
 
     /**
-     * 回调播放开始
+     * Playback started callback
      *
-     * @param url      String 唯一标识
-     * @param duration int 播放时长
+     * @param url      String unique identifier
+     * @param duration int playback duration
      */
     void onStart(String url, int duration);
 
     /**
-     * 回调播放进度
+     * Playback progress callback
      *
-     * @param url      String 唯一标识
-     * @param position int 进度
+     * @param url      String unique identifier
+     * @param position int progress
      */
     void onProgress(String url, int position);
 
     /**
-     * 回调播放结束
+     * Playback ended callback
      *
-     * @param url String 唯一标识
+     * @param url String unique identifier
      */
     void onCompletion(String url);
 
     /**
-     * 回调播放异常
+     * Playback error callback
      *
-     * @param url     String 唯一标识
-     * @param code    int 错误码
-     * @param message String 异常描述
+     * @param url     String unique identifier
+     * @param code    int error code
+     * @param message String error description
      */
     void onError(String url, int code, String message);
 }

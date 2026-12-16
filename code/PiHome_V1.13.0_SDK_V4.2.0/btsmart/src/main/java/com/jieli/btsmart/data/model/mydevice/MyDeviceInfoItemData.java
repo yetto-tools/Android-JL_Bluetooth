@@ -1,12 +1,12 @@
 package com.jieli.btsmart.data.model.mydevice;
 
 public class MyDeviceInfoItemData {
-    private String mName;//设备名
+    private String mName;//Device name
     private int mDeviceInfoType;//sdkType
-    private boolean mConnectState;//连接状态
-    private int mProtocolType;//连接方式：ble，SPP
-    private String address; //蓝牙设备的地址
-    private int mAdvVersion;//广播包版本
+    private boolean mConnectState;//Connection state
+    private int mProtocolType;//Connection method: BLE, SPP
+    private String address; //Bluetooth device address
+    private int mAdvVersion;//Advertising packet version
     private int pid;
     private int vid;
     private int uid;

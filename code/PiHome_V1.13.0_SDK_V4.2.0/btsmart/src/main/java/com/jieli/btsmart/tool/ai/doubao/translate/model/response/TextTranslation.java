@@ -11,17 +11,17 @@ import com.jieli.btsmart.tool.ai.doubao.basic.AIConfig;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 文本翻译结果
+ * @desc Text translation result
  * @since 2025/9/9
  */
 public class TextTranslation implements Parcelable {
     /**
-     * 翻译文本
+     * Translated text
      */
     @SerializedName("Translation")
     private final String translation;
     /**
-     * 检测到原文语言
+     * Detected source language
      */
     @SerializedName("DetectedSourceLanguage")
     private final String sourceLanguage;

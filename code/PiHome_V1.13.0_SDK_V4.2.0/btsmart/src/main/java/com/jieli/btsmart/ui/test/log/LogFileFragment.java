@@ -46,7 +46,7 @@ import permissions.dispatcher.RuntimePermissions;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 打印文件界面
+ * @desc Print file screen
  * @since 2025/7/25
  */
 @RuntimePermissions

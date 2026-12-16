@@ -36,7 +36,7 @@ public class FMFreqCollectAdapter extends BaseQuickAdapter<FMCollectInfoEntity, 
         }
         itemFreqCollectBindingBaseDataBindingHolder.getDataBinding().setFmCollectInfoEntity(fmCollectInfoEntity);
         itemFreqCollectBindingBaseDataBindingHolder.getDataBinding().setFmControlViewModel(mFMControlViewModel);
-        itemFreqCollectBindingBaseDataBindingHolder.getDataBinding().executePendingBindings();//立即执行
+        itemFreqCollectBindingBaseDataBindingHolder.getDataBinding().executePendingBindings();//Execute immediately
     }
 
 }

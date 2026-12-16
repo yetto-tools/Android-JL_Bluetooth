@@ -7,7 +7,7 @@ import java.util.Arrays;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 工作状态
+ * @desc Work state
  * @since 2025/7/9
  */
 public class WorkingState extends State {

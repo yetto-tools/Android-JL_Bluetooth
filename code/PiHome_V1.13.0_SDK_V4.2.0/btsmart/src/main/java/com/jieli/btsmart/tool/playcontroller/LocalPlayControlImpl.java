@@ -78,7 +78,7 @@ public class LocalPlayControlImpl implements PlayControl {
             if ((mJL_MediaPlayer.getDuration() > 0 && mJL_MediaPlayer.getDuration() < 36000) || mJL_MediaPlayer.getCurrentPosition() != 0) {
                 mPlayControlCallback.onTimeChange(mJL_MediaPlayer.getCurrentPosition(), mJL_MediaPlayer.getDuration());
             }
-            //用sdk内部计时
+            //Use the SDK's internal timer
 //            if (mJL_MediaPlayer.isPlaying() && onFrontdesk) {
 //                HandlerManager.getInstance().getMainHandler().postDelayed(requestMusicPositon, 1000);
 //            }

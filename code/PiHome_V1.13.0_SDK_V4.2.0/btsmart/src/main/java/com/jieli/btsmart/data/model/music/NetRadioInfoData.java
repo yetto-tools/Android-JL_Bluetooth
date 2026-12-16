@@ -7,7 +7,7 @@ import androidx.room.PrimaryKey;
  * @author : HuanMing
  * @e-mail :
  * @date : 2020/6/24 17:14
- * @desc :网络电台数据
+ * @desc : Internet radio data
  */
 @Entity()
 public class NetRadioInfoData {

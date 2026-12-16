@@ -12,17 +12,17 @@ import androidx.core.app.ActivityCompat;
 import com.jieli.btsmart.BuildConfig;
 
 /**
- * 权限工具类
+ * Permission utility class
  *
  * @author zqjasonZhong
  * @date 2020/4/8
  */
 public class PermissionUtil {
     /**
-     * 是否具有读取位置权限
+     * Whether location read permission is granted
      *
-     * @param context 上下文
-     * @return 结果
+     * @param context context
+     * @return result
      */
     public static boolean isHasLocationPermission(Context context) {
         return isHasPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION)
@@ -30,20 +30,20 @@ public class PermissionUtil {
     }
 
     /**
-     * 是否具有读写存储器权限
+     * Whether storage read/write permission is granted
      *
-     * @param context 上下文
-     * @return 结果
+     * @param context context
+     * @return result
      */
     public static boolean isHasStoragePermission(Context context) {
         return isHasPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) || isHasPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE);
     }
 
     /**
-     * 是否具有蓝牙操作权限
+     * Whether Bluetooth operation permission is granted
      *
-     * @param context 上下文
-     * @return 结果
+     * @param context context
+     * @return result
      */
     public static boolean hasBluetoothPermission(Context context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -55,42 +55,42 @@ public class PermissionUtil {
     }
 
     /**
-     * 是否具有读写联系人列表的权限
+     * Whether contacts read/write permission is granted
      *
-     * @param context 上下文
-     * @return 结果
+     * @param context context
+     * @return result
      */
    /* public static boolean isContactPermission(Context context) {
         return isHasPermission(context, Manifest.permission.READ_CONTACTS) && isHasPermission(context, Manifest.permission.READ_CALL_LOG);
     }*/
 
     /**
-     * 是否具有录音的权限
+     * Whether recording permission is granted
      *
-     * @param context 上下文
-     * @return 结果
+     * @param context context
+     * @return result
      */
     public static boolean isRecordPermission(Context context) {
         return isHasPermission(context, Manifest.permission.RECORD_AUDIO);
     }
 
     /**
-     * 是否具有指定权限
+     * Whether the specified permission is granted
      *
-     * @param context    上下文
-     * @param permission 权限
-     *                   <p>参考{@link Manifest.permission}</p>
-     * @return 结果
+     * @param context    context
+     * @param permission permission
+     *                   <p>See {@link Manifest.permission}</p>
+     * @return result
      */
     public static boolean isHasPermission(Context context, String permission) {
         return context != null && ActivityCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED;
     }
 
     /**
-     * 检查GPS位置功能是否使能
+     * Check whether the GPS location feature is enabled
      *
-     * @param context 上下文
-     * @return 结果
+     * @param context context
+     * @return result
      */
     public static boolean checkGpsProviderEnable(Context context) {
         if (context == null) return false;
@@ -99,21 +99,21 @@ public class PermissionUtil {
     }
 
     /**
-     * 检查指定权限是否还能弹框提示
+     * Check whether the specified permission can still trigger a prompt dialog
      *
-     * @param activity   显示界面
-     * @param permission 指定权限
-     * @return 结果
+     * @param activity   display screen
+     * @param permission specified permission
+     * @return result
      */
     public static boolean checkPermissionShouldShowDialog(AppCompatActivity activity, String permission) {
         return permission != null && ActivityCompat.shouldShowRequestPermissionRationale(activity, permission);
     }
 
     /**
-     * 检测是否有蓝牙连接权限
+     * Check whether Bluetooth connect permission is granted
      *
-     * @param context 上下文
-     * @return 结果
+     * @param context context
+     * @return result
      */
     public static boolean checkHasConnectPermission(Context context) {
         if (null == context) return false;
@@ -124,10 +124,10 @@ public class PermissionUtil {
     }
 
     /**
-     * 检测是否有蓝牙搜索权限
+     * Check whether Bluetooth scan permission is granted
      *
-     * @param context 上下文
-     * @return 结果
+     * @param context context
+     * @return result
      */
     public static boolean checkHasScanPermission(Context context) {
         if (null == context) return false;
@@ -138,10 +138,10 @@ public class PermissionUtil {
     }
 
     /**
-     * 检查是否具有读取音乐文件的权限
+     * Check whether permission to read music files is granted
      *
-     * @param context 上下文
-     * @return 结果
+     * @param context context
+     * @return result
      */
     public static boolean hasReadMusicPermission(Context context) {
         if (null == context) return false;

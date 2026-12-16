@@ -11,7 +11,7 @@ import java.util.Map;
 
 /**
  * @ClassName: BleScanMsgCacheUtil
- * @Description: java类作用描述
+ * @Description: description of the Java class's purpose
  * @Author: ZhangHuanMing
  * @CreateDate: 2022/5/19 11:35
  */
@@ -28,10 +28,10 @@ public class BleScanMsgCacheManager extends BTRcspEventCallback {
     }
 
     /**
-     * 发现设备回调
+     * Device discovered callback
      *
-     * @param device         蓝牙设备
-     * @param bleScanMessage 设备广播包信息， 如果是经典蓝牙，没有Adv信息
+     * @param device         Bluetooth device
+     * @param bleScanMessage device advertising packet info; classic Bluetooth has no Adv info
      */
     @Override
     public void onDiscovery(BluetoothDevice device, BleScanMessage bleScanMessage) {

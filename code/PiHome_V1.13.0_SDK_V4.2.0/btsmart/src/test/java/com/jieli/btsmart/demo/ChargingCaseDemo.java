@@ -27,28 +27,28 @@ import java.util.List;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 彩屏充电仓功能示例代码
+ * @desc Color-screen charging case feature example code
  * @since 2024/6/21
  */
 public class ChargingCaseDemo {
 
     @Test
     public void observeChargingCaseCallback() {
-        //Step1. 创建彩屏充电仓实现类
+        //Step1. Create the color-screen charging case implementation class
         ChargingCaseOpImpl chargingCaseOp = ChargingCaseOpImpl.instance(RCSPController.getInstance().getRcspOp());
-        //Step2. 增加彩屏充电仓事件监听
+        //Step2. Add the color-screen charging case event listener
         final OnChargingCaseListener listener = new OnChargingCaseListener() {
 
             @Override
             public void onInit(BluetoothDevice device, int state) {
-                //回调初始化状态
-                //0 --- 成功
-                //其他数值为错误码， 参考【错误码】章节
+                //Callback: initialization state
+                //0 --- success
+                //Other values are error codes; see the [Error codes] section
             }
 
             @Override
             public void onChargingCaseInfoChange(BluetoothDevice device, @ChargingCaseInfo.Function int func, ChargingCaseInfo info) {
-                //回调彩屏仓功能变化
+                //Callback: color-screen charging case feature changed
                 switch (func) {
                     case ChargingCaseInfo.FUNC_BRIGHTNESS:
                         info.getBrightness();
@@ -76,167 +76,167 @@ public class ChargingCaseDemo {
 
             @Override
             public void onChargingCaseEvent(BluetoothDevice device, SettingFunction function) {
-                //回调彩屏仓功能事件，也会已通过 onChargingCaseInfoChange 接口回调， 可以不处理
+                //Callback: color-screen charging case feature event; it is also delivered via the onChargingCaseInfoChange interface, so it can be ignored
             }
         };
         chargingCaseOp.addOnChargingCaseListener(listener);
-        //Step3. 当不需要监听时，记得释监听器
+        //Step3. When listening is no longer needed, remember to release the listener
         //chargingCaseOp.removeListener(listener);
     }
 
     public void getChargingCaseInfo(){
-        //Step1. 创建彩屏充电仓实现类
+        //Step1. Create the color-screen charging case implementation class
         ChargingCaseOpImpl chargingCaseOp = ChargingCaseOpImpl.instance(RCSPController.getInstance().getRcspOp());
-        //Step2. 获取彩屏仓缓存信息
+        //Step2. Get cached color-screen charging case info
         chargingCaseOp.getChargingCaseInfo(RCSPController.getInstance().getUsingDevice());
     }
 
     @Test
     public void getBoundDeviceState() {
-        //Step1. 创建彩屏充电仓实现类
+        //Step1. Create the color-screen charging case implementation class
         ChargingCaseOpImpl chargingCaseOp = ChargingCaseOpImpl.instance(RCSPController.getInstance().getRcspOp());
-        //Step2. 调用获取配对设备信息的接口
+        //Step2. Call the interface to get paired device info
         chargingCaseOp.getBoundDeviceState(RCSPController.getInstance().getUsingDevice(), new OnRcspActionCallback<BoundDeviceState>() {
             @Override
             public void onSuccess(BluetoothDevice device, BoundDeviceState message) {
-                //回调操作成功 和 结果
-                //message -- 配对设备的信息
+                //Callback: operation succeeded and result
+                //message -- paired device info
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败 和 错误信息
+                //Callback: operation failed and error info
             }
         });
     }
 
     @Test
     public void readScreenInfo() {
-        //Step1. 创建彩屏充电仓实现类
+        //Step1. Create the color-screen charging case implementation class
         ChargingCaseOpImpl chargingCaseOp = ChargingCaseOpImpl.instance(RCSPController.getInstance().getRcspOp());
-        //Step2. 调用获取设备屏幕信息的接口
+        //Step2. Call the interface to get device screen info
         chargingCaseOp.readScreenInfo(RCSPController.getInstance().getUsingDevice(), new OnRcspActionCallback<ScreenInfo>() {
             @Override
             public void onSuccess(BluetoothDevice device, ScreenInfo message) {
-                //回调操作成功 和 结果
-                //message -- 屏幕信息
+                //Callback: operation succeeded and result
+                //message -- screen info
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败 和 错误信息
+                //Callback: operation failed and error info
             }
         });
     }
 
 
     public void readSDKMessage(){
-        //Step1. 创建彩屏充电仓实现类
+        //Step1. Create the color-screen charging case implementation class
         ChargingCaseOpImpl chargingCaseOp = ChargingCaseOpImpl.instance(RCSPController.getInstance().getRcspOp());
-        //Step2. 调用获取设备屏幕信息的接口
+        //Step2. Call the interface to get device screen info
         chargingCaseOp.readSDKMessage(RCSPController.getInstance().getUsingDevice(), new OnRcspActionCallback<SDKMessage>() {
             @Override
             public void onSuccess(BluetoothDevice device, SDKMessage message) {
-                //回调操作成功 和 结果
-                //message -- SDK信息
+                //Callback: operation succeeded and result
+                //message -- SDK info
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败 和 错误信息
-                //error.getSubCode() --- 错误码
-                //error.getMessage() --- 错误描述
+                //Callback: operation failed and error info
+                //error.getSubCode() --- error code
+                //error.getMessage() --- error description
             }
         });
     }
 
     @Test
     public void getBrightness() {
-        //Step1. 创建彩屏充电仓实现类
+        //Step1. Create the color-screen charging case implementation class
         ChargingCaseOpImpl chargingCaseOp = ChargingCaseOpImpl.instance(RCSPController.getInstance().getRcspOp());
-        //Step2. 调用获取屏幕亮度的接口
+        //Step2. Call the interface to get screen brightness
         chargingCaseOp.getBrightness(RCSPController.getInstance().getUsingDevice(), new OnRcspActionCallback<Integer>() {
             @Override
             public void onSuccess(BluetoothDevice device, Integer message) {
-                //回调操作成功 和 结果
-                //message -- 亮度, 范围:0 - 100%
+                //Callback: operation succeeded and result
+                //message -- brightness, range: 0 - 100%
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败 和 错误信息
+                //Callback: operation failed and error info
             }
         });
     }
 
     @Test
     public void setBrightness() {
-        //Step1. 创建彩屏充电仓实现类
+        //Step1. Create the color-screen charging case implementation class
         ChargingCaseOpImpl chargingCaseOp = ChargingCaseOpImpl.instance(RCSPController.getInstance().getRcspOp());
-        //Step2. 调用设置屏幕亮度的接口
-        //brightness -- 亮度, 范围:0 - 100%
+        //Step2. Call the interface to set screen brightness
+        //brightness -- brightness, range: 0 - 100%
         int brightness = 60;
         chargingCaseOp.setBrightness(RCSPController.getInstance().getUsingDevice(), brightness, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功 和 结果
+                //Callback: operation succeeded and result
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败 和 错误信息
+                //Callback: operation failed and error info
             }
         });
     }
 
     @Test
     public void getFlashlightState() {
-        //Step1. 创建彩屏充电仓实现类
+        //Step1. Create the color-screen charging case implementation class
         ChargingCaseOpImpl chargingCaseOp = ChargingCaseOpImpl.instance(RCSPController.getInstance().getRcspOp());
-        //Step2. 调用获取闪光灯状态的接口
+        //Step2. Call the interface to get flashlight state
         chargingCaseOp.getFlashlightState(RCSPController.getInstance().getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功 和 结果
+                //Callback: operation succeeded and result
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败 和 错误信息
+                //Callback: operation failed and error info
             }
         });
     }
 
     @Test
     public void setFlashlightState() {
-        //Step1. 创建彩屏充电仓实现类
+        //Step1. Create the color-screen charging case implementation class
         ChargingCaseOpImpl chargingCaseOp = ChargingCaseOpImpl.instance(RCSPController.getInstance().getRcspOp());
-        //Step2. 调用设置闪光灯的接口
-        //isOn -- 开关
+        //Step2. Call the interface to set the flashlight
+        //isOn -- on/off
         boolean isOn = true;
         chargingCaseOp.setFlashlightState(RCSPController.getInstance().getUsingDevice(), isOn, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功 和 结果
+                //Callback: operation succeeded and result
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败 和 错误信息
+                //Callback: operation failed and error info
             }
         });
     }
 
     public void browseScreenSavers() {
-        //Step1. 创建彩屏充电仓实现类
+        //Step1. Create the color-screen charging case implementation class
         ChargingCaseOpImpl chargingCaseOp = ChargingCaseOpImpl.instance(RCSPController.getInstance().getRcspOp());
-        //Step2. 选择需要浏览的存储器
+        //Step2. Select the storage to browse
         final BluetoothDevice device = RCSPController.getInstance().getUsingDevice();
-        List<SDCardBean> onlineStorages = chargingCaseOp.getOnlineStorages(device); //获取在线存储器列表
-        if (onlineStorages.isEmpty()) return; //没有存储器。操作失败
+        List<SDCardBean> onlineStorages = chargingCaseOp.getOnlineStorages(device); //Get the list of online storage devices
+        if (onlineStorages.isEmpty()) return; //No storage device. Operation failed.
         SDCardBean target = null;
         for (SDCardBean storage : onlineStorages) {
-            //优先查找Flash 和 Flash2
+            //Look for Flash and Flash2 first
             if (storage.getIndex() == SDCardBean.INDEX_FLASH || storage.getIndex() == SDCardBean.INDEX_FLASH2) {
                 target = storage;
                 break;
@@ -245,55 +245,55 @@ public class ChargingCaseDemo {
         if (target == null) {
             target = onlineStorages.get(0);
         }
-        //Step3. 调用浏览屏幕保护程序的接口
-        //获取存储器句柄
+        //Step3. Call the interface to browse screensavers
+        //Get the storage handle
         int devHandler = target.getDevHandler();
         chargingCaseOp.browseScreenSavers(device, devHandler, new OnRcspActionCallback<List<RegFile>>() {
             @Override
             public void onSuccess(BluetoothDevice device, List<RegFile> message) {
-                //回调操作成功
-                //message --- 资源列表
+                //Callback: operation succeeded
+                //message --- resource list
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败 和 错误信息
-                //error.getSubCode() --- 错误码
-                //error.getMessage() --- 错误描述
+                //Callback: operation failed and error info
+                //error.getSubCode() --- error code
+                //error.getMessage() --- error description
             }
         });
     }
 
     @Test
     public void getCurrentScreenSaver() {
-        //Step1. 创建彩屏充电仓实现类
+        //Step1. Create the color-screen charging case implementation class
         ChargingCaseOpImpl chargingCaseOp = ChargingCaseOpImpl.instance(RCSPController.getInstance().getRcspOp());
-        //Step2. 调用获取当前屏幕保护程序信息的接口
+        //Step2. Call the interface to get current screensaver info
         chargingCaseOp.getCurrentScreenSaver(RCSPController.getInstance().getUsingDevice(), new OnRcspActionCallback<ResourceInfo>() {
             @Override
             public void onSuccess(BluetoothDevice device, ResourceInfo message) {
-                //回调操作成功 和 结果
-                //message -- 资源信息
+                //Callback: operation succeeded and result
+                //message -- resource info
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败 和 错误信息
+                //Callback: operation failed and error info
             }
         });
     }
 
     @Test
     public void setCurrentScreenSaver() {
-        //Step1. 创建彩屏充电仓实现类
+        //Step1. Create the color-screen charging case implementation class
         ChargingCaseOpImpl chargingCaseOp = ChargingCaseOpImpl.instance(RCSPController.getInstance().getRcspOp());
-        //Step2. 选择需要浏览的存储器
+        //Step2. Select the storage to browse
         final BluetoothDevice device = RCSPController.getInstance().getUsingDevice();
-        List<SDCardBean> onlineStorages = chargingCaseOp.getOnlineStorages(device); //获取在线存储器列表
-        if (onlineStorages.isEmpty()) return; //没有存储器。操作失败
+        List<SDCardBean> onlineStorages = chargingCaseOp.getOnlineStorages(device); //Get the list of online storage devices
+        if (onlineStorages.isEmpty()) return; //No storage device. Operation failed.
         SDCardBean target = null;
         for (SDCardBean storage : onlineStorages) {
-            //优先查找Flash 和 Flash2
+            //Look for Flash and Flash2 first
             if (storage.getIndex() == SDCardBean.INDEX_FLASH || storage.getIndex() == SDCardBean.INDEX_FLASH2) {
                 target = storage;
                 break;
@@ -302,52 +302,52 @@ public class ChargingCaseDemo {
         if (target == null) {
             target = onlineStorages.get(0);
         }
-        //Step3. 调用设置当前屏幕保护程序的接口
-        int devHandle = target.getDevHandler(); //存储器句柄
-        String filePath = "设备存在的屏保路径";
+        //Step3. Call the interface to set the current screensaver
+        int devHandle = target.getDevHandler(); //Storage handle
+        String filePath = "Screensaver path on device";
         chargingCaseOp.setCurrentScreenSaver(RCSPController.getInstance().getUsingDevice(), devHandle, filePath, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功 和 结果
+                //Callback: operation succeeded and result
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败 和 错误信息
+                //Callback: operation failed and error info
             }
         });
     }
 
     @Test
     public void getCurrentBootAnim() {
-        //Step1. 创建彩屏充电仓实现类
+        //Step1. Create the color-screen charging case implementation class
         ChargingCaseOpImpl chargingCaseOp = ChargingCaseOpImpl.instance(RCSPController.getInstance().getRcspOp());
-        //Step2. 调用获取当前开机动画信息的接口
+        //Step2. Call the interface to get current boot animation info
         chargingCaseOp.getCurrentBootAnim(RCSPController.getInstance().getUsingDevice(), new OnRcspActionCallback<ResourceInfo>() {
             @Override
             public void onSuccess(BluetoothDevice device, ResourceInfo message) {
-                //回调操作成功 和 结果
-                //message -- 资源信息
+                //Callback: operation succeeded and result
+                //message -- resource info
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败 和 错误信息
+                //Callback: operation failed and error info
             }
         });
     }
 
     @Test
     public void setCurrentBootAnim() {
-        //Step1. 创建彩屏充电仓实现类
+        //Step1. Create the color-screen charging case implementation class
         ChargingCaseOpImpl chargingCaseOp = ChargingCaseOpImpl.instance(RCSPController.getInstance().getRcspOp());
-        //Step2. 选择需要浏览的存储器
+        //Step2. Select the storage to browse
         final BluetoothDevice device = RCSPController.getInstance().getUsingDevice();
-        List<SDCardBean> onlineStorages = chargingCaseOp.getOnlineStorages(device); //获取在线存储器列表
-        if (onlineStorages.isEmpty()) return; //没有存储器。操作失败
+        List<SDCardBean> onlineStorages = chargingCaseOp.getOnlineStorages(device); //Get the list of online storage devices
+        if (onlineStorages.isEmpty()) return; //No storage device. Operation failed.
         SDCardBean target = null;
         for (SDCardBean storage : onlineStorages) {
-            //优先查找Flash 和 Flash2
+            //Look for Flash and Flash2 first
             if (storage.getIndex() == SDCardBean.INDEX_FLASH || storage.getIndex() == SDCardBean.INDEX_FLASH2) {
                 target = storage;
                 break;
@@ -356,92 +356,92 @@ public class ChargingCaseDemo {
         if (target == null) {
             target = onlineStorages.get(0);
         }
-        //Step3. 调用设置当前开机动画的接口
-        int devHandle = target.getDevHandler(); //存储器句柄
-        String filePath = "设备存在的开机动画路径";
+        //Step3. Call the interface to set the current boot animation
+        int devHandle = target.getDevHandler(); //Storage handle
+        String filePath = "Boot animation path on device";
         chargingCaseOp.setCurrentBootAnim(RCSPController.getInstance().getUsingDevice(), devHandle, filePath, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功 和 结果
+                //Callback: operation succeeded and result
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败 和 错误信息
+                //Callback: operation failed and error info
             }
         });
     }
 
     @Test
     public void syncWeatherInfo() {
-        //Step1. 创建彩屏充电仓实现类
+        //Step1. Create the color-screen charging case implementation class
         ChargingCaseOpImpl chargingCaseOp = ChargingCaseOpImpl.instance(RCSPController.getInstance().getRcspOp());
-        //Step2. 调用同步天气接口
-        //weather -- 天气信息
+        //Step2. Call the weather sync interface
+        //weather -- weather info
         Weather weather = new Weather(new byte[0]);
         chargingCaseOp.syncWeatherInfo(RCSPController.getInstance().getUsingDevice(), weather, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功 和 结果
+                //Callback: operation succeeded and result
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败 和 错误信息
+                //Callback: operation failed and error info
             }
         });
     }
 
 
     public void pushMessage() {
-        //Step1. 创建彩屏充电仓实现类
+        //Step1. Create the color-screen charging case implementation class
         ChargingCaseOpImpl chargingCaseOp = ChargingCaseOpImpl.instance(RCSPController.getInstance().getRcspOp());
-        //Step2. 调用推送消息接口
-        //messageInfo -- 消息信息
+        //Step2. Call the push message interface
+        //messageInfo -- message info
         MessageInfo messageInfo = new MessageInfo();
         chargingCaseOp.pushMessageInfo(RCSPController.getInstance().getUsingDevice(), messageInfo, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功 和 结果
+                //Callback: operation succeeded and result
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败 和 错误信息
+                //Callback: operation failed and error info
             }
         });
     }
 
     public void removeMessage() {
-        //Step1. 创建彩屏充电仓实现类
+        //Step1. Create the color-screen charging case implementation class
         ChargingCaseOpImpl chargingCaseOp = ChargingCaseOpImpl.instance(RCSPController.getInstance().getRcspOp());
-        //Step2. 调用删除消息接口
-        //messageInfo -- 消息信息
-        //删除消息时，主要是看【包名】 + 【时间戳】
+        //Step2. Call the delete message interface
+        //messageInfo -- message info
+        //When deleting a message, the key is the [package name] + [timestamp]
         MessageInfo messageInfo = new MessageInfo();
         chargingCaseOp.removeMessageInfo(RCSPController.getInstance().getUsingDevice(), messageInfo, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功 和 结果
+                //Callback: operation succeeded and result
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败 和 错误信息
+                //Callback: operation failed and error info
             }
         });
     }
 
     public void browseWallPapers(){
-        //Step1. 创建彩屏充电仓实现类
+        //Step1. Create the color-screen charging case implementation class
         ChargingCaseOpImpl chargingCaseOp = ChargingCaseOpImpl.instance(RCSPController.getInstance().getRcspOp());
-        //Step2. 选择需要浏览的存储器
+        //Step2. Select the storage to browse
         final BluetoothDevice device = RCSPController.getInstance().getUsingDevice();
-        List<SDCardBean> onlineStorages = chargingCaseOp.getOnlineStorages(device); //获取在线存储器列表
-        if (onlineStorages.isEmpty()) return; //没有存储器。操作失败
+        List<SDCardBean> onlineStorages = chargingCaseOp.getOnlineStorages(device); //Get the list of online storage devices
+        if (onlineStorages.isEmpty()) return; //No storage device. Operation failed.
         SDCardBean target = null;
         for (SDCardBean storage : onlineStorages) {
-            //优先查找Flash 和 Flash2
+            //Look for Flash and Flash2 first
             if (storage.getIndex() == SDCardBean.INDEX_FLASH || storage.getIndex() == SDCardBean.INDEX_FLASH2) {
                 target = storage;
                 break;
@@ -450,54 +450,54 @@ public class ChargingCaseDemo {
         if (target == null) {
             target = onlineStorages.get(0);
         }
-        //Step3. 调用浏览墙纸资源的接口
-        //获取存储器句柄
+        //Step3. Call the interface to browse wallpaper resources
+        //Get the storage handle
         int devHandler = target.getDevHandler();
         chargingCaseOp.browseWallPapers(device, devHandler, new OnRcspActionCallback<List<RegFile>>() {
             @Override
             public void onSuccess(BluetoothDevice device, List<RegFile> message) {
-                //回调操作成功
-                //message --- 资源列表
+                //Callback: operation succeeded
+                //message --- resource list
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败 和 错误信息
-                //error.getSubCode() --- 错误码
-                //error.getMessage() --- 错误描述
+                //Callback: operation failed and error info
+                //error.getSubCode() --- error code
+                //error.getMessage() --- error description
             }
         });
     }
 
 
     public void getCurrentWallPaper() {
-        //Step1. 创建彩屏充电仓实现类
+        //Step1. Create the color-screen charging case implementation class
         ChargingCaseOpImpl chargingCaseOp = ChargingCaseOpImpl.instance(RCSPController.getInstance().getRcspOp());
-        //Step2. 调用获取当前屏幕保护程序信息的接口
+        //Step2. Call the interface to get current screensaver info
         chargingCaseOp.getCurrentWallPaper(RCSPController.getInstance().getUsingDevice(), new OnRcspActionCallback<ResourceInfo>() {
             @Override
             public void onSuccess(BluetoothDevice device, ResourceInfo message) {
-                //回调操作成功 和 结果
-                //message -- 资源信息
+                //Callback: operation succeeded and result
+                //message -- resource info
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败 和 错误信息
+                //Callback: operation failed and error info
             }
         });
     }
 
     public void setCurrentWallPaper() {
-        //Step1. 创建彩屏充电仓实现类
+        //Step1. Create the color-screen charging case implementation class
         ChargingCaseOpImpl chargingCaseOp = ChargingCaseOpImpl.instance(RCSPController.getInstance().getRcspOp());
-        //Step2. 选择需要浏览的存储器
+        //Step2. Select the storage to browse
         final BluetoothDevice device = RCSPController.getInstance().getUsingDevice();
-        List<SDCardBean> onlineStorages = chargingCaseOp.getOnlineStorages(device); //获取在线存储器列表
-        if (onlineStorages.isEmpty()) return; //没有存储器。操作失败
+        List<SDCardBean> onlineStorages = chargingCaseOp.getOnlineStorages(device); //Get the list of online storage devices
+        if (onlineStorages.isEmpty()) return; //No storage device. Operation failed.
         SDCardBean target = null;
         for (SDCardBean storage : onlineStorages) {
-            //优先查找Flash 和 Flash2
+            //Look for Flash and Flash2 first
             if (storage.getIndex() == SDCardBean.INDEX_FLASH || storage.getIndex() == SDCardBean.INDEX_FLASH2) {
                 target = storage;
                 break;
@@ -506,19 +506,19 @@ public class ChargingCaseDemo {
         if (target == null) {
             target = onlineStorages.get(0);
         }
-        //Step3. 调用设置当前屏幕保护程序的接口
-        //获取存储器句柄
+        //Step3. Call the interface to set the current screensaver
+        //Get the storage handle
         int devHandler = target.getDevHandler();
-        String filePath = "设备存在的屏保路径";
+        String filePath = "Screensaver path on device";
         chargingCaseOp.setCurrentScreenSaver(RCSPController.getInstance().getUsingDevice(), devHandler, filePath, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功 和 结果
+                //Callback: operation succeeded and result
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败 和 错误信息
+                //Callback: operation failed and error info
             }
         });
     }

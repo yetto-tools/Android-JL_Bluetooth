@@ -16,13 +16,13 @@ import com.jieli.btsmart.data.model.translation.RecordType;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 记录类型适配器
+ * @desc Record type adapter
  * @since 2025/9/1
  */
 public class RecordTypeAdapter extends BaseQuickAdapter<RecordType, BaseViewHolder> {
 
     /**
-     * 选择项
+     * Selection item
      */
     private RecordType selectedItem;
 

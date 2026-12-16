@@ -5,16 +5,16 @@ package com.jieli.btsmart.ui.widget.visualizer.record.data;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 空闲状态
+ * @desc Idle state
  * @since 2025/7/9
  */
 public class IdleState extends State {
     /**
-     * 结果码
+     * Result code
      */
     private final int code;
     /**
-     * 描述
+     * Description
      */
     private final String message;
 

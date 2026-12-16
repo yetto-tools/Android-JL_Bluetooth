@@ -3,13 +3,13 @@ package com.jieli.btsmart.data.model.bluetooth;
 import androidx.annotation.NonNull;
 
 /**
- * 音乐状态信息
+ * Music state info
  */
 public class MusicStatusInfo {
-    private boolean isPlay;  //是否播放
-    private int currentTime; //当前播放时间(单位: 毫秒)
-    private int totalTime; //时间总长(单位: 毫秒)
-    private int currentDev; //设备句柄
+    private boolean isPlay;  //Whether playing
+    private int currentTime; //Current playback time (unit: ms)
+    private int totalTime; //Total time (unit: ms)
+    private int currentDev; //Device handle
 
     public MusicStatusInfo() {
     }

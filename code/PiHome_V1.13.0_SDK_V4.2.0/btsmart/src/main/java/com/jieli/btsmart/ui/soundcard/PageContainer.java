@@ -26,7 +26,7 @@ import com.jieli.component.utils.ValueUtil;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/11/19 11:29 AM
- * @desc : 分页容器
+ * @desc : Paging container
  */
 @SuppressLint("ViewConstructor")
 class PageContainer extends LinearLayout {
@@ -38,7 +38,7 @@ class PageContainer extends LinearLayout {
         setOrientation(VERTICAL);
         setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        //分页ui
+        //Paging UI
         ViewPager2 viewPager2 = new ViewPager2(getContext());
         LayoutParams vp2Lp = new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
         viewPager2.setLayoutParams(vp2Lp);
@@ -79,7 +79,7 @@ class PageContainer extends LinearLayout {
 
         });
 
-        //指示器ui
+        //Indicator UI
         RecyclerView recyclerView = new RecyclerView(getContext());
         LayoutParams rvLp = new LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
         rvLp.gravity = Gravity.CENTER_HORIZONTAL;
@@ -90,7 +90,7 @@ class PageContainer extends LinearLayout {
         recyclerView.setAdapter(dotAdapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(context, RecyclerView.HORIZONTAL, false));
 
-        //关联页面和指示器
+        //Link pages and the indicator
         viewPager2.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override
             public void onPageSelected(int position) {

@@ -8,17 +8,17 @@ import com.jieli.bluetooth.bean.translation.AudioData;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 音频编解码
+ * @desc Audio encoding/decoding
  * @since 2025/6/24
  */
 public abstract class AudioCodec {
     /**
-     * 上一包音频数据
+     * Previous audio packet data
      */
     protected AudioData lastAudioData;
 
     /**
-     * 音频类型
+     * Audio type
      */
     @AudioType
     public abstract int getAudioType();

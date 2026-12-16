@@ -25,7 +25,7 @@ import com.jieli.btsmart.ui.translate.basic.BasicRecordFragment;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 同声传译记录
+ * @desc Simultaneous interpretation record
  * @since 2025/8/26
  */
 public class SessionRecordFragment extends BasicRecordFragment {

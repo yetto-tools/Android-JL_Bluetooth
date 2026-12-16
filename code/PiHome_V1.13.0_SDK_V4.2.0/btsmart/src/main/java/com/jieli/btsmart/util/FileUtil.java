@@ -22,7 +22,7 @@ import permissions.dispatcher.PermissionUtils;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 文件工具类
+ * @desc File utility class
  * @since 2025/7/25
  */
 public class FileUtil {
@@ -35,11 +35,11 @@ public class FileUtil {
     }
 
     /**
-     * 判断文件是否Download文件夹
+     * Check whether the file is in the Download folder
      *
-     * @param context  Context 上下文
-     * @param fileName String 文件名
-     * @return Boolean 结果
+     * @param context  Context context
+     * @param fileName String file name
+     * @return Boolean result
      */
     public static boolean isFileInDownload(@NonNull Context context, @NonNull String fileName) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q && !PermissionUtils.hasSelfPermissions(context, Manifest.permission.READ_EXTERNAL_STORAGE)) {
@@ -114,16 +114,16 @@ public class FileUtil {
         }
         File[] childFiles = file.listFiles();
         if (null == childFiles) {
-            //空文件夹，直接删除
+            //Empty folder: delete directly
             return file.delete();
         }
         for (File child : childFiles) {
             if (!deleteFile(child)) {
-                //删除文件失败
+                //Failed to delete file
                 return false;
             }
         }
-        //已删除子文件，空文件夹，删除
+        //Child files deleted; the empty folder is deleted
         return file.delete();
     }
 }

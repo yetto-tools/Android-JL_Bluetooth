@@ -6,7 +6,7 @@ import com.jieli.btsmart.ui.base.bluetooth.IBluetoothBase;
 import com.jieli.jl_http.bean.OtaMessage;
 
 /**
- * OTA接口
+ * OTA interface
  *
  * @author zqjasonZhong
  * @since 2020/5/19

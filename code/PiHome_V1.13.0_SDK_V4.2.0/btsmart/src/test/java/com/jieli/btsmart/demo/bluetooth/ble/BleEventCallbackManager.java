@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Ble事件回调管理器
+ * BLE event callback manager
  *
  * @author zqjasonZhong
  * @since 2020/12/24

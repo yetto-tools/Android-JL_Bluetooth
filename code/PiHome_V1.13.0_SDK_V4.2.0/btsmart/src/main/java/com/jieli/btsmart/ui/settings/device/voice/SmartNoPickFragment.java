@@ -20,7 +20,7 @@ import com.jieli.btsmart.ui.settings.device.DeviceControlFragment;
 import org.jetbrains.annotations.Contract;
 
 /**
- * 智能免摘界面
+ * Smart no-pick screen
  */
 public class SmartNoPickFragment extends DeviceControlFragment {
 

@@ -72,7 +72,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:text="音箱音箱设备1音箱音箱设备1音箱设备1音箱设备1音箱设备1设备1" />
-            <!--音箱音箱设备1音箱设备1音箱设备1音箱设备1设备1-->
+            <!--Speaker speaker device1 speaker device1 speaker device1 speaker device1 device1-->
 
             <TextView
                 android:id="@+id/tv_search_device_status"

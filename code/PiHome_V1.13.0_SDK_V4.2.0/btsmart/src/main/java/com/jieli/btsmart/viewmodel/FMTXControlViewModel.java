@@ -20,9 +20,9 @@ import static com.jieli.btsmart.constant.SConstant.ALLOW_SWITCH_FUN_DISCONNECT;
  */
 public class FMTXControlViewModel extends BtBasicVM {
     private final String TAG = this.getClass().getSimpleName();
-    //时刻刷新的FM频点
+    //FM frequency refreshed in real time
     public MutableLiveData<Integer> realTimeFMTxFreqLiveData = new MutableLiveData<>(875);
-    //小机的FM频点
+    //The device's FM frequency
     public MutableLiveData<Integer> deviceFMTxFreqLiveData = new MutableLiveData<>();
 
     public FMTXControlViewModel(){
@@ -36,14 +36,14 @@ public class FMTXControlViewModel extends BtBasicVM {
     }
 
     /**
-     * FM发射获取频点信息
+     * Get FM transmit frequency info
      */
     public void requestFMTXFreq() {
         mRCSPController.getFmFrequency(getConnectedDevice(), null);
     }
 
     /**
-     * 设置FM发射频点
+     * Set FM transmit frequency
      */
     public void setFMTXFreq(float freq) {
         mRCSPController.setFmFrequency(getConnectedDevice(), freq, new OnRcspActionCallback<Boolean>() {

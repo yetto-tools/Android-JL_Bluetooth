@@ -25,7 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 场景降噪界面
+ * Scene noise-reduction screen
  */
 public class SceneDenoiseFragment extends DeviceControlFragment {
 

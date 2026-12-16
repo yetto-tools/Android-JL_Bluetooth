@@ -10,16 +10,16 @@ import com.jieli.btsmart.tool.ai.doubao.basic.AIConfig;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 热词
+ * @desc Hotword
  * @since 2025/6/24
  */
 public class HotWord implements Parcelable {
     /**
-     * 热词
+     * Hotwords
      */
     private final String Word;
     /**
-     * 占比
+     * Proportion
      */
     private final int Scale;
 

@@ -34,7 +34,7 @@ public final class CommonListAdapter extends BaseQuickAdapter<SettingsItem, Base
     protected void convert(@NonNull BaseViewHolder helper, SettingsItem item) {
         helper.setText(R.id.item_title, item.getName());
         int position = getItemPosition(item);
-        if (getItemCount() > 0 && position == getItemCount() - 1) {//不显示最后一条
+        if (getItemCount() > 0 && position == getItemCount() - 1) {//Do not show the last item
             helper.getView(R.id.item_divider).setVisibility(View.GONE);
         } else {
             helper.getView(R.id.item_divider).setVisibility(View.VISIBLE);

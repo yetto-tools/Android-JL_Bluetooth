@@ -53,7 +53,7 @@ public class NetRadioFragment extends BaseViewModelFragment<FragmentNetRadioBind
     private boolean mOnceRefreshRadioIcon = true;
     private NetRadioViewModel mNetRadioViewModel;
     private NetRadioDetailsViewModel mNetRadioDetailsViewModel;
-    //网络电台地区List
+    //Internet radio region list
     //token
     private TipStateDialog mTipStateDialog;
 
@@ -230,7 +230,7 @@ public class NetRadioFragment extends BaseViewModelFragment<FragmentNetRadioBind
     private void observeNetRadioViewModel() {
         mNetRadioViewModel.currentPlayRadioInfoLiveData.observe(this, radioListInfo -> {
             JL_Log.e(TAG, "currentPlayRadioInfoLiveData : " + radioListInfo.toString());
-            if (mOnceRefreshRadioIcon) {//第一次打开主动刷新当前播放icon
+            if (mOnceRefreshRadioIcon) {//Refresh the current playing icon when first opened
                 mOnceRefreshRadioIcon = false;
                 Glide.with(requireContext()).load(radioListInfo.getIcon())/*.placeholder(R.drawable.ic_radio_placeholder)*/.error(R.drawable.ic_radio_placeholder).into(mBinding.ivNetControlLogo);
             }
@@ -240,19 +240,19 @@ public class NetRadioFragment extends BaseViewModelFragment<FragmentNetRadioBind
                 showLoadingFailedDialog();
             }
         });
-        mNetRadioViewModel.refreshIconLiveData.observe(this, aBoolean -> {//刷新当前播放icon
+        mNetRadioViewModel.refreshIconLiveData.observe(this, aBoolean -> {//Refresh the current playing icon
             if (aBoolean) {
                 refreshCurrentPlayNetRadioIcon();
             }
         });
-        mNetRadioViewModel.collectNetRadioLiveData.observe(NetRadioFragment.this, infos -> {//因为必须要有observe，MediatorLiveData才会触发onChange
+        mNetRadioViewModel.collectNetRadioLiveData.observe(NetRadioFragment.this, infos -> {//MediatorLiveData only triggers onChange when there is an observer
         });
         mNetRadioDetailsViewModel.loadingFailedLiveData.observe(this, aBoolean -> {
             if (aBoolean) {
                 showLoadingFailedDialog();
             }
         });
-        mNetRadioDetailsViewModel.refreshIconLiveData.observe(this, aBoolean -> {//刷新当前播放icon
+        mNetRadioDetailsViewModel.refreshIconLiveData.observe(this, aBoolean -> {//Refresh the current playing icon
             if (aBoolean) {
                 refreshCurrentPlayNetRadioIcon();
             }
@@ -268,7 +268,7 @@ public class NetRadioFragment extends BaseViewModelFragment<FragmentNetRadioBind
                 .error(R.drawable.ic_radio_placeholder).into(mBinding.ivNetControlLogo);
     }
 
-    //不动
+    //Leave unchanged
     private void showLoadingFailedDialog() {
         if (mTipStateDialog != null) {
             return;

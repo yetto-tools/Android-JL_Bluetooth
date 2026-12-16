@@ -10,41 +10,41 @@ import com.jieli.bluetooth.bean.charging_case.ChargingCaseInfo;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 资源信息
+ * @desc Resource info
  * @since 2025/2/5
  */
 public class ResourceMsg implements Parcelable {
     /**
-     * 设备地址
+     * Device address
      */
     private final String mac;
     /**
-     * 芯片型号
+     * Chip model
      */
     private int chip;
     /**
-     * 屏幕长度
+     * Screen length
      */
     private int screenWidth;
     /**
-     * 屏幕宽度
+     * Screen width
      */
     private int screenHeight;
     /**
-     * 资料类型
+     * Data type
      */
     @ChargingCaseInfo.ResourceType
     private int resourceType;
     /**
-     * 原文件路径
+     * Original file path
      */
     private String srcFilePath;
     /**
-     * 二进制文件路径
+     * Binary file path
      */
     private String binFilePath;
     /**
-     * 二进制文件CRC
+     * Binary file CRC
      */
     private short binFileCrc;
 

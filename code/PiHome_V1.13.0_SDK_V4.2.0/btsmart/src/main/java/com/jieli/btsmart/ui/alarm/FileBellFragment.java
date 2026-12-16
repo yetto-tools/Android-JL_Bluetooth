@@ -44,10 +44,10 @@ public class FileBellFragment extends FilesFragment {
         Intent intent = new Intent();
         String bellName = fileStruct.getName();
         if (!TextUtils.isEmpty(bellName)) {
-            //去掉后缀
+            //Remove the suffix
             int lastDotIndex = bellName.lastIndexOf(".");
             bellName = bellName.substring(0, lastDotIndex);
-            JL_Log.d(TAG, "去掉文件名后缀: " + bellName);
+            JL_Log.d(TAG, "Remove file name suffix: " + bellName);
             byte[] data = bellName.getBytes();
             if (data.length > 32) {
                 for (int i = 9; i < bellName.length() - 1; i++) {
@@ -56,7 +56,7 @@ public class FileBellFragment extends FilesFragment {
                         break;
                     }
                 }
-                JL_Log.d(TAG, "去掉超出32byte的文件名称部分： " + bellName);
+                JL_Log.d(TAG, "Remove the part of the file name exceeding 32 bytes: " + bellName);
             }
         }
 
@@ -77,7 +77,7 @@ public class FileBellFragment extends FilesFragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        //忽律音乐模式的状态回调
+        //Ignore the state callback in music mode
         mRCSPController.removeBTRcspEventCallback(mBTEventCallback);
         super.onViewCreated(view, savedInstanceState);
     }

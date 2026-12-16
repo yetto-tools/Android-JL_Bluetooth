@@ -56,7 +56,7 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     /**
-     * 切换fragment(不带tag)
+     * Switch fragment (without tag)
      *
      * @param containerId layout id
      * @param fragment    target fragment
@@ -66,7 +66,7 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     /**
-     * 切换fragment
+     * Switch fragment
      *
      * @param containerId layout id
      * @param fragment    fragment
@@ -81,7 +81,7 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     /**
-     * 切换fragment
+     * Switch fragment
      *
      * @param containerId layout id
      * @param origin      fragment

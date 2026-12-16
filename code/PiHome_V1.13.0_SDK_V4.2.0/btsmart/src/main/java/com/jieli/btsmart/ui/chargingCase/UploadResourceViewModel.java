@@ -39,34 +39,34 @@ import java.util.concurrent.Executors;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 上传资源逻辑实现
+ * @desc Upload resource logic
  * @since 2023/12/8
  */
 public class UploadResourceViewModel extends BtBasicVM {
 
     /**
-     * 空闲状态
+     * Idle state
      */
     public static final int STATE_IDLE = 0;
     /**
-     * 转码状态
+     * Transcoding state
      */
     public static final int STATE_CONVERTING = 1;
     /**
-     * 传输状态
+     * Transfer state
      */
     public static final int STATE_WORKING = 2;
     /**
-     * 传输被取消状态
+     * Transfer cancelled state
      */
     public static final int STATE_CANCEL = 3;
     /**
-     * 传输停止状态
+     * Transfer stopped state
      */
     public static final int STATE_STOP = 4;
 
     /**
-     * 二进制文件后缀名
+     * Binary file extension
      */
     private static String getBinFileSuffix(int chip) {
         if (chip == SDKMessage.CHIP_701N) {
@@ -77,41 +77,41 @@ public class UploadResourceViewModel extends BtBasicVM {
 
 
     /**
-     * 图像转码
+     * Image transcoding
      */
     private final BmpConvert mBmpConvert;
     /**
-     * GIF转码
+     * GIF transcoding
      */
     private final GifConverter mGifConverter;
     /**
-     * 工作线程
+     * Worker thread
      */
     private final ExecutorService mThreadTool = Executors.newSingleThreadExecutor();
 
     /**
-     * 资源信息
+     * Resource info
      */
     @NonNull
     private final ResourceMsg resourceMsg;
     /**
-     * 文件操作功能实现
+     * File operation feature implementation
      */
     @NonNull
     private final FileOpImpl mFileOp;
     /**
-     * 彩屏仓功能实现
+     * Color-screen charging case feature implementation
      */
     @NonNull
     private final ChargingCaseOpImpl mChargingCaseOp;
 
     /**
-     * 上传状态回调
+     * Upload state callback
      */
     public final MutableLiveData<StateResult<Integer>> uploadStateMLD = new MutableLiveData<>();
 
     /**
-     * 是否准备取消上传资源
+     * Whether an upload cancellation is being prepared
      */
     private boolean isReadyCancel;
 
@@ -135,9 +135,9 @@ public class UploadResourceViewModel extends BtBasicVM {
     }
 
     /**
-     * 是否正在上传资源
+     * Whether a resource upload is in progress
      *
-     * @return boolean 结果
+     * @return boolean result
      */
     public boolean isWorking() {
         final int state = getState();
@@ -145,12 +145,12 @@ public class UploadResourceViewModel extends BtBasicVM {
     }
 
     /**
-     * 上传资源
+     * Upload resource
      * <p>
-     * 流程步骤:<br/>
-     * 1. 资源文件转码成特定的二进制文件<br/>
-     * 2. 把二进制文件传输到设备<br/>
-     * 3. 使能资源为正在使用资源<br/>
+     * Process steps:<br/>
+     * 1. Transcode the resource file into a specific binary file<br/>
+     * 2. Transfer the binary file to the device<br/>
+     * 3. Mark the resource as in use<br/>
      * </p>
      */
     public void uploadResource() {
@@ -169,7 +169,7 @@ public class UploadResourceViewModel extends BtBasicVM {
     }
 
     /**
-     * 取消上传资源
+     * Cancel resource upload
      */
     public void cancelUpload() {
         if (!isWorking()) {
@@ -178,7 +178,7 @@ public class UploadResourceViewModel extends BtBasicVM {
         }
         final int state = getState();
         if (state == STATE_CONVERTING) {
-            //取消
+            //Cancel
             isReadyCancel = true;
             uploadStateMLD.postValue(new StateResult<Integer>().setState(STATE_CANCEL).setCode(0));
             return;
@@ -242,10 +242,10 @@ public class UploadResourceViewModel extends BtBasicVM {
         boolean isOutputDir = ChargingBinUtil.isOutputDir(outputDirPath);
         JL_Log.d(tag, "onTransferFinish", "isOutputDir : " + isOutputDir + ", outputDirPath : " + outputDirPath);
         boolean ret;
-        if (ChargingBinUtil.isCustomResourceByPath(binFilePath)) { //自定义屏保处理
+        if (ChargingBinUtil.isCustomResourceByPath(binFilePath)) { //Custom screensaver handling
             String srcFileDirPath = isOutputDir ? ChargingBinUtil.getFolderPathByPath(outputDirPath) : outputDirPath;
             JL_Log.d(tag, "onTransferFinish", "srcFileDirPath : " + srcFileDirPath);
-            File cropFile = new File(srcFileDirPath, ChargingBinUtil.getCropFileName(resourceType)); //裁剪文件
+            File cropFile = new File(srcFileDirPath, ChargingBinUtil.getCropFileName(resourceType)); //Crop file
             if (isUploadOk) {
                 if (!cropFile.exists() || !cropFile.isFile()) {
                     cropFile = new File(srcFilePath);
@@ -268,7 +268,7 @@ public class UploadResourceViewModel extends BtBasicVM {
                         resourceMsg.setSrcFilePath(newFilePath);
                     }
                 }
-            } else { //传输被中止
+            } else { //Transfer aborted
                 FileUtil.deleteFile(cropFile);
             }
         }
@@ -281,12 +281,12 @@ public class UploadResourceViewModel extends BtBasicVM {
     }
 
     /**
-     * 转码资源
+     * Transcode resource
      * <p>
-     * 说明: 把源文件转码为特殊编码的二进制文件
+     * Description: transcode the source file into a specially encoded binary file
      * </p>
      *
-     * @param storage SDCardBean 存储器对象
+     * @param storage SDCardBean storage object
      */
     private void transcodingResource(@NonNull SDCardBean storage) {
         if (mThreadTool.isShutdown()) {
@@ -303,7 +303,7 @@ public class UploadResourceViewModel extends BtBasicVM {
                 int chip = resourceMsg.getChip() == SDKMessage.CHIP_707N ? GifConverter.CHIP_707N : GifConverter.CHIP_701N;
                 GifConvertResult result = mGifConverter.gif2Bin(inFilePath, GifConverter.MODE_LOW_COMPRESSION_RATE, chip);
                 JL_Log.d(tag, "transcodingResource", "gif2Bin : " + result + ", inFilePath : " + inFilePath);
-                if (!result.isSuccess()) { //GIF编码失败
+                if (!result.isSuccess()) { //GIF encoding failed
                     onUpdateError("transcodingResource", ErrorCode.SUB_ERR_OP_FAILED,
                             AppUtil.formatString("Failed to convert file. \noutputPath : %s." + "\ncode : 0x%X(%d), message : %s.",
                                     outputPath, result.getCode(), result.getCode(), result.getMessage()));
@@ -316,7 +316,7 @@ public class UploadResourceViewModel extends BtBasicVM {
                     return;
                 }
                 crc = CryptoUtil.CRC16(binData, (short) 0);
-            } else {//图片
+            } else {//Image
                 if (ChargingBinUtil.isCustomResourceByPath(inFilePath)) {
                     outputPath += File.separator + ChargingBinUtil.getCustomName(resourceMsg.getResourceType()) + getBinFileSuffix(resourceMsg.getChip());
                 } else {
@@ -341,12 +341,12 @@ public class UploadResourceViewModel extends BtBasicVM {
     }
 
     /**
-     * 传输资源
+     * Transfer resource
      * <p>
-     * 说明: 把编码文件传输到设备，并使能
+     * Description: transfer the encoded file to the device and enable it
      * </p>
      *
-     * @param storage SDCardBean 存储器对象
+     * @param storage SDCardBean storage object
      */
     private void transferringResource(@NonNull SDCardBean storage) {
         if (!isWorking()) {
@@ -388,10 +388,10 @@ public class UploadResourceViewModel extends BtBasicVM {
     }
 
     /**
-     * 设置正在使用的资源
+     * Set the resource in use
      *
-     * @param device  BluetoothDevice 操作设备
-     * @param storage SDCardBean 存储对象
+     * @param device  BluetoothDevice target device
+     * @param storage SDCardBean storage object
      */
     private void setUsingResource(BluetoothDevice device, @NonNull SDCardBean storage) {
         final File file = new File(resourceMsg.getBinFilePath());

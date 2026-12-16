@@ -14,7 +14,7 @@ import static com.jieli.btsmart.constant.SConstant.ALLOW_SWITCH_FUN_DISCONNECT;
  * @author : HuanMing
  * @e-mail :
  * @date : 2020/7/23 16:49
- * @desc :此处只处理网络电台的耳机MediaButton广播
+ * @desc : Here only handles the headset MediaButton broadcast for internet radio
  */
 public class MediaButtonSessionCallbackImpl extends MediaSessionCompat.Callback {
     private final static String TAG = MediaButtonSessionCallbackImpl.class.getSimpleName();
@@ -30,7 +30,7 @@ public class MediaButtonSessionCallbackImpl extends MediaSessionCompat.Callback 
     @Override
     public void onPlay() {
         super.onPlay();
-        //这里处理播放器逻辑 播放
+        //Player logic handled here: play
         if (!mRCSPController.isDeviceConnected() && !ALLOW_SWITCH_FUN_DISCONNECT) return;
         JL_Log.d(TAG, "MediaSessionCompat PLAY");
         if (playControl.getMode() == PlayControlImpl.MODE_NET_RADIO) {
@@ -43,7 +43,7 @@ public class MediaButtonSessionCallbackImpl extends MediaSessionCompat.Callback 
     @Override
     public void onPause() {
         super.onPause();
-        //这里处理播放器逻辑 暂停
+        //Player logic handled here: pause
         JL_Log.d(TAG, "MediaSessionCompat onPause");
         if (!mRCSPController.isDeviceConnected() && !ALLOW_SWITCH_FUN_DISCONNECT) return;
         if (playControl.getMode() == PlayControlImpl.MODE_NET_RADIO) {
@@ -64,7 +64,7 @@ public class MediaButtonSessionCallbackImpl extends MediaSessionCompat.Callback 
     @Override
     public void onSkipToNext() {
         super.onSkipToNext();
-        //CMD NEXT 这里处理播放器逻辑 下一曲
+        //CMD NEXT: player logic handled here: next track
         JL_Log.d(TAG, "MediaSessionCompat onSkipToNext");
         if (!mRCSPController.isDeviceConnected() && !ALLOW_SWITCH_FUN_DISCONNECT) return;
         if (playControl.getMode() == PlayControlImpl.MODE_NET_RADIO) {
@@ -77,7 +77,7 @@ public class MediaButtonSessionCallbackImpl extends MediaSessionCompat.Callback 
     @Override
     public void onSkipToPrevious() {
         super.onSkipToPrevious();
-        //这里处理播放器逻辑 上一曲
+        //Player logic handled here: previous track
         JL_Log.d(TAG, "MediaSessionCompat onSkipToPrevious");
         if (!mRCSPController.isDeviceConnected() && !ALLOW_SWITCH_FUN_DISCONNECT) return;
         if (playControl.getMode() == PlayControlImpl.MODE_NET_RADIO) {

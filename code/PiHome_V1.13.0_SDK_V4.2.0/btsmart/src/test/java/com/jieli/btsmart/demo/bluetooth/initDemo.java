@@ -22,68 +22,68 @@ import java.util.UUID;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 初始化示例
+ * @desc Initialization example
  * @since 2024/12/4
  */
 public class initDemo {
 
     /**
-     * 通过SDK内置蓝牙实现初始化
+     * Initialize using the SDK's built-in Bluetooth implementation
      *
-     * @param context Context 上下文
+     * @param context Context context
      */
     public void initByJLBtManager(Context context) {
-        if (null == context || RCSPController.isInit()) return; //已初始化
+        if (null == context || RCSPController.isInit()) return; //Already initialized
         BluetoothOption option = BluetoothOption.createDefaultOption()
                 .setUseMultiDevice(true)
                 .setUseDeviceAuth(true)
                 .setPriority(BluetoothOption.PREFER_BLE);
-        //初始化和配置蓝牙库
-        //RCSPController的默认实现为JL_BluetoothManager
+        //Initialize and configure the Bluetooth library
+        //RCSPController's default implementation is JL_BluetoothManager
         RCSPController.init(context, option);
 
-        //RCSP库核心操作类
+        //RCSP library core operations class
         RcspOpImpl rcspOp = RCSPController.getInstance().getRcspOp();
-        //SDK内置蓝牙操作类
+        //SDK built-in Bluetooth operations class
         JL_BluetoothManager btManager = RCSPController.getInstance().getBluetoothManager();
     }
 
     /**
-     * 通过自行实现蓝牙代理初始化
+     * Initialize by implementing the Bluetooth proxy yourself
      *
-     * @param context Context 上下文
+     * @param context Context context
      */
     public void initByCustomBluetoothManager(Context context) {
-        if (null == context || RCSPController.isInit()) return; //已初始化
+        if (null == context || RCSPController.isInit()) return; //Already initialized
         BluetoothOption option = BluetoothOption.createDefaultOption()
                 .setUseMultiDevice(true)
                 .setUseDeviceAuth(true)
                 .setPriority(BluetoothOption.PREFER_BLE);
-        //初始化和配置蓝牙库
-        //可以自行管理蓝牙实现
+        //Initialize and configure the Bluetooth library
+        //You can manage the Bluetooth implementation yourself
         RCSPController.init(new CustomBluetoothManager(context, option));
 
-        //RCSP库核心操作类
+        //RCSP library core operations class
         RcspOpImpl rcspOp = RCSPController.getInstance().getRcspOp();
     }
 
 
     /**
-     * 自定义蓝牙管理器
+     * Custom Bluetooth manager
      */
     private static final class CustomBluetoothManager extends RcspOpImpl {
 
-        //BLE服务UUID
+        //BLE service UUID
         private final static UUID UUID_SERVICE = BleManager.BLE_UUID_SERVICE;
-        //BLE的写特征UUID
+        //BLE write characteristic UUID
         private final static UUID UUID_WRITE = BleManager.BLE_UUID_WRITE;
-        //BLE的通知特征UUID
+        //BLE notification characteristic UUID
         private final static UUID UUID_NOTIFICATION = BleManager.BLE_UUID_NOTIFICATION;
 
         /**
-         * 第三方蓝牙库实现
+         * Third-party Bluetooth library implementation
          */
-        //FIXME: 替换成自定义蓝牙库实现
+        //FIXME: replace with the custom Bluetooth library implementation
         private final BleManager bleManager = BleManager.getInstance();
 
 
@@ -94,15 +94,15 @@ public class initDemo {
 
         @Override
         public boolean isDeviceConnected(BluetoothDevice device) {
-            //FIXME: 需要返回设备是否已连接的结果
+            //FIXME: need to return whether the device is connected
             return bleManager.isConnectedDevice(device);
         }
 
         @Override
         public boolean sendDataToDevice(BluetoothDevice device, byte[] data) {
-            //FIXME: 需要实现蓝牙发数功能。
-            //FIXME: 1. 若BLE方式发数，需要注意 MTU分包 和 队列式发数
-            //FIXME: 2. 此处实现可以是阻塞实现，也可以是异步实现
+            //FIXME: the Bluetooth data-send feature needs to be implemented.
+            //FIXME: 1. When sending data over BLE, watch out for MTU packet splitting and queued sending
+            //FIXME: 2. This implementation can be blocking or asynchronous
             if (!isDeviceConnected(device)) {
                 return false;
             }
@@ -131,7 +131,7 @@ public class initDemo {
             @Override
             public void onBleConnection(BluetoothDevice device, int status) {
                 super.onBleConnection(device, status);
-                //转换连接状态
+                //Convert the connection state
                 int btState = StateCode.CONNECTION_DISCONNECT;
                 switch (status) {
                     case BluetoothProfile.STATE_CONNECTED:
@@ -142,7 +142,7 @@ public class initDemo {
                         break;
                 }
                 JL_Log.d(TAG, "onBleConnection", "device : " + device + ", status : " + status + ", convert state : " + btState);
-                //TODO: 透传设备连接状态。需要避免相同设备的连接状态重复传入
+                //TODO: pass through the device connection state; avoid passing in duplicate states for the same device
                 notifyBtDeviceConnection(device, btState);
             }
 
@@ -150,7 +150,7 @@ public class initDemo {
             public void onBleDataNotification(BluetoothDevice device, UUID serviceUuid, UUID characteristicsUuid, byte[] data) {
                 super.onBleDataNotification(device, serviceUuid, characteristicsUuid, data);
                 if (device != null && UUID_SERVICE.equals(serviceUuid) && UUID_NOTIFICATION.equals(characteristicsUuid)) {
-                    //TODO: 透传接收到的数据
+                    //TODO: pass through the received data
                     notifyReceiveDeviceData(device, data);
                 }
             }

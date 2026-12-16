@@ -98,8 +98,8 @@ public abstract class AppDatabase extends RoomDatabase {
     }
 
     /**
-     * 以后要标记数据库版本对应的apk版本方便测试
-     * 数据库版本 2->3 NetRadioPlayInfoEntity表格新增了listType列,
+     * In the future, mark which APK version corresponds to each database version, for easier testing
+     * Database version 2->3: NetRadioPlayInfoEntity table adds the listType column,
      */
     static final Migration MIGRATION_2_3 = new Migration(2, 3) {
         @Override
@@ -108,8 +108,8 @@ public abstract class AppDatabase extends RoomDatabase {
         }
     };
     /**
-     * 数据库版本 3->4 增加了HearingAidFittingRecordEntity 表
-     * 增加NetRadioCollectAndUserEntity表的radioInfoId 索引
+     * Database version 3->4: adds the HearingAidFittingRecordEntity table
+     * Adds an index on radioInfoId in the NetRadioCollectAndUserEntity table
      */
     static final Migration MIGRATION_3_4 = new Migration(3, 4) {
         @Override
@@ -120,8 +120,8 @@ public abstract class AppDatabase extends RoomDatabase {
     };
 
     /**
-     * 数据库版本 4->5
-     * 增加了TranslationSession表 和 TranslationRecord表
+     * Database version 4->5
+     * Adds the TranslationSession and TranslationRecord tables
      */
     static final Migration MIGRATION_4_5 = new Migration(4, 5) {
         @Override

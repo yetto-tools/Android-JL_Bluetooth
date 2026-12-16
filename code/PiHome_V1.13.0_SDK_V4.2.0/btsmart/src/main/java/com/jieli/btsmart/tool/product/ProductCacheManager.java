@@ -23,7 +23,7 @@ import com.jieli.jl_http.bean.ProductModel;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/11/9 9:15 AM
- * @desc : 产品服务器资源管理类
+ * @desc : Product server resource manager class
  */
 public class ProductCacheManager extends BTRcspEventCallback {
     private static final String TAG = ProductCacheManager.class.getSimpleName();

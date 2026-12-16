@@ -17,7 +17,7 @@ import com.jieli.jl_http.bean.ProductMessage;
 import com.jieli.jl_http.interfaces.IActionListener;
 
 /**
- * 打点服务
+ * Tracking/logging service
  *
  * @author zqjasonZhong
  * @since 2020/6/15

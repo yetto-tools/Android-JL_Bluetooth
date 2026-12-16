@@ -28,7 +28,7 @@ import java.util.List;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/11/24
- * note: 音频格式弹窗
+ * note: Audio format dialog
  */
 public class AudioFormatDialog extends CommonDialog {
 

@@ -8,7 +8,7 @@ import com.jieli.lib.gif.model.GifBin;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc Gif编码示例代码
+ * @desc GIF encoding example code
  * @since 2024/6/21
  */
 public class GifDemo {
@@ -16,24 +16,24 @@ public class GifDemo {
 
     public void gif2Bin(String inputPath, String outputPath) {
         GifConverter converter = GifConverter.getInstance();
-        //inputPath : 输入文件路径 (GIF文件)
-        //outputPath : 输出文件路径 (BIN文件)
-        //mode: 编码模式
-        // - GifConverter.MODE_LOW_COMPRESSION_RATE: 低压缩率
-        // - GifConverter.MODE_MEDIUM_COMPRESSION_RATE：中压缩率
-        // - GifConverter.MODE_HIGH_COMPRESSION_RATE ： 高压缩率
+        //inputPath : input file path (GIF file)
+        //outputPath : output file path (BIN file)
+        //mode: encoding mode
+        // - GifConverter.MODE_LOW_COMPRESSION_RATE: low compression ratio
+        // - GifConverter.MODE_MEDIUM_COMPRESSION_RATE: medium compression ratio
+        // - GifConverter.MODE_HIGH_COMPRESSION_RATE : high compression ratio
         converter.gif2BinAsync(inputPath, outputPath, GifConverter.MODE_LOW_COMPRESSION_RATE, new GifConverter.ResultCallback<GifBin>() {
             @Override
             public void onSuccess(GifBin gifBin) {
-                //转码成功
-                //gifBin --- GIF信息
+                //Transcoding succeeded
+                //gifBin --- GIF info
             }
 
             @Override
             public void onError(int code, String message) {
-                //转码失败
-                //code --- 错误码
-                //message --- 描述信息
+                //Transcoding failed
+                //code --- error code
+                //message --- description info
             }
         });
     }

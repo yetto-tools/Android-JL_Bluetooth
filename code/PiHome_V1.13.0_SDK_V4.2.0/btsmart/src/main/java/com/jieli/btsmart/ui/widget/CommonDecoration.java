@@ -15,16 +15,16 @@ import androidx.recyclerview.widget.RecyclerView;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 通用分割线
+ * @desc Generic divider
  * @since 2022/6/13
  */
 public class CommonDecoration extends RecyclerView.ItemDecoration {
-    //采用系统内置的风格的分割线
+    //Uses the system's built-in divider style
     private static final int[] attrs = new int[]{android.R.attr.listDivider};
     private Drawable mDivider;
     private int orientation;
     private int dividerHeight = 1;
-    private boolean includeEdge; //是否包含边缘
+    private boolean includeEdge; //Whether to include edges
 
     public CommonDecoration(@NonNull Context context, int orientation) {
         TypedArray typedArray = context.obtainStyledAttributes(attrs);
@@ -67,10 +67,10 @@ public class CommonDecoration extends RecyclerView.ItemDecoration {
     }
 
     /**
-     * 绘制水平方向的分割线
+     * Draw horizontal divider
      *
-     * @param c      画布
-     * @param parent 父类
+     * @param c      canvas
+     * @param parent parent class
      */
     private void drawHDivider(Canvas c, RecyclerView parent) {
         c.save();
@@ -90,10 +90,10 @@ public class CommonDecoration extends RecyclerView.ItemDecoration {
     }
 
     /**
-     * 绘制垂直方向的分割线
+     * Draw vertical divider
      *
-     * @param c      画布
-     * @param parent 父类
+     * @param c      canvas
+     * @param parent parent class
      */
     private void drawVDivider(Canvas c, RecyclerView parent) {
         c.save();

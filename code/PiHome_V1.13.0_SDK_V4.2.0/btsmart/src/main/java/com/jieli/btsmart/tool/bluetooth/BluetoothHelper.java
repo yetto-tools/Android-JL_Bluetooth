@@ -68,14 +68,14 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 蓝牙辅助类
+ * Bluetooth helper class
  * <p>
- * 作用:实现蓝牙流程的接口
+ * Purpose: interface that implements the Bluetooth flow
  * </p>
  *
  * @author zqjasonZhong
  * @date 2020/5/12
- * @deprecated 不建议使用BluetoothHelper的方法，推荐使用{@link com.jieli.bluetooth.impl.rcsp.RCSPController}的方式实现
+ * @deprecated Methods of BluetoothHelper are not recommended; use the {@link com.jieli.bluetooth.impl.rcsp.RCSPController} approach instead
  */
 @Deprecated
 public class BluetoothHelper {
@@ -112,7 +112,7 @@ public class BluetoothHelper {
         mCallbackManager = new BTEventCallbackManager(this);
         configureBluetoothManager();
         registerBTEventCallback(mBTEventCallback);
-        registerBTEventCallback(AlarmNotifyHandle.getInstance());//添加闹钟状态处理回调
+        registerBTEventCallback(AlarmNotifyHandle.getInstance());//Add alarm status handling callback
     }
 
     public static BluetoothHelper getInstance() {
@@ -158,12 +158,12 @@ public class BluetoothHelper {
     }
 
     /**
-     * 设置当前设备信息
+     * Set the current device info
      * <p>
-     * 多设备模式下错误设置设备信息，弃用
+     * Setting device info incorrectly in multi-device mode; deprecated
      * </p>
      *
-     * @param targetInfo 设备信息
+     * @param targetInfo device info
      */
     @Deprecated
     public void setDeviceInfo(TargetInfoResponse targetInfo) {
@@ -278,7 +278,7 @@ public class BluetoothHelper {
         DeviceAddrManager.getInstance().saveDeviceConnectWay(device, way);
 
         if (checkCanConnectToDevice(device)) {
-            //todo 当没有设备连接的时候才暂停播放，有设备连接的情况下不暂停
+            //todo Only pause playback when no device is connected; do not pause when a device is connected
             if (getConnectedDevice() == null && PlayControlImpl.getInstance().isPlay()) {
                 PlayControlImpl.getInstance().pause();
             }
@@ -294,7 +294,7 @@ public class BluetoothHelper {
         for (BluetoothDevice edrDevice : devices) {
             if (edrDevice.getType() == BluetoothDevice.DEVICE_TYPE_CLASSIC ||
                     edrDevice.getType() == BluetoothDevice.DEVICE_TYPE_UNKNOWN) {
-                //是相同设备，但是未连接通讯协议
+                //Same device, but the communication protocol is not connected
                 if (DeviceAddrManager.getInstance().isMatchDevice(edrDevice, device) && !isConnectedDevice(device)) {
                     return false;
                 }
@@ -305,7 +305,7 @@ public class BluetoothHelper {
         return ret;
     }
 
-    //检测是否可以去连接设备
+    //Check whether the device can be connected
     private boolean checkCanConnectToDevice(BluetoothDevice device) {
         if (device == null) {
             return false;
@@ -315,7 +315,7 @@ public class BluetoothHelper {
         } else if (isDevConnecting()) {
             ToastUtil.showToastShort(MainApplication.getApplication().getString(R.string.device_connecting_tips));
             return false;
-        } else if (checkConnectedEdrIsOverLimit(device)) { //连接设备已达到上限
+        } else if (checkConnectedEdrIsOverLimit(device)) { //Connected devices have reached the limit
             ToastUtil.showToastShort(MainApplication.getApplication().getString(R.string.connect_device_over_limit));
             return false;
         }
@@ -371,36 +371,36 @@ public class BluetoothHelper {
     }
 
     /* --=---=--===----======-----=-=-=-=-----=----=--=-----=----====-=-=-=-------=--======-=-= *
-     * 基本数据处理API
+     * Basic data-handling API
      * ---===---=====--------=-======-------=-=-=-=-=-=-=-=-=-=-=-=-=--------=-=-=-=-=---=----- */
 
     /**
-     * 发送命令
+     * Send command
      *
-     * @param command  命令对象
-     * @param callback 命令回调
+     * @param command  command object
+     * @param callback command callback
      */
     public void sendCommand(CommandBase command, CommandCallback callback) {
         sendCommand(command, mJLBluetoothManager.getBluetoothOption().getTimeoutMs(), callback);
     }
 
     /**
-     * 发送命令
+     * Send command
      *
-     * @param device   已连接设备
-     * @param command  命令对象
-     * @param callback 命令回调
+     * @param device   connected device
+     * @param command  command object
+     * @param callback command callback
      */
     public void sendCommand(BluetoothDevice device, CommandBase command, RcspCommandCallback callback) {
         sendCommand(device, command, mJLBluetoothManager.getBluetoothOption().getTimeoutMs(), callback);
     }
 
     /**
-     * 发送命令
+     * Send command
      *
-     * @param command  命令对象
-     * @param timeout  超时时间
-     * @param callback 命令回调
+     * @param command  command object
+     * @param timeout  timeout
+     * @param callback command callback
      */
     @Deprecated
     public void sendCommand(CommandBase command, int timeout, CommandCallback callback) {
@@ -432,12 +432,12 @@ public class BluetoothHelper {
     }
 
     /**
-     * 发送命令
+     * Send command
      *
-     * @param device   已连接设备
-     * @param command  命令对象
-     * @param timeout  超时时间
-     * @param callback 命令回调
+     * @param device   connected device
+     * @param command  command object
+     * @param timeout  timeout
+     * @param callback command callback
      */
     public void sendCommand(final BluetoothDevice device, final CommandBase command, final int timeout, final RcspCommandCallback callback) {
         getBtManager().sendCommandAsync(device, command, timeout, new RcspCommandCallback() {
@@ -467,20 +467,20 @@ public class BluetoothHelper {
     }
 
     /**
-     * 发送回复命令
+     * Send a reply command
      *
-     * @param response 回复命令
+     * @param response reply command
      */
     public void sendCmdResponse(CommandBase response) {
         getBtManager().sendCommandResponse(response);
     }
 
     /**
-     * 向已连接设备发送裸数据
+     * Send raw data to a connected device
      *
-     * @param device 已连接设备对象
-     * @param data   裸数据
-     * @return 结果
+     * @param device connected device object
+     * @param data   raw data
+     * @return result
      */
     public boolean sendRawDataToDevice(BluetoothDevice device, byte[] data) {
         return getBtManager().sendDataToDevice(device, data);
@@ -488,20 +488,20 @@ public class BluetoothHelper {
 
 
     /* --=---=--===----======-----=-=-=-=-----=----=--=-----=----====-=-=-=-------=--======-=-= *
-     * 命令快捷调用API
+     * Shortcut API for commands
      * ---===---=====--------=-======-------=-=-=-=-=-=-=-=-=-=-=-=-=--------=-=-=-=-=---=----- */
 
     /**
-     * 获取设备信息
+     * Get device info
      *
-     * @param device   已连接设备
-     * @param callback 命令回调
+     * @param device   connected device
+     * @param callback command callback
      */
     public void requestDeviceInfo(BluetoothDevice device, RcspCommandCallback callback) {
         sendCommand(device, CommandBuilder.buildGetTargetInfoCmd(0xffffffff), callback);
     }
 
-    /* ------------ 切换模式-------------------------------------------------------->>>>
+    /* ------------ Switch mode -------------------------------------------------------->>>>
      */
     public void switchBTMode(CommandCallback commandCallback) {
         sendCommand(CommandBuilder.buildSwitchBtModeCmd(), commandCallback);
@@ -705,19 +705,19 @@ public class BluetoothHelper {
     }
 
     /**
-     * 音量调节
+     * Volume adjustment
      *
-     * @param value 音量
+     * @param value volume
      */
     public void adjustVolume(int value) {
         this.adjustVolume(value, null);
     }
 
     /**
-     * 音量调节
+     * Volume adjustment
      *
-     * @param value    音量
-     * @param callback 回调
+     * @param value    volume
+     * @param callback callback
      */
     public void adjustVolume(final int value, final CommandCallback callback) {
         if (!isDevConnected()) {
@@ -734,7 +734,7 @@ public class BluetoothHelper {
                     callback.onCommandResponse(cmd);
                 }
                 if (cmd.getStatus() == StateCode.STATUS_SUCCESS) {
-                    //兼容AC692
+                    //Compatible with AC692
                     VolumeInfo volumeInfo = new VolumeInfo(getDeviceInfo().getMaxVol(), value, getDeviceInfo().isSupportVolumeSync());
                     getDeviceInfo().setVolume(value);
                     mCallbackManager.onVolumeChange(volumeInfo);
@@ -775,23 +775,23 @@ public class BluetoothHelper {
         });
     }
 
-    //读取闹钟列表
+    //Read alarm list
     public void readAlarmList(CommandCallback commandCallback) {
         sendCommand(CommandBuilder.buildGetAlarmCmd(), new GetSysCommandCallback(mCallbackManager, commandCallback));
     }
 
-    //读取闹钟列表
+    //Read alarm list
     public void readAlarmDefaultBellList(CommandCallback commandCallback) {
         sendCommand(CommandBuilder.buildGetDefaultBellList(), new GetSysCommandCallback(mCallbackManager, commandCallback));
     }
 
 
-    //删除闹钟
+    //Delete alarm
     public void delAlarm(AttrBean attrBean, CommandCallback commandCallback) {
         sendCommand(CommandBuilder.buildDelAlarmCmd(attrBean), commandCallback);
     }
 
-    //修改增加闹钟
+    //Modify/add alarm
     public void addAndChangeAlarm(AttrBean attrBean, CommandCallback commandCallback) {
         sendCommand(CommandBuilder.buildSetAlarmCmd(attrBean), commandCallback);
     }
@@ -898,7 +898,7 @@ public class BluetoothHelper {
                 startUploadDevInfo();
                 mConnectingDev = null;
                 if (device != null) {
-                    //获取设备当前模式
+                    //Get the current device mode
                     getCurrentDevModeInfo(null);
                 }
                 break;
@@ -969,7 +969,7 @@ public class BluetoothHelper {
     private final BTEventCallback mBTEventCallback = new BTEventCallback() {
         @Override
         public void onAdapterStatus(boolean bEnabled, boolean bHasBle) {
-            if (!bEnabled) { //蓝牙适配器关闭
+            if (!bEnabled) { //Bluetooth adapter turned off
                 mDeviceInfoMap.clear();
                 mBusyCmdMap.clear();
             }
@@ -978,7 +978,7 @@ public class BluetoothHelper {
         @Override
         public void onConnection(BluetoothDevice device, int status) {
             handleDevConnectionEvent(device, status);
-            EqCacheUtil.clear();//todo 清除eq缓存
+            EqCacheUtil.clear();//todo Clear the EQ cache
         }
 
         @Override
@@ -1042,7 +1042,7 @@ public class BluetoothHelper {
             super.onEqChange(eqInfo);
             /*EqCacheUtil.saveEqValue(eqInfo);
             if (eqInfo.getMode() == 6 && getDeviceInfo() != null && getDeviceInfo().getEqPresetInfo() != null) {
-                //更新自定义eq预设值
+                //Update custom EQ preset values
                 EqPresetInfo eqPresetInfo = getDeviceInfo().getEqPresetInfo();
                 eqPresetInfo.getEqInfos().remove(6);
                 eqPresetInfo.getEqInfos().add(eqInfo);

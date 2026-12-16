@@ -20,7 +20,7 @@ import com.jieli.btsmart.ui.CommonActivity;
 import com.jieli.btsmart.ui.base.BaseFragment;
 
 /**
- * Des:网页浏览器
+ * Des: web browser
  * Author: Bob
  * Date:20-5-18
  * UpdateRemark:

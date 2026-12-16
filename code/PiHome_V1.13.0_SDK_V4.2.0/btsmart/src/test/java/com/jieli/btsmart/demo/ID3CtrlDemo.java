@@ -14,142 +14,142 @@ import com.jieli.bluetooth.interfaces.rcsp.callback.OnRcspActionCallback;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc  ID3信息控制测试
+ * @desc  ID3 info control test
  * @since 2021/12/2
  */
 public class ID3CtrlDemo {
 
     public boolean isSupportBTMode() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return false;
         DeviceInfo deviceInfo = controller.getDeviceInfo(usingDevice);
-        if (null == deviceInfo) return false; //设备未初始化
+        if (null == deviceInfo) return false; //Device not initialized
         return deviceInfo.isBtEnable();
     }
 
     public boolean isDeviceInBTMode() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return false;
         DeviceInfo deviceInfo = controller.getDeviceInfo(usingDevice);
-        if (null == deviceInfo) return false; //设备未初始化
+        if (null == deviceInfo) return false; //Device not initialized
         return deviceInfo.getCurFunction() == AttrAndFunCode.SYS_INFO_FUNCTION_BT;
     }
 
 
     void controlID3Stream(boolean enable){
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //注册蓝牙RCSP事件监听器
+        //Register the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
             @Override
             public void onID3MusicInfo(BluetoothDevice device, ID3MusicInfo id3MusicInfo) {
-                //此处将会回调ID3音乐信息
+                //The ID3 music info will be called back here
             }
         });
-        //enable - true : 开启, false : 关闭
-        //执行控制ID3信息流推送功能并等待结果回调
+        //enable - true: on, false: off
+        //Run the control-ID3-info-stream-push feature and wait for the result callback
         controller.controlAdvBroadcast(controller.getUsingDevice(), enable, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //enable = true, 开启ID3信息流推送，ID3信息将会在BTRcspEventCallback#onID3MusicInfo回调
-                //enable = false, 关闭ID3信息流推送
+                //Success callback
+                //enable = true: turns on ID3 info streaming; the ID3 info is delivered via the BTRcspEventCallback#onID3MusicInfo callback
+                //enable = false: turns off ID3 info streaming
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     void getID3Info(){
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //注册蓝牙RCSP事件监听器
+        //Register the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
             @Override
             public void onID3MusicInfo(BluetoothDevice device, ID3MusicInfo id3MusicInfo) {
-                //此处将会回调ID3音乐信息
+                //The ID3 music info will be called back here
             }
         });
-        //执行获取ID3所有信息功能并等待结果回调
+        //Run the get-all-ID3-info feature and wait for the result callback
         controller.getID3MusicInfo(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //结果将会在BTRcspEventCallback#onID3MusicInfo回调
+                //Success callback
+                //The result is delivered via the BTRcspEventCallback#onID3MusicInfo callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     void id3PlayOrPause(){
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //执行id3音乐播放或暂停功能并等待结果回调
+        //Run the ID3 music play/pause feature and wait for the result callback
         controller.iD3MusicPlayOrPause(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     void id3PlayPrev(){
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //执行id3音乐播放上一曲功能并等待结果回调
+        //Run the ID3 music play-previous-track feature and wait for the result callback
         controller.iD3MusicPlayPrev(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     void id3PlayNext(){
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //执行id3音乐播放下一曲功能并等待结果回调
+        //Run the ID3 music play-next-track feature and wait for the result callback
         controller.iD3MusicPlayNext(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }

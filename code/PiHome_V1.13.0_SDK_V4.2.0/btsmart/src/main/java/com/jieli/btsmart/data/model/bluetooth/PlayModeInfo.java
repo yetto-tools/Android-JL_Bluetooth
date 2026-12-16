@@ -3,10 +3,10 @@ package com.jieli.btsmart.data.model.bluetooth;
 import androidx.annotation.NonNull;
 
 /**
- * 播放器模式信息
+ * Player mode info
  */
 public class PlayModeInfo {
-    private int playMode; //播放模式
+    private int playMode; //Playback mode
 
     public PlayModeInfo(int playMode) {
         setPlayMode(playMode);

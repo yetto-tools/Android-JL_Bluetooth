@@ -27,7 +27,7 @@ import java.util.concurrent.TimeUnit;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/11/24 2:37 PM
- * @desc : 网络监测工具类
+ * @desc : Network monitoring utility class
  */
 public class NetworkDetectionHelper {
     private final static String TAG = NetworkDetectionHelper.class.getSimpleName();
@@ -116,7 +116,7 @@ public class NetworkDetectionHelper {
             JL_Log.d(TAG, "-detectNetworkStatus- ");
             mConnectivityManager.requestNetwork(request, new ConnectivityManager.NetworkCallback() {
                 @Override
-                public void onAvailable(@NonNull Network network) { //网络连接
+                public void onAvailable(@NonNull Network network) { //Network connected
                     super.onAvailable(network);
                     NetworkInfo networkInfo = mConnectivityManager.getNetworkInfo(network);
                     if (networkInfo == null) return;
@@ -126,7 +126,7 @@ public class NetworkDetectionHelper {
 
 
                 @Override
-                public void onLost(@NonNull Network network) { //网络断开
+                public void onLost(@NonNull Network network) { //Network disconnected
                     super.onLost(network);
                     JL_Log.d(TAG, "onLost");
                     NetworkInfo networkInfo = mConnectivityManager.getNetworkInfo(network);
@@ -141,12 +141,12 @@ public class NetworkDetectionHelper {
     }
 
     /**
-     * 测试网络是否连通外网
+     * Test whether the network can reach the internet
      *
-     * <strong>阻塞方法，不能在主线程使用</strong>
+     * <strong>Blocking method; must not be used on the main thread</strong>
      *
-     * @param ip 测试IP地址
-     * @return 结果
+     * @param ip IP address to test
+     * @return result
      */
     private boolean checkNetworkIsAvailable(String ip) {
         int timeOut = 3000;
@@ -180,14 +180,14 @@ public class NetworkDetectionHelper {
         int type = networkInfo.getType();
         long currentTime = System.currentTimeMillis();
         JL_Log.d(TAG, "-checkNetworkAvailable- >>> type = " + type + "\tthread==" + Thread.currentThread().getName() + "\tstart = " + currentTime);
-        //测试网络是否连接外网
+        //Test whether the network can reach the internet
         boolean available = checkNetworkIsAvailable("www.baidu.com")
                 || checkNetworkIsAvailable("www.aliyun.com")
                 || checkNetworkIsAvailable("www.qq.com");
         JL_Log.d(TAG, "-checkNetworkAvailable- >>> type = " + type + "\tthread==" + Thread.currentThread().getName() + "\tavailable = " + available + "\tused : " + (System.currentTimeMillis() - currentTime));
         networkInfo = mConnectivityManager.getNetworkInfo(type);
         if (networkInfo == null)
-            return;//网络检测的过程中，该网络已失效
+            return;//During network detection, this network became invalid
         notifyNetworkStatus(type, available);
     }
 
@@ -218,7 +218,7 @@ public class NetworkDetectionHelper {
     }
 
     /**
-     * 网络状态监听器
+     * Network state listener
      */
     public interface OnNetworkDetectionListener {
 
@@ -243,7 +243,7 @@ public class NetworkDetectionHelper {
     }
 
     /*
-     * 网络状态监听
+     * Network state listening
      */
     public class NetworkStateReceiver extends BroadcastReceiver {
 

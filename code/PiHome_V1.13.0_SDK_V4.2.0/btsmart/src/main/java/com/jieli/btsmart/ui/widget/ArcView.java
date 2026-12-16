@@ -18,18 +18,18 @@ import com.jieli.btsmart.R;
 
 
 /**
- * 弧形的view
+ * Arc-shaped view
  */
 public class ArcView extends View {
     private int mWidth;
     private int mHeight;
 
-    private final int mArcHeight; //圆弧的高度
-    private final int mBgColor;   //背景颜色
-    private final int lgColor;    //变化的最终颜色
-    private final Paint mPaint;  //画笔
-    private final Rect rect = new Rect(0, 0, 0, 0);//普通的矩形
-    private final Path path = new Path();//用来绘制曲面
+    private final int mArcHeight; //Arc height
+    private final int mBgColor;   //Background color
+    private final int lgColor;    //Final color after the change
+    private final Paint mPaint;  //Paint
+    private final Rect rect = new Rect(0, 0, 0, 0);//Regular rectangle
+    private final Path path = new Path();//Used to draw the curved surface
 
     public ArcView(Context context) {
         this(context, null);
@@ -64,15 +64,15 @@ public class ArcView extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        //设置成填充
+        //Set to fill
         mPaint.setStyle(Paint.Style.FILL);
         mPaint.setColor(mBgColor);
 
-        //绘制矩形
+        //Draw rectangle
         rect.set(0, 0, mWidth, mHeight - mArcHeight);
         canvas.drawRect(rect, mPaint);
 
-        //绘制路径
+        //Draw path
         path.moveTo(0, mHeight - mArcHeight);
         path.quadTo(mWidth >> 1, mHeight + mArcHeight, mWidth, mHeight - mArcHeight);
         canvas.drawPath(path, mPaint);

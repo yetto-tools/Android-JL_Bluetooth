@@ -84,7 +84,7 @@ public class LocalMusicFragment extends BaseFragment implements OnItemClickListe
             Log.e(TAG, "playOrPause: bt");
         } else if (PlayControlImpl.getInstance().getMode() != PlayControlImpl.MODE_BT) {
             PlayControlImpl.getInstance().updateMode(PlayControlImpl.MODE_BT);
-            //TODO 需要和固件商量是否需要处理静音或者用户主动切换到手机输出的情况
+            //TODO Discuss with the firmware team whether to handle mute or the case where the user switches to phone output manually
 //            BluetoothHelper.getInstance().getSysPublicInfo(0x01 << AttrAndFunCode.SYS_INFO_ATTR_CUR_MODE_TYPE, null);
         }
         JL_MediaPlayerServiceManager.getInstance().getJl_mediaPlayer().setData(JL_MediaPlayerServiceManager.getInstance().getLocalMusic());
@@ -133,7 +133,7 @@ public class LocalMusicFragment extends BaseFragment implements OnItemClickListe
         tvMusicListAllNum = view.findViewById(R.id.tv_song_list_top_rise_all_num);
         RecyclerView rvLocalMusic = view.findViewById(R.id.local_music_rc);
         mAdapter = new SongInfoAdapter();
-        //设置空布局，可用xml文件代替
+        //Set the empty layout; an XML file can be used instead
         TextView textView = new TextView(getContext());
         textView.setText(getString(R.string.local_music_none));
         textView.setTextSize(16);

@@ -44,7 +44,7 @@ import java.util.List;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译记录界面
+ * @desc Translation record screen
  * @since 2025/8/29
  */
 public class TranslationSessionFragment extends DeviceControlFragment {
@@ -101,7 +101,7 @@ public class TranslationSessionFragment extends DeviceControlFragment {
                 final int selectItemSize = mAdapter.getSelectedItemList().size();
                 final int itemSize = mAdapter.getData().size();
                 if (itemSize == 0) return;
-                if (selectItemSize == itemSize) { //全选状态
+                if (selectItemSize == itemSize) { //Select-all state
                     mAdapter.clearSelectedItemList();
                 } else {
                     mAdapter.allSelectItemList();
@@ -240,9 +240,9 @@ public class TranslationSessionFragment extends DeviceControlFragment {
 
     private void updateSelectItemCount(int selected, int itemSize) {
         if (isInvalid() || !mAdapter.isEditMode()) return;
-        if (selected == itemSize) { //全选状态
+        if (selected == itemSize) { //Select-all state
             mBinding.viewToolBar.tvRight.setText(getString(R.string.unselect_all));
-        } else { //没有全选状态
+        } else { //Not in select-all state
             mBinding.viewToolBar.tvRight.setText(getString(R.string.select_all));
         }
     }

@@ -12,7 +12,7 @@ import java.util.concurrent.Executors;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/11/25 3:37 PM
- * @desc : 请求和文件下载管理类
+ * @desc : Request and file download manager class
  */
 class TaskManager implements NetworkStateHelper.Listener {
     private final List<TaskInfo> tasks = new ArrayList<>();
@@ -29,7 +29,7 @@ class TaskManager implements NetworkStateHelper.Listener {
         if (tasks.contains(taskInfo)) {
             int index = tasks.indexOf(taskInfo);
             TaskInfo info = tasks.get(index);
-            //如果这个task处于失败状态就重试一下
+            //If this task is in a failed state, retry it
             if (info.isFailed()) {
                 executorService.execute(info);
             }
@@ -57,7 +57,7 @@ class TaskManager implements NetworkStateHelper.Listener {
     public void onNetworkStateChange(int type, boolean available) {
         for (TaskInfo taskInfo : tasks) {
             if (taskInfo.isFailed()) {
-                JL_Log.e(tag, "重新开始失败的任务-->" + taskInfo);
+                JL_Log.e(tag, "Restarting failed task -->" + taskInfo);
                 executorService.execute(taskInfo);
             }
         }

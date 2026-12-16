@@ -7,20 +7,20 @@ import com.jieli.btsmart.ui.widget.wheelview.view.WheelView;
 import java.util.TimerTask;
 
 /**
- * 滚动惯性的实现
+ * Implementation of scroll inertia
  *
  * @author 小嵩
  * date:  2017-12-23 23:20:44
  */
 public final class InertiaTimerTask extends TimerTask {
 
-    private float mCurrentVelocityY; //当前滑动速度
-    private final float mFirstVelocityY;//手指离开屏幕时的初始速度
+    private float mCurrentVelocityY; //Current slide speed
+    private final float mFirstVelocityY;//Initial speed when the finger leaves the screen
     private final WheelView mWheelView;
 
     /**
-     * @param wheelView 滚轮对象
-     * @param velocityY Y轴滑行速度
+     * @param wheelView wheel view object
+     * @param velocityY Y-axis fling velocity
      */
     public InertiaTimerTask(WheelView wheelView, float velocityY) {
         super();
@@ -32,7 +32,7 @@ public final class InertiaTimerTask extends TimerTask {
     @Override
     public final void run() {
 
-        //防止闪动，对速度做一个限制。
+        //To prevent flicker, limit the velocity.
         if (mCurrentVelocityY == Integer.MAX_VALUE) {
             if (Math.abs(mFirstVelocityY) > 2000F) {
                 mCurrentVelocityY = mFirstVelocityY > 0 ? 2000F : -2000F;
@@ -41,7 +41,7 @@ public final class InertiaTimerTask extends TimerTask {
             }
         }
 
-        //发送handler消息 处理平顺停止滚动逻辑
+        //Send a handler message to handle smoothly stopping the scroll
         if (Math.abs(mCurrentVelocityY) >= 0.0F && Math.abs(mCurrentVelocityY) <= 20F) {
             mWheelView.cancelFuture();
             mWheelView.getHandler().sendEmptyMessage(MessageHandler.WHAT_SMOOTH_SCROLL);
@@ -75,7 +75,7 @@ public final class InertiaTimerTask extends TimerTask {
             mCurrentVelocityY = mCurrentVelocityY - 20F;
         }
 
-        //刷新UI
+        //Refresh UI
         mWheelView.getHandler().sendEmptyMessage(MessageHandler.WHAT_INVALIDATE_LOOP_VIEW);
     }
 }

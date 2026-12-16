@@ -10,20 +10,20 @@ import com.jieli.btsmart.tool.ai.doubao.basic.AIConfig;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 错误信息
+ * @desc Error info
  * @since 2025/6/24
  */
 public class Error implements Parcelable {
     /**
-     * 错误码
+     * Error code
      */
     private final int CodeN;
     /**
-     * 错误描述
+     * Error description
      */
     private final String Code;
     /**
-     * 错误信息
+     * Error info
      */
     private final String Message;
 

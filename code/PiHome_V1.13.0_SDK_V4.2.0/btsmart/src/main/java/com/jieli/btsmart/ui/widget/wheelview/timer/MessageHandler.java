@@ -7,7 +7,7 @@ import com.jieli.btsmart.ui.widget.wheelview.view.WheelView;
 
 
 /**
- * Handler 消息类
+ * Handler message class
  *
  * @author 小嵩
  * date: 2017-12-23 23:20:44

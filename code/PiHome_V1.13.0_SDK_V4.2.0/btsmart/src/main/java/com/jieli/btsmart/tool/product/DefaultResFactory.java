@@ -12,7 +12,7 @@ import com.jieli.btsmart.constant.SConstant;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/12/9 8:53 AM
- * @desc :产品默认资源获取
+ * @desc : Get the product's default resources
  */
 public class DefaultResFactory {
 
@@ -40,7 +40,7 @@ public class DefaultResFactory {
     }
 
     /**
-     * @param advVersion 广播包版本号
+     * @param advVersion advertising packet version number
      */
     public static DefaultRes createBySdkType(String address, int sdkType, int advVersion) {
         JL_Log.d(TAG, "createBySdkType", "address : " + address +

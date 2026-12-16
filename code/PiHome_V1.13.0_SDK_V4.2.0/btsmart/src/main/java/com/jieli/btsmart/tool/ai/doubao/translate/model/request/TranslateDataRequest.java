@@ -10,13 +10,13 @@ import com.jieli.btsmart.tool.ai.doubao.basic.AIConfig;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译数据指令
+ * @desc Translation data command
  * @since 2025/6/24
  */
 public class TranslateDataRequest implements Parcelable {
 
     /**
-     * 音频数据
+     * Audio data
      */
     private final String AudioData;
 

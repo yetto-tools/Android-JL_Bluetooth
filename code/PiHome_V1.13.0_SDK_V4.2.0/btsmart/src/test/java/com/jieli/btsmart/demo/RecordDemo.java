@@ -13,7 +13,7 @@ import com.jieli.bluetooth.interfaces.rcsp.record.OnRecordStateCallback;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 录音示例代码
+ * @desc Recording example code
  * @since 2023/2/6
  */
 public class RecordDemo {
@@ -22,79 +22,79 @@ public class RecordDemo {
 
     private final OnRecordStateCallback recordStateCallback = (device, state) -> {
         switch (state.getState()) {
-            case RecordState.RECORD_STATE_IDLE:  //空闲或者结束
-                int reason = state.getReason();  //结束原因
-                if (reason == RecordState.REASON_NORMAL) { //录音完成
-                    byte[] voiceData = state.getVoiceData(); //录音全部数据
-                } else { //录音失败，错误码
+            case RecordState.RECORD_STATE_IDLE:  //Idle or ended
+                int reason = state.getReason();  //End reason
+                if (reason == RecordState.REASON_NORMAL) { //Recording complete
+                    byte[] voiceData = state.getVoiceData(); //All recording data
+                } else { //Recording failed, error code
 
                 }
                 break;
-            case RecordState.RECORD_STATE_START: //开始录音
-                RecordParam param = state.getRecordParam(); //录音参数
-                //param.getVoiceType(); //数据格式
-                //param.getSampleRate(); //采样率
-                //param.getVadWay();   //断句方
+            case RecordState.RECORD_STATE_START: //Start recording
+                RecordParam param = state.getRecordParam(); //Recording parameters
+                //param.getVoiceType(); //Data format
+                //param.getSampleRate(); //Sample rate
+                //param.getVadWay();   //Sentence segmentation method
                 break;
-            case RecordState.RECORD_STATE_WORKING: //正在录音
-                RecordParam recordParam = state.getRecordParam(); //录音参数
-                byte[] data = state.getVoiceDataBlock(); //录音数据
+            case RecordState.RECORD_STATE_WORKING: //Recording
+                RecordParam recordParam = state.getRecordParam(); //Recording parameters
+                byte[] data = state.getVoiceDataBlock(); //Recording data
                 break;
         }
     };
 
     public void init() {
-        //获取录音功能操作对象
+        //Get the recording feature operation object
         mRecordOp = RecordOpImpl.getInstance(RCSPController.getInstance().getRcspOp());
-        //注册录音事件回调
+        //Register the recording event callback
         mRecordOp.addOnRecordStateCallback(recordStateCallback);
     }
 
     public void startRecord() {
         if (null == mRecordOp) {
-            System.out.println("还没有初始化！！！");
+            System.out.println("Not initialized yet!!!");
             return;
         }
         BluetoothDevice device = RCSPController.getInstance().getUsingDevice();
         if(mRecordOp.isRecording(device)){
-            System.out.println("正在录音中");
+            System.out.println("Recording in progress");
             return;
         }
-        //录音参数
-        //voiceType --- 数据格式
-        //sampleRate --- 采样率
-        //vadWay --- 断句方
+        //Recording parameters
+        //voiceType --- data format
+        //sampleRate --- sample rate
+        //vadWay --- sentence segmentation method
         RecordParam param = new RecordParam(RecordParam.VOICE_TYPE_OPUS, RecordParam.SAMPLE_RATE_16K, RecordParam.VAD_WAY_DEVICE);
-        //执行录音功能
+        //Run the recording feature
         mRecordOp.startRecord(device, param, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功
+                //Callback: operation succeeded
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败
-                //error --- 错误信息
+                //Callback: operation failed
+                //error --- error info
             }
         });
     }
 
     public void stopRecord() {
         if (null == mRecordOp) {
-            System.out.println("还没有初始化！！！");
+            System.out.println("Not initialized yet!!!");
             return;
         }
         mRecordOp.stopRecord(RCSPController.getInstance().getUsingDevice(), RecordState.REASON_NORMAL, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功
+                //Callback: operation succeeded
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败
-                //error --- 错误信息
+                //Callback: operation failed
+                //error --- error info
             }
         });
     }

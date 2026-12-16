@@ -11,78 +11,78 @@ import com.jieli.btsmart.tool.ai.doubao.basic.AIConfig;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 请求配置
+ * @desc Request config
  * @since 2025/6/24
  */
 public class Request implements Parcelable {
 
     /**
-     * 非流式
+     * Non-streaming
      * <p>
-     * http 只能 query
+     * HTTP can only use query
      * </p>
      */
     public static final String OP_QUERY = "query";
     /**
-     * 流式
+     * Streaming
      */
     public static final String OP_SUBMIT = "submit";
 
     /**
-     * 请求ID
+     * Request ID
      *
-     * <p>必要项</p>
+     * <p>Required</p>
      */
     @SerializedName("reqid")
     private final String reqID;
     /**
-     * 合成文本
+     * Text to synthesize
      *
-     * <p>必要项</p>
+     * <p>Required</p>
      */
     private final String text;
     /**
-     * 文本类型
+     * Text type
      *
-     * <p>可选项</p>
+     * <p>Optional</p>
      */
     @SerializedName("text_type")
     private final String textType;
     /**
-     * 操作
+     * Operation
      *
-     * <p>必要项</p>
+     * <p>Required</p>
      */
     private final String operation;
     /**
-     * 是否使能尾句静音
+     * Whether to enable trailing silence
      *
      * <p>
-     * 可选项<br/>
-     * 该字段为true时，[silenceDuration]才会生效
+     * Optional<br/>
+     * The [silenceDuration] field takes effect only when this field is true
      * </p>
      */
     private final Boolean enableTrailingSilenceAudio;
     /**
-     * 句尾静音
+     * Trailing silence
      *
      * <p>
-     * 可选项<br/>
-     * 取值范围: [[0, 30000]]ms
+     * Optional<br/>
+     * Value range: [[0, 30000]] ms
      * </p>
      */
     private final Integer silenceDuration;
     /**
-     * 附加参数
+     * Extra parameters
      *
-     * <p>可选项</p>
+     * <p>Optional</p>
      */
     @SerializedName("extra_param")
     private final String extraParam;
     /**
-     * 是否开启markdown解析过滤，
+     * Whether to enable markdown parsing and filtering,
      *
-     * <p>可选项</p>
+     * <p>Optional</p>
      */
     @SerializedName("disable_markdown_filter")
     private final Boolean disableMarkdownFilter;

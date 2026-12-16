@@ -7,17 +7,17 @@ import java.util.Objects;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 语言信息
+ * @desc Language info
  * @since 2025/5/27
  */
 public class LanguageInfo {
 
     /**
-     * 语言标识
+     * Language identifier
      */
     private final String flag;
     /**
-     * 语言文本
+     * Language text
      */
     private final String language;
 

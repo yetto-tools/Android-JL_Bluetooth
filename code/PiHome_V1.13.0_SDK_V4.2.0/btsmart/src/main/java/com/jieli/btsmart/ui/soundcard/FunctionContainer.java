@@ -28,7 +28,7 @@ import com.jieli.component.utils.ValueUtil;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/11/19 1:50 PM
- * @desc : 功能ui容器
+ * @desc : Feature UI container
  */
 class FunctionContainer extends RelativeLayout {
     private SoundCard.Functions functions = new SoundCard.Functions();
@@ -72,7 +72,7 @@ class FunctionContainer extends RelativeLayout {
         tvTitle.setText(listBean.title.getShowText());
         tvTitle.setGravity(Gravity.CENTER);
 
-        //显示组选项的展开表示
+        //Show the expanded state of the group option
         ImageView iv = new ImageView(getContext());
         iv.setImageResource(R.drawable.ic_eq_icon_up);
         iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
@@ -96,7 +96,7 @@ class FunctionContainer extends RelativeLayout {
             iv.setLayoutParams(ivLp);
             parent.addView(iv);
             parent.setOnClickListener(new ActionGroupClickHandler(listBean));
-            listBean.index = generateViewId() + 64;//加上64避免和index冲突
+            listBean.index = generateViewId() + 64;//Add 64 to avoid conflicting with the index
 
         } else {
             parent.setOnClickListener(new ActionClickHandler(listBean));
@@ -123,7 +123,7 @@ class FunctionContainer extends RelativeLayout {
         iv.setLayoutParams(ivLp);
         iv.setId(View.generateViewId());
         String url = listBean.icon_url;
-        //如果是本地文件的时候, 需要在url前面加上文件夹路径
+        //For local files, the folder path must be prepended to the URL
         if (!listBean.icon_url.startsWith("http")) {
             url = "file:///android_asset/sound_card/icon/" + listBean.icon_url;
         }
@@ -157,11 +157,11 @@ class FunctionContainer extends RelativeLayout {
     }
 
 
-    //文字的最大宽度
+    //Maximum text width
     private int sliderTitleMaxWidth = 0;
 
 
-    //拖动调布局
+    //Drag to adjust layout
     @SuppressLint("UseCompatLoadingForDrawables")
     private void addSliderView(SoundCard.Functions.ListBean listBean) {
         LinearLayout linearLayout = new LinearLayout(getContext());
@@ -178,7 +178,7 @@ class FunctionContainer extends RelativeLayout {
         }
 
 
-        //比较low的方式 当字长度变化时就无效了通过多个view组合成一个有间距的title
+        //A rough approach: when the text length changes it stops working, so combine several views into a title with spacing
         String[] texts = listBean.title.getShowText().split(ProductUtil.isChinese() ? "" : " ");
         LinearLayout titleLl = new LinearLayout(getContext());
         LinearLayout.LayoutParams titleLlLp = new LinearLayout.LayoutParams(sliderTitleMaxWidth, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -246,7 +246,7 @@ class FunctionContainer extends RelativeLayout {
         super.onMeasure(widthMeasureSpec, heightMeasureSpec);
     }
 
-    //普通按钮
+    //Normal button
     private void measureChildrenWidth(int parentWidth) {
         int column = functions.column;
         int span = ValueUtil.dp2px(getContext(), 18);
@@ -278,10 +278,10 @@ class FunctionContainer extends RelativeLayout {
         @Override
         public void onSoundCardStatusChange(BluetoothDevice device, long mask, byte[] values) {
             if (functions == null || functions.list == null) return;
-            //选中控件
+            //Selected control
             for (SoundCard.Functions.ListBean bean : functions.list) {
                 if (bean.group) {
-                    //group的子项
+                    //Group child item
                     setViewSelected(FunctionContainer.this, bean.index, isGroupChildSelected(bean, mask));
                 } else {
                     boolean selected = ((mask >> bean.index) & 0x01) == 0x01;
@@ -289,7 +289,7 @@ class FunctionContainer extends RelativeLayout {
                 }
             }
 
-            // 拖动条
+            // Slider
             for (int i = 0; i < values.length; i += 3) {
                 int value = CHexConver.bytesToInt(values, i + 1, 2);
                 int index = values[i];
@@ -319,7 +319,7 @@ class FunctionContainer extends RelativeLayout {
         if (view == null) return;
         if (view.isSelected() == selected) return;
         view.setSelected(selected);
-        //同步子view的选中状态
+        //Sync the selected state of child views
         if (view instanceof ViewGroup) {
             setViewSelected(view, tag, selected);
         }

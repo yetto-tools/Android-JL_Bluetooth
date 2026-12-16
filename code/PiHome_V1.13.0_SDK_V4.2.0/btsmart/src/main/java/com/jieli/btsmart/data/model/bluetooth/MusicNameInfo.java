@@ -3,11 +3,11 @@ package com.jieli.btsmart.data.model.bluetooth;
 import androidx.annotation.NonNull;
 
 /**
- * 音乐名字信息
+ * Music name info
  */
 public class MusicNameInfo {
-    private int cluster;  //簇号 -- 用于定位文件路径
-    private String name;  //音乐名
+    private int cluster;  //Cluster number -- used to locate the file path
+    private String name;  //Music name
 
     public MusicNameInfo() {
     }

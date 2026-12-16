@@ -16,67 +16,67 @@ import java.util.Objects;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译记录
+ * @desc Translation record
  * @since 2025/6/9
  */
 @Entity
 public class TranslationRecord implements Parcelable {
 
     /**
-     * 唯一码
+     * Unique code
      */
     @PrimaryKey(autoGenerate = true)
     private int id;
     /**
-     * 设备地址
+     * Device address
      */
     private String mac;
     /**
-     * 会话ID
+     * Session ID
      */
     private int sessionId;
     /**
-     * 角色
+     * Role
      */
     private int role;
     /**
-     * 昵称
+     * Nickname
      */
     private String nikeName;
     /**
-     * 原文
+     * Source text
      */
     private String srcText;
     /**
-     * 原文语言
+     * Source language
      */
     private String srcLanguage;
     /**
-     * 原文播放文件路径
+     * Source-text playback file path
      */
     private String srcFilePath;
     /**
-     * 原文文件时长
+     * Source-text file duration
      */
     private int srcFileDuration;
     /**
-     * 译文
+     * Translated text
      */
     private String destText;
     /**
-     * 目标语言
+     * Target language
      */
     private String destLanguage;
     /**
-     * 译文文件路径
+     * Translated-text file path
      */
     private String destFilePath;
     /**
-     * 译文文件时长
+     * Translated-text file duration
      */
     private int destFileDuration;
     /**
-     * 更新时间戳
+     * Update timestamp
      */
     private long updateTime;
 

@@ -12,7 +12,7 @@ import com.jieli.component.base.BasePresenter;
 import com.jieli.component.base.BaseView;
 
 /**
- * 蓝牙通用接口
+ * Common Bluetooth interface
  *
  * @author zqjasonZhong
  * @since 2020/6/1

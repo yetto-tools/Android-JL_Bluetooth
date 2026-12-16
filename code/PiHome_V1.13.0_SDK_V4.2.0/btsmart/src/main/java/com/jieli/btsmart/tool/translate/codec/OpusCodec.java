@@ -15,17 +15,17 @@ import com.jieli.jl_audio_decode.opus.model.OpusOption;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc OPUS音频编解码
+ * @desc OPUS audio encoding/decoding
  * @since 2025/6/24
  */
 public class OpusCodec extends AudioCodec {
 
     /**
-     * 编码文件
+     * Encode file
      *
-     * @param pcmFilePath  String PCM文件路径
-     * @param opusFilePath String OPUS文件路径
-     * @param callback     OnStateCallback 状态回调
+     * @param pcmFilePath  String PCM file path
+     * @param opusFilePath String OPUS file path
+     * @param callback     OnStateCallback state callback
      */
     public static void encodeFile(String pcmFilePath, String opusFilePath, OnStateCallback callback) {
         try {
@@ -62,7 +62,7 @@ public class OpusCodec extends AudioCodec {
     }
 
     /**
-     * OPUS解码器
+     * OPUS decoder
      */
     private OpusManager mDecoder;
 

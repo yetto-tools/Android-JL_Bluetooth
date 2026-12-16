@@ -15,7 +15,7 @@ import java.util.List;
 
 /**
  * Created by chensenhua on 2017/12/28.
- * 闹钟默认铃声适配器
+ * Alarm default ringtone adapter
  */
 
 public class AlarmDefaultBellAdapter extends BaseQuickAdapter<DefaultAlarmBell, BaseViewHolder> {

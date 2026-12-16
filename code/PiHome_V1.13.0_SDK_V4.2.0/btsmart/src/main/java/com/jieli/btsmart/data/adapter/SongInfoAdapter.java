@@ -36,7 +36,7 @@ public class SongInfoAdapter extends BaseQuickAdapter<Music, BaseViewHolder> {
                     if (!anim.isRunning()) {
                         anim.start();
                     }
-                    //remove掉绘制监听
+                    //Remove the draw listener
                     helper.getView(R.id.iv_song_info_play).getViewTreeObserver().removeOnPreDrawListener(this);
                     return true;
                 }

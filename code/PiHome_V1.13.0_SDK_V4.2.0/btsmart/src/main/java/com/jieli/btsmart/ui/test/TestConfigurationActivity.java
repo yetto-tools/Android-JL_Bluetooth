@@ -36,7 +36,7 @@ import com.jieli.component.utils.ToastUtil;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 测试配置界面
+ * @desc Test configuration screen
  * @since 2025/9/19
  */
 public class TestConfigurationActivity extends BaseActivity implements DevicePopDialogFilter.IgnoreFilter {
@@ -189,7 +189,7 @@ public class TestConfigurationActivity extends BaseActivity implements DevicePop
             PreferencesHelper.putBooleanValue(getApplicationContext(), SConstant.KEY_USE_SAVE_LOG, isUseSaveLog);
 
             ToastUtil.showToastLong(R.string.save_configuration_success);
-            //保存配置，退出APP
+            //Save config and exit the app
             mUIHandler.postDelayed(() -> {
                 SystemUtil.restartApp(getApplicationContext());
                 finish();

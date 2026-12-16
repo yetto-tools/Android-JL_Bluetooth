@@ -40,13 +40,13 @@ import static android.content.Context.VIBRATOR_SERVICE;
 public class RulerView extends RelativeLayout {
     private static String TAG = RulerView.class.getSimpleName();
     private static final int INVALID_POINTER = -1;
-    public static final int SCROLL_STATE_IDLE = 0;//滚动状态空闲
-    public static final int SCROLL_STATE_DRAGGING = 1;//滚动状态拖动
-    public static final int SCROLL_STATE_SETTLING = 2;//滚动状态设置
+    public static final int SCROLL_STATE_IDLE = 0;//Scroll state: idle
+    public static final int SCROLL_STATE_DRAGGING = 1;//Scroll state: dragging
+    public static final int SCROLL_STATE_SETTLING = 2;//Scroll state: settling
 
     private int mScrollState = SCROLL_STATE_IDLE;
     private int mScrollPointerId = INVALID_POINTER;
-    private VelocityTracker mVelocityTracker;//用于计算加速度
+    private VelocityTracker mVelocityTracker;//Used to calculate acceleration
     private int mLastTouchX;
     private int mTouchSlop;
     private int mMinFlingVelocity;
@@ -128,17 +128,17 @@ public class RulerView extends RelativeLayout {
     }
 
     @Override
-    public boolean dispatchTouchEvent(MotionEvent ev) {//告诉父组件不要拦截该事件
+    public boolean dispatchTouchEvent(MotionEvent ev) {//Tell the parent component not to intercept this event
         getParent().requestDisallowInterceptTouchEvent(true);
         return super.dispatchTouchEvent(ev);
     }
 
     /**
-     * 设置是否可以拖动
+     * Set whether dragging is allowed
      *
      * @param
      * @return
-     * @description 描述一下方法的作用
+     * @description Describe the method's purpose
      */
     public void setCanDragState(boolean state) {
         if (isCanDrag == state) return;
@@ -205,13 +205,13 @@ public class RulerView extends RelativeLayout {
                 }
 
                 float afterCalculationDeviationX = mFMRulerView.getScrollX() + dx;
-                float different = Math.abs(afterCalculationDeviationX - lastTransScaleNum * mScaleDistanceInterval);//前后两次大于一个刻度值
+                float different = Math.abs(afterCalculationDeviationX - lastTransScaleNum * mScaleDistanceInterval);//Two consecutive values differ by more than one tick interval
                 if (different >= mScaleDistanceInterval) {
                     int value = Math.round(afterCalculationDeviationX / mScaleDistanceInterval);
                     handlerCallback(value, TOUCH_TYPE_MOVE, false);
                 }
               /*  float afterCalculationDeviationX = mFMRulerView.getScrollX() + dx;
-                float different = Math.abs(afterCalculationDeviationX - lastTransScaleNum * mScaleDistanceInterval);//前后两次大于一个刻度值
+                float different = Math.abs(afterCalculationDeviationX - lastTransScaleNum * mScaleDistanceInterval);//Two consecutive values differ by more than one tick interval
                 if (vibrator != null && different >= mScaleDistanceInterval) {
                     lastTransScaleNum = Math.round(afterCalculationDeviationX / mScaleDistanceInterval);
                     AudioAttributes audioAttributes = new AudioAttributes.Builder()
@@ -247,13 +247,13 @@ public class RulerView extends RelativeLayout {
                     mViewFlinger.fling((int) xVelocity);
                 } else {
                     setScrollState(SCROLL_STATE_IDLE);
-                    int value = Math.round(mFMRulerView.getScrollX() / mScaleDistanceInterval);//余数
-                    int tranX = (int) (value * mScaleDistanceInterval);//多出的距离
+                    int value = Math.round(mFMRulerView.getScrollX() / mScaleDistanceInterval);//Remainder
+                    int tranX = (int) (value * mScaleDistanceInterval);//Extra distance
                     handlerCallback(value, TOUCH_TYPE_UP, false);
                     int dx = tranX - mFMRulerView.getScrollX();
                     constrainScrollBy(dx, 0);
-                   /* int remainder = Math.round(mFMRulerView.getScrollX() / mScaleDistanceInterval);//余数
-                    int tranX = (int) (remainder * mScaleDistanceInterval);//多出的距离
+                   /* int remainder = Math.round(mFMRulerView.getScrollX() / mScaleDistanceInterval);//Remainder
+                    int tranX = (int) (remainder * mScaleDistanceInterval);//Extra distance
                     if (vibrator != null && lastTransScaleNum != remainder) {
                         lastTransScaleNum = remainder;
                         AudioAttributes audioAttributes = new AudioAttributes.Builder()
@@ -286,13 +286,13 @@ public class RulerView extends RelativeLayout {
         if (activity == null) return;
         this.mActivity = activity;
         vibrator = (Vibrator) mActivity.getSystemService(VIBRATOR_SERVICE);
-        if (!vibrator.hasVibrator()) {// 判断手机硬件是否有振动器
+        if (!vibrator.hasVibrator()) {// Check whether the phone has a vibrator
             vibrator = null;
         }
     }
 
     /**
-     * 设置当前位置：onCreateView的时候无效（暂时无法解决）
+     * Set current position: has no effect in onCreateView (not solved yet)
      */
     public void setCurrentPosition(int position) {
 //        mCurrentPosition = position;
@@ -311,11 +311,11 @@ public class RulerView extends RelativeLayout {
     }
 
     /**
-     * 设置搜到的频道
+     * Set the channels found
      *
      * @param
      * @return
-     * @description 描述一下方法的作用
+     * @description Describe the method's purpose
      */
     public void setChannelList(ArrayList<Integer> channelList) {
         mFMRulerView.setExistRadio(channelList);
@@ -326,11 +326,11 @@ public class RulerView extends RelativeLayout {
     }
 
     /**
-     * 重置Touch相关数据（清除mVelocityTracker的计算数据）
+     * Reset touch-related data (clear the mVelocityTracker calculation data)
      *
      * @param
      * @return
-     * @description 描述一下方法的作用
+     * @description Describe the method's purpose
      */
     private void resetTouch() {
         if (mVelocityTracker != null) {
@@ -339,18 +339,18 @@ public class RulerView extends RelativeLayout {
     }
 
     /**
-     * 设置当前的View的滚动状态(如果)
+     * Set the current View's scroll state (if)
      *
      * @param
      * @return
-     * @description 描述一下方法的作用
+     * @description Describe the method's purpose
      */
     private void setScrollState(int state) {
         if (state == mScrollState) {
             return;
         }
         mScrollState = state;
-        if (state != SCROLL_STATE_SETTLING) {//如果不是惯性动作，就需要停下Flinger的惯性移动
+        if (state != SCROLL_STATE_SETTLING) {//If it is not an inertial motion, stop the Flinger's inertial movement
             mViewFlinger.stop();
         }
     }
@@ -374,16 +374,16 @@ public class RulerView extends RelativeLayout {
                 int dx = x - mLastFlingX;
                 mLastFlingX = x;
                 constrainScrollBy(dx, 0);
-                if (scroller.isFinished()) {//惯性停下的时候
-                    int value = Math.round(mFMRulerView.getScrollX() / mScaleDistanceInterval);//余数
-                    int tranX = (int) (value * mScaleDistanceInterval);//多出的距离
+                if (scroller.isFinished()) {//When the inertia stops
+                    int value = Math.round(mFMRulerView.getScrollX() / mScaleDistanceInterval);//Remainder
+                    int tranX = (int) (value * mScaleDistanceInterval);//Extra distance
 //                    Log.e(TAG, "onFlingtime:  value:" + "  isFlingEnd:true");
                     handlerCallback(value, TOUCH_TYPE_FLING, true);
                     int dx1 = tranX - mFMRulerView.getScrollX();
                     constrainScrollBy(dx1, 0);
                 } else {
                     float afterCalculationDeviationX = mFMRulerView.getScrollX() + dx;
-                    float different = Math.abs(afterCalculationDeviationX - lastTransScaleNum * mScaleDistanceInterval);//前后两次大于一个刻度值
+                    float different = Math.abs(afterCalculationDeviationX - lastTransScaleNum * mScaleDistanceInterval);//Two consecutive values differ by more than one tick interval
                     if (different >= mScaleDistanceInterval) {
                         int value = Math.round(afterCalculationDeviationX / mScaleDistanceInterval);
                         handlerCallback(value, TOUCH_TYPE_FLING, false);
@@ -436,11 +436,11 @@ public class RulerView extends RelativeLayout {
 //        Log.e(TAG, "constrainScrollBy: dx" + dx + "scrollX:" + scrollX);
         if (dx + getWidth() + scrollX > mFMRulerView.getWidth()) {
             dx = mFMRulerView.getWidth() - (getWidth() + scrollX);
-            //暂停fling
+            //Pause fling
             mViewFlinger.stop();
         } else if (-scrollX - dx > 0) {
             dx = -scrollX;
-            //暂停fling
+            //Pause fling
             mViewFlinger.stop();
         }
         mFMRulerView.scrollBy(dx, 0);
@@ -451,9 +451,9 @@ public class RulerView extends RelativeLayout {
     private final int TOUCH_TYPE_FLING = 2;
 
     /**
-     * @param value:刻度值
-     * @param touchType:事件类型
-     * @param isFlingEnd     :惯性滚动是否结束
+     * @param value: tick value
+     * @param touchType: event type
+     * @param isFlingEnd     : whether the inertial scroll has ended
      * @desc
      */
     private void handlerCallback(int value, int touchType, boolean isFlingEnd) {

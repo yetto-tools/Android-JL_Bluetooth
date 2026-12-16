@@ -33,14 +33,14 @@ import com.jieli.component.utils.ToastUtil;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 自定义命令测试界面
+ * @desc Custom command test screen
  * @since 2025/9/19
  */
 public class TestCustomCmdActivity extends BaseActivity {
     private static final String TAG = TestCustomCmdActivity.class.getSimpleName();
     private ActivityTestBinding mBinding;
 
-    //初始化RCSP控制器
+    //Initialize the RCSP controller
     private final RCSPController mRCSPController = RCSPController.getInstance();
 
 
@@ -57,7 +57,7 @@ public class TestCustomCmdActivity extends BaseActivity {
             return;
         }
         initUI();
-        //监听RCSP监听器的事件
+        //Listen for events from the RCSP listener
         mRCSPController.addBTRcspEventCallback(mBtEventCallback);
     }
 
@@ -76,26 +76,26 @@ public class TestCustomCmdActivity extends BaseActivity {
             mBinding.etCustomData.setError("自定义数据不允许为空");
             return;
         }
-        //发送自定命令
-        final byte[] data = CHexConver.hexStr2Bytes(customData);//自定义命令的附带数据
+        //Send a custom command
+        final byte[] data = CHexConver.hexStr2Bytes(customData);//Data attached to the custom command
         CommandBase commandBase = CommandBuilder.buildCustomCmd(data);
         mRCSPController.sendCommandAsync(mRCSPController.getUsingDevice(), commandBase, 3000, new RcspCommandCallback() {
             @Override
             public void onCommandResponse(BluetoothDevice device, CommandBase cmd) {
-                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //固件回复失败状态
+                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //Firmware replied with a failure status
                     BaseError error = new BaseError(ErrorCode.SUB_ERR_RESPONSE_BAD_STATUS, "Device response an bad status : " + cmd.getStatus());
                     error.setOpCode(Command.CMD_EXTRA_CUSTOM);
                     onErrCode(device, error);
                     return;
                 }
-                //发送成功回调, 需要回复设备
+                //Send-success callback; the device needs a reply
                 CustomCmd customCmd = (CustomCmd) cmd;
                 CustomResponse response = customCmd.getResponse();
                 if (null == response) {
                     addLog(AppUtil.formatString("发送自定义数据[%s]成功,没有回复数据!", CHexConver.byte2HexStr(data)));
                     return;
                 }
-                byte[] responseData = response.getData(); //自定义回复数据
+                byte[] responseData = response.getData(); //Custom reply data
                 addLog(AppUtil.formatString("发送自定义数据[%s]成功！！！\n设备回复数据:[%s]",
                         CHexConver.byte2HexStr(data), CHexConver.byte2HexStr(responseData)));
             }
@@ -150,34 +150,34 @@ public class TestCustomCmdActivity extends BaseActivity {
             }
         }
 
-        //接收自定义命令
+        //Receive a custom command
         @Override
         public void onDeviceCommand(BluetoothDevice device, CommandBase cmd) {
             if (cmd.getId() == Command.CMD_EXTRA_CUSTOM) {
-                JL_Log.e(TAG, "收到命令：" + cmd);
-                //处理固件向App发送的自定义命令。
+                JL_Log.e(TAG, "Command received: " + cmd);
+                //Handle custom commands sent from the firmware to the app.
                 CustomCmd customCmd = (CustomCmd) cmd;
                 CustomParam param = customCmd.getParam();
                 boolean isNeedResponse = cmd.getType() == CommandBase.FLAG_HAVE_PARAMETER_AND_RESPONSE
                         || cmd.getType() == CommandBase.FLAG_NO_PARAMETER_AND_RESPONSE;
                 if (null == param) {
-                    if (isNeedResponse) { //需要回复
-                        byte[] responseData = new byte[0]; //可以设置回复的数据
+                    if (isNeedResponse) { //Reply needed
+                        byte[] responseData = new byte[0]; //Reply data can be set
                         customCmd.setParam(new CustomParam(responseData));
                         customCmd.setStatus(StateCode.STATUS_SUCCESS);
-                        mRCSPController.sendCommandResponse(device, customCmd, null); //发送命令回复
+                        mRCSPController.sendCommandResponse(device, customCmd, null); //Send command reply
                     }
                     addLog("接收到设备发送的自定义数据: 无参数。错误的命令数据格式");
                     return;
                 }
-                byte[] data = param.getData(); //自定义数据
+                byte[] data = param.getData(); //Custom data
                 //parseCustomData(data);
                 addLog(AppUtil.formatString("接收到设备发送的自定义数据:\n[%s]", CHexConver.byte2HexStr(data)));
-                if (isNeedResponse) { //需要回复
-                    byte[] responseData = new byte[0]; //可以设置回复的数据
+                if (isNeedResponse) { //Reply needed
+                    byte[] responseData = new byte[0]; //Reply data can be set
                     customCmd.setParam(new CustomParam(responseData));
                     customCmd.setStatus(StateCode.STATUS_SUCCESS);
-                    mRCSPController.sendCommandResponse(device, customCmd, null); //发送命令回复
+                    mRCSPController.sendCommandResponse(device, customCmd, null); //Send command reply
                 }
             }
         }

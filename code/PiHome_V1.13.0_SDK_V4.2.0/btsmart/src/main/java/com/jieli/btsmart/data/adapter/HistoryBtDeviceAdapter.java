@@ -34,7 +34,7 @@ import static com.bumptech.glide.request.target.Target.SIZE_ORIGINAL;
 import static com.jieli.jl_http.bean.ProductModel.MODEL_PRODUCT_LOGO;
 
 /**
- * 历史记录适配器
+ * History record adapter
  *
  * @author zqjasonZhong
  * @since 2020/5/15
@@ -61,7 +61,7 @@ public class HistoryBtDeviceAdapter extends BaseQuickAdapter<HistoryBluetoothDev
             if (editMode) {
                 if (getData().size() == 1 && getItem(0) != null &&
                         isConnectedDevice(getItem(0).getAddress())) {
-                    //因为条件不成立，不能进入编辑模式。
+                    //Because the condition is not met, edit mode cannot be entered.
                     return;
                 }
             }

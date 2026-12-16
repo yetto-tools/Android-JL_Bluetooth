@@ -7,7 +7,7 @@
 
 **杰理之家SDK(Android) - 专为杰理音箱耳机类产品提供蓝牙控制开发平台**
 
-[中文](./README.md) · [English](./README_en.md) · [文档中心](https://doc.zh-jieli.com/Apps/Android/jielihome/zh-cn/master/index.html) · [SDK 版本历史](#八版本历史) · [报告问题](https://github.com/Jieli-Tech/Android-JL_Bluetooth/issues)
+[中文](./README.md) · [English](./README_en.md) · [Español](./README_es.md) · [文档中心](https://doc.zh-jieli.com/Apps/Android/jielihome/zh-cn/master/index.html) · [SDK 版本历史](#八版本历史) · [报告问题](https://github.com/Jieli-Tech/Android-JL_Bluetooth/issues)
 
 </div>
 

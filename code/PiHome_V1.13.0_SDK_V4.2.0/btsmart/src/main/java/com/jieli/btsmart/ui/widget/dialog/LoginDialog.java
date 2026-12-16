@@ -44,7 +44,7 @@ import permissions.dispatcher.RuntimePermissions;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/11/24
- * note: 登录弹窗
+ * note: Login dialog
  */
 @RuntimePermissions
 public class LoginDialog extends CommonDialog {

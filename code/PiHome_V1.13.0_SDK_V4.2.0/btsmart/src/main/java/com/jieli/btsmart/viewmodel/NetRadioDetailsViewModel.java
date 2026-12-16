@@ -40,7 +40,7 @@ import static com.jieli.btsmart.constant.SConstant.ALLOW_SWITCH_FUN_DISCONNECT;
 
 /**
  * @ClassName: NetRadioDetailsViewModel
- * @Description: java类作用描述
+ * @Description: description of the Java class's purpose
  * @Author: ZhangHuanMing
  * @CreateDate: 2020/11/12 15:33
  */
@@ -52,7 +52,7 @@ public class NetRadioDetailsViewModel extends BtBasicVM implements LifecycleObse
     public MediatorLiveData<List<NetRadioListInfo>> collectNetRadioLiveData;
     public MutableLiveData<List<NetRadioRegionInfo>> netRadioRegionsListLiveData = new MutableLiveData<>();
 
-    //当前浏览的省市电台信息
+    //Province/city radio info currently being browsed
     public MutableLiveData<NetRadioRegionInfo> browseRegionLiveData = new MutableLiveData<>();
     public MutableLiveData<Boolean> collectedManageStateLiveData = new MutableLiveData<>(false);
     public MutableLiveData<Boolean> loadingFailedLiveData = new MutableLiveData<>();
@@ -76,7 +76,7 @@ public class NetRadioDetailsViewModel extends BtBasicVM implements LifecycleObse
     private List<NetRadioRegionInfo> mRegionList = null;
     private final String TAG_NET_RADIO_BROWSE_PROVINCE = "net_radio_browse_province";
     private final String KEY_COUNTRY = "国家";
-    //国家
+    //Country
     private boolean stopCheckRegionListAndLocationTask = false;
     private final int MSG_GET_REGION_TIME_OUT = 1;
     private final Handler mHandler = new Handler(msg -> {
@@ -111,7 +111,7 @@ public class NetRadioDetailsViewModel extends BtBasicVM implements LifecycleObse
     }
 
     /**
-     * 设置用户信息
+     * Set user info
      */
     public void setUserEntity(UserEntity userEntity) {
         mUserEntity = userEntity;
@@ -157,9 +157,9 @@ public class NetRadioDetailsViewModel extends BtBasicVM implements LifecycleObse
     }
 
     /**
-     * 设置当前浏览的省份（立即刷新请求数据）
+     * Set the province currently being browsed (refreshes request data immediately)
      *
-     * @param regionInfo 省份信息
+     * @param regionInfo province info
      */
     public void setBrowseRegion(NetRadioRegionInfo regionInfo) {
         syncBrowseRegion(regionInfo);
@@ -201,7 +201,7 @@ public class NetRadioDetailsViewModel extends BtBasicVM implements LifecycleObse
     }
 
     /**
-     * 登录服务器获取Token
+     * Log in to the server to get a token
      *
      * @param
      * @desc
@@ -213,7 +213,7 @@ public class NetRadioDetailsViewModel extends BtBasicVM implements LifecycleObse
     }
 
     /**
-     * 同步省份信息
+     * Sync province info
      */
     private void syncBrowseRegion(NetRadioRegionInfo regionInfo) {
         browseRegionInfo = regionInfo;
@@ -255,11 +255,11 @@ public class NetRadioDetailsViewModel extends BtBasicVM implements LifecycleObse
     };
 
     /**
-     * 异步检查RegionList和Location并获取
+     * Asynchronously check RegionList and Location and fetch them
      *
      * @param
      * @return
-     * @description 描述一下方法的作用
+     * @description Describe the method's purpose
      */
     private boolean asyncCheckGotRegionListAndLocation() {
         boolean result = true;
@@ -279,7 +279,7 @@ public class NetRadioDetailsViewModel extends BtBasicVM implements LifecycleObse
     }
 
     /**
-     * 获取省份信息
+     * Get province info
      *
      * @param
      * @desc
@@ -318,9 +318,9 @@ public class NetRadioDetailsViewModel extends BtBasicVM implements LifecycleObse
     private void requestRegionSuccess(List<NetRadioRegionInfo> list) {
         JL_Log.i(TAG, "requestRegionSuccess: " + list);
         mRegionList = list;
-        //获取本地电台
+        //Get local radio stations
         JL_Log.i(TAG, "requestRegionSuccess: mCurrentRegion: " + mCurrentRegion);
-        //国家地址信息
+        //Country address info
         if (countryRegionInfo == null) {
             countryRegionInfo = getRegionInfoByName(mRegionList, KEY_COUNTRY);
         }
@@ -328,11 +328,11 @@ public class NetRadioDetailsViewModel extends BtBasicVM implements LifecycleObse
     }
 
     /**
-     * 异步请求当前位置方便
+     * Asynchronously request the current location for convenience
      *
      * @param
      * @return
-     * @description 描述一下方法的作用
+     * @description Describe the method's purpose
      */
     private void asyncRequestLocation() {
         if (!isNetworkIsAvailable() /*|| isRequestingLocation*/) return;
@@ -386,11 +386,11 @@ public class NetRadioDetailsViewModel extends BtBasicVM implements LifecycleObse
     }
 
     /**
-     * 设置城市信息（当前城市，国家，省市）
+     * Set city info (current city, country, province/city)
      *
      * @param
      * @return
-     * @description 描述一下方法的作用
+     * @description Describe the method's purpose
      */
     private void initRegionInfosByLocation() {
         if (mCurrentRegion == null || mRegionList == null) return;
@@ -408,7 +408,7 @@ public class NetRadioDetailsViewModel extends BtBasicVM implements LifecycleObse
     }
 
     /**
-     * 获取省市信息ByName
+     * Get province/city info by name
      */
     private NetRadioRegionInfo getRegionInfoByName(List<NetRadioRegionInfo> list, String currentRegion) {
         for (int i = 0; i < list.size(); i++) {
@@ -421,9 +421,9 @@ public class NetRadioDetailsViewModel extends BtBasicVM implements LifecycleObse
     }
 
     /**
-     * 设置当前省份
+     * Set current province
      *
-     * @param location 当前地理位置的省市信息(广西壮族自治区)
+     * @param location province/city info of the current location (Guangxi Zhuang Autonomous Region)
      * @desc
      */
     private void setCurrentLocation(String location) {
@@ -437,7 +437,7 @@ public class NetRadioDetailsViewModel extends BtBasicVM implements LifecycleObse
     }
 
     /**
-     * 根据省份信息的id获取RadioList
+     * Get RadioList by province ID
      */
     private void requestNetRadioInfoByRegion(String regionID, int type) {
         loadingFailedLiveData.postValue(false);
@@ -452,7 +452,7 @@ public class NetRadioDetailsViewModel extends BtBasicVM implements LifecycleObse
 
             @Override
             public void onError(int code, String message) {
-                if (type == NET_RADIO_PLAY_LIST_TYPE_PROVINCE) {//切换的时候如果没网络，照样要切到空的
+                if (type == NET_RADIO_PLAY_LIST_TYPE_PROVINCE) {//When switching without a network, still switch to an empty list
                     requestRadioInfoSuccess(null, NET_RADIO_PLAY_LIST_TYPE_PROVINCE);
                 }
                 loadingFailedLiveData.postValue(true);

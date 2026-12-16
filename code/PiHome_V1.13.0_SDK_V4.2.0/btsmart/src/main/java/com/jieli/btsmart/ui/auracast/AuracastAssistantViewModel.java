@@ -21,96 +21,96 @@ import com.jieli.btsmart.viewmodel.base.BtBasicVM;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/11/19
- * note: Auracast助手逻辑实现
+ * note: Auracast assistant logic implementation
  */
 public class AuracastAssistantViewModel extends BtBasicVM {
 
-    /// 接收端操作码
+    /// Receiver opcodes
 
     /**
-     * 开始搜索操作
+     * Start scan operation
      */
     public static final int OP_START_SCAN = 1;
 
     /**
-     * 停止搜索操作
+     * Stop scan operation
      */
     public static final int OP_STOP_SCAN = 2;
 
     /**
-     * 添加音源操作
+     * Add audio source operation
      */
     public static final int OP_ADD_SOURCE = 3;
 
     /**
-     * 修改音源参数操作
+     * Modify audio source parameters operation
      */
     public static final int OP_MODIFY_SOURCE = 4;
 
     /**
-     * 移除音源操作
+     * Remove audio source operation
      */
     public static final int OP_REMOVE_SOURCE = 5;
 
     /**
-     * 同步广播音源
+     * Sync broadcast audio source
      */
     public static final int OP_SYNC_BROADCAST = 6;
 
     /**
-     * 同步广播状态
+     * Sync broadcast state
      */
     public static final int OP_SYNC_BROADCAST_STATE = 7;
 
-    /// 发射端操作码
+    /// Transmitter opcodes
 
     /**
-     * 登录操作
+     * Login operation
      */
     public static final int OP_LOGIN = 40;
 
     /**
-     * 修改登录密码
+     * Change login password
      */
     public static final int OP_MODIFY_LOGIN_PWD = 41;
 
     /**
-     * 读取发射端配置信息
+     * Read transmitter config info
      */
     public static final int OP_READ_TRANSMITTER_SETTINGS = 42;
 
     /**
-     * 设置广播名称
+     * Set broadcast name
      */
     public static final int OP_SET_BROADCAST_NAME = 43;
 
     /**
-     * 设置音频格式
+     * Set audio format
      */
     public static final int OP_SET_AUDIO_FORMAT = 44;
 
     /**
-     * 设置加密设置
+     * Set encryption settings
      */
     public static final int OP_SET_ENCRYPTION_SETTINGS = 45;
 
     /**
-     * 设置发射功率
+     * Set transmit power
      */
     public static final int OP_SET_TRANSMIT_POWER = 46;
 
     /**
-     * 重启设备
+     * Restart device
      */
     public static final int OP_REBOOT = 47;
 
     /**
-     * Auracast助手功能实现
+     * Auracast assistant feature implementation
      */
     protected final AuracastAssistant auracastAssistant;
 
     /**
-     * 操作结果回调
+     * Operation result callback
      */
     public final MutableLiveData<OpResult<Object>> opResultMLD = new MutableLiveData<>();
 

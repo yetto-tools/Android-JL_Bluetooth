@@ -10,14 +10,14 @@ import java.util.List;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/11/5 3:16 PM
- * @desc : 过滤管理类
+ * @desc : Filter manager class
  */
 public class DevicePopDialogFilter {
     private static DevicePopDialogFilter instance;
     private final List<BleScanMessage> list = new ArrayList<>();
     private final List<IgnoreFilter> ignoreFilters = new ArrayList<>();
     /**
-     * 忽略设备列表
+     * Ignored device list
      */
     private final List<String> ignoreDeviceList = new ArrayList<>();
 
@@ -83,11 +83,11 @@ public class DevicePopDialogFilter {
                 break;
             }
         }
-        //通过判断seq是否需要过滤，可以在这里增加其他规则
+        //Determine whether to filter by seq; other rules can be added here
         if (tmp != null && bleScanMessage.getSeq() == tmp.getSeq()) {
             return true;
         } else {
-            list.remove(tmp);//清除已失效广播信息缓存
+            list.remove(tmp);//Clear the cache of expired advertising info
         }
         return false;
     }

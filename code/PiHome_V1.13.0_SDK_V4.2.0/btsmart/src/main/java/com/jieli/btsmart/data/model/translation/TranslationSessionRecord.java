@@ -14,26 +14,26 @@ import java.util.Objects;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译会议记录
+ * @desc Translation meeting record
  * @since 2025/6/16
  */
 public class TranslationSessionRecord implements Parcelable {
     /**
-     * 原文类型
+     * Source-text type
      */
     public static final int TYPE_SRC_TEXT = 0;
     /**
-     * 译文类型
+     * Translated-text type
      */
     public static final int TYPE_DEST_TEXT = 1;
 
     /**
-     * 翻译会议主题
+     * Translation meeting topic
      */
     @NonNull
     private final TranslationSession session;
     /**
-     * 翻译记录列表
+     * Translation record list
      */
     @NonNull
     private final List<TranslationRecord> records;

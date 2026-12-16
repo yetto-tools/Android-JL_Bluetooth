@@ -43,10 +43,10 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
 /**
- * 主程序入口
+ * Main program entry point
  *
  * <p>
- * 作用:主要完成库的初始化等操作。不需要耗时操作。
+ * Purpose: mainly performs library initialization and similar operations. No time-consuming operations.
  * </p>
  *
  * @author zqjasonZhong
@@ -58,8 +58,8 @@ public class MainApplication extends Application {
     private LogResponse mLogResponse;
 
     public static String OAID;
-    private boolean isNeedBanDialog = false; //是否需要禁止弹窗
-    private boolean isOTA = false; //是否进行OTA
+    private boolean isNeedBanDialog = false; //Whether dialogs need to be suppressed
+    private boolean isOTA = false; //Whether OTA is in progress
 
     @Override
     public void onCreate() {
@@ -75,7 +75,7 @@ public class MainApplication extends Application {
     }
 
     public void init() {
-        EqCacheUtil.clear();//暂时重新打开app时重置eq缓存，如有需要可以放开
+        EqCacheUtil.clear();//Temporarily reset the EQ cache when the app is reopened; this can be removed if needed
         CommonUtil.setMainContext(this);
         ToastUtil.init(this);
         ActivityManager.init(this);
@@ -122,9 +122,9 @@ public class MainApplication extends Application {
             controller.addBTRcspEventCallback(BleScanMsgCacheManager.getInstance());
         }
 
-        //初始化OpenCV
+        //Initialize OpenCV
         OpenCV.initOpenCV();
-        //初始化WeChatQRCodeDetector
+        //Initialize WeChatQRCodeDetector
         WeChatQRCodeDetector.init(this);
 
         printfSystemMsg();
@@ -224,9 +224,9 @@ public class MainApplication extends Application {
     }
 
     /**
-     * 判断手机系统是否为纯血鸿蒙
+     * Checks whether the phone runs native HarmonyOS
      *
-     * @return boolean 结果
+     * @return boolean result
      */
     public static boolean isHarmonyOSNext(){
         String manufacturer = SystemUtil.getDeviceManufacturer();
@@ -242,7 +242,7 @@ public class MainApplication extends Application {
         for (char c : version.toCharArray()) {
             if (Character.isDigit(c)) {
                 int firstDigit = Character.getNumericValue(c);
-                return firstDigit >= 5; //因为纯血鸿蒙是 5.0.0， 所以判断首位数字大于等于5， 即认为是纯血鸿蒙系统
+                return firstDigit >= 5; //Native HarmonyOS is version 5.0.0, so check whether the first digit is >= 5; if so, treat it as native HarmonyOS
             }
         }
         return false;

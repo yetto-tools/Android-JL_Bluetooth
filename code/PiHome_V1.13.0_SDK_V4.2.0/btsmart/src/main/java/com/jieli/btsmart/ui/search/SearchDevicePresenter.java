@@ -30,7 +30,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * 查找设备逻辑实现类
+ * Find-device logic implementation class
  *
  * @author zqjasonZhong
  * @since 2020/7/8
@@ -193,7 +193,7 @@ public class SearchDevicePresenter extends BluetoothBasePresenter implements ISe
 
         @Override
         public void onRegeocodeSearched(RegeocodeResult regeocodeResult, int rCode) {
-            if (rCode == AMapException.CODE_AMAP_SUCCESS) { //成功
+            if (rCode == AMapException.CODE_AMAP_SUCCESS) { //Success
                 mView.onRegeocodeSearched(regeocodeResult);
             }
         }
@@ -215,7 +215,7 @@ public class SearchDevicePresenter extends BluetoothBasePresenter implements ISe
 
         @Override
         public void onBondStatus(BluetoothDevice device, int status) {
-            if (status == BluetoothDevice.BOND_NONE) { //更新历史记录
+            if (status == BluetoothDevice.BOND_NONE) { //Update history record
                 mView.onRemoveHistoryDeviceSuccess(DeviceAddrManager.getInstance().findHistoryBluetoothDevice(device));
             }
         }
@@ -227,7 +227,7 @@ public class SearchDevicePresenter extends BluetoothBasePresenter implements ISe
 
         @Override
         public void onSearchDevice(BluetoothDevice device, SearchDevParam searchDevParam) {
-            if (isTargetDevice(device) && searchDevParam != null) { //查找设备的处理
+            if (isTargetDevice(device) && searchDevParam != null) { //Find-device handling
                 JL_Log.d("zzc_search", "onSearchDevice >>> " + searchDevParam);
                 if (searchDevParam.getType() == Constants.SEARCH_TYPE_SYNC_STATUS) {
                     mRCSPController.syncSearchDeviceStatus(device, null);

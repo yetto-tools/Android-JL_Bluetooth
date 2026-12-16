@@ -24,7 +24,7 @@ import java.util.Map;
 public class CommonActivity extends BaseActivity {
 
     private static final String TAG = CommonActivity.class.getSimpleName();
-    private static final long MIN_START_SPACE_TIME = 1000;//两次内容页面打开的最小时间间隔
+    private static final long MIN_START_SPACE_TIME = 1000;//Minimum interval between two opens of the content page
     private static final Map<String, Long> fastClickLimit = new HashMap<>();
 
     public static void startCommonActivity(Activity activity, String fragmentTag) {
@@ -76,10 +76,10 @@ public class CommonActivity extends BaseActivity {
     }
 
     private static boolean fastStart(String fragmentName) {
-        if (null == fragmentName) return true;  //错误参数，直接不予处理
+        if (null == fragmentName) return true;  //Invalid parameter; ignore directly
         Long startTime = fastClickLimit.get(fragmentName);
         long currentStartTime = System.currentTimeMillis();
-        if (startTime != null && currentStartTime - startTime < MIN_START_SPACE_TIME) {  //判断属于快速点击，不予处理
+        if (startTime != null && currentStartTime - startTime < MIN_START_SPACE_TIME) {  //Rapid repeated tap detected; ignore it
             JL_Log.d(TAG, "fastStart", "fast start. " + fragmentName);
             return true;
         }

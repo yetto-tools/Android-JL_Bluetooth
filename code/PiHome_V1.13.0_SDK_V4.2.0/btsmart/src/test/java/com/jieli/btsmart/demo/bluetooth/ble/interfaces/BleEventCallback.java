@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Ble事件回调抽象类
+ * Abstract BLE event callback class
  *
  * @author zqjasonZhong
  * @since 2020/7/16

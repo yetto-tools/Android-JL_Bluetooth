@@ -14,7 +14,7 @@ import okhttp3.logging.HttpLoggingInterceptor;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc AI配置
+ * @desc AI configuration
  * @since 2025/6/24
  */
 public class AIConfig {
@@ -24,14 +24,14 @@ public class AIConfig {
     public static final OkHttpClient httpClient = buildOKHttpClient();
 
     /* ---------------------------------------- *
-     * 操作码
+     * Operation code
      * ---------------------------------------- */
 
     public static final int OP_TRANSLATE = 0x4010;
     public static final int OP_TTS = 0x4011;
 
     /* ---------------------------------------- *
-     * 鉴权配置
+     * Authentication config
      * ---------------------------------------- */
 
     public static final String KEY_ACTION = "Action";
@@ -48,7 +48,7 @@ public class AIConfig {
     public static final String METHOD_POST = "POST";
 
     /* ---------------------------------------- *
-     * 翻译配置
+     * Translation config
      * ---------------------------------------- */
 
     public static final String API = "SpeechTranslate";
@@ -62,7 +62,7 @@ public class AIConfig {
     public static final String TRANSLATE_TEXT_PATH = "/";
 
     /* ---------------------------------------- *
-     * 语音合成配置
+     * Speech-synthesis config
      * ---------------------------------------- */
 
     public static final String TTS_API_URL = "wss://openspeech.bytedance.com/api/v1/tts/ws_binary";

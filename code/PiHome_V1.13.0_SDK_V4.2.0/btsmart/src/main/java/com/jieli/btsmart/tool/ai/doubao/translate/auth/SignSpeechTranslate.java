@@ -95,9 +95,9 @@ public class SignSpeechTranslate {
         String SecretAccessKey = "TURrNE4rNU5qQQ==";
 
 
-        // 请求地址
+        // Request address
         String endpoint = "translate.volces.com";
-        String path = "/api/translate/speech/v1/"; // 路径，不包含 Query// 请求接口信息
+        String path = "/api/translate/speech/v1/"; // Path, without Query// Request interface info
         String service = "translate";
         String region = "cn-north-1";
         SignSpeechTranslate sign = new SignSpeechTranslate(region, service, endpoint, path, AccessKeyID, SecretAccessKey);
@@ -143,7 +143,7 @@ public class SignSpeechTranslate {
 //        JL_Log.d(TAG, "getSignUrl", "StringToSign:" + signString);
 
         byte[] signKey = genSigningSecretKeyV4(sk, shortXDate, region, service);
-//        JL_Log.d(TAG, "getSignUrl", "签名密钥:" + bytesToHex(signKey));
+//        JL_Log.d(TAG, "getSignUrl", "signing key:" + bytesToHex(signKey));
         String signature = bytesToHex(hmacSHA256(signKey, signString));
 //        JL_Log.d(TAG, "getSignUrl", "signature:" + signature);
 

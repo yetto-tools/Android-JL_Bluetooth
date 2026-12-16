@@ -28,7 +28,7 @@ import com.jieli.btsmart.util.UIHelper;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/11/24
- * note: 设置Auracast广播音频格式界面
+ * note: Auracast broadcast audio format settings screen
  */
 public class AudioFormatFragment extends DeviceControlFragment {
 
@@ -66,7 +66,7 @@ public class AudioFormatFragment extends DeviceControlFragment {
                 true, false, v -> {
                     final TransmitterSettings settings = viewModel.getSettingsInfo();
                     if (null == settings || !settings.hasType(TransmitterSettings.TYPE_AUDIO_FORMAT))
-                        return; //正在读取配置
+                        return; //Reading config
                     new AudioFormatDialog.Builder()
                             .setAudioFormatID(settings.getAudioFormat())
                             .setCallback(result -> viewModel.setAudioFormatID(result))
@@ -100,7 +100,7 @@ public class AudioFormatFragment extends DeviceControlFragment {
         viewModel.opResultMLD.observe(getViewLifecycleOwner(), opResult -> {
             if (null == opResult || opResult.getOp() != AuracastAssistantViewModel.OP_SET_AUDIO_FORMAT)
                 return;
-            if (opResult.isSuccess()) { //设置成功
+            if (opResult.isSuccess()) { //Setting succeeded
                 finish();
                 return;
             }
@@ -125,7 +125,7 @@ public class AudioFormatFragment extends DeviceControlFragment {
         binding.viewCodeRate.tvItemSettingsValue.setText(String.valueOf(audioFormat.getCodeRate()));
         binding.viewResendTimes.tvItemSettingsValue.setText(String.valueOf(audioFormat.getReSend()));
         binding.viewMaxTransportLatency.tvItemSettingsValue.setText(String.valueOf(audioFormat.getMaxTransportLatency()));
-        //注意单位转换， ms --> us
+        //Note the unit conversion: ms --> us
         binding.viewPresentationDelay.tvItemSettingsValue.setText(String.valueOf(audioFormat.getPresentationLatency() * 1000));
 
     }

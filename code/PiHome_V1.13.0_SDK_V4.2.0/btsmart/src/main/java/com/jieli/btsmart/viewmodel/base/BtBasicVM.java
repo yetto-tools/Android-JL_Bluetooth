@@ -26,7 +26,7 @@ import com.jieli.btsmart.util.PermissionUtil;
 import java.util.List;
 
 /**
- * 蓝牙操作基础类
+ * Base Bluetooth operation class
  */
 public class BtBasicVM extends BaseViewModel {
     protected final RCSPController mRCSPController = RCSPController.getInstance();

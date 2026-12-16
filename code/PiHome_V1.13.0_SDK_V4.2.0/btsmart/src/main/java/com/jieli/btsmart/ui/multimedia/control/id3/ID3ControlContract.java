@@ -6,7 +6,7 @@ import com.jieli.bluetooth.bean.response.ADVInfoResponse;
 import com.jieli.btsmart.ui.base.bluetooth.IBluetoothBase;
 
 /**
- * ID3信息接口
+ * ID3 info interface
  *
  * @author zqjasonZhong
  * @since 2020/6/5

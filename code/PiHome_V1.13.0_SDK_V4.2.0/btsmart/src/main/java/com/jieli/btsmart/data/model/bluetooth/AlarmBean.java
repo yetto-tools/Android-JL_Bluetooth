@@ -8,37 +8,37 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 闹钟数据
+ * Alarm data
  * Created by chensenhua on 2018/1/10.
  */
 
 @SuppressWarnings("WeakerAccess")
 public class AlarmBean {
-    //索引
+    //Index
     private byte index;
-    //名称
+    //Name
     private String name;
-    //小时
+    //Hour
     private byte hour;
-    //分钟
+    //Minutes
     private byte min;
-    //类型
+    //Type
     private byte repeatMode;
-    //铃声
+    //Ringtone
     @Deprecated
     private String bell;
-    //拓展字段
+    //Extension field
     private String reserved;
-    //是否开启
+    //Whether enabled
     private boolean open;
-    //铃声类型
-    private byte bellType;//0: 默认类型  1：设备文件类型
-    //铃声簇号
-    private int bellCluster; //当bellType=0时，这里是铃声序号 当bellType=1时 这里是文件簇号
-    //铃声名称
-    private String bellName; //当bellType=1时有效
-    //铃声所在设备序号
-    private byte devIndex;//当bellType=1时有效
+    //Ringtone type
+    private byte bellType;//0: default type  1: device file type
+    //Ringtone cluster number
+    private int bellCluster; //When bellType=0 this is the ringtone index; when bellType=1 this is the file cluster number
+    //Ringtone name
+    private String bellName; //Valid only when bellType=1
+    //Index of the device that holds the ringtone
+    private byte devIndex;//Valid only when bellType=1
 
     private int version;
 
@@ -205,7 +205,7 @@ public class AlarmBean {
     }
 
     /**
-     * 获取
+     * Get
      *
      * @param alarmBean
      * @return
@@ -237,10 +237,10 @@ public class AlarmBean {
     }
 
     /**
-     * 获取闹钟信息的重复模式描述
+     * Get the repeat-mode description of the alarm info
      *
-     * @param alarmBean 闹钟信息
-     * @return 重复模式描述
+     * @param alarmBean alarm info
+     * @return repeat-mode description
      */
     public static String getRepeatDescModify(AlarmBean alarmBean) {
         StringBuilder sb = new StringBuilder();
@@ -301,7 +301,7 @@ public class AlarmBean {
                     temp.add(nameDatum);
                 }
                 if (alarmBean.version == 1) {
-                    //版本1新增闹钟铃声结构
+                    //Alarm ringtone structure added in version 1
                     temp.add(alarmBean.bellType);
                     temp.add(alarmBean.devIndex);
                     temp.add((byte) (alarmBean.bellCluster >> 24));

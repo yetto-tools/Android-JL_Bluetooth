@@ -7,7 +7,7 @@ import java.util.Objects;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 记录类型
+ * @desc Record type
  * @since 2025/9/1
  */
 public class RecordType {

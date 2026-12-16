@@ -16,45 +16,45 @@ import java.util.Objects;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 日历日期
+ * @desc Calendar date
  * @since 2025/9/1
  */
 public class CalendarDay {
 
     /**
-     * 已过去的日期
+     * Past dates
      */
     public static final int TYPE_PAST_TIME = 0;
     /**
-     * 当月当天
+     * Today in the current month
      */
     public static final int TYPE_NOW_TIME = 1;
     /**
-     * 当月未来日期
+     * Future dates in the current month
      */
     public static final int TYPE_FUTURE_TIME = 2;
     /**
-     * 上一个月的日期
+     * Dates from the previous month
      */
     public static final int TYPE_PREVIOUS_MONTH = 3;
     /**
-     * 下一个月的日期
+     * Dates from the next month
      */
     public static final int TYPE_NEXT_MONTH = 4;
 
     private static final SimpleDateFormat DAY_FORMAT = new SimpleDateFormat("d", Locale.ENGLISH);
 
     /**
-     * 时间戳
+     * Timestamp
      */
     @NonNull
     private final Date date;
     /**
-     * 日期类型
+     * Date type
      */
     private final int type;
     /**
-     * 会议记录列表
+     * Meeting record list
      */
     @NonNull
     private final List<TranslationSessionRecord> records = new ArrayList<>();

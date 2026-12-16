@@ -14,7 +14,7 @@ import com.jieli.btsmart.data.model.settings.AppSettingsItem;
 import com.kyleduo.switchbutton.SwitchButton;
 
 /**
- * App设置适配器
+ * App settings adapter
  *
  * @author zqjasonZhong
  * @since 2020/7/23

@@ -33,7 +33,7 @@ import com.jieli.jl_dialog.Jl_Dialog;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/11/24
- * note: 修改登录密码界面
+ * note: Change login password screen
  */
 public class ModifyLoginPwdFragment extends DeviceControlFragment {
 
@@ -42,7 +42,7 @@ public class ModifyLoginPwdFragment extends DeviceControlFragment {
 
     private boolean isShowPwd;
     /**
-     * 保存二维码弹窗
+     * Save QR code dialog
      */
     private SaveQRCodeDialog saveQRCodeDialog;
 
@@ -119,7 +119,7 @@ public class ModifyLoginPwdFragment extends DeviceControlFragment {
             if (null == opResult || (opResult.getOp() != AuracastAssistantViewModel.OP_MODIFY_LOGIN_PWD &&
                     opResult.getOp() != AuracastAssistantViewModel.OP_REBOOT))
                 return;
-            if (opResult.isSuccess()) { //设置成功
+            if (opResult.isSuccess()) { //Setting succeeded
                 if (opResult.getOp() == AuracastAssistantViewModel.OP_REBOOT) {
                     viewModel.disconnectDevice();
                 } else if (opResult.getOp() == AuracastAssistantViewModel.OP_MODIFY_LOGIN_PWD) {

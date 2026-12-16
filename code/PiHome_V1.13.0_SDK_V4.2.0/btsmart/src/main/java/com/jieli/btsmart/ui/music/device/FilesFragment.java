@@ -41,7 +41,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 设备文件浏览界面
+ * Device file browser screen
  */
 public class FilesFragment extends DeviceControlFragment implements FileObserver {
     private RecyclerView rvFilePathNav;
@@ -79,22 +79,22 @@ public class FilesFragment extends DeviceControlFragment implements FileObserver
         RecyclerView rvDeviceFiles = view.findViewById(R.id.rv_device_files);
         rvFilePathNav = view.findViewById(R.id.rv_file_path_nav);
 
-        //初始化文件路径导航栏
+        //Initialize the file path navigation bar
         rvFilePathNav.setLayoutManager(new LinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL, false));
         rvFilePathNav.setAdapter(mFileRouterAdapter);
         mFileRouterAdapter.setOnItemClickListener((adapter, view12, position) -> handleFileRouterClick(position));
-        //初始化文件列表ui
+        //Initialize the file list UI
         mFileListAdapter = createFileAdapter();
         rvDeviceFiles.setAdapter(mFileListAdapter);
         rvDeviceFiles.setLayoutManager(new LinearLayoutManager(getContext()));
         mLoadMoreModule = mFileListAdapter.getLoadMoreModule();
         mLoadMoreModule.setOnLoadMoreListener(this::onLoadMoreRequested);
 
-        //没有设备则返回
+        //Return if there is no device
         if (mSdCardBean == null) {
             return view;
         }
-        //设置选中文件
+        //Set the selected file
         if (mRCSPController.isDeviceConnected()) {
             mFileListAdapter.setSelected(mRCSPController.getDeviceInfo().getCurrentDevIndex()
                     , mRCSPController.getDeviceInfo().getCluster());
@@ -110,7 +110,7 @@ public class FilesFragment extends DeviceControlFragment implements FileObserver
             }
         });
 
-        //读取当前浏览信息
+        //Read the current browsing info
         initWithCurrentPath();
         mRCSPController.addBTRcspEventCallback(mBTEventCallback);
         getFileBrowseManager().addFileObserver(this);
@@ -125,17 +125,17 @@ public class FilesFragment extends DeviceControlFragment implements FileObserver
     }
 
     private void initWithCurrentPath() {
-        //获取存储设备的缓存数据
+        //Get the cached data of the storage device
         Folder currentFolder = getFileBrowseManager().getCurrentReadFile(mSdCardBean);
         if (currentFolder != null) {
             refreshFileRouterView(getFileBrowseManager().getCurrentReadFile(mSdCardBean));
-            mFileListAdapter.setNewInstance(currentFolder.getChildFileStructs()); //缓存的文件列表
-            //判断当前目录是否读取完毕
+            mFileListAdapter.setNewInstance(currentFolder.getChildFileStructs()); //Cached file list
+            //Check whether the current directory has been fully read
             if (mFileListAdapter.getData().size() < 1 && !currentFolder.isLoadFinished(false)) {
-                onLoadMoreRequested(); //未读取完毕，进行加载操作
+                onLoadMoreRequested(); //Not fully read; load more
             } else if (currentFolder.isLoadFinished(false)) {
                 mFileListAdapter.setUseEmpty(true);
-                mLoadMoreModule.loadMoreEnd(); //读取完毕
+                mLoadMoreModule.loadMoreEnd(); //Fully read
             }
         }
     }
@@ -149,7 +149,7 @@ public class FilesFragment extends DeviceControlFragment implements FileObserver
         return mFileListAdapter;
     }
 
-    //点击文件
+    //Tap a file
     protected void handleFileClick(FileStruct fileStruct) {
         if (getFileBrowseManager().isReading()) {
             ToastUtil.showToastShort(R.string.msg_read_file_err_reading);
@@ -162,14 +162,14 @@ public class FilesFragment extends DeviceControlFragment implements FileObserver
         HandlerManager.getInstance().getMainHandler().postDelayed(() -> {
             if (!mRCSPController.isDeviceConnected()) return;
             getFileBrowseManager().playFile(fileStruct, mSdCardBean);
-            PlayControlImpl.getInstance().updateMode(PlayControlImpl.MODE_MUSIC);//切换到音乐模式
+            PlayControlImpl.getInstance().updateMode(PlayControlImpl.MODE_MUSIC);//Switch to music mode
             mRCSPController.getDeviceInfo().setCurrentDevIndex(fileStruct.getDevIndex());
             mRCSPController.getDeviceInfo().setCluster(fileStruct.getCluster());
             mFileListAdapter.setSelected(fileStruct.getDevIndex(), fileStruct.getCluster());
         }, isPlaying ? 100 : 0);
     }
 
-    //点击文件夹
+    //Tap a folder
     protected void handleFolderClick(FileStruct fileStruct) {
         showEmptyView(false);
         int ret = getFileBrowseManager().appenBrowse(fileStruct, mSdCardBean);
@@ -192,24 +192,24 @@ public class FilesFragment extends DeviceControlFragment implements FileObserver
         if (current == null) {
             return;
         }
-        //当前文件返回
+        //Return from the current file
         if (current.getCluster() == fileStruct.getCluster()) {
             return;
         }
-        //遍历父文件夹，直到父文件夹是选中文件夹。
+        //Walk up the parent folders until the parent is the selected folder.
         while (current.getParent() != null && current.getParent().getCluster() != fileStruct.getCluster()) {
-            //不判断结果，可能会导致死循环
+            //If the result is not checked, this may cause an infinite loop
             if(getFileBrowseManager().backBrowse(mSdCardBean, false) != FileBrowseConstant.SUCCESS) break;
             current = getFileBrowseManager().getCurrentReadFile(mSdCardBean);
         }
-        //清空文件列表
+        //Clear the file list
         mFileListAdapter.setNewInstance(new ArrayList<>());
         getFileBrowseManager().backBrowse(mSdCardBean, true);
         refreshFileRouterView(getFileBrowseManager().getCurrentReadFile(mSdCardBean));
     }
 
 
-    //更新顶部导航栏
+    //Update the top navigation bar
     private void refreshFileRouterView(Folder folder) {
         if (folder == null) {
             return;
@@ -282,7 +282,7 @@ public class FilesFragment extends DeviceControlFragment implements FileObserver
             DeviceInfo deviceInfo = mRCSPController.getDeviceInfo(device);
             if (deviceInfo != null && deviceInfo.getDevStorageInfo() != null && deviceInfo.getDevStorageInfo().isDeviceReuse()) {
                 JL_Log.d(TAG, "onMusicStatusChange :: " + mSdCardBean);
-                if (statusInfo.getCurrentDev() != mSdCardBean.getDevHandler()) { //设备复用，句柄不一样，退出界面
+                if (statusInfo.getCurrentDev() != mSdCardBean.getDevHandler()) { //Device reused with a different handle; exit the screen
                     requireActivity().finish();
                     return;
                 }
@@ -302,12 +302,12 @@ public class FilesFragment extends DeviceControlFragment implements FileObserver
     };
 
     private void onLoadMoreRequested() {
-        int ret = getFileBrowseManager().loadMore(mSdCardBean); //加载更多数据
-        if (ret == FileBrowseConstant.ERR_LOAD_FINISHED) { //已加载完毕
+        int ret = getFileBrowseManager().loadMore(mSdCardBean); //Load more data
+        if (ret == FileBrowseConstant.ERR_LOAD_FINISHED) { //All data loaded
             mLoadMoreModule.loadMoreEnd();
-        } else if (ret == FileBrowseConstant.ERR_READING) { //正在加载中，请稍后操作
+        } else if (ret == FileBrowseConstant.ERR_READING) { //Loading; please wait
             mLoadMoreModule.loadMoreComplete();
-        } else if (ret != FileBrowseConstant.SUCCESS) { //其他错误
+        } else if (ret != FileBrowseConstant.SUCCESS) { //Other error
             mLoadMoreModule.loadMoreFail();
         }
     }
@@ -325,7 +325,7 @@ public class FilesFragment extends DeviceControlFragment implements FileObserver
 
 
     private void createEmptyView() {
-        //设置空布局，可用xml文件代替
+        //Set the empty layout; an XML file can be used instead
         TextView textView = new TextView(getContext());
         textView.setText(getString(R.string.empty_folder));
         textView.setTextSize(16);

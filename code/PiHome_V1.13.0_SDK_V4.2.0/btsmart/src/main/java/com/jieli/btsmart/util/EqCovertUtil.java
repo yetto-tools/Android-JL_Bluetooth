@@ -11,7 +11,7 @@ public class EqCovertUtil {
     float startFreq = 20;
 
     float endFreq = 22000;
-    float padding = 0;//内边距
+    float padding = 0;//Padding
 
     public void setStartAndEndFreq(float startFreq, float endFreq) {
         this.startFreq = Math.max(startFreq, 20);
@@ -21,12 +21,12 @@ public class EqCovertUtil {
 
 
     private void initData() {
-        float xL = (float) (Math.log10(endFreq) - Math.log10(startFreq));//x轴的总长度
-        divX = (w - 2 * padding) / xL;//两点之间的屏幕宽度
-        startX = (float) (-Math.log10(startFreq) * divX) + padding;//减去最小范围的x偏移
+        float xL = (float) (Math.log10(endFreq) - Math.log10(startFreq));//Total length of the x-axis
+        divX = (w - 2 * padding) / xL;//Screen width between two points
+        startX = (float) (-Math.log10(startFreq) * divX) + padding;//Subtract the x offset of the minimum range
 
-        divY = (h / -24f);//两点之间的屏幕高度
-        startY = -12 * divY;// 减去总增益的一半，，增益范围（-20～20）
+        divY = (h / -24f);//Screen height between two points
+        startY = -12 * divY;// Subtract half of the total gain; gain range (-20 to 20)
     }
 
 

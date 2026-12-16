@@ -21,7 +21,7 @@ import java.util.concurrent.Executors;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 选择文件对话框
+ * @desc File selection dialog
  * @since 2024/1/25
  */
 public class SelectFileDialog extends CommonDialog {

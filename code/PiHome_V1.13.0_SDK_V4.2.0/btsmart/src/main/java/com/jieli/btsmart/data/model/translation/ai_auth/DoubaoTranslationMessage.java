@@ -7,16 +7,16 @@ import com.jieli.btsmart.tool.ai.doubao.basic.AIConfig;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 豆包云翻译认证信息
+ * @desc Doubao cloud translation authentication info
  * @since 2025/9/15
  */
 public class DoubaoTranslationMessage {
     /**
-     * 访问密钥
+     * Access key
      */
     private String accessKey;
     /**
-     * 加密密钥
+     * Encryption key
      */
     private String secretKey;
 

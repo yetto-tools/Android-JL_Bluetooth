@@ -27,7 +27,7 @@ import java.util.List;
 
 /**
  * @name BluetoothSDKs
- * @class name：com.jieli.btsmart.viewmodel
+ * @class name: com.jieli.btsmart.viewmodel
  * @class describe
  * @anthor HuanMing
  * @time 2020/6/12 19:32
@@ -36,27 +36,27 @@ import java.util.List;
  * @class describe
  */
 public class FMControlViewModel extends BtBasicVM {
-    //扫描弹窗是否显示
+    //Whether the scan dialog is shown
     public MutableLiveData<Boolean> scanDialogShowStateLiveData = new MutableLiveData<>(false);
-    //小机扫描到的FM频道
+    //FM channels scanned by the device
     public MutableLiveData<ArrayList<Integer>> channelListLiveData = new MutableLiveData<>();
-    //小机回复的FM状态信息
+    //FM status info replied by the device
     public MutableLiveData<FmStatusInfo> fmStatusInfoLiveData = new MutableLiveData<>();
-    //FM收藏的频点列表
+    //List of favorite FM frequencies
     public MutableLiveData<List> fmCollectFreqLiveData = new MutableLiveData<>();
-    //刻度尺滑到的FM的当前频点，不是小机的实时频点
+    //The current FM frequency the ruler slid to; not the device's real-time frequency
     public MutableLiveData<Integer> fmCurrentFreqLiveData = new MutableLiveData<>(875);
-    //刻度尺选中的FM频点
+    //FM frequency selected on the ruler
     public MutableLiveData<Integer> fmSelectedFreqLiveData = new MutableLiveData<>();
-    //搜索弹窗显示
+    //Search dialog shown
     public MutableLiveData<Boolean> fmShowSearchLiveData = new MutableLiveData<>();
-    //收藏管理状态
+    //Favorites management state
     public MutableLiveData<Boolean> fmCollectManageStateLiveData = new MutableLiveData<>(false);
-    //添加收藏
+    //Add favorite
     public MutableLiveData<Boolean> fmCollectStateLiveData = new MutableLiveData<>();
-    //设置搜索状态的Gif动画（Gif动画重头开始）
+    //Set the GIF animation for the search state (the GIF restarts from the beginning)
     public MutableLiveData<Integer> fmSearchIngGifLiveData = new MutableLiveData<>(R.drawable.ic_fm_searching);
-    //RulerView是不是还在抛
+    //Is the RulerView still flinging
     private boolean mIsViewFlingStop = true;
     private long mLastSendTime = 0L;
 
@@ -75,20 +75,20 @@ public class FMControlViewModel extends BtBasicVM {
     }
 
     /**
-     * 设置rulerView的Fling状态
+     * Set the RulerView's fling state
      *
      * @param
      * @return
-     * @description 描述一下方法的作用
+     * @description Describe the method's purpose
      */
     public void setIsViewFlingStop(boolean isStop) {
         this.mIsViewFlingStop = isStop;
     }
-    /************************点击响应事件*******************************/
+    /************************Click handling*******************************/
     /**
-     * 选择频点
+     * Select frequency
      *
-     * @param freq 频点
+     * @param freq frequency
      */
     public void onFMPlaySelectFreq(float freq) {
         if (!isCanSendFMCmdToDevice()) return;
@@ -98,7 +98,7 @@ public class FMControlViewModel extends BtBasicVM {
     }
 
     /**
-     * 当前频点添加收藏
+     * Add the current frequency to favorites
      *
      * @param
      */
@@ -111,21 +111,21 @@ public class FMControlViewModel extends BtBasicVM {
         entity.setMode(fmStatusInfoLiveData.getValue() == null ? 0 : fmStatusInfoLiveData.getValue().getMode());
         DataRepository.getInstance().insertFMCollectInfo(entity, new DataRepository.DataRepositoryCallback() {
             @Override
-            public void success() {//添加成功
+            public void success() {//Added successfully
                 fmCollectStateLiveData.postValue(true);
             }
 
             @Override
-            public void failed() {//代表已存在
+            public void failed() {//Means it already exists
                 fmCollectStateLiveData.postValue(false);
             }
         });
     }
 
     /**
-     * 删除已收藏频点(点击事件)
+     * Delete a favorite frequency (click event)
      *
-     * @param entity 删除频点的Entity
+     * @param entity entity of the frequency to delete
      */
     public void onFMFreqDeleteCollect(FMCollectInfoEntity entity) {
         if (fmCollectFreqLiveData.getValue().size() == 1) {
@@ -139,9 +139,9 @@ public class FMControlViewModel extends BtBasicVM {
     }
 
     /**
-     * 显示搜索View（不应该放在ViewModel里面，暂时先这样）
+     * Show the search view (should not live in the ViewModel; left here for now)
      *
-     * @param view 显示在目标View下方
+     * @param view shown below the target view
      */
     public void onShowFMSearchView(View view) {
         FMSearchDialog dialog = new FMSearchDialog(view.getContext(), this);
@@ -151,7 +151,7 @@ public class FMControlViewModel extends BtBasicVM {
     }
 
     /**
-     * 播放上一频道
+     * Play previous channel
      */
     public void onFMPlayPrevChannel() {
         if (!isCanSendFMCmdToDevice()) return;
@@ -159,7 +159,7 @@ public class FMControlViewModel extends BtBasicVM {
     }
 
     /**
-     * 播放上一频点
+     * Play previous frequency
      */
     public void onFMPlayPrevFreq() {
         if (!isCanSendFMCmdToDevice()) return;
@@ -167,7 +167,7 @@ public class FMControlViewModel extends BtBasicVM {
     }
 
     /**
-     * 播放暂停
+     * Play/pause
      */
     public void onFMPlayOrPause() {
         if (!isCanSendFMCmdToDevice()) return;
@@ -175,7 +175,7 @@ public class FMControlViewModel extends BtBasicVM {
     }
 
     /**
-     * 播放下一频点
+     * Play next frequency
      */
     public void onFMPlayNextFreq() {
         if (!isCanSendFMCmdToDevice()) return;
@@ -183,7 +183,7 @@ public class FMControlViewModel extends BtBasicVM {
     }
 
     /**
-     * 播放下一频道
+     * Play next channel
      */
     public void onFMPlayNextChannel() {
         if (!isCanSendFMCmdToDevice()) return;
@@ -191,7 +191,7 @@ public class FMControlViewModel extends BtBasicVM {
     }
 
     /**
-     * 向前搜索
+     * Search backward
      */
     public void onFMSearchForward() {
         if (!isCanSendFMCmdToDevice()) return;
@@ -203,7 +203,7 @@ public class FMControlViewModel extends BtBasicVM {
     }
 
     /**
-     * 全部搜索
+     * Search all
      */
     public void onFmSearchAll() {
         if (!isCanSendFMCmdToDevice()) return;
@@ -216,7 +216,7 @@ public class FMControlViewModel extends BtBasicVM {
     }
 
     /**
-     * 向后搜索
+     * Search forward
      */
     public void onFMSearchBackward() {
         if (!isCanSendFMCmdToDevice()) return;
@@ -228,7 +228,7 @@ public class FMControlViewModel extends BtBasicVM {
     }
 
     /**
-     * 搜索暂停
+     * Pause search
      */
     public void onFMSearchStop() {
         JL_Log.e("TAG", "onFMSearchStop: ");
@@ -237,11 +237,11 @@ public class FMControlViewModel extends BtBasicVM {
     }
 
     /**
-     * 是否可以发命令给小机（拦截命令操作）
+     * Whether commands can be sent to the device (blocks command operations)
      *
      * @param
      * @return
-     * @description 描述一下方法的作用
+     * @description Describe the method's purpose
      */
     private boolean isCanSendFMCmdToDevice() {
         boolean result = true;
@@ -257,11 +257,11 @@ public class FMControlViewModel extends BtBasicVM {
     }
 
     /**
-     * 检查是不是频繁连续发送命令
+     * Check whether commands are being sent too frequently in succession
      *
      * @param
-     * @return true:是频繁发送
-     * @description 描述一下方法的作用
+     * @return true: sent too frequently
+     * @description Describe the method's purpose
      */
     private boolean checkIsQuickContinuousSend() {
         boolean result = true;
@@ -273,11 +273,11 @@ public class FMControlViewModel extends BtBasicVM {
     }
 
     /**
-     * 把当前的播放状态置为stop
+     * Set the current playback state to stop
      *
      * @param
      * @return
-     * @description 描述一下方法的作用
+     * @description Describe the method's purpose
      */
     private void setPlayStateToPause() {
         if (fmStatusInfoLiveData.getValue() == null) return;
@@ -342,7 +342,7 @@ public class FMControlViewModel extends BtBasicVM {
             }
         }
     }
-    //模拟FM播放状态信息
+    //Simulated FM playback state info
     /*private void analogData() {
         FmStatusInfo statusInfo = new FmStatusInfo();
         statusInfo.setMode(0);

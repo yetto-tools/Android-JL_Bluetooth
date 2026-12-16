@@ -23,7 +23,7 @@ import com.jieli.btsmart.util.PermissionUtil;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 定时扫描类
+ * @desc Periodic scan class
  * @since 2021/12/9
  */
 public class ScanBleDeviceTask extends BTRcspEventCallback {
@@ -72,15 +72,15 @@ public class ScanBleDeviceTask extends BTRcspEventCallback {
 
     @Override
     public void onDiscovery(BluetoothDevice device, BleScanMessage bleScanMessage) {
-        if (MainApplication.getApplication().isOTA()) return;//OTA过程中，跳过回连
+        if (MainApplication.getApplication().isOTA()) return;//During OTA, skip reconnecting
         final HistoryBluetoothDevice history = mRCSPController.findHistoryBluetoothDevice(device);
-        if (null == history) return; //不是历史记录设备
+        if (null == history) return; //Not a history-record device
         if (DevicePopDialogFilter.getInstance().isIgnoreDevice(mRCSPController, device.getAddress()))
-            return;  //回连黑名单
+            return;  //Reconnect blacklist
         if (mRCSPController.isConnecting() || mRCSPController.getBluetoothManager() == null
-                || mRCSPController.getBluetoothManager().isReconnecting()) return; //正在连接或者回连设备中
+                || mRCSPController.getBluetoothManager().isReconnecting()) return; //Connecting or reconnecting to a device
         if (!mRCSPController.getBluetoothOption().isUseMultiDevice() && mRCSPController.getUsingDevice() != null)
-            return; //单设备管理 且 已有连接设备
+            return; //Single-device management and a device is already connected
         JL_Log.d(ScanBleDeviceTask.class.getSimpleName(), "onDiscovery", "connect history.");
         BTRcspHelper.connectDeviceByMessage(mRCSPController, device, bleScanMessage);
     }
@@ -150,10 +150,10 @@ public class ScanBleDeviceTask extends BTRcspEventCallback {
         public void onReceive(Context context, Intent intent) {
             if (null == intent || null == intent.getAction()) return;
             switch (intent.getAction()) {
-                case Intent.ACTION_SCREEN_OFF: //锁屏
+                case Intent.ACTION_SCREEN_OFF: //Screen off
                     stopScan();
                     break;
-                case Intent.ACTION_SCREEN_ON:  //亮屏
+                case Intent.ACTION_SCREEN_ON:  //Screen on
                     startScan();
                     break;
             }

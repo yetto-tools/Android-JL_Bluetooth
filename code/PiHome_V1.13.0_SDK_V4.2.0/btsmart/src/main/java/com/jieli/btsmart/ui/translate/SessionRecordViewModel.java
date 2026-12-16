@@ -22,7 +22,7 @@ import com.jieli.btsmart.viewmodel.base.BtBasicVM;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 会议记录逻辑实现
+ * @desc Meeting record logic implementation
  * @since 2025/8/26
  */
 public class SessionRecordViewModel extends BtBasicVM {

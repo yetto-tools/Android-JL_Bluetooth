@@ -10,16 +10,16 @@ import org.junit.Test;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc Debug测试
+ * @desc Debug test
  * @since 2022/4/13
  */
 public class DebugDemo {
 
     public void configDebug(Context context) {
-        //log配置
-        //context    --- 上下文，建议是getApplicationContext()
-        //log        --- 是否输出打印，建议是开发时打开，发布时关闭
-        //isSaveFile --- 是否保存log文件，建议是开发时打开，发布时关闭
+        //log configuration
+        //context    --- context; getApplicationContext() is recommended
+        //log        --- whether to print output; recommended on during development and off for release
+        //isSaveFile --- whether to save log files; recommended on during development and off for release
         JL_Log.configureLog(context, BuildConfig.DEBUG, BuildConfig.DEBUG);
     }
 

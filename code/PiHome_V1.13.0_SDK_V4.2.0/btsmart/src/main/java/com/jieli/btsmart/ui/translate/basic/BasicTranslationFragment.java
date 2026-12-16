@@ -24,20 +24,20 @@ import com.jieli.btsmart.util.TranslateUtil;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 基础翻译界面
+ * @desc Base translation screen
  * @since 2025/8/11
  */
 public abstract class BasicTranslationFragment extends DeviceControlFragment {
     /**
-     * 翻译功能逻辑实现
+     * Translation feature logic implementation
      */
     protected TranslateViewModel mViewModel;
     /**
-     * 原文语言
+     * Source language
      */
     protected String srcLanguage;
     /**
-     * 译文语言
+     * Translated-text language
      */
     protected String destLanguage;
 

@@ -13,7 +13,7 @@ import com.jieli.jl_dialog.Jl_Dialog;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/7/7 9:30 AM
- * @desc :硬件闹钟
+ * @desc : Hardware alarm
  */
 public class AlarmNotifyHandle extends BTEventCallback {
 
@@ -51,7 +51,7 @@ public class AlarmNotifyHandle extends BTEventCallback {
         FragmentActivity activity = (FragmentActivity) ActivityManager.getInstance().getCurrentActivity();
         if (activity != null) {
             if (activity.getSupportFragmentManager().findFragmentByTag("alarm_notify") != null) {
-                //如果对话框已显示则返回
+                //If the dialog is already shown, return
                 JL_Log.i("showNotifyDialog", "alarm dialog is showing");
                 return;
             }
@@ -70,7 +70,7 @@ public class AlarmNotifyHandle extends BTEventCallback {
         }
     }
 
-    //todo   闹钟停止
+    //todo   Alarm stop
     @Override
     public void onAlarmStop() {
         super.onAlarmStop();

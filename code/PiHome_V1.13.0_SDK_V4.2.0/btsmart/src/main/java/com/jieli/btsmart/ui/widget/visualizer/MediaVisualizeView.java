@@ -13,13 +13,13 @@ import androidx.annotation.Nullable;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 媒体音频振幅控件
+ * @desc Media audio amplitude view
  * @since 2025/6/23
  */
 public class MediaVisualizeView extends VisualizeView {
 
     /**
-     * 音乐播放器
+     * Music player
      */
     private MediaPlayer mMediaPlayer;
 

@@ -178,8 +178,8 @@ public class WaveView extends View {
             offset += step;
         }
 
-        points[0] = new Point(0, contentHeight);//增加头节点
-        points[points.length - 1] = new Point(contentWidth, contentHeight); //增加尾节点
+        points[0] = new Point(0, contentHeight);//Add head node
+        points[points.length - 1] = new Point(contentWidth, contentHeight); //Add tail node
         return points;
 
     }

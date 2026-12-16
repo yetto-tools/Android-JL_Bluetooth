@@ -27,7 +27,7 @@ import java.util.UUID;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 设备连接逻辑实现
+ * @desc Device connection logic
  * @since 2023/8/23
  */
 public class DeviceConnectVM extends BtBasicVM {
@@ -81,7 +81,7 @@ public class DeviceConnectVM extends BtBasicVM {
             String advEdrAddress = null == cacheAdvMsg ? null : cacheAdvMsg.getEdrAddr();
             if (TextUtils.equals(deviceAddress, cacheAddress) || TextUtils.equals(deviceAddress, advEdrAddress)
                     || TextUtils.equals(edrAddress, cacheAddress) || TextUtils.equals(edrAddress, advEdrAddress)) {
-                if (cacheAdvMsg == null && bleScanMessage != null) { //优先有广播包的
+                if (cacheAdvMsg == null && bleScanMessage != null) { //Prefer devices that have advertising packets
                     deleteItemPos = i;
                     break;
                 }
@@ -100,7 +100,7 @@ public class DeviceConnectVM extends BtBasicVM {
     private void postFoundDevice(@NonNull ScanBtDevice scanBtDevice) {
         BluetoothDevice device = scanBtDevice.getDevice();
         BleScanMessage bleScanMessage = scanBtDevice.getBleScanMessage();
-        //过滤手表设备的广播包
+        //Filter advertising packets from watch devices
         if (bleScanMessage != null && bleScanMessage.getDeviceType() == JL_DeviceType.JL_DEVICE_TYPE_WATCH) {
             JL_Log.d(tag, "postFoundDevice", "filter watch device...");
             return;
@@ -111,7 +111,7 @@ public class DeviceConnectVM extends BtBasicVM {
         }
         boolean ret = isHasScanBtDevice(scanBtDevice);
         JL_Log.d(tag, "postFoundDevice", ret + ", foundDeviceList size : " + foundDeviceList.size() + "\n" + scanBtDevice);
-        if (ret) return; //有重复记录
+        if (ret) return; //Duplicate record exists
         scanStateMLD.setValue(new StateResult<List<ScanBtDevice>>()
                 .setState(StateResult.STATE_WORKING)
                 .setCode(0)

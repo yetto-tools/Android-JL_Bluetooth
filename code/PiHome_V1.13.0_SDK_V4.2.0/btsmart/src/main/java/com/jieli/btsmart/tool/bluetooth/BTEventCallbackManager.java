@@ -77,7 +77,7 @@ import static com.jieli.bluetooth.constant.AttrAndFunCode.SYS_INFO_ATTR_SOUND_CA
 import static com.jieli.bluetooth.constant.AttrAndFunCode.SYS_INFO_ATTR_SOUND_CARD_EQ_GAIN;
 
 /**
- * 蓝牙事件回调管理器
+ * Bluetooth event callback manager
  *
  * @author zqjasonZhong
  * @since 2020/5/13
@@ -96,8 +96,8 @@ public class BTEventCallbackManager implements IBluetoothEventListener {
     private final static int MSG_RECONNECT_DEVICE = 0x1248;
     private final static int MSG_RECONNECT_TIMEOUT = 0x1249;
 
-    public static final int MASK_REVERBERATION = 1; // 混响
-    public static final int MASK_DYNAMIC_LIMITER = 1 << 1; // 动态限幅器
+    public static final int MASK_REVERBERATION = 1; // Reverberation
+    public static final int MASK_DYNAMIC_LIMITER = 1 << 1; // Dynamic limiter
     private final Handler mHandler = new Handler(Looper.getMainLooper(), this::handleMessage);
 
     BTEventCallbackManager(BluetoothHelper helper) {
@@ -293,15 +293,15 @@ public class BTEventCallbackManager implements IBluetoothEventListener {
                 RequestAdvOpParam opParam = requestAdvOpCmd.getParam();
                 if (opParam != null) {
                     switch (opParam.getOp()) {
-                        case Constants.ADV_REQUEST_OP_RECONNECT_DEVICE://回连设备
+                        case Constants.ADV_REQUEST_OP_RECONNECT_DEVICE://Reconnect device
                             HistoryBluetoothDevice historyDevice = DeviceAddrManager.getInstance().findHistoryBluetoothDevice(device);
                             if ((historyDevice != null && historyDevice.getType() == BluetoothConstant.PROTOCOL_TYPE_BLE) ||
-                                    getBTHelper().getBtOperation().getDeviceGatt(device) != null) { //判断是走BLE方式才需要主从切换时回连
+                                    getBTHelper().getBtOperation().getDeviceGatt(device) != null) { //Only reconnect during master/slave switching when the connection uses BLE
                                 JL_Log.i(TAG, "reconnect device : " + BluetoothUtil.printBtDeviceInfo(device));
                                 setReConnectDev(device);
                             }
                             break;
-                        case Constants.ADV_REQUEST_OP_SYNC_DEVICE_INFO: //请求同步设备信息
+                        case Constants.ADV_REQUEST_OP_SYNC_DEVICE_INFO: //Request to sync device info
                             getBTHelper().requestDeviceInfo(device, new RcspCommandCallback() {
                                 @Override
                                 public void onCommandResponse(BluetoothDevice device, CommandBase cmd) {
@@ -311,7 +311,7 @@ public class BTEventCallbackManager implements IBluetoothEventListener {
                                         if (targetInfo != null) {
                                             getBTHelper().addDeviceInfo(device, targetInfo);
                                             if (targetInfo.getMandatoryUpgradeFlag() == Constants.FLAG_MANDATORY_UPGRADE
-                                                    || targetInfo.getRequestOtaFlag() == Constants.FLAG_MANDATORY_UPGRADE) { //需要强制升级
+                                                    || targetInfo.getRequestOtaFlag() == Constants.FLAG_MANDATORY_UPGRADE) { //Forced upgrade needed
                                                 onMandatoryUpgrade(device);
                                             }
                                         }
@@ -342,7 +342,7 @@ public class BTEventCallbackManager implements IBluetoothEventListener {
                             boolean isTwsConnected = notifyAdvInfo.getLeftDeviceQuantity() > 0 && notifyAdvInfo.getRightDeviceQuantity() > 0;
                             JL_Log.d(TAG, "-onTwsStatus- isCacheTwsConnected : " + isCacheTwsConnected + ", isTwsConnected : " + isTwsConnected);
                             if (isCacheTwsConnected != isTwsConnected) {
-                                if (isTwsConnected) { //如果TWS已连接，同步左右设备的经纬度
+                                if (isTwsConnected) { //If TWS is connected, sync the latitude/longitude of the left and right devices
                                     List<LocationInfo> locationInfos = UIHelper.getLocationInfosByHistoryDevice(DeviceAddrManager.getInstance().findHistoryBluetoothDevice(device));
                                     if (locationInfos.size() > 0) {
                                         DeviceAddrManager.getInstance().updateHistoryBtDeviceInfo(device, DeviceFlag.DEVICE_FLAG_MAIN,
@@ -729,10 +729,10 @@ public class BTEventCallbackManager implements IBluetoothEventListener {
     }
 
     /**
-     * 当前噪声处理模式信息
+     * Current noise-processing mode info
      *
-     * @param device    使用设备
-     * @param voiceMode 噪声处理模式
+     * @param device    device in use
+     * @param voiceMode noise-processing mode
      */
     public void onCurrentVoiceMode(final BluetoothDevice device, final VoiceMode voiceMode) {
         handleBtCallback(new BtCallback() {
@@ -744,10 +744,10 @@ public class BTEventCallbackManager implements IBluetoothEventListener {
     }
 
     /**
-     * 设备所有噪声处理模式信息
+     * All noise-processing mode info of the device
      *
-     * @param device     使用设备
-     * @param voiceModes 噪声处理模式信息列表
+     * @param device     device in use
+     * @param voiceModes list of noise-processing mode info
      */
     public void onVoiceModeList(final BluetoothDevice device, final List<VoiceMode> voiceModes) {
         handleBtCallback(new BtCallback() {
@@ -876,7 +876,7 @@ public class BTEventCallbackManager implements IBluetoothEventListener {
                         byte[] gain = new byte[count];
                         System.arraycopy(data, 2, gain, 0, gain.length);
                         eqInfo.setValue(gain);
-                        //统一EqInfo的输出格式，
+                        //Unify the output format of EqInfo,
                         EqPresetInfo eqPresetInfo = checkAndGetEqPresetInfo(list);
                         if (eqPresetInfo == null) {
                             eqPresetInfo = getBTHelper().getDeviceInfo(device).getEqPresetInfo();
@@ -968,7 +968,7 @@ public class BTEventCallbackManager implements IBluetoothEventListener {
                         int high = CHexConver.bytesToInt(data, 4, 4);
                         onHandlerHighAndBassChange(high, bass);
                     } /*else {
-                        throw new RuntimeException("长度错误");
+                        throw new RuntimeException("Length error");
                     }*/
                     break;
                 case AttrAndFunCode.SYS_INFO_ATTR_CURRENT_NOISE_MODE:
@@ -1042,12 +1042,12 @@ public class BTEventCallbackManager implements IBluetoothEventListener {
                     break;
                 }
                 case SYS_INFO_ATTR_SOUND_CARD:
-                    JL_Log.d(TAG, "声卡功能状态变化：" + CHexConver.byte2HexStr(data, data.length));
+                    JL_Log.d(TAG, "Sound card function state changed: " + CHexConver.byte2HexStr(data, data.length));
                     long mask = CHexConver.bytesToLong(data, 0, 8);
-                    JL_Log.d(TAG, "声卡功能状态变化 ： mask  ->  " + CHexConver.byte2HexStr(data, 8));
+                    JL_Log.d(TAG, "Sound card function state changed : mask  ->  " + CHexConver.byte2HexStr(data, 8));
                     byte[] values = new byte[data.length - 8];
                     System.arraycopy(data, 8, values, 0, values.length);
-                    JL_Log.d(TAG, "声卡功能状态变化 ： values  ->  " + CHexConver.byte2HexStr(values, values.length));
+                    JL_Log.d(TAG, "Sound card function state changed : values  ->  " + CHexConver.byte2HexStr(values, values.length));
                     onSoundCardStatusChange(mask, values);
                     break;
             }
@@ -1196,11 +1196,11 @@ public class BTEventCallbackManager implements IBluetoothEventListener {
                         byte[] temp = new byte[4];
                         System.arraycopy(data, offset, temp, 0, temp.length);
                         offset += temp.length;
-                        currentTime = CHexConver.bytesToInt(temp) * 1000; //秒转换成毫秒
+                        currentTime = CHexConver.bytesToInt(temp) * 1000; //Convert seconds to milliseconds
                         if (data.length > 8) {
                             System.arraycopy(data, offset, temp, 0, temp.length);
                             offset += temp.length;
-                            totalTime = CHexConver.bytesToInt(temp) * 1000; //秒转换成毫秒
+                            totalTime = CHexConver.bytesToInt(temp) * 1000; //Convert seconds to milliseconds
                             if (data.length > 9) {
                                 devIndex = CHexConver.byteToInt(data[offset]);
                             }
@@ -1264,16 +1264,16 @@ public class BTEventCallbackManager implements IBluetoothEventListener {
                         for (int i = 0; i < counts; i++) {
                             start = offset;
                             if (data.length - offset > 4) {
-                                byte index = data[offset++]; //索引号
-                                boolean on = CHexConver.byteToInt(data[offset++]) == 0x01; // 开关
-                                byte mode = data[offset++]; //模式
-                                byte hour = data[offset++]; //时
-                                byte min = data[offset++]; //分
+                                byte index = data[offset++]; //Index number
+                                boolean on = CHexConver.byteToInt(data[offset++]) == 0x01; // Switch on/off
+                                byte mode = data[offset++]; //Mode
+                                byte hour = data[offset++]; //Hour
+                                byte min = data[offset++]; //Minute
                                 String name = null;
-                                int len = CHexConver.byteToInt(data[offset++]); //名称长度
-                                if (len > 0) { //判断剩余数据是否足够
+                                int len = CHexConver.byteToInt(data[offset++]); //Name length
+                                if (len > 0) { //Check whether the remaining data is sufficient
                                     try {
-                                        name = new String(data, offset, len); //闹钟名称
+                                        name = new String(data, offset, len); //Alarm name
                                     } catch (Exception e) {
                                         e.printStackTrace();
                                     }
@@ -1283,11 +1283,11 @@ public class BTEventCallbackManager implements IBluetoothEventListener {
                                 String bellName = "";
                                 int bellCluster = 0;
                                 byte devIndex = 0;
-                                //闹钟版本为0的时候固件可能没有发送版本过来，使用缓存的版本号
+                                //When the alarm version is 0 the firmware may not send a version, so use the cached version number
                                 if (alarmVersion == 0 && getBTHelper().getDeviceInfo(device) != null) {
                                     alarmVersion = getBTHelper().getDeviceInfo(device).getAlarmVersion();
                                 }
-                                //闹钟结构版本为1时
+                                //When the alarm structure version is 1
                                 if (alarmVersion == 1) {
                                     bellType = data[offset++];
                                     devIndex = data[offset++];
@@ -1296,7 +1296,7 @@ public class BTEventCallbackManager implements IBluetoothEventListener {
                                     bellCluster = CHexConver.bytesToInt(cluster);
                                     offset += 4;
                                     int bellNameLen = data[offset++] & 0xff;
-                                    bellName = new String(data, offset, bellNameLen); //闹钟名称
+                                    bellName = new String(data, offset, bellNameLen); //Alarm name
                                     offset += bellNameLen;
                                 }
                                 AlarmBean alarmBean = new AlarmBean()
@@ -1312,7 +1312,7 @@ public class BTEventCallbackManager implements IBluetoothEventListener {
                                         .setBellType(bellType)
                                         .setOpen(on);
                                 alarmBeans.add(alarmBean);
-                            } else { //头数据不足
+                            } else { //Insufficient header data
                                 break;
                             }
                         }
@@ -1465,21 +1465,21 @@ public class BTEventCallbackManager implements IBluetoothEventListener {
             if (BluetoothUtil.deviceEquals(device, mReConnectDev)) {
                 if (status == StateCode.CONNECTION_CONNECTING || status == StateCode.CONNECTION_DISCONNECT || status == StateCode.CONNECTION_FAILED) {
                     if (!mHandler.hasMessages(MSG_RECONNECT_DEVICE) && !isReConnecting) {
-                        //开始延时回连
+                        //Start delayed reconnect
                         mHandler.sendEmptyMessageDelayed(MSG_RECONNECT_DEVICE, DELAY_TIME);
                     }
-                    return; //10s内禁止回调失败状态
+                    return; //Do not call back the failure state within 10 s
                 } else if (status == StateCode.CONNECTION_CONNECTED) {
                     setReConnectDev(null);
                 }
             } else if (status == StateCode.CONNECTION_DISCONNECT || status == StateCode.CONNECTION_FAILED) {
                 id3MusicInfo = null;
                 if ((getBTHelper().getConnectedDevice() == null || getBTHelper().isUseDevice(device))
-                        && PlayControlImpl.getInstance().isPlay()) { //todo 设备断开连接，且是当前设备时，暂停本地音乐播放
+                        && PlayControlImpl.getInstance().isPlay()) { //todo When the device disconnects and it is the current device, pause local music playback
                     PlayControlImpl.getInstance().pause();
                 }
 
-                //设备连接断开,隐藏闹钟对话框
+                //Device disconnected; hide the alarm dialog
                 if (getBTHelper().getConnectedDevice() == null || getBTHelper().isUseDevice(device)) {
                     AlarmNotifyHandle.getInstance().onAlarmStop();
                 }
@@ -1499,7 +1499,7 @@ public class BTEventCallbackManager implements IBluetoothEventListener {
                             if (targetInfo != null) {
                                 getBTHelper().addDeviceInfo(device, targetInfo);
                                 if (targetInfo.getMandatoryUpgradeFlag() == Constants.FLAG_MANDATORY_UPGRADE
-                                        || targetInfo.getRequestOtaFlag() == Constants.FLAG_MANDATORY_UPGRADE) { //需要强制升级
+                                        || targetInfo.getRequestOtaFlag() == Constants.FLAG_MANDATORY_UPGRADE) { //Forced upgrade needed
                                     onMandatoryUpgrade(device);
                                 }
                             }
@@ -1516,7 +1516,7 @@ public class BTEventCallbackManager implements IBluetoothEventListener {
                 getBTHelper().addDeviceInfo(device, targetInfo);
                 notifyConnectStatus(device, status);
                 if (targetInfo.getMandatoryUpgradeFlag() == Constants.FLAG_MANDATORY_UPGRADE
-                        || targetInfo.getRequestOtaFlag() == Constants.FLAG_MANDATORY_UPGRADE) { //需要强制升级
+                        || targetInfo.getRequestOtaFlag() == Constants.FLAG_MANDATORY_UPGRADE) { //Forced upgrade needed
                     onMandatoryUpgrade(device);
                 }
             }
@@ -1529,9 +1529,9 @@ public class BTEventCallbackManager implements IBluetoothEventListener {
                 JL_Log.i(TAG, "handleMessage :: reconnect device start.");
                 mHandler.removeMessages(MSG_RECONNECT_TIMEOUT);
                 if (mReConnectDev != null) {
-                    getBTHelper().connectToDevice(mReConnectDev); //开始回连
+                    getBTHelper().connectToDevice(mReConnectDev); //Start reconnecting
                     isReConnecting = true;
-                    mHandler.sendEmptyMessageDelayed(MSG_RECONNECT_TIMEOUT, RECONNECT_TIMEOUT); //开始回连超时任务
+                    mHandler.sendEmptyMessageDelayed(MSG_RECONNECT_TIMEOUT, RECONNECT_TIMEOUT); //Start the reconnect timeout task
                 }
                 break;
             case MSG_RECONNECT_TIMEOUT:
@@ -1590,7 +1590,7 @@ public class BTEventCallbackManager implements IBluetoothEventListener {
         return eqPresetInfo;
     }
 
-    //获取闹钟结构版本
+    //Get the alarm structure version
     private int getAlarmVersion(List<AttrBean> attrBeans) {
         for (AttrBean attrBean : attrBeans) {
             if (attrBean.getType() == AttrAndFunCode.SYS_INFO_ATTR_RTC_ALARM_VER) {

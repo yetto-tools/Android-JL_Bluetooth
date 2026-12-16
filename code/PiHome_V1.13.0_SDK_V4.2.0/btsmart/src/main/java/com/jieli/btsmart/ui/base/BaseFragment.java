@@ -19,7 +19,7 @@ import com.jieli.component.utils.ToastUtil;
 
 
 /**
- * Fragment的基类
+ * Base class for Fragment
  *
  * @author zqjasonZhong
  * date : 2017/11/10
@@ -62,10 +62,10 @@ public abstract class BaseFragment extends Fragment {
     }
 
     /**
-     * 切换fragment
+     * Switch fragment
      *
-     * @param containerId 控件id
-     * @param fragment    切换fragment
+     * @param containerId view ID
+     * @param fragment    fragment to switch to
      * @param fragmentTag fragment tag
      */
     public void changeFragment(int containerId, Fragment fragment, String fragmentTag) {

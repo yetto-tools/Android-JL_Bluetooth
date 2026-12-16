@@ -8,35 +8,35 @@ import com.jieli.btsmart.tool.ai.doubao.tts.model.TtsRequest;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc TTS结果回调
+ * @desc TTS result callback
  * @since 2025/6/30
  */
 public interface OnTtsResultCallback {
 
     /**
-     * 回调合成语音开始
+     * Speech synthesis started callback
      */
     void onStart();
 
     /**
-     * 回调合成语音结束
+     * Speech synthesis ended callback
      *
-     * @param result    TranslationResult 翻译结果
-     * @param filePaths String[] 输出文件路径
+     * @param result    TranslationResult translation result
+     * @param filePaths String[] output file paths
      *                  <p>
-     *                      String[0] --- 翻译文本WAV文件路径<br/>
-     *                      String[1] --- 翻译文本BIN文件路径<br/>
-     *                      String[2] --- 原始文本WAV文件路径
+     *                      String[0] --- translated-text WAV file path<br/>
+     *                      String[1] --- translated-text BIN file path<br/>
+     *                      String[2] --- source-text WAV file path
      *                      </p>
      */
     void onStop(TranslationResult result, String[] filePaths);
 
     /**
-     * 回调合成语音失败
+     * Speech synthesis failed callback
      *
-     * @param result  TranslationResult 翻译结果
-     * @param code    int 错误码
-     * @param message String 错误描述
+     * @param result  TranslationResult translation result
+     * @param code    int error code
+     * @param message String error description
      */
     void onError(TranslationResult result, int code, String message);
 }

@@ -55,7 +55,7 @@ import java.util.HashMap;
 import java.util.List;
 
 /**
- * 设备连接逻辑实现
+ * Device connection logic
  *
  * @author zqjasonZhong
  * @since 2020/5/14
@@ -75,9 +75,9 @@ public class DeviceConnectPresenterImpl extends BluetoothBasePresenter implement
 
     private final HashMap<String, ADVInfoResponse> mADVInfoResponseMap = new HashMap<>();
     private volatile boolean isBqUpdating = false;
-    private volatile boolean isBanShowDialog; //主动禁止弹窗
+    private volatile boolean isBanShowDialog; //Actively suppress dialogs
     private volatile boolean isBanBtScan;
-    private volatile boolean isBanCmdShowDialog; //根据命令区分是否需要关闭广播命令推送
+    private volatile boolean isBanCmdShowDialog; //Based on the command, decide whether to disable broadcast command push
     private volatile int tempBanCmdShowDialog = -1;
 
     public final static int DISCOVERY_STATUS_IDLE = 0;
@@ -285,7 +285,7 @@ public class DeviceConnectPresenterImpl extends BluetoothBasePresenter implement
         connectBtDevice(device, null);
     }
 
-    //检测是否可以去连接设备
+    //Check whether the device can be connected
     private boolean checkCanConnectToDevice(BluetoothDevice device) {
         if (device == null) {
             return false;
@@ -297,7 +297,7 @@ public class DeviceConnectPresenterImpl extends BluetoothBasePresenter implement
             mView.onDevConnectionError(SConstant.ERR_DEV_CONNECTING, (mActivity == null ?
                     "Connecting device." : mActivity.getString(R.string.device_connecting_tips)));
             return false;
-        } else if (checkConnectedEdrIsOverLimit(device)) { //连接设备已达到上限
+        } else if (checkConnectedEdrIsOverLimit(device)) { //Connected devices have reached the limit
             mView.onDevConnectionError(SConstant.ERR_EDR_MAX_CONNECTION, (mActivity == null ?
                     "The connection device has reached the upper limit." : mActivity.getString(R.string.connect_device_over_limit)));
             return false;
@@ -356,7 +356,7 @@ public class DeviceConnectPresenterImpl extends BluetoothBasePresenter implement
                 }
                 if (!ret) {
                     ret = ProductUtil.checkEdrIsConnected(addr);
-                    if (!ret) {//判断是否正在连接设备
+                    if (!ret) {//Check whether a device is being connected
                        /* ret = getBtOp().getConnectingDevice() != null &&
                                 addr.equals(getBtOp().getConnectingDevice().getAddress());*/
                         ret = isDevConnecting();
@@ -495,9 +495,9 @@ public class DeviceConnectPresenterImpl extends BluetoothBasePresenter implement
     }
 
     /*
-     * 判断是否能用TWS命令
+     * Check whether TWS commands can be used
      *
-     * @return 结果
+     * @return result
      */
     private boolean isCanUseTws(BluetoothDevice device) {
         return UIHelper.isSupportTws(mRCSPController, device);
@@ -577,7 +577,7 @@ public class DeviceConnectPresenterImpl extends BluetoothBasePresenter implement
         for (BluetoothDevice edrDevice : devices) {
             if (edrDevice.getType() == BluetoothDevice.DEVICE_TYPE_CLASSIC ||
                     edrDevice.getType() == BluetoothDevice.DEVICE_TYPE_UNKNOWN) {
-                //是相同设备，但是未连接通讯协议
+                //Same device, but the communication protocol is not connected
                 if (DeviceAddrManager.getInstance().isMatchDevice(edrDevice, device) && !isConnectedDevice(device)) {
                     return false;
                 }
@@ -630,10 +630,10 @@ public class DeviceConnectPresenterImpl extends BluetoothBasePresenter implement
 
         @Override
         public void onBondStatus(BluetoothDevice device, int status) {
-            if (status == BluetoothDevice.BOND_NONE) { //更新历史记录
+            if (status == BluetoothDevice.BOND_NONE) { //Update history record
                 mView.onRemoveHistoryDeviceSuccess(null);
             }
-            if (BluetoothUtil.deviceEquals(mConnectingEdrDevice, device)) { //连接经典蓝牙
+            if (BluetoothUtil.deviceEquals(mConnectingEdrDevice, device)) { //Connect classic Bluetooth
                 switch (status) {
                     case BluetoothDevice.BOND_BONDING:
                         mView.onDeviceConnection(device, StateCode.CONNECTION_CONNECTING);
@@ -656,7 +656,7 @@ public class DeviceConnectPresenterImpl extends BluetoothBasePresenter implement
 
         @Override
         public void onA2dpStatus(BluetoothDevice device, int status) {
-            if (BluetoothUtil.deviceEquals(mConnectingEdrDevice, device)) { //连接经典蓝牙
+            if (BluetoothUtil.deviceEquals(mConnectingEdrDevice, device)) { //Connect classic Bluetooth
                 if (status == BluetoothProfile.STATE_CONNECTING) {
                     mView.onDeviceConnection(device, StateCode.CONNECTION_CONNECTING);
                 } else if (status == BluetoothProfile.STATE_CONNECTED) {
@@ -750,7 +750,7 @@ public class DeviceConnectPresenterImpl extends BluetoothBasePresenter implement
 
     private final IScreenEventListener mIScreenEventListener = new IScreenEventListener() {
         @Override
-        public void onScreenOn() { //屏幕亮
+        public void onScreenOn() { //Screen on
             setBanScanBtDevice(false);
             if (getBtOp().isBluetoothEnabled() && !isScanning()) {
                 startScan();
@@ -758,7 +758,7 @@ public class DeviceConnectPresenterImpl extends BluetoothBasePresenter implement
         }
 
         @Override
-        public void onScreenOff() {//屏幕灭
+        public void onScreenOff() {//Screen off
             if (isScanning()) {
                 stopScan();
             }
@@ -766,7 +766,7 @@ public class DeviceConnectPresenterImpl extends BluetoothBasePresenter implement
         }
 
         @Override
-        public void onUserPresent() { //用户解锁
+        public void onUserPresent() { //User unlocked
 
         }
     };

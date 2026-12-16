@@ -25,7 +25,7 @@ import com.jieli.btsmart.R;
 import java.io.Serializable;
 
 /**
- * 升级进度窗口
+ * Upgrade progress dialog
  *
  * @author zqjasonZhong
  * @date 2019/9/10
@@ -184,11 +184,11 @@ public class UpgradeProgressDialog extends DialogFragment {
     }
 
     public static class Builder implements Serializable {
-        //dialog的宽度比例(范围[0, 1]）
+        //Dialog width ratio (range [0, 1])
         private float width;
-        //dialog的高度比例(范围[0, 1]）
+        //Dialog height ratio (range [0, 1])
         private float height;
-        //是否允许点击外部消失
+        //Whether tapping outside dismisses it
         private boolean cancel;
 
         private String progressText;

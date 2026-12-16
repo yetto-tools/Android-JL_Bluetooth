@@ -4,7 +4,7 @@ import com.amap.api.maps.model.Circle;
 import com.amap.api.maps.model.Marker;
 
 /**
- * 锚点信息
+ * Anchor info
  *
  * @author zqjasonZhong
  * @since 2020/7/16

@@ -28,7 +28,7 @@ import com.jieli.btsmart.viewmodel.base.BtBasicVM;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc EQ控制逻辑实现
+ * @desc EQ control logic
  * @since 2025/5/7
  */
 public class EqViewModel extends BtBasicVM {
@@ -37,24 +37,24 @@ public class EqViewModel extends BtBasicVM {
     public static final int OP_SET_EQ_INFO = 0x4011;
 
     /**
-     * 是否禁止EQ调节回调
+     * Callback for whether EQ adjustment is disabled
      */
     public final MutableLiveData<Boolean> isBanEqMLD = new MutableLiveData<>();
     /**
-     * EQ信息回调
+     * EQ info callback
      */
     public final MutableLiveData<EqInfo> eqInfoMLD = new MutableLiveData<>();
     /**
-     * 音量信息回调
+     * Volume info callback
      */
     public final MutableLiveData<VolumeInfo> volumeInfoMLD = new MutableLiveData<>();
     /**
-     * 音量控制回调
+     * Volume control callback
      */
     public final MutableLiveData<VolumeCtrl> volumeCtrlMLD = new MutableLiveData<>();
 
     /**
-     * 目标设备
+     * Target device
      */
     private BluetoothDevice targetDev;
 
@@ -131,7 +131,7 @@ public class EqViewModel extends BtBasicVM {
             mRCSPController.configEqInfo(targetDev, info, null);
             return;
         }
-        //将自定义的的调节值保存到预设
+        //Save the custom adjustment values as a preset
         if (info.getMode() == EqInfo.MODE_CUSTOM) {
             EqPresetInfo eqPresetInfo = EqCacheUtil.getPresetEqInfo();
             eqPresetInfo.getEqInfos().get(info.getMode()).setValue(info.getValue());

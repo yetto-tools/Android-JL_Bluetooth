@@ -6,7 +6,7 @@ import com.jieli.bluetooth.interfaces.IActionCallback;
 import com.jieli.bluetooth.tool.DeviceAddrManager;
 
 /**
- * 移除历史记录监听
+ * Remove history record listener
  *
  * @author zqjasonZhong
  * @since 2020/5/30

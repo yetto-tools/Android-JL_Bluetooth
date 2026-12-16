@@ -18,7 +18,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * 图片压缩
+ * Image compression
  *
  * @author zqjasonZhong
  * @since 2020/6/18
@@ -59,9 +59,9 @@ public class ImageCompress {
     }
 
     /**
-     * 根据分辨率压缩图片比例
+     * Compress the image ratio according to resolution
      *
-     * @param imgPath 图片路径
+     * @param imgPath image path
      */
     private void compressByResolution(Context context, String imgPath) {
         if (context == null || imgPath == null) return;
@@ -78,19 +78,19 @@ public class ImageCompress {
         if (height <= h) {
             return;
         }
-        // 创建操作图片用的matrix对象
-        Matrix matrix = new Matrix();// 计算宽高缩放率
-        float scaleHeight =  h / height;// 缩放图片动作
+        // Create the matrix object used to operate on the image
+        Matrix matrix = new Matrix();// Calculate the width/height scale ratio
+        float scaleHeight =  h / height;// Scale the image
         JL_Log.i(TAG, "compressByResolution："+ ", " + scaleHeight);
         matrix.postScale(scaleHeight, scaleHeight);
         Bitmap bmp = Bitmap.createBitmap(bitmap, 0, 0,  width, height, matrix, true);
         if (bmp == null) return;
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         int options = 100;
-        bmp.compress(Bitmap.CompressFormat.PNG, options, baos);//质量压缩方法，这里100表示不压缩，把压缩后的数据存放到baos中
-//        JL_Log.i(TAG, "compressByResolution：bmp ： " + bmp);
+        bmp.compress(Bitmap.CompressFormat.PNG, options, baos);//Quality compression method: 100 means no compression; store the compressed data in baos
+//        JL_Log.i(TAG, "compressByResolution: bmp: " + bmp);
         try {
-            FileOutputStream fos = new FileOutputStream(new File(imgPath));//将压缩后的图片保存的本地上指定路径中
+            FileOutputStream fos = new FileOutputStream(new File(imgPath));//Save the compressed image to the specified local path
             fos.write(baos.toByteArray());
             fos.flush();
             fos.close();

@@ -19,7 +19,7 @@ import com.jieli.btsmart.ui.base.BaseFragment;
  * @author zqjasonZhong
  * @since 2025/5/7
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 空白控制界面
+ * @desc Blank control screen
  */
 public class BlankControlFragment extends BaseFragment {
     public final static String KEY_CONTENT_TEXT = "content_text";

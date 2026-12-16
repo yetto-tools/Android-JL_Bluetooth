@@ -11,7 +11,7 @@ import com.jieli.btsmart.tool.room.converter.IntArrayConverter;
 
 /**
  * @ClassName: HearingAidFittingRecordEntity
- * @Description: 辅听验配记录
+ * @Description: Assistive-listening fitting record
  * @Author: ZhangHuanMing
  * @CreateDate: 2022/6/27 16:28
  */
@@ -23,22 +23,22 @@ public class HearingAidFittingRecordEntity implements Parcelable {
 
     @PrimaryKey(autoGenerate = true)
     public int id;
-    public String recordKey;//channelsNum+channelsFreqs  根据channelsNum 和 channelsFreqs 过滤
-    //记录名
+    public String recordKey;//channelsNum+channelsFreqs  filter by channelsNum and channelsFreqs
+    //Record name
     public String recordName;
-    //记录时间
+    //Record time
     public long time;
-    //版本
+    //Version
     public int version;
-    //通道数
+    //Number of channels
     public int channelsNum;
-    //增益类型
+    //Gain type
     public int gainsType;
-    //通道频率数组
+    //Channel frequency array
     public int[] channelsFreqs;
-    //左耳通道值数组
+    //Left-ear channel value array
     public float[] leftChannelsValues;
-    //右耳通道值数组
+    //Right-ear channel value array
     public float[] rightChannelsValues;
 
 

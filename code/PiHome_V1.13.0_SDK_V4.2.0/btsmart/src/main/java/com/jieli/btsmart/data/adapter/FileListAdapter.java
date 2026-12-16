@@ -56,13 +56,13 @@ public class FileListAdapter extends BaseQuickAdapter<FileStruct, BaseViewHolder
     protected void convert(@NonNull BaseViewHolder holder, FileStruct item) {
         if (item != null) {
             boolean isSelected = isSelected(item);
-            //清除原有的动画
+            //Clear the existing animation
             ImageView imageView = holder.getView(R.id.iv_device_type);
             Drawable drawable = imageView.getDrawable();
             if (drawable instanceof AnimationDrawable) {
                 ((AnimationDrawable) drawable).stop();
             }
-            //当前播放的歌曲
+            //Currently playing song
             holder.setText(R.id.tv_device_file_name, item.getName());
             holder.getView(R.id.tv_device_file_name).setSelected(isSelected);
             if (isSelected) {

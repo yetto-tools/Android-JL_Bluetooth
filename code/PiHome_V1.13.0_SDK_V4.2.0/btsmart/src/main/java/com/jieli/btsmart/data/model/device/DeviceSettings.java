@@ -10,24 +10,24 @@ import java.util.List;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 设备设置
+ * @desc Device settings
  * @since 2025/2/25
  */
 public class DeviceSettings implements Parcelable {
     /**
-     * 设备标识
+     * Device identifier
      */
     private final String mac;
     /**
-     * 是否同步天气信息
+     * Whether to sync weather info
      */
     private boolean isSyncWeather;
     /**
-     * 是否同步信息
+     * Whether to sync info
      */
     private boolean isSyncMessage;
     /**
-     * 同步应用包名列表
+     * List of package names of apps to sync
      */
     private List<String> appPacketNameList;
 

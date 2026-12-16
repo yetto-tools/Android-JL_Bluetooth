@@ -30,7 +30,7 @@ import com.jieli.btsmart.util.TranslateUtil;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译记录基类
+ * @desc Translation record base class
  * @since 2025/8/27
  */
 public abstract class BasicRecordFragment extends DeviceControlFragment {
@@ -80,11 +80,11 @@ public abstract class BasicRecordFragment extends DeviceControlFragment {
         mViewModel.stateMLD.observe(getViewLifecycleOwner(), this::updateState);
         mViewModel.recordStateMLD.observe(getViewLifecycleOwner(), result -> {
             if (isInvalid()) return;
-            if (result.isSuccess()) { //播放成功
+            if (result.isSuccess()) { //Playback succeeded
                 updateTranslationRecord(result.getData());
                 return;
             }
-            //播放音频失败
+            //Audio playback failed
             TranslationRecord record = mViewModel.getRecordByPosition(result.getOp());
             if (null == record) return;
             String content = getPlayType() == TranslationSessionRecord.TYPE_DEST_TEXT ? record.getDestText()

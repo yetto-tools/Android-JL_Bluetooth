@@ -13,7 +13,7 @@ import com.jieli.btsmart.R;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/11/19
- * note: Auracast广播适配器
+ * note: Auracast broadcast adapter
  */
 public class AuracastBroadcastAdapter extends BaseQuickAdapter<AuracastBroadcast, BaseViewHolder> {
 

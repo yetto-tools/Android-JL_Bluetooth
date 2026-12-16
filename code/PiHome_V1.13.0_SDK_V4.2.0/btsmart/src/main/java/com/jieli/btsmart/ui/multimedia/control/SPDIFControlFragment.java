@@ -51,7 +51,7 @@ public class SPDIFControlFragment extends BaseViewModelFragment<FragmentSpdifBin
         ViewModelProvider provider = new ViewModelProvider(this);
         mSPDIFControlViewModel = provider.get(SPDIFControlViewModel.class);
         mBinding.getRoot().setOnClickListener(v -> {
-        });//拦截点击事件而已
+        });//Only intercepts the tap event
         mBinding.ibPlayOrPause.setOnClickListener(view -> mSPDIFControlViewModel.playOrPause());
         mBinding.btnHdmi.setSelected(true);
         mBinding.btnHdmi.setOnClickListener(view -> {

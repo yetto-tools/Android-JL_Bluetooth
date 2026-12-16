@@ -36,16 +36,16 @@ import permissions.dispatcher.RuntimePermissions;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/11/20
- * note: 输入密码对话框
+ * note: Password input dialog
  */
 @RuntimePermissions
 public class InputCodeDialog extends CommonDialog {
 
     /**
-     * 是否有效的广播密钥
+     * Whether the broadcast key is valid
      *
-     * @param code String 广播密钥
-     * @return boolean 结果
+     * @param code String broadcast key
+     * @return boolean result
      */
     public static boolean isValidBroadcastCode(String code) {
         if (null == code) return false;

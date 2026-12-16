@@ -87,7 +87,7 @@ import permissions.dispatcher.RuntimePermissions;
 import static com.jieli.btsmart.constant.SConstant.ALLOW_SWITCH_FUN_DISCONNECT;
 
 /**
- * 多媒体界面
+ * Media screen
  */
 @RuntimePermissions
 public class MultimediaFragment extends BaseFragment implements IMultiMediaContract.IMultiMediaView {
@@ -264,7 +264,7 @@ public class MultimediaFragment extends BaseFragment implements IMultiMediaContr
 //                case FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_SPDIF:
 //                    mPresenter.switchToSPDIFMode();
 //                    break;
-//                     @note 暂时关闭支持PC从机功能
+//                     @note PC slave-mode support is temporarily disabled
 //                case FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_PC_SLAVE:
 //                    mPresenter.switchToPCSlaveMode();
 //                    break;
@@ -443,7 +443,7 @@ public class MultimediaFragment extends BaseFragment implements IMultiMediaContr
     }
 
 
-    // 测试使用
+    // For testing
     private void handleItemClickOnTest(int type) {
         Bundle bundle = new Bundle();
         switch (type) {
@@ -485,7 +485,7 @@ public class MultimediaFragment extends BaseFragment implements IMultiMediaContr
 //            case FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_SPDIF:
 //                switchTopControlFragment(true, AttrAndFunCode.SYS_INFO_FUNCTION_SPDIF);
 //                break;
-//                   @note 暂时关闭支持PC从机功能
+//                   @note PC slave-mode support is temporarily disabled
 //            case FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_PC_SLAVE:
 //                switchTopControlFragment(true, AttrAndFunCode.SYS_INFO_FUNCTION_PC_SLAVE);
 //                break;
@@ -493,7 +493,7 @@ public class MultimediaFragment extends BaseFragment implements IMultiMediaContr
     }
 
 
-    //生成所有功能项列表
+    //Generate the list of all feature items
     public ArrayList<FunctionItemData> getFunctionItemDataList() {
         String[] nameArray = getResources().getStringArray(R.array.multi_media_function_name_arr);
         TypedArray selectIconArray = getResources().obtainTypedArray(R.array.multi_media_function_sel_icon_arr);
@@ -517,7 +517,7 @@ public class MultimediaFragment extends BaseFragment implements IMultiMediaContr
     }
 
 
-    //更新功能列表
+    //Update feature list
     @Override
     public void updateFunctionItemDataList(ArrayList<FunctionItemData> arrayList) {
         if (isInvalid()) return;
@@ -553,7 +553,7 @@ public class MultimediaFragment extends BaseFragment implements IMultiMediaContr
             JL_Log.d(TAG, "switchTopControlFragment= after fun=" + fun);
             switch (fun) {
                 case AttrAndFunCode.SYS_INFO_FUNCTION_BT:
-                case AttrAndFunCode.SYS_INFO_FUNCTION_LOW_POWER://低功耗模式
+                case AttrAndFunCode.SYS_INFO_FUNCTION_LOW_POWER://Low-power mode
                     List<Music> dataList = mPresenter.getLocalMusicList(requireContext());
                     if (dataList == null || dataList.isEmpty()) {
                         fragment = BlankMusicControlFragment.newInstanceForCache(getChildFragmentManager());
@@ -561,7 +561,7 @@ public class MultimediaFragment extends BaseFragment implements IMultiMediaContr
                         fragment = MusicControlFragment.newInstanceForCache(getChildFragmentManager());
                     }
                     break;
-                case AttrAndFunCode.SYS_INFO_FUNCTION_MUSIC://音乐模式
+                case AttrAndFunCode.SYS_INFO_FUNCTION_MUSIC://Music mode
                     fragment = MusicControlFragment.newInstanceForCache(getChildFragmentManager());
                     break;
                 case MultiMediaPresenterImpl.FRAGMENT_ID3:
@@ -613,7 +613,7 @@ public class MultimediaFragment extends BaseFragment implements IMultiMediaContr
 //                    if (mCurrentControlFragment instanceof SPDIFControlFragment) return;
                     fragment = SPDIFControlFragment.newInstanceForCache(getChildFragmentManager());
                     break;
-                //  @note 暂时关闭支持PC从机功能
+                //  @note PC slave-mode support is temporarily disabled
 //                case AttrAndFunCode.SYS_INFO_FUNCTION_PC_SLAVE:
 ////                    if (mCurrentControlFragment instanceof PCSlaveControlFragment) return;
 //                    fragment = PCSlaveControlFragment.newInstanceForCache(getChildFragmentManager());
@@ -660,7 +660,7 @@ public class MultimediaFragment extends BaseFragment implements IMultiMediaContr
         } else {
             switch (fun) {
                 case AttrAndFunCode.SYS_INFO_FUNCTION_BT:
-                case AttrAndFunCode.SYS_INFO_FUNCTION_LOW_POWER://低功耗模式
+                case AttrAndFunCode.SYS_INFO_FUNCTION_LOW_POWER://Low-power mode
                     mAdapter.setSelectedType(FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_LOCAL);
                     break;
                 case AttrAndFunCode.SYS_INFO_FUNCTION_AUX:
@@ -675,7 +675,7 @@ public class MultimediaFragment extends BaseFragment implements IMultiMediaContr
                 case AttrAndFunCode.SYS_INFO_FUNCTION_MUSIC:
                     DeviceInfo deviceInfo = mPresenter.getDeviceInfo();
                     if (deviceInfo == null) return;
-                    int deviceIndex = deviceInfo.getCurrentDevIndex();//读取当前播放的卡设备类型索引
+                    int deviceIndex = deviceInfo.getCurrentDevIndex();//Read the index of the card device type currently playing
                     if (deviceIndex == SDCardBean.INDEX_USB) {
                         mAdapter.setSelectedType(FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_USB);
                     } else {
@@ -692,7 +692,7 @@ public class MultimediaFragment extends BaseFragment implements IMultiMediaContr
 //                case AttrAndFunCode.SYS_INFO_FUNCTION_SPDIF:
 //                    mAdapter.setSelectedType(FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_SPDIF);
 //                    break;
-//                    @note 暂时关闭支持PC从机功能
+//                    @note PC slave-mode support is temporarily disabled
 //                case AttrAndFunCode.SYS_INFO_FUNCTION_PC_SLAVE:
 //                    mAdapter.setSelectedType(FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_PC_SLAVE);
 //                    break;
@@ -748,7 +748,7 @@ public class MultimediaFragment extends BaseFragment implements IMultiMediaContr
     }
 
     /**
-     * 显示拓展部分
+     * Show the expanded section
      */
     private void showSuspensionFragment(Fragment fragment) {
         mSuspensionFragment = fragment;
@@ -757,7 +757,7 @@ public class MultimediaFragment extends BaseFragment implements IMultiMediaContr
     }
 
     /**
-     * 消失拓展部分
+     * Hide the expanded section
      */
     private void dismissSuspensionFragment(Fragment fragment) {
         if (mSuspensionFragment != null) {
@@ -771,7 +771,7 @@ public class MultimediaFragment extends BaseFragment implements IMultiMediaContr
     }
 
     /**
-     * 显示拓展部分的阴影
+     * Show the expanded section's shadow
      */
     public void onShowSuspensionShade() {
         if (getActivity() == null) return;
@@ -788,7 +788,7 @@ public class MultimediaFragment extends BaseFragment implements IMultiMediaContr
     }
 
     /**
-     * 消失拓展部分的阴影
+     * Hide the expanded section's shadow
      */
     private void onDismissSuspensionShade() {
         flMultiMediaShadow.setVisibility(View.GONE);

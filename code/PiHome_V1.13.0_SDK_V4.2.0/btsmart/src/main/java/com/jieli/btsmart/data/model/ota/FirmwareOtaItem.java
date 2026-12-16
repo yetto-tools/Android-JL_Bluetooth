@@ -5,7 +5,7 @@ import androidx.annotation.NonNull;
 import com.chad.library.adapter.base.entity.MultiItemEntity;
 
 /**
- * 固件升级数据模型
+ * Firmware upgrade data model
  *
  * @author zqjasonZhong
  * @since 2020/5/19

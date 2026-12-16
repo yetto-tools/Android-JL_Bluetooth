@@ -42,7 +42,7 @@ import java.util.Map;
 import static com.jieli.jl_http.bean.ProductModel.MODEL_PRODUCT_MESSAGE;
 
 /**
- * 产品工具类
+ * Product utility class
  *
  * @author zqjasonZhong
  * @date 2019/8/2
@@ -53,14 +53,14 @@ public class ProductUtil {
     private final static String COMMON_DIVIDER = "_";
 
     /**
-     * 缓存设备是否从服务器更新过的表
+     * Table caching whether each device has been updated from the server
      * <p>
-     * 说明: key - 设备的经典蓝牙地址  value -   是否从服务器更新过
+     * Note: key = device's classic Bluetooth address; value = whether it has been updated from the server
      * </p>
      */
     private static Map<String, Boolean> mUpdateServiceMap;
     /**
-     * 是否允许请求悬浮窗权限
+     * Whether requesting the floating-window permission is allowed
      */
     private static boolean isAllowFloatingWindow = true;
 
@@ -110,9 +110,9 @@ public class ProductUtil {
                 } else if (historyBluetoothDevice != null) {
                     version = historyBluetoothDevice.getAdvVersion();
                 }
-                if (UIHelper.isHeadsetType(deviceInfo.getSdkType()) && version == SConstant.ADV_INFO_VERSION_NECK_HEADSET) {//挂脖
+                if (UIHelper.isHeadsetType(deviceInfo.getSdkType()) && version == SConstant.ADV_INFO_VERSION_NECK_HEADSET) {//Neck-band
                     json = AppUtil.getTextFromAssets(context, SConstant.AC693_NECK_JSON_NAME);
-                } else {//非挂脖
+                } else {//Not neck-band
                     switch (deviceInfo.getSdkType()) {
                         case JLChipFlag.JL_CHIP_FLAG_693X_TWS_HEADSET:
                             json = AppUtil.getTextFromAssets(context, SConstant.AC693_JSON_NAME);
@@ -139,7 +139,7 @@ public class ProductUtil {
                     }
                 }
 //                JL_Log.i("zzc", "getCacheProductMessage : " + deviceInfo.getSdkType() +"\n" + json);
-                if (!TextUtils.isEmpty(json)) {//把本地缓存写入系统缓存
+                if (!TextUtils.isEmpty(json)) {//Write the local cache into the system cache
                     saveProductMessage(context, vid, uid, pid, json);
                 }
             } else {

@@ -29,7 +29,7 @@ import com.kyleduo.switchbutton.SwitchButton;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/6/29 1:56 PM
- * @desc : 灯光功能的容器view
+ * @desc : Container view for light features
  */
 public class LightContainerFragment extends BaseFragment {
     private final RCSPController mRCSPController = RCSPController.getInstance();
@@ -109,7 +109,7 @@ public class LightContainerFragment extends BaseFragment {
         });
 
         swLight.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            //todo 处理灯管开关控制
+            //todo Handle light tube on/off control
             if (!mRCSPController.isDeviceConnected()) {
                 swLight.setChecked(false);
                 return;
@@ -125,7 +125,7 @@ public class LightContainerFragment extends BaseFragment {
                 showTips(R.string.light_tip_open_switch);
             }
         });
-        //隐藏顶部导航栏
+        //Hide the top navigation bar
         hideTopBar();
         return root;
     }

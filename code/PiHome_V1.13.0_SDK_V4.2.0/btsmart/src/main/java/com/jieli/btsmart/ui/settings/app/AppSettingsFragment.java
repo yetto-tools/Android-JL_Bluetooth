@@ -41,7 +41,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Des:App设置
+ * Des: App settings
  * Author: Bob
  * Date:20-5-16
  * UpdateRemark:
@@ -192,7 +192,7 @@ public final class AppSettingsFragment extends BaseFragment {
                 item = new AppSettingsItem();
                 item.setSettingNameSrc(nameResId);
             }
-            if (nameResId == R.string.multilingual) {//多语言
+            if (nameResId == R.string.multilingual) {//Language
                 String languageTailString = getString(R.string.follow_system);
                 String language = PreferencesHelper.getSharedPreferences(MainApplication.getApplication()).getString(MultiLanguageUtils.SP_LANGUAGE, MultiLanguageUtils.LANGUAGE_AUTO);
                 if (TextUtils.equals(language, MultiLanguageUtils.LANGUAGE_ZH)) {

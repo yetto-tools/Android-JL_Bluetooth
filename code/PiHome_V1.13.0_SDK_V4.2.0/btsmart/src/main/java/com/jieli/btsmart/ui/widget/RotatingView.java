@@ -23,7 +23,7 @@ import com.jieli.btsmart.R;
 
 
 /**
- * 温度控制
+ * Temperature control
  * Created by yangle on 2016/11/29.
  */
 public class RotatingView extends View {
@@ -62,9 +62,9 @@ public class RotatingView extends View {
     private int mContentStartColor = 0xFF805BEB;
     private int mContentEndColor = 0x7f5e41eb;
     private int mContentTextColor = 0xff575757;
-    // 当前按钮旋转的角度
+    // Current button rotation angle
     private float rotateAngle;
-    // 当前的角度
+    // Current angle
     private float currentAngle;
 
     private int mContentLineWidth = dp2px(5);
@@ -137,9 +137,9 @@ public class RotatingView extends View {
     @Override
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         super.onSizeChanged(w, h, oldw, oldh);
-        // 控件宽、高
+        // Control width and height
         width = height = Math.min(h, w);
-        // 圆弧半径
+        // Arc radius
         arcRadius = width / 2 - mPaddingWidth * 2;
     }
 
@@ -178,9 +178,9 @@ public class RotatingView extends View {
 
 
     /**
-     * 绘制刻度盘下的圆弧
+     * Draw the arc below the dial
      *
-     * @param canvas 画布
+     * @param canvas canvas
      */
     private void drawArc(Canvas canvas) {
         canvas.save();
@@ -215,9 +215,9 @@ public class RotatingView extends View {
 
 
     /**
-     * 绘制刻度盘下的圆弧
+     * Draw the arc below the dial
      *
-     * @param canvas 画布
+     * @param canvas canvas
      */
     private void drawIndicator(Canvas canvas) {
         canvas.save();
@@ -237,38 +237,38 @@ public class RotatingView extends View {
     }
 
     /**
-     * 绘制旋转按钮
+     * Draw the rotary button
      *
-     * @param canvas 画布
+     * @param canvas canvas
      */
     private void drawButton(Canvas canvas) {
         int paddingDp = (int) (arc2Paint.getStrokeWidth() * 1.2);
         Bitmap bitmap = zoomImg(buttonImage, arcRadius * 2 - paddingDp, arcRadius * 2 - paddingDp);
-        // 按钮宽高
+        // Button width and height
         int buttonWidth = bitmap.getWidth();
         int buttonHeight = bitmap.getHeight();
         Matrix matrix = new Matrix();
-        // 设置按钮位置，移动到控件中心
+        // Set the button position; move it to the center of the control
         matrix.setTranslate((width - buttonWidth) / 2f, (height - buttonHeight) / 2f);
-        // 设置旋转角度，旋转中心为控件中心，当前也是按钮中心
+        // Set the rotation angle; the rotation center is the control center, which is also the button center
 //        matrix.postRotate(-135 + rotateAngle, width / 2, height / 2);
-        //设置抗锯齿
+        //Enable anti-aliasing
         canvas.setDrawFilter(paintFlagsDrawFilter);
         canvas.drawBitmap(bitmap, matrix, buttonPaint);
     }
 
 
     public static Bitmap zoomImg(Bitmap bm, int newWidth, int newHeight) {
-        // 获得图片的宽高
+        // Get the image width and height
         int width = bm.getWidth();
         int height = bm.getHeight();
-        // 计算缩放比例
+        // Calculate the scale ratio
         float scaleWidth = ((float) newWidth) / width;
         float scaleHeight = ((float) newHeight) / height;
-        // 取得想要缩放的matrix参数
+        // Get the matrix parameters for the desired scaling
         Matrix matrix = new Matrix();
         matrix.postScale(scaleWidth, scaleHeight);
-        // 得到新的图片
+        // Get the new image
         return Bitmap.createBitmap(bm, 0, 0, width, height, matrix, true);
     }
 
@@ -304,10 +304,10 @@ public class RotatingView extends View {
                 downX = targetX = event.getX();
                 downY = targetY = event.getY();
                 float angle = calcAngle(targetX, targetY);
-                // 滑过的角度增量
+                // Angle increment swept
                 float angleIncreased = angle - currentAngle;
 
-                // 防止越界
+                // Prevent out-of-bounds
                 if (angleIncreased < -getMaxRotateAngle()) {
                     angleIncreased = angleIncreased + 360;
                 } else if (angleIncreased > getMaxRotateAngle()) {
@@ -316,7 +316,7 @@ public class RotatingView extends View {
 
                 IncreaseAngle(angleIncreased);
                 currentAngle = angle;
-                // 回调温度改变监听
+                // Call the temperature change listener
                 if (onValueChangeListener != null
                         && isDown
                         && currentValue != lastValue) {
@@ -330,16 +330,16 @@ public class RotatingView extends View {
                 setPressed(false);
                 if (isDown) {
                     if (isMove) {
-                        // 纠正指针位置
+                        // Correct the pointer position
                         rotateAngle = (currentValue - min) * angleRate * angleOne;
-                        // 回调温度改变监听
+                        // Call the temperature change listener
                         if (onValueChangeListener != null) {
                             onValueChangeListener.change(this, currentValue, true);
                         }
                         invalidate();
                         isMove = false;
                     } else {
-                        // 点击事件
+                        // Click event
                         if (onClickListener != null) {
                             onClickListener.onClick(currentValue);
                         }
@@ -356,11 +356,11 @@ public class RotatingView extends View {
 
 
     /**
-     * 以按钮圆心为坐标圆点，建立坐标系，求出(targetX, targetY)坐标与x轴的夹角
+     * Use the button center as the origin, set up a coordinate system, and compute the angle between the (targetX, targetY) point and the x-axis
      *
-     * @param targetX x坐标
-     * @param targetY y坐标
-     * @return (targetX, targetY)坐标与x轴的夹角
+     * @param targetX x coordinate
+     * @param targetY y coordinate
+     * @return angle between the (targetX, targetY) point and the x-axis
      */
     private float calcAngle(float targetX, float targetY) {
         float x = targetX - width / 2f;
@@ -393,9 +393,9 @@ public class RotatingView extends View {
     }
 
     /**
-     * 增加旋转角度
+     * Increase the rotation angle
      *
-     * @param angle 增加的角度
+     * @param angle angle to add
      */
     private void IncreaseAngle(float angle) {
         rotateAngle += angle;
@@ -404,26 +404,26 @@ public class RotatingView extends View {
         } else if (rotateAngle > 360 - (startAngle - 90) * 2) {
             rotateAngle = 360 - (startAngle - 90) * 2;
         }
-        // 加上0.5是为了取整时四舍五入
+        // Adding 0.5 rounds the value when truncating to an integer
         currentValue = (int) ((rotateAngle / angleOne) / angleRate + 0.5) + min;
     }
 
 
     /**
-     * 设置温度
+     * Set temperature
      *
-     * @param value 设置的值
+     * @param value value to set
      */
     public void setValue(int value) {
         setValue(min, max, value);
     }
 
     /**
-     * 设置温度
+     * Set temperature
      *
-     * @param min   最小值
-     * @param max   最大值
-     * @param value 设置的值
+     * @param min   minimum value
+     * @param max   maximum value
+     * @param value value to set
      */
     public void setValue(int min, int max, int value) {
 
@@ -438,27 +438,27 @@ public class RotatingView extends View {
         this.max = max;
         value = Math.max(min, value);
         this.currentValue = value;
-        // 计算每格的角度
+        // Calculate the angle per step
         angleOne = (float) getMaxRotateAngle() / (max - min) / angleRate;
-        // 计算旋转角度
+        // Calculate the rotation angle
         rotateAngle = (value - min) * angleRate * angleOne;
         invalidate();
     }
 
 
     /**
-     * 设置值改变监听
+     * Set value-change listener
      *
-     * @param onValueChangeListener 监听接口
+     * @param onValueChangeListener listener interface
      */
     public void setOnValueChangeListener(OnValueChangeListener onValueChangeListener) {
         this.onValueChangeListener = onValueChangeListener;
     }
 
     /**
-     * 设置点击监听
+     * Set click listener
      *
-     * @param onClickListener 点击回调接口
+     * @param onClickListener click callback interface
      */
     public void setOnClickListener(OnClickListener onClickListener) {
         this.onClickListener = onClickListener;
@@ -506,25 +506,25 @@ public class RotatingView extends View {
     }
 
     /**
-     * 值改变监听接口
+     * Value-change listener interface
      */
     public interface OnValueChangeListener {
         /**
-         * 回调方法
+         * Callback method
          *
-         * @param value 值
+         * @param value value
          */
         void change(RotatingView view, int value, boolean end);
     }
 
     /**
-     * 点击回调接口
+     * Click callback interface
      */
     public interface OnClickListener {
         /**
-         * 点击回调方法
+         * Click callback method
          *
-         * @param temp 温度
+         * @param temp temperature
          */
         void onClick(int temp);
     }

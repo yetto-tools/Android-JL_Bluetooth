@@ -15,7 +15,7 @@ import com.jieli.btsmart.util.UIHelper;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 设置功能适配器
+ * @desc Settings feature adapter
  * @since 2025/2/28
  */
 public class SettingsAdapter extends BaseMultiItemQuickAdapter<BaseItem, BaseViewHolder> {

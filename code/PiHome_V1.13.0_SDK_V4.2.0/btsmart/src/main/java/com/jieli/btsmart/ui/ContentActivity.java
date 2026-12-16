@@ -25,7 +25,7 @@ public class ContentActivity extends BaseActivity {
     private final static String KEY_FRAGMENT_TITLE = "KEY_FRAGMMENT_TITLE";
     private final static String KEY_FRAGMENT_BUNDLE = "KEY_FRAGMMENT_BUNDLE";
 
-    private static final long MIN_START_SPACE_TIME = 1000;//两次内容页面打开的最小时间间隔
+    private static final long MIN_START_SPACE_TIME = 1000;//Minimum interval between two opens of the content page
     private static final Map<String, Long> fastClickLimit = new HashMap<>();
 
     public static void startActivity(Context context, String fragmentName, @StringRes int title) {
@@ -83,10 +83,10 @@ public class ContentActivity extends BaseActivity {
 
 
     private static boolean fastStart(String fragmentName) {
-        if (null == fragmentName) return true;  //错误参数，直接不予处理
+        if (null == fragmentName) return true;  //Invalid parameter; ignore directly
         Long startTime = fastClickLimit.get(fragmentName);
         long currentStartTime = System.currentTimeMillis();
-        if (startTime != null && currentStartTime - startTime < MIN_START_SPACE_TIME) {  //判断属于快速点击，不予处理
+        if (startTime != null && currentStartTime - startTime < MIN_START_SPACE_TIME) {  //Rapid repeated tap detected; ignore it
             JL_Log.d("ContentActivity", "fastStart", "fast start. " + fragmentName);
             return true;
         }
@@ -95,7 +95,7 @@ public class ContentActivity extends BaseActivity {
     }
 
     /**
-     * 当前Fragment名称
+     * Current Fragment name
      */
     private String curFragmentName = "";
 

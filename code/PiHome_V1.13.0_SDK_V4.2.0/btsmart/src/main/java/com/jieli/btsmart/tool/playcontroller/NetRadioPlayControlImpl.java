@@ -96,7 +96,7 @@ public class NetRadioPlayControlImpl implements PlayControl {
 
     public void setPlayList(List<Music> musicList) {
         mPlayList = musicList;
-        if (mPlayList != null && mPlayList.size() == 0) {//播放列表为空的时候清空当前播放
+        if (mPlayList != null && mPlayList.size() == 0) {//Clear the current playback when the playlist is empty
             Music nullMusic = new Music();
             nullMusic.setTitle(null);
             nullMusic.setArtist(null);
@@ -113,11 +113,11 @@ public class NetRadioPlayControlImpl implements PlayControl {
     }
 
     /**
-     * 设置当前播放器指向位置
+     * Set the current player position
      *
      * @param
      * @return
-     * @description 描述一下方法的作用
+     * @description Describe the method's purpose
      */
     public void setPlayPosition(int position) {
         if (position < 0 || (position >= mPlayList.size())) return;
@@ -235,7 +235,7 @@ public class NetRadioPlayControlImpl implements PlayControl {
         Music music = mPlayList.get(mPlayPosition);
         if (music == null) {
             mPlayControlCallback.onFailed("没有可以播放的资源");
-            if (player.getPlayWhenReady()) {//如果当前处于播放状态.则暂停
+            if (player.getPlayWhenReady()) {//If currently playing, pause
                 pause();
             }
             return;
@@ -267,7 +267,7 @@ public class NetRadioPlayControlImpl implements PlayControl {
     }
 
     /**
-     * 播放下一首
+     * Play next track
      *
      * @param
      * @return
@@ -287,11 +287,11 @@ public class NetRadioPlayControlImpl implements PlayControl {
     }
 
     /**
-     * 播放上一首
+     * Play previous track
      *
      * @param
      * @return
-     * @description 描述一下方法的作用
+     * @description Describe the method's purpose
      */
     private void playPreMusic() {
         if (player != null && mPlayList != null) {
@@ -360,7 +360,7 @@ public class NetRadioPlayControlImpl implements PlayControl {
         }
 
         @Override
-        public void onLoadingChanged(boolean isLoading) {//加载资源改变，开始或者停止加载资源
+        public void onLoadingChanged(boolean isLoading) {//Resource loading changed; start or stop loading resources
             JL_Log.i(tag, "onLoadingChanged: " + isLoading);
         }
 
@@ -374,18 +374,18 @@ public class NetRadioPlayControlImpl implements PlayControl {
                 }
             }
             switch (playbackState) {
-                case Player.STATE_IDLE://没有播放媒体
-                    if (playWhenReady && mPlayPosition >= 0) {//播放的时候没有网络资源，需要加载
+                case Player.STATE_IDLE://No media playing
+                    if (playWhenReady && mPlayPosition >= 0) {//During playback, no network resource; loading needed
                         prepareMediaSource(mPlayPosition);
                     }
                     break;
-                case Player.STATE_ENDED://已经完成播放
+                case Player.STATE_ENDED://Playback finished
                     mIsBuffering = false;
                     break;
-                case Player.STATE_BUFFERING://正在缓存
+                case Player.STATE_BUFFERING://Buffering
                     mIsBuffering = true;
                     break;
-                case Player.STATE_READY://准备就绪
+                case Player.STATE_READY://Ready
                     mIsBuffering = false;
                     break;
             }
@@ -397,13 +397,13 @@ public class NetRadioPlayControlImpl implements PlayControl {
         }
 
         @Override
-        public void onShuffleModeEnabledChanged(boolean shuffleModeEnabled) {//是否启用随机播放
+        public void onShuffleModeEnabledChanged(boolean shuffleModeEnabled) {//Whether shuffle is enabled
             JL_Log.i(tag, "onShuffleModeEnabledChanged:  shuffleModeEnabled:" + shuffleModeEnabled);
         }
 
         @Override
         public void onPlayerError(ExoPlaybackException error) {
-            /**播放电台异常的时候*/
+            /**When the radio station playback fails*/
             JL_Log.e(tag, "onPlayerError: " + error.toString());
             if (isPlay) {
                 player.setPlayWhenReady(false);
@@ -447,7 +447,7 @@ public class NetRadioPlayControlImpl implements PlayControl {
 
         @Override
         public void onAudioLoss() {
-            if (player.getPlayWhenReady() && mIsBuffering) {//焦点丢失的时候，正准备播放且还在缓存资源的过程中。这个时候耳机的MediaButton会被第三方的播放器响应从而被抢走焦点
+            if (player.getPlayWhenReady() && mIsBuffering) {//When focus is lost while preparing to play and still buffering, the headset MediaButton may be taken over by a third-party player
                 playRadio(mPlayPosition);
             } else {
                 pause();

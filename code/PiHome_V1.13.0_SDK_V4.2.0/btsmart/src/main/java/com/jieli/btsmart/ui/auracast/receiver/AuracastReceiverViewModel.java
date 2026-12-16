@@ -36,63 +36,63 @@ import java.util.List;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/11/19
- * note: Auracast接收端逻辑实现
+ * note: Auracast receiver logic implementation
  */
 public class AuracastReceiverViewModel extends AuracastAssistantViewModel {
 
     /**
-     * 找到广播操作
+     * Found-broadcast operation
      */
     public static final int OP_FOUND_BROADCAST = 0x1F;
     /**
-     * 移除附近有广播操作
+     * Remove nearby broadcast operation
      */
     public static final int OP_REMOVE_BROADCAST = 0x20;
 
 
     /**
-     * 广播记录方式
+     * Broadcast record method
      */
     private static final int WAY_RECORD = 1;
 
     /**
-     * 二维码方式
+     * QR code method
      */
     private static final int WAY_QR_CODE = 2;
 
     /**
-     * 记录附近有广播的记录的超时时间
+     * Timeout for records of nearby broadcasts
      */
     private static final long RECORD_FOUND_BROADCAST_TIMEOUT = 10 * 1000;
 
     /**
-     * 搜索设备状态回调
+     * Search device state callback
      */
     public final MutableLiveData<Boolean> scanStateMLD = new MutableLiveData<>();
     /**
-     * 已发现的广播列表回调
+     * Discovered broadcast list callback
      */
     public final MutableLiveData<List<AuracastBroadcast>> foundBroadcastMLD = new MutableLiveData<>();
     /**
-     * 广播状态回调
+     * Broadcast state callback
      */
     public final MutableLiveData<AuracastBroadcast> broadcastAudioStateMLD = new MutableLiveData<>();
     /**
-     * 广播记录改变回调
+     * Broadcast record changed callback
      */
     public final MutableLiveData<AuracastRecordOp> auracastRecordChangeMLD = new MutableLiveData<>();
     /**
-     * 尝试同步广播状态回调
+     * Attempt-to-sync broadcast state callback
      */
     public final MutableLiveData<StateResult<AuracastBroadcast>> syncBroadcastStateMLD = new MutableLiveData<>();
 
     /**
-     * 已发现广播的历史记录
+     * History of discovered broadcasts
      */
     private final List<AuracastRecord> foundBroadcastRecordList = new ArrayList<>();
 
     /**
-     * UI处理
+     * UI processing
      */
     private final Handler uiHandler = new Handler(msg -> {
         if (!(msg.obj instanceof AuracastRecord)) return false;
@@ -180,7 +180,7 @@ public class AuracastReceiverViewModel extends AuracastAssistantViewModel {
         auracastAssistant.requestListeningSource(new OnRcspActionCallback<AuracastBroadcast>() {
             @Override
             public void onSuccess(BluetoothDevice device, AuracastBroadcast message) {
-                auracastAssistant.checkScanStatus(null); //同步搜索广播状态
+                auracastAssistant.checkScanStatus(null); //Sync the scan broadcast state
                 opResultMLD.postValue(new OpResult<>(OP_SYNC_BROADCAST_STATE)
                         .setCode(OpResult.RES_SUCCESS)
                         .setData(message));
@@ -189,7 +189,7 @@ public class AuracastReceiverViewModel extends AuracastAssistantViewModel {
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
                 if (null == error) return;
-                auracastAssistant.checkScanStatus(null); //同步搜索广播状态
+                auracastAssistant.checkScanStatus(null); //Sync the scan broadcast state
                 opResultMLD.postValue(new OpResult<>(OP_SYNC_BROADCAST_STATE)
                         .setCode(error.getSubCode())
                         .setMessage(error.getMessage()));
@@ -247,17 +247,17 @@ public class AuracastReceiverViewModel extends AuracastAssistantViewModel {
 
     private void postAuracastBroadcast(AuracastBroadcast broadcast) {
         if (!isScanning() || null == broadcast) return;
-        if (broadcast.equals(getListeningBroadcast())) { //正在收听的广播，跳过
+        if (broadcast.equals(getListeningBroadcast())) { //Currently listening to this broadcast; skip
             return;
         }
         final AuracastRecord record = findAuracastRecord(broadcast);
-        if (null != record) { //广播历史 且 附近有广播
+        if (null != record) { //Broadcast history and a nearby broadcast exist
             boolean hasRecord = foundBroadcastRecordList.add(record);
             if (!hasRecord) {
                 foundBroadcastRecordList.add(record);
                 auracastRecordChangeMLD.postValue(new AuracastRecordOp(OP_FOUND_BROADCAST, record));
             }
-            //开始超时任务
+            //Start the timeout task
             uiHandler.removeMessages(record.hashCode());
             uiHandler.sendMessageDelayed(uiHandler.obtainMessage(record.hashCode(), record), RECORD_FOUND_BROADCAST_TIMEOUT);
             return;
@@ -292,13 +292,13 @@ public class AuracastReceiverViewModel extends AuracastAssistantViewModel {
                     TextUtils.equals(broadcast.getBroadcastName(), operationBroadcast.getBroadcastName());
             JL_Log.i(tag, "tryToSyncBroadcast", "isSameBroadcast : " + isSameBroadcast
                     + ", Processing broadcast in progress. operationBroadcast : " + operationBroadcast);
-            if (!isSameBroadcast) { //正在同步广播
+            if (!isSameBroadcast) { //Syncing broadcast
                 postSyncBroadcastError("", ErrorCode.SUB_ERR_OPERATION_IN_PROGRESS, "Processing broadcast in progress. " + operationBroadcast);
             }
             return;
         }
         if (isBroadcastSyncing()) {
-            //正在尝试同步中
+            //Attempting to sync
             JL_Log.i(tag, "tryToSyncBroadcast", "Trying to sync broadcast. " + getSyncBroadcast());
             return;
         }

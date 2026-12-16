@@ -11,34 +11,34 @@ import androidx.room.PrimaryKey;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译会话
+ * @desc Translation session
  * @since 2025/6/12
  */
 @Entity
 public class TranslationSession implements Parcelable {
     /**
-     * 会话ID
+     * Session ID
      */
     @PrimaryKey(autoGenerate = true)
     private int id;
     /**
-     * 设备地址
+     * Device address
      */
     private String mac;
     /**
-     * 翻译模式
+     * Translation mode
      */
     private int translationMode;
     /**
-     * 标题
+     * Title
      */
     private String title;
     /**
-     * 开始时间戳
+     * Start timestamp
      */
     private long startTime;
     /**
-     * 结束时间戳
+     * End timestamp
      */
     private long endTime;
 

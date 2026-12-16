@@ -13,7 +13,7 @@ import com.jieli.btsmart.R;
 import com.jieli.btsmart.data.model.settings.FunctionBean;
 
 /**
- * 功能设置适配器
+ * Feature settings adapter
  *
  * @author zqjasonZhong
  * @since 2020/5/16

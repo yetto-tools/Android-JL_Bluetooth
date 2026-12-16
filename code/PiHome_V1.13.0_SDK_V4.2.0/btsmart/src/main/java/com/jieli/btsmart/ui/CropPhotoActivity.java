@@ -27,7 +27,7 @@ import com.yalantis.ucrop.view.UCropView;
 import java.io.File;
 
 /**
- * 裁剪图片界面
+ * Image crop screen
  */
 public class CropPhotoActivity extends BaseActivity implements UCropFragmentCallback, DevicePopDialogFilter.IgnoreFilter {
 
@@ -49,12 +49,12 @@ public class CropPhotoActivity extends BaseActivity implements UCropFragmentCall
 
     public final static int CROP_TYPE_AVATAR = 1;
     /**
-     * 裁剪屏幕保护
+     * Crop screensaver
      */
     public final static int CROP_TYPE_SCREEN_SAVERS = 2;
 
     /**
-     * 是否裁剪成功
+     * Whether cropping succeeded
      */
     private boolean isCropSuccess;
 
@@ -138,12 +138,12 @@ public class CropPhotoActivity extends BaseActivity implements UCropFragmentCall
         UCrop.Options options = new UCrop.Options();
         options.setCompressionFormat(Bitmap.CompressFormat.JPEG);
         options.setCompressionQuality(100);
-        //是否隐藏底部控制栏
+        //Whether to hide the bottom control bar
         options.setHideBottomControls(true);
-        //是否可以自由裁剪
+        //Whether free-form cropping is allowed
         options.setFreeStyleCropEnabled(false);
         options.setShowCropGrid(false);
-        //裁剪区域绘制
+        //Draw the crop area
         options.setShowCropFrame(true);
         options.setCropFrameStrokeWidth(ValueUtil.dp2px(this, 2));
         if (cropType == CROP_TYPE_SCREEN_SAVERS) {
@@ -158,13 +158,13 @@ public class CropPhotoActivity extends BaseActivity implements UCropFragmentCall
             options.setCircleDimmedLayer(false);
             options.withAspectRatio(width, height);
             options.setCropFrameRadius(ValueUtil.dp2px(this, 14));
-            //设置图像最大体积
+            //Set the maximum image size
             options.setMaxBitmapSize(1024 * 1024);
         } else {
             uCrop.withAspectRatio(1.0f, 1.0f).withMaxResultSize(180, 180);
             options.setCircleDimmedLayer(true);
             options.withAspectRatio(1.0f, 1.0f);
-            //设置图像最大体积
+            //Set the maximum image size
             options.setMaxBitmapSize(1024 * 1024);
         }
         uCrop.withOptions(options);

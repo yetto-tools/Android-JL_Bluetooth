@@ -71,7 +71,7 @@ import static com.jieli.jl_http.bean.ProductModel.MODEL_PRODUCT_LOGO;
 import static com.jieli.jl_http.bean.ProductModel.MODEL_RIGHT_DEVICE_LOCATION;
 
 /**
- * 设备查找
+ * Device lookup
  */
 public class SearchDeviceFragment extends DeviceControlFragment {
     private FragmentSearchDeviceBinding mBinding;
@@ -92,7 +92,7 @@ public class SearchDeviceFragment extends DeviceControlFragment {
     private final List<LatLng> taskList = new ArrayList<>();
     private boolean isTaskStart = false;
     private int failedCount = 0;
-    private boolean isShowedPlaySoundTipsDialog; //记录是否显示过播放提示框
+    private boolean isShowedPlaySoundTipsDialog; //Record whether the playback prompt dialog has been shown
 
     private final static int MAP_DISPLAY_ZOOM_LEVEL = 17;
     private final static int DELAY_UPDATE = 6050;
@@ -196,11 +196,11 @@ public class SearchDeviceFragment extends DeviceControlFragment {
         if (mAMap == null) {
             mAMap = mBinding.mapSearchDevice.getMap();
         }
-        mAMap.getUiSettings().setMyLocationButtonEnabled(false);//设置默认定位按钮是否显示，非必需设置。
+        mAMap.getUiSettings().setMyLocationButtonEnabled(false);//Set whether the default location button is shown; optional.
         mAMap.getUiSettings().setScaleControlsEnabled(true);
         mAMap.getUiSettings().setCompassEnabled(false);
         mAMap.getUiSettings().setZoomControlsEnabled(false);
-        mAMap.setMyLocationEnabled(false);// 设置为true表示启动显示定位蓝点，false表示隐藏定位蓝点并不进行定位，默认是false。
+        mAMap.setMyLocationEnabled(false);// true shows the location blue dot; false hides it and does not locate. Default is false.
         mAMap.setOnMarkerClickListener(mMarkerClickListener);
     }
 
@@ -261,7 +261,7 @@ public class SearchDeviceFragment extends DeviceControlFragment {
             if (twsStatus.getR()) {
                 updateDeviceLocationUI();
             } else {
-                //考虑到更新位置需要3秒以上，延时一段时间再更新
+                //Since updating the location takes more than 3 seconds, delay the update for a while
                 mHandler.sendMessageDelayed(mHandler.obtainMessage(MSG_UPDATE_TWS_DISCONNECT_UI, twsStatus.getT()), DELAY_UPDATE);
             }
         });
@@ -272,7 +272,7 @@ public class SearchDeviceFragment extends DeviceControlFragment {
             LatLng latLng = new LatLng(location.getLatitude(), location.getLongitude());
             if (isNeedMoveCamera) {
                 isNeedMoveCamera = false;
-                //首次定位,选择移动到地图中心点并修改级别到17级
+                //First location: move to the map center and set the zoom level to 17
                 mAMap.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, MAP_DISPLAY_ZOOM_LEVEL));
                 updateDeviceLocationUI(latLng);
                 findTargetLocation();
@@ -286,7 +286,7 @@ public class SearchDeviceFragment extends DeviceControlFragment {
         });
         mViewModel.regeocodeResultMLD.observe(getViewLifecycleOwner(), regeocodeResult -> {
             RegeocodeAddress addressResponse = regeocodeResult != null ? regeocodeResult.getRegeocodeAddress() : null;
-            if (addressResponse != null && addressResponse.getFormatAddress() != null) { //获取地址
+            if (addressResponse != null && addressResponse.getFormatAddress() != null) { //Get address
                 String addressName = addressResponse.getFormatAddress();
                 LatLonPoint latLon = regeocodeResult.getRegeocodeQuery() != null ? regeocodeResult.getRegeocodeQuery().getPoint() : null;
                 if (latLon != null) {
@@ -401,27 +401,27 @@ public class SearchDeviceFragment extends DeviceControlFragment {
 
     private String getLocationMsg(AMapLocation location) {
         if (null == location) return null;
-        String message = location.getProvince(); //省信息
+        String message = location.getProvince(); //Province info
         String city = location.getCity();
-        if (TextUtils.isEmpty(message)) { //城市信息
+        if (TextUtils.isEmpty(message)) { //City info
             message = city;
         } else {
             message += city;
         }
         String district = location.getDistrict();
-        if (TextUtils.isEmpty(message)) { //城区信息
+        if (TextUtils.isEmpty(message)) { //District info
             message = district;
         } else {
             message += district;
         }
         String street = location.getStreet();
-        if (TextUtils.isEmpty(message)) { //街道信息
+        if (TextUtils.isEmpty(message)) { //Street info
             message = street;
         } else {
             message += street;
         }
         String streetNum = location.getStreetNum();
-        if (TextUtils.isEmpty(message)) { //街道门牌号信息
+        if (TextUtils.isEmpty(message)) { //Street number info
             message = streetNum;
         } else {
             message += streetNum;
@@ -496,11 +496,11 @@ public class SearchDeviceFragment extends DeviceControlFragment {
         String iconUrl = mProductCacheManager.getProductUrl(uid, pid, vid, MODEL_LEFT_DEVICE_LOCATION.getValue());
         int failRes = DefaultResFactory.createBySdkType(historyDevice.getAddress(), sdkType, advVersion).getOnMapIcon();
         if (UIHelper.isHeadsetType(sdkType)) {
-            if (advVersion != SConstant.ADV_INFO_VERSION_NECK_HEADSET) {//挂脖耳机不区分左右耳
-                if (deviceFlag == LocationInfo.DEVICE_FLAG_LEFT) {//左侧设备
+            if (advVersion != SConstant.ADV_INFO_VERSION_NECK_HEADSET) {//Neck-band headsets do not distinguish left and right ears
+                if (deviceFlag == LocationInfo.DEVICE_FLAG_LEFT) {//Left device
                     iconUrl = mProductCacheManager.getProductUrl(uid, pid, vid, MODEL_LEFT_DEVICE_LOCATION.getValue());
                     failRes = R.drawable.ic_headset_left_location_white;
-                } else if (deviceFlag == LocationInfo.DEVICE_FLAG_RIGHT) { //右侧设备
+                } else if (deviceFlag == LocationInfo.DEVICE_FLAG_RIGHT) { //Right device
                     iconUrl = mProductCacheManager.getProductUrl(uid, pid, vid, MODEL_RIGHT_DEVICE_LOCATION.getValue());
                     failRes = R.drawable.ic_headset_right_location_white;
                 } else {
@@ -515,10 +515,10 @@ public class SearchDeviceFragment extends DeviceControlFragment {
 ////        UIHelper.isHeadsetType(sdkType) ? R.drawable.ic_headset_location_white : R.drawable.ic_soundbox_location_white;
 //
 //        if (UIHelper.isHeadsetType(sdkType)) {
-//            if (advVersion != SConstant.ADV_INFO_VERSION_NECK_HEADSET) {//挂脖耳机不区分左右耳
-//                if (deviceFlag == LocationInfo.DEVICE_FLAG_LEFT) {//左侧设备
+//            if (advVersion != SConstant.ADV_INFO_VERSION_NECK_HEADSET) {//Neck-band headsets do not distinguish left and right ears
+//                if (deviceFlag == LocationInfo.DEVICE_FLAG_LEFT) {//Left device
 //                    iconId = R.drawable.ic_headset_left_location_white;
-//                } else if (deviceFlag == LocationInfo.DEVICE_FLAG_RIGHT) { //右侧设备
+//                } else if (deviceFlag == LocationInfo.DEVICE_FLAG_RIGHT) { //Right device
 //                    iconId = R.drawable.ic_headset_right_location_white;
 //                }
 //            }
@@ -556,11 +556,11 @@ public class SearchDeviceFragment extends DeviceControlFragment {
     }
 
     /**
-     * Bitmap放大的方法
+     * Method to enlarge a Bitmap
      */
     private static Bitmap scaleBitmap(Bitmap bitmap, float scale) {
         Matrix matrix = new Matrix();
-        matrix.postScale(scale, scale); //长和宽放大缩小的比例
+        matrix.postScale(scale, scale); //Scale ratio for enlarging/shrinking width and height
         return Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
     }
 
@@ -761,7 +761,7 @@ public class SearchDeviceFragment extends DeviceControlFragment {
         if (!isAdded() || isDetached()) return;
         HistoryBluetoothDevice history = mViewModel.getHistoryBtRecordByAddress();
         boolean isHeadsetType = history != null && UIHelper.isHeadsetType(history.getChipType());
-        isHeadsetType = isHeadsetType && history.getAdvVersion() != SConstant.ADV_INFO_VERSION_NECK_HEADSET;//广播包类型不为挂脖
+        isHeadsetType = isHeadsetType && history.getAdvVersion() != SConstant.ADV_INFO_VERSION_NECK_HEADSET;//Advertising packet type is not neck-band
         mBinding.llSearchDeviceControl.setVisibility(isHeadsetType ? View.GONE : View.VISIBLE);
         mBinding.clSearchDeviceHeadsetControl.setVisibility(isHeadsetType ? View.VISIBLE : View.GONE);
         mBinding.cvSearchDeviceHeadsetLeftCtrl.setVisibility(isHeadsetType ? View.VISIBLE : View.GONE);
@@ -783,12 +783,12 @@ public class SearchDeviceFragment extends DeviceControlFragment {
         boolean isPlayingSound = mViewModel.isPlayingSound(address);
         JL_Log.d(TAG, "playSoundByWay", "way = " + way + ", PlayWay = " + mViewModel.getPlayWay()
                 + ", isTwsConnected = " + isTwsConnected + ", isPlayingSound = " + isPlayingSound);
-        if (isPlayingSound) { //铃声在响
-            if (mViewModel.getPlayWay() == way) {  //相同播放方式，停止播放
+        if (isPlayingSound) { //Ringtone is ringing
+            if (mViewModel.getPlayWay() == way) {  //Same playback method; stop playback
                 mViewModel.stopSound();
-            } else if (isTwsConnected) { //不同播放方式且TWS连接
+            } else if (isTwsConnected) { //Different playback method and TWS connected
                 int playWay = way;
-                //播放方式时其他侧边播放类型，因为已有一侧播放，所以认为全部播放
+                //The other side's playback type: since one side is already playing, treat it as all playing
                 if (mViewModel.getPlayWay() != Constants.RING_WAY_ALL) {
                     playWay = Constants.RING_WAY_ALL;
                 } else {
@@ -800,10 +800,10 @@ public class SearchDeviceFragment extends DeviceControlFragment {
                     }
                 }
                 playHeadsetSound(playWay);
-            } else {//不同播放方式且不是TWS连接，实际上不可能出现
+            } else {//Different playback method and not TWS connected; this should not actually happen
                 mViewModel.stopSound();
             }
-        } else { //铃声不在播放状态
+        } else { //Ringtone is not playing
             playHeadsetSound(way);
         }
     }

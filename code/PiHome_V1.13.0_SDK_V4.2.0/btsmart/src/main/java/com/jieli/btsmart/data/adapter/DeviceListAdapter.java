@@ -47,7 +47,7 @@ import static com.jieli.jl_http.bean.ProductModel.MODEL_DEVICE_RIGHT_IDLE;
 import static com.jieli.jl_http.bean.ProductModel.MODEL_PRODUCT_LOGO;
 
 /**
- * 设备列表适配器
+ * Device list adapter
  *
  * @author zqjasonZhong
  * @since 2020/9/28
@@ -91,7 +91,7 @@ public class DeviceListAdapter extends BaseQuickAdapter<HistoryDevice, BaseViewH
             if (editMode) {
                 if (getData().size() == 1 && getItem(0) != null &&
                         mPresenter.isConnectedDevice(getItem(0).getDevice().getAddress())) {
-                    //因为条件不成立，不能进入编辑模式。
+                    //Because the condition is not met, edit mode cannot be entered.
                     return;
                 }
             }
@@ -124,7 +124,7 @@ public class DeviceListAdapter extends BaseQuickAdapter<HistoryDevice, BaseViewH
     public void updateHistoryDeviceByBtDevice(BluetoothDevice device, ADVInfoResponse advInfo) {
         HistoryDevice historyDevice = getHistoryDeviceByBtDevice(device);
         if (historyDevice != null) {
-            //判断adv显示的信息师傅
+            //Determine the info displayed by adv
             ADVInfoResponse last = historyDevice.getADVInfo();
             if (ADVInfoResponse.baseInfoCompare(last, advInfo)) {
                 last.setKeySettingsList(advInfo.getKeySettingsList());
@@ -149,11 +149,11 @@ public class DeviceListAdapter extends BaseQuickAdapter<HistoryDevice, BaseViewH
         ADVInfoResponse advInfo = historyDevice.getADVInfo();
         BluetoothDevice device = BluetoothUtil.getRemoteDevice(history.getAddress());
         String deviceName = UIHelper.getCacheDeviceName(history);
-        //用于占位的View
+        //View used as a placeholder
         Space spaceIsUsing = viewHolder.getView(R.id.space_using);
         View leftMarginView = viewHolder.getView(R.id.place_view_ear_phone_left);
-        View rightMarginView = viewHolder.getView(R.id.place_view_ear_phone_right);//只有一个
-        View rightMarginViewLast = viewHolder.getView(R.id.place_view_ear_phone_right_islast);//有两个且右耳是最后一个
+        View rightMarginView = viewHolder.getView(R.id.place_view_ear_phone_right);//Only one
+        View rightMarginViewLast = viewHolder.getView(R.id.place_view_ear_phone_right_islast);//There are two, and the right ear is the last one
         ImageView ivLocationNoLeft = viewHolder.getView(R.id.iv_device_list_location_no_left);
 
         TextView tvDeviceStatus = viewHolder.getView(R.id.tv_device_list_status);
@@ -246,8 +246,8 @@ public class DeviceListAdapter extends BaseQuickAdapter<HistoryDevice, BaseViewH
             tvRightDevName.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0);
         }
         spaceIsUsing.setVisibility(status == DEVICE_STATUS_USING ? View.VISIBLE : View.GONE);
-        rightMarginView.setVisibility((leftQuantity <= 0) && (chargingBinQuantity <= 0) && rightQuantity > 0 ? View.VISIBLE : View.GONE);// = viewHolder.getView(R.id.place_view_ear_phone_right);//只有一个
-        rightMarginViewLast.setVisibility((leftQuantity > 0) && (chargingBinQuantity <= 0) && rightQuantity > 0 ? View.VISIBLE : View.GONE); //= viewHolder.getView(R.id.place_view_ear_phone_right_islast);//有两个且右耳是最后一个
+        rightMarginView.setVisibility((leftQuantity <= 0) && (chargingBinQuantity <= 0) && rightQuantity > 0 ? View.VISIBLE : View.GONE);// = viewHolder.getView(R.id.place_view_ear_phone_right);//Only one
+        rightMarginViewLast.setVisibility((leftQuantity > 0) && (chargingBinQuantity <= 0) && rightQuantity > 0 ? View.VISIBLE : View.GONE); //= viewHolder.getView(R.id.place_view_ear_phone_right_islast);//There are two, and the right ear is the last one
         boolean visibleNoLeft = (!isEditMode && AppUtil.checkDeviceIsSupportSearch(history.getAddress())) && (leftQuantity <= 0 && rightQuantity > 0);
         ivLocationNoLeft.setVisibility(visibleNoLeft ? View.VISIBLE : View.GONE);// = viewHolder.getView(R.id.iv_device_list_location_no_left);
         ivLocationNoLeft.setOnClickListener(mLocationClickListener);

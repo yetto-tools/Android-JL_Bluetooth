@@ -34,31 +34,31 @@ import okio.ByteString;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc TTS生成器
+ * @desc TTS generator
  * @since 2025/6/24
  */
 public class TtsGenerator {
     private final String tag = getClass().getSimpleName();
 
     /**
-     * WebSocket客户端
+     * WebSocket client
      */
     private final WebSocketClient mWebSocketClient = new WebSocketClient();
     /**
-     * 输出缓存BUF
+     * Output cache buffer
      */
     private final ByteArrayOutputStream mOutputStream = new ByteArrayOutputStream();
 
     /**
-     * 工作状态
+     * Work state
      */
     private final StateResult<byte[]> mWorkState = new StateResult<>(AIConfig.OP_TTS);
     /**
-     * 结果码
+     * Result code
      */
     private int result = -1;
     /**
-     * 描述信息
+     * Description info
      */
     private String message = "";
 
@@ -156,7 +156,7 @@ public class TtsGenerator {
             return;
         }
         mWorkState.setState(StateResult.STATE_FINISH).setCode(code).setMessage(message);
-        if (code == ErrorCode.ERR_NONE) { //结束数据成功
+        if (code == ErrorCode.ERR_NONE) { //End of data succeeded
             byte[] data = mOutputStream.toByteArray();
             mWorkState.setData(data);
         }

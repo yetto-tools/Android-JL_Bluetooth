@@ -1,7 +1,7 @@
 package com.jieli.btsmart.constant;
 
 /**
- * 常量声明
+ * Constant declarations
  *
  * @author zqjasonZhong
  * @since 2020/5/15
@@ -12,11 +12,11 @@ public class SConstant {
 
     public final static int BLE_ADV_RSSI_LIMIT = -80;
 
-    //限制没有收到广播包的间隔
+    //Limit the interval for broadcast packets that were not received
     public final static int SHOW_DIALOG_TIMEOUT = 30 * 1000;
     public final static int SCAN_TIME = 30 * 1000;
 
-    //悬浮窗口的权限申请码
+    //Permission request code for the floating window
     public final static int REQUEST_CODE_OVERLAY = 1345;
     public final static int REQUEST_CODE_DEVICE_SETTINGS = 6537;
     public final static int REQUEST_CODE_DEVICE_LED_SETTINGS = 6538;
@@ -26,7 +26,7 @@ public class SConstant {
     public final static int REQUEST_CODE_ADJUST_VOICE_MODE = 6539;
 
     public final static int LIMIT_DEVICE_NAME = 20;
-    //多设备最大可连接经典蓝牙设备数量
+    //Maximum number of classic Bluetooth devices that can be connected at once
     public final static int MULTI_DEVICE_MAX_NUMBER = 5;
 
     //key-constant
@@ -62,18 +62,18 @@ public class SConstant {
     public final static boolean HAS_OTA = true;
     public final static boolean ALLOW_SHOW_BT_DIALOG = true;
     public final static boolean IS_LOCAL_OTA_TEST = false;
-    //是否允许不连接切换功能页面
+    //Whether switching to a function page without connecting is allowed
     public final static boolean ALLOW_SWITCH_FUN_DISCONNECT = false;//BuildConfig.DEBUG;
-    //是否启用新的设备列表界面
+    //Whether to enable the new device list UI
     public final static boolean IS_USE_DEVICE_LIST_FRAGMENT = true;
-    //是否使用设备认证
+    //Whether to use device authentication
     public final static boolean IS_USE_DEVICE_AUTH = true;
-    //是否使用保存log文件
+    //Whether to save log files
     public final static boolean IS_USE_SAVE_LOG = false;
-    //是否使用BLE通讯
+    //Whether to use BLE communication
     public final static boolean IS_USE_BLE_WAY = false;
 
-    //是否模拟ANC测试数据
+    //Whether to simulate ANC test data
     public final static boolean TEST_ANC_FUNC = false;
 
     public final static String KEY_ALLOW_SHOW_BT_DIALOG = "allow_show_bt_dialog";
@@ -85,60 +85,60 @@ public class SConstant {
 
     /*dir*/
     /**
-     * 设计图文件夹
+     * Design-drawing folder
      */
     public final static String DIR_DESIGN = "design";
     /**
-     * 升级文件夹
+     * Upgrade folder
      */
     public final static String DIR_UPDATE = "upgrade";
     /**
-     * 资源文件夹
+     * Resource folder
      */
     public final static String DIR_RESOURCE = "resource";
     /**
-     * 彩屏充电仓文件夹
+     * Color-screen charging case folder
      */
     public final static String DIR_CHARGING_CASE = "charging_case";
     /**
-     * 翻译文件夹
+     * Translation folder
      */
     public final static String DIR_TRANSLATION = "translation";
     /**
-     * 录音文件夹
+     * Recording folder
      */
     public final static String DIR_RECORD = "record";
 
     /**
-     * 开机动画文件夹
+     * Boot animation folder
      */
     public final static String DIR_BOOT = "boot";
     /**
-     * 屏幕保护程序文件夹
+     * Screensaver folder
      */
     public final static String DIR_SCREEN = "screen";
     /**
-     * 屏保锁屏文件夹
-     * <p>屏幕保护程序文件夹的子文件</p>
+     * Screensaver lock-screen folder
+     * <p>Sub-files of the screensaver folder</p>
      */
     public final static String DIR_LOCK = "lock";
     /**
-     * 屏保解锁文件夹
-     * <p>屏幕保护程序文件夹的子文件</p>
+     * Screensaver unlock folder
+     * <p>Sub-files of the screensaver folder</p>
      */
     public final static String DIR_UNLOCK = "unlock";
     /**
-     * 自定义屏保文件夹
-     * <p>屏幕保护程序文件夹的子文件</p>
+     * Custom screensaver folder
+     * <p>Sub-files of the screensaver folder</p>
      */
     public final static String DIR_CUSTOM = "custom";
     /**
-     * 自定义屏保转码输出文件夹
-     * <p>屏幕保护程序文件夹的子文件</p>
+     * Custom screensaver transcoding output folder
+     * <p>Sub-files of the screensaver folder</p>
      */
     public final static String DIR_OUTPUT = "output";
     /**
-     * 墙纸文件夹
+     * Wallpaper folder
      */
     public final static String DIR_WALLPAPER = "wallpaper";
 
@@ -159,9 +159,9 @@ public class SConstant {
     public final static String DEVICE_HEADSET = "headset";
     public final static String DEVICE_SOUND_BOX = "sound_box";
     public final static String DEVICE_SOUND_CARD = "sound_card";
-    /*advertise version 广播包版本号*/
-    public final static int ADV_INFO_VERSION_NECK_HEADSET = 3;//挂脖耳机-3
-    public final static int KEY_NUM_IDLE = 0;//耳机按键空闲-0
+    /*advertise version: version number of the advertising packet*/
+    public final static int ADV_INFO_VERSION_NECK_HEADSET = 3;//Neck-band headset-3
+    public final static int KEY_NUM_IDLE = 0;//Headset key idle-0
 
     public final static int DEVICE_VOLUME_STEP = 6;
     public final static String MEDIA_PLAY_MODE = "media_play_mode";
@@ -193,6 +193,6 @@ public class SConstant {
     public final static String ACTION_USING_RESOURCE_CHANGE = "com.jieli.btsmart.using_resource_change";
     public final static String ACTION_DEVICE_SETTINGS_CHANGE = "com.jieli.btsmart.device_settings_change";
 
-    public final static Boolean CHANG_DIALOG_WAY = true; //是否使用重构后的代码
+    public final static Boolean CHANG_DIALOG_WAY = true; //Whether to use the refactored code
 
 }

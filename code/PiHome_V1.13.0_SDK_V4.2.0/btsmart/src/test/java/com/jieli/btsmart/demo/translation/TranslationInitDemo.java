@@ -30,7 +30,7 @@ import java.util.Arrays;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译功能初始化示例代码
+ * @desc Translation feature initialization example code
  * @since 2025/1/5
  */
 class TranslationInitDemo {
@@ -42,26 +42,26 @@ class TranslationInitDemo {
         translationImpl = new TranslationImpl(rcspOp,
                 new CustomAITranslation());
         boolean isSupportTranslation = translationImpl.isSupportTranslation();
-        if (!isSupportTranslation) { //不支持翻译功能
+        if (!isSupportTranslation) { //Translation feature not supported
             translationImpl.destroy();
             translationImpl = null;
             return;
         }
-        //添加翻译事件回调
+        //Add the translation event callback
         translationImpl.addTranslationCallback(new TranslationCallback() {
             @Override
             public void onModeChange(@NonNull BluetoothDevice device, @NonNull TranslationMode mode) {
-                //回调翻译模式改变
+                //Callback: translation mode changed
             }
 
             @Override
             public void onReceiveAudioData(@NonNull BluetoothDevice device, @NonNull AudioData audioData) {
-                //回调接收到的音频数据
+                //Callback: received audio data
             }
 
             @Override
             public void onError(BluetoothDevice device, int code, String message) {
-                //回调错误事件
+                //Callback: error event
             }
         });
     }
@@ -70,48 +70,48 @@ class TranslationInitDemo {
         final RcspOpImpl rcspOp = RCSPController.getInstance().getRcspOp();
         translationImpl = new TranslationImpl(rcspOp, null);
         boolean isSupportTranslation = translationImpl.isSupportTranslation();
-        if (!isSupportTranslation) { //不支持翻译功能
+        if (!isSupportTranslation) { //Translation feature not supported
             translationImpl.destroy();
             translationImpl = null;
             return;
         }
-        //添加翻译事件回调
+        //Add the translation event callback
         translationImpl.addTranslationCallback(new TranslationCallback() {
             @Override
             public void onModeChange(@NonNull BluetoothDevice device, @NonNull TranslationMode mode) {
-                //回调翻译模式改变
-                //自行处理各种模式
+                //Callback: translation mode changed
+                //Handle the various modes yourself
                 switch (mode.getMode()) {
                     case TranslationMode.MODE_IDLE: {
-                        //空闲模式
+                        //Idle mode
                         break;
                     }
                     case TranslationMode.MODE_RECORD: {
-                        //录音模式
+                        //Recording mode
                         break;
                     }
                     case TranslationMode.MODE_RECORDING_TRANSLATION: {
-                        //录音翻译模式
+                        //Recording translation mode
                         break;
                     }
                     case TranslationMode.MODE_CALL_TRANSLATION: {
-                        //通话翻译模式
+                        //Call translation mode
                         break;
                     }
                     case TranslationMode.MODE_AUDIO_TRANSLATION: {
-                        //音视频翻译模式
+                        //Audio/video translation mode
                         break;
                     }
                     case TranslationMode.MODE_FACE_TO_FACE_TRANSLATION: {
-                        //面对面翻译模式
+                        //Face-to-face translation mode
                         break;
                     }
                     case TranslationMode.MODE_CALL_TRANSLATION_WITH_STEREO: {
-                        //通话翻译立体声模式
+                        //Call translation stereo mode
                         break;
                     }
                     case TranslationMode.MODE_CALL_RECORD: {
-                        //通话录音模式
+                        //Call recording mode
                         break;
                     }
                 }
@@ -119,41 +119,41 @@ class TranslationInitDemo {
 
             @Override
             public void onReceiveAudioData(@NonNull BluetoothDevice device, @NonNull AudioData audioData) {
-                //回调接收到的音频数据
+                //Callback: received audio data
                 final TranslationMode mode = translationImpl.getTranslationMode();
                 if (null == mode || mode.getMode() == TranslationMode.MODE_IDLE) return;
-                //自行处理各种模式
+                //Handle the various modes yourself
                 switch (mode.getMode()) {
                     case TranslationMode.MODE_IDLE: {
-                        //空闲模式
+                        //Idle mode
                         break;
                     }
                     case TranslationMode.MODE_RECORD: {
-                        //录音模式
+                        //Recording mode
                         break;
                     }
                     case TranslationMode.MODE_RECORDING_TRANSLATION: {
-                        //录音翻译模式
+                        //Recording translation mode
                         break;
                     }
                     case TranslationMode.MODE_CALL_TRANSLATION: {
-                        //通话翻译模式
+                        //Call translation mode
                         break;
                     }
                     case TranslationMode.MODE_AUDIO_TRANSLATION: {
-                        //音视频翻译模式
+                        //Audio/video translation mode
                         break;
                     }
                     case TranslationMode.MODE_FACE_TO_FACE_TRANSLATION: {
-                        //面对面翻译模式
+                        //Face-to-face translation mode
                         break;
                     }
                     case TranslationMode.MODE_CALL_TRANSLATION_WITH_STEREO: {
-                        //通话翻译立体声模式
+                        //Call translation stereo mode
                         break;
                     }
                     case TranslationMode.MODE_CALL_RECORD: {
-                        //通话录音模式
+                        //Call recording mode
                         break;
                     }
                 }
@@ -161,7 +161,7 @@ class TranslationInitDemo {
 
             @Override
             public void onError(BluetoothDevice device, int code, String message) {
-                //回调错误事件
+                //Callback: error event
             }
         });
     }
@@ -175,29 +175,29 @@ class TranslationInitDemo {
     }
 
     /**
-     * 自定义AI云翻译功能实现
+     * Custom AI cloud translation feature implementation
      */
     public static class CustomAITranslation implements IAITranslationApi {
 
         private AITranslationCallback translationCallback;
 
         /**
-         * OPUS解码器
+         * OPUS decoder
          */
         private OpusManager opusDecoder;
 
         /**
-         * OPUS编码器
+         * OPUS encoder
          */
         private OpusManager opusEncoder;
 
         /**
-         * 是否正在翻译
+         * Whether translation is in progress
          */
         private boolean isWorking = false;
 
         /**
-         * 当前翻译模式信息
+         * Current translation mode info
          */
         private TranslationMode currentMode;
 
@@ -208,7 +208,7 @@ class TranslationInitDemo {
 
         @Override
         public void startTranslating(@NonNull TranslationMode mode, @NonNull AITranslationCallback callback) {
-            //根据翻译模式信息，进行AI云翻译任务
+            //Run the AI cloud translation task based on the translation mode info
             currentMode = mode;
             translationCallback = callback;
             isWorking = true;
@@ -218,7 +218,7 @@ class TranslationInitDemo {
 
         @Override
         public void stopTranslating() {
-            //停止翻译
+            //Stop translation
             destroyOpusEncoder();
             stopOpusDecode();
             currentMode = null;
@@ -228,18 +228,18 @@ class TranslationInitDemo {
 
         @Override
         public void writeAudio(@NonNull AudioData audioData) {
-            //需要根据音频来源进行翻译任务
-            //比如：通话翻译，有上行数据 和下行数据
+            //The translation task must be run based on the audio source
+            //For example: call translation has uplink data and downlink data
             final TranslationMode mode = currentMode;
             if (mode == null) return;
             if (mode.getMode() == TranslationMode.MODE_CALL_TRANSLATION) {
-                if (audioData.getSource() == AudioData.SOURCE_E_SCO_UP_LINK) { //上行数据
-                    //解码上行数据
-                } else if (audioData.getSource() == AudioData.SOURCE_E_SCO_DOWN_LINK) { //下行数据
-                    //解码下行数据
+                if (audioData.getSource() == AudioData.SOURCE_E_SCO_UP_LINK) { //Uplink data
+                    //Decode uplink data
+                } else if (audioData.getSource() == AudioData.SOURCE_E_SCO_DOWN_LINK) { //Downlink data
+                    //Decode downlink data
                 }
             } else {
-                //解码数据
+                //Decode data
             }
         }
 
@@ -259,24 +259,24 @@ class TranslationInitDemo {
                 decoder.startDecodeStream(new OnDecodeStreamCallback() {
                     @Override
                     public void onDecodeStream(byte[] bytes) {
-                        //解码成功(流式)
-                        //把流式的PCN数据上传的AI云端，进行语义分析和翻译
-                        //把翻译结果，TTS音频编码成OPUS数据，再通过 AITranslationCallback#onTranslateResult(result) 回调到SDK
+                        //Decoding succeeded (streaming)
+                        //Upload the streaming PCM data to the AI cloud for semantic analysis and translation
+                        //Encode the translation result and the TTS audio as OPUS data, then call back to the SDK via AITranslationCallback#onTranslateResult(result)
                     }
 
                     @Override
                     public void onStart() {
-                        //解码开始
+                        //Decoding started
                     }
 
                     @Override
                     public void onComplete(String path) {
-                        //解码结束
+                        //Decoding ended
                     }
 
                     @Override
                     public void onError(int code, String message) {
-                        //解码失败
+                        //Decoding failed
                     }
                 });
             }
@@ -311,38 +311,38 @@ class TranslationInitDemo {
         private void pushTranslationResult(byte[] ttsData) {
             final OpusManager encoder = opusEncoder;
             if (null == encoder) return;
-            //保存TTS数据为TTS文件，略
+            //Save the TTS data as a TTS file; omitted
             encoder.encodeFile(
-                    "你的TTS文件保存路径(xxx.pcm)", //只接受PCM文件
-                    "编码输出文件路径(xxx.opus)",
+                    "your TTS file save path (xxx.pcm)", //Only PCM files are accepted
+                    "encoded output file path (xxx.opus)",
                     new OnEncodeStreamCallback() {
                         @Override
                         public void onEncodeStream(byte[] bytes) {
-                            //回调编码数据(流式)
+                            //Callback: encoded data (streaming)
                         }
 
                         @Override
                         public void onStart() {
-                            //回调编码开始
+                            //Callback: encoding started
                         }
 
                         @Override
                         public void onComplete(String path) {
-                            //回调编码成功
+                            //Callback: encoding succeeded
                             if (null == path) return;
                             byte[] opusData = readFileData(path);
                             if (opusData.length == 0) return;
-                            //构造翻译结果数据
+                            //Build the translation result data
                             AudioData audioData = new AudioData(
                                     AudioData.SOURCE_DEVICE_MIC,
                                     Constants.AUDIO_TYPE_OPUS,
                                     opusData
                             );
-                            //通知SDK下发数据
+                            //Notify the SDK to send the data
                             if (null != translationCallback) {
                                 translationCallback.onTranslateResult(
                                         new TranslationResult()
-                                                .setId(1) //翻译任务序号
+                                                .setId(1) //Translation task sequence number
                                                 .setTranslationTTSData(audioData)
                                 );
                             }
@@ -351,7 +351,7 @@ class TranslationInitDemo {
 
                         @Override
                         public void onError(int code, String message) {
-                            //回调编码失败
+                            //Callback: encoding failed
                         }
                     });
         }

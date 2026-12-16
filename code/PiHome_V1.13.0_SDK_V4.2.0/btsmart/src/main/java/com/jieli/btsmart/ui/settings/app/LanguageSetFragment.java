@@ -36,7 +36,7 @@ public class LanguageSetFragment extends BaseFragment {
 
     private FragmentLanguageSetBinding binding;
     private String selectLanguage = null;
-    private String setLanguage = null;//已设置的语言
+    private String setLanguage = null;//Language already set
     private TextView mConfirmTextView;
 
     public static LanguageSetFragment newInstance() {
@@ -134,7 +134,7 @@ public class LanguageSetFragment extends BaseFragment {
     private void saveChange() {
         Context context = MainApplication.getApplication();
         switch (selectLanguage) {
-            case LANGUAGE_AUTO://切换到 跟随系统
+            case LANGUAGE_AUTO://Switch to 'follow system'
                 MultiLanguageUtils.changeLanguage(context, LANGUAGE_AUTO, MultiLanguageUtils.AREA_AUTO);
                 break;
             case MultiLanguageUtils.LANGUAGE_ZH:
@@ -147,7 +147,7 @@ public class LanguageSetFragment extends BaseFragment {
                 MultiLanguageUtils.changeLanguage(context, MultiLanguageUtils.LANGUAGE_JA, MultiLanguageUtils.AREA_JA);
                 break;
         }
-        //关闭应用所有Activity
+        //Close all activities in the app
 
         while (!(ActivityManager.getInstance().getTopActivity() instanceof HomeActivity)) {
             Activity activity = ActivityManager.getInstance().getTopActivity();

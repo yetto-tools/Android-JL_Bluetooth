@@ -39,7 +39,7 @@ import static com.bumptech.glide.request.target.Target.SIZE_ORIGINAL;
 import static com.jieli.jl_http.bean.ProductModel.MODEL_PRODUCT_LOGO;
 
 /**
- * 播放查找设备音频控制弹窗
+ * Dialog for controlling find-device audio playback
  *
  * @author zqjasonZhong
  * @since 2020/11/4
@@ -66,20 +66,20 @@ public class PlaySoundCtrlDialog extends BaseDialogFragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        //设置dialog的基本样式参数
+        //Set the basic style parameters of the dialog
         requireDialog().requestWindowFeature(Window.FEATURE_NO_TITLE);
         Window window = requireDialog().getWindow();
         if (window != null) {
-            //去掉dialog默认的padding
+            //Remove the dialog's default padding
             window.getDecorView().setPadding(0, 0, 0, 0);
             WindowManager.LayoutParams lp = window.getAttributes();
             lp.width = WindowManager.LayoutParams.MATCH_PARENT;
             lp.height = WindowManager.LayoutParams.WRAP_CONTENT;
-            //设置dialog的位置在底部
+            //Set the dialog position to the bottom
             lp.gravity = Gravity.BOTTOM;
-            //去除变透明阴影
+            //Remove the transparent shadow
             lp.dimAmount = 0.0f;
-            //设置dialog的动画
+            //Set the dialog animation
             lp.windowAnimations = R.style.BottomToTopAnim;
             window.setAttributes(lp);
             window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));

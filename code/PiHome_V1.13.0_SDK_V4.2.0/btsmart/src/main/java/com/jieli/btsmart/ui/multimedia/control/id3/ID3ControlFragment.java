@@ -29,7 +29,7 @@ import static com.jieli.btsmart.util.JLShakeItManager.MODE_CUT_SONG_TYPE_ID3;
 
 
 /**
- * ID3信息显示界面
+ * ID3 info display screen
  */
 public class ID3ControlFragment extends BaseFragment implements ID3ControlContract.ID3ControlView {
 
@@ -165,7 +165,7 @@ public class ID3ControlFragment extends BaseFragment implements ID3ControlContra
 
     private void updateID3MusicInfo(ID3MusicInfo musicInfo) {
         if (musicInfo == null || isInvalid()) return;
-        if (mLastMusicInfo != null) {//过滤不完整的musicInfo，否则会闪
+        if (mLastMusicInfo != null) {//Filter incomplete musicInfo, otherwise it flickers
             if (musicInfo.getTitle() == null) return;
             if (!mLastMusicInfo.getTitle().equals(musicInfo.getTitle()) && mLastMusicInfo.getTotalTime() == musicInfo.getTotalTime()
                     && mLastMusicInfo.getCurrentTime() == musicInfo.getCurrentTime()) {

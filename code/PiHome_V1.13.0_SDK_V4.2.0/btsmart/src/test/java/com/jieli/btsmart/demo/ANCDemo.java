@@ -25,195 +25,195 @@ import java.util.List;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc ANC设置测试
+ * @desc ANC settings test
  * @since 2021/12/2
  */
 public class ANCDemo {
 
 
     public void getAllVoiceModes() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //注册蓝牙RCSP事件监听器
+        //Register the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
             @Override
             public void onVoiceModeList(BluetoothDevice device, List<VoiceMode> voiceModes) {
-                //此处将会回调噪声处理信息列表
+                //The noise-processing info list will be called back here
             }
         });
-        //执行获取所有噪声处理信息功能并等待结果回调
+        //Run the get-all-noise-processing-info feature and wait for the result callback
         controller.getAllVoiceModes(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //数据将在BTRcspEventCallback#onVoiceModeList回调
+                //Success callback
+                //The data is delivered via the BTRcspEventCallback#onVoiceModeList callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     public void getCurrentVoiceMode() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //注册蓝牙RCSP事件监听器
+        //Register the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
             @Override
             public void onCurrentVoiceMode(BluetoothDevice device, VoiceMode voiceMode) {
-                //此处将会回调当前噪声处理模式信息
+                //The current noise-processing mode info will be called back here
             }
         });
-        //执行获取当前噪声处理模式信息功能并等待结果回调
+        //Run the get-current-noise-processing-mode feature and wait for the result callback
         controller.getCurrentVoiceMode(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //数据将在BTRcspEventCallback#onCurrentVoiceMode回调
+                //Success callback
+                //The data is delivered via the BTRcspEventCallback#onCurrentVoiceMode callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     public void setCurrentVoiceMode(VoiceMode voiceMode) {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //voiceMode - 噪声处理模式
-        //执行设置当前噪声处理模式功能并等待结果回调
+        //voiceMode - noise-processing mode
+        //Run the set-current-noise-processing-mode feature and wait for the result callback
         controller.setCurrentVoiceMode(controller.getUsingDevice(), voiceMode, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     public void changeVoiceModeList(int[] modes) {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //噪声模式切换不能小于2个
+        //Noise mode switching requires at least 2 modes
         if (modes == null || modes.length < 2) return;
-        //设置模式切换顺序
+        //Set the mode switching order
         int value = 0x00;
         for (int mode : modes) {
             byte bit = (byte) (mode & 0xff);
             value = value | (0x01 << bit);
         }
-        //执行设置模式切换顺序功能并等待结果回调
+        //Run the set-mode-switching-order feature and wait for the result callback
         controller.modifyDeviceSettingsInfo(controller.getUsingDevice(), AttrAndFunCode.ADV_TYPE_ANC_MODE_LIST, CHexConver.intToBigBytes(value), new OnRcspActionCallback<Integer>() {
             @Override
             public void onSuccess(BluetoothDevice device, Integer message) {
-                //成功回调
-                //成功之后，可以获取结果
+                //Success callback
+                //After success, the result can be obtained
                 controller.getDeviceSettingsInfo(device, 0x01 << AttrAndFunCode.ADV_TYPE_ANC_MODE_LIST, new OnRcspActionCallback<ADVInfoResponse>() {
                     @Override
                     public void onSuccess(BluetoothDevice device, ADVInfoResponse message) {
-//                        message.getModes();//噪声模式切换顺序
+//                        message.getModes();//Noise mode switching order
                     }
 
                     @Override
                     public void onError(BluetoothDevice device, BaseError error) {
-                        //失败回调
-                        //error - 错误信息
+                        //Failure callback
+                        //error - error info
                     }
                 });
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     public void setKeyFunction() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        List<ADVInfoResponse.KeySettings> list = new ArrayList<>(); //获取设备设置信息得到
+        List<ADVInfoResponse.KeySettings> list = new ArrayList<>(); //Obtained from the device settings info
         list.get(0).setFunction(AttrAndFunCode.KEY_FUNC_ID_SWITCH_ANC_MODE); //anc
-        //设置按键功能切换ANC设置功能并等待结果回调
+        //Set the key function to switch ANC settings and wait for the result callback
         controller.configKeySettings(controller.getUsingDevice(), list, new OnRcspActionCallback<Integer>() {
             @Override
             public void onSuccess(BluetoothDevice device, Integer message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
-    /// 自适应ANC算法
+    /// Adaptive ANC algorithm
 
     public boolean isSupportAdaptiveANC() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return false;
-        //判断设备是否支持自适应ANC算法
+        //Check whether the device supports the adaptive ANC algorithm
         return controller.isSupportAdaptiveANC(usingDevice);
     }
 
 
     public void getAdaptiveANCData() {
         if (!isSupportAdaptiveANC()) return;
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return;
         DeviceInfo deviceInfo = controller.getDeviceInfo(usingDevice);
-        if (null == deviceInfo) return; //设备未初始化
-        boolean isForceRead = true; //是否强制读取
-        //获取缓存的自适应ANC状态信息
+        if (null == deviceInfo) return; //Device not initialized
+        boolean isForceRead = true; //Whether to force a read
+        //Get cached adaptive ANC state info
         AdaptiveData adaptiveData = deviceInfo.getAdaptiveData();
-        if (!isForceRead && null != adaptiveData) return; //已有缓存信息
+        if (!isForceRead && null != adaptiveData) return; //Cached info already exists
         final BTRcspEventCallback eventCallback = new BTRcspEventCallback() {
             @Override
             public void onVoiceFunctionChange(BluetoothDevice device, VoiceFunc voiceFunc) {
                 if (null == device || null == voiceFunc) return;
                 if (voiceFunc instanceof AdaptiveData) {
-                    //回调自适应ANC数据
+                    //Call back adaptive ANC data
                     controller.removeBTRcspEventCallback(this);
                 }
             }
         };
-        //注册RCSP事件监听器
+        //Register the RCSP event listener
         controller.addBTRcspEventCallback(eventCallback);
-        //执行获取自适应ANC数据的接口
+        //Run the interface to get adaptive ANC data
         controller.getAdaptiveANCData(usingDevice, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功
-                //结果将在 BTRcspEventCallback#onVoiceFunctionChange 回调
+                //Callback: operation succeeded
+                //The result is delivered via the BTRcspEventCallback#onVoiceFunctionChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败
+                //Callback: operation failed
                 controller.removeBTRcspEventCallback(eventCallback);
             }
         });
@@ -221,62 +221,62 @@ public class ANCDemo {
 
     public void setAdaptiveANCData() {
         if (!isSupportAdaptiveANC()) return;
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return;
         DeviceInfo deviceInfo = controller.getDeviceInfo(usingDevice);
-        if (null == deviceInfo) return; //设备未初始化
-        //获取缓存的自适应ANC状态信息
+        if (null == deviceInfo) return; //Device not initialized
+        //Get cached adaptive ANC state info
         AdaptiveData adaptiveData = deviceInfo.getAdaptiveData();
-        if (null == adaptiveData) { //可以通过 RCSPController#getAdaptiveANCData 接口获取
+        if (null == adaptiveData) { //Can be obtained through the RCSPController#getAdaptiveANCData interface
             adaptiveData = new AdaptiveData();
         }
-        //置反开关状态
+        //Invert the switch state
         adaptiveData.setOn(!adaptiveData.isOn());
-        //执行设置自适应ANC参数的接口
+        //Run the interface to set adaptive ANC parameters
         controller.setAdaptiveANCData(usingDevice, adaptiveData, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作结果
+                //Callback: operation result
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败
+                //Callback: operation failed
             }
         });
     }
 
     public void startAdaptiveANCCheck() {
         if (!isSupportAdaptiveANC()) return;
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return;
-        //执行开始自适应ANC算法检测流程的接口
+        //Run the interface to start the adaptive ANC algorithm detection flow
         controller.startAdaptiveANC(usingDevice, new OnAdaptiveANCListener() {
             @Override
             public void onStart() {
-                //回调检测流程开始
+                //Callback: detection flow started
             }
 
             @Override
             public void onFinish(int code) {
-                //回调检测流程结束
-                //code --- 结果码
+                //Callback: detection flow ended
+                //code --- result code
             }
         });
     }
 
-    /// 智能免摘
+    /// Smart no-pick
 
     public boolean isSupportSmartNoPick() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return false;
         return controller.isSupportSmartNoPick(usingDevice);
@@ -285,39 +285,39 @@ public class ANCDemo {
 
     public void getSmartNoPick() {
         if(!isSupportSmartNoPick()) return;
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return;
         DeviceInfo deviceInfo = controller.getDeviceInfo(usingDevice);
-        if (null == deviceInfo) return; //设备未初始化
-        boolean isForceRead = true; //是否强制读取
+        if (null == deviceInfo) return; //Device not initialized
+        boolean isForceRead = true; //Whether to force a read
         SmartNoPick smartNoPick = deviceInfo.getSmartNoPick();
-        if (!isForceRead && smartNoPick != null) return; //已有缓存信息
+        if (!isForceRead && smartNoPick != null) return; //Cached info already exists
         final BTRcspEventCallback eventCallback = new BTRcspEventCallback() {
             @Override
             public void onVoiceFunctionChange(BluetoothDevice device, VoiceFunc voiceFunc) {
                 if (null == device || null == voiceFunc) return;
                 if (voiceFunc instanceof SmartNoPick) {
-                    //回调智能免摘信息
+                    //Call back smart no-pick info
                     controller.removeBTRcspEventCallback(this);
                 }
             }
         };
-        //注册RCSP事件监听器
+        //Register the RCSP event listener
         controller.addBTRcspEventCallback(eventCallback);
-        //执行获取智能免摘信息的接口
+        //Run the interface to get smart no-pick info
         controller.getSmartNoPick(usingDevice, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功
-                //结果将在 BTRcspEventCallback#onVoiceFunctionChange 回调
+                //Callback: operation succeeded
+                //The result is delivered via the BTRcspEventCallback#onVoiceFunctionChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败
+                //Callback: operation failed
                 controller.removeBTRcspEventCallback(eventCallback);
             }
         });
@@ -326,55 +326,55 @@ public class ANCDemo {
 
     public void setSmartNoPickParam() {
         if(!isSupportSmartNoPick()) return;
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return;
         DeviceInfo deviceInfo = controller.getDeviceInfo(usingDevice);
-        if (null == deviceInfo) return; //设备未初始化
-        //获取缓存的智能免摘信息
+        if (null == deviceInfo) return; //Device not initialized
+        //Get cached smart no-pick info
         SmartNoPick smartNoPick = deviceInfo.getSmartNoPick();
-        if (null == smartNoPick) { //可以通过 RCSPController#getSmartNoPick 接口获取
+        if (null == smartNoPick) { //Can be obtained through the RCSPController#getSmartNoPick interface
             smartNoPick = new SmartNoPick();
         }
-        //置反开关状态
-        //更多属性，在文档上获取
+        //Invert the switch state
+        //More attributes are listed in the documentation
         smartNoPick.setOn(!smartNoPick.isOn());
         final BTRcspEventCallback eventCallback = new BTRcspEventCallback() {
             @Override
             public void onVoiceFunctionChange(BluetoothDevice device, VoiceFunc voiceFunc) {
                 if (null == device || null == voiceFunc) return;
                 if (voiceFunc instanceof SmartNoPick) {
-                    //回调智能免摘信息
+                    //Call back smart no-pick info
                     controller.removeBTRcspEventCallback(this);
                 }
             }
         };
-        //注册RCSP事件监听器
+        //Register the RCSP event listener
         controller.addBTRcspEventCallback(eventCallback);
-        //执行设置智能免摘参数的接口
+        //Run the interface to set smart no-pick parameters
         controller.setSmartNoPickParam(usingDevice, smartNoPick, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功
-                //结果将在 BTRcspEventCallback#onVoiceFunctionChange 回调
+                //Callback: operation succeeded
+                //The result is delivered via the BTRcspEventCallback#onVoiceFunctionChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败
+                //Callback: operation failed
                 controller.removeBTRcspEventCallback(eventCallback);
             }
         });
     }
 
-    /// 场景降噪
+    /// Scene noise reduction
 
     public boolean isSupportSceneDenoising(){
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return false;
         return controller.isSupportSceneDenoising(usingDevice);
@@ -382,39 +382,39 @@ public class ANCDemo {
 
     public void getSceneDenoising(){
         if(!isSupportSceneDenoising()) return;
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return;
         DeviceInfo deviceInfo = controller.getDeviceInfo(usingDevice);
-        if (null == deviceInfo) return; //设备未初始化
-        boolean isForceRead = true; //是否强制读取
+        if (null == deviceInfo) return; //Device not initialized
+        boolean isForceRead = true; //Whether to force a read
         SceneDenoising sceneDenoising = deviceInfo.getSceneDenoising();
-        if (!isForceRead && sceneDenoising != null) return; //已有缓存信息
+        if (!isForceRead && sceneDenoising != null) return; //Cached info already exists
         final BTRcspEventCallback eventCallback = new BTRcspEventCallback() {
             @Override
             public void onVoiceFunctionChange(BluetoothDevice device, VoiceFunc voiceFunc) {
                 if (null == device || null == voiceFunc) return;
                 if (voiceFunc instanceof SceneDenoising) {
-                    //回调场景降噪信息
+                    //Call back scene noise-reduction info
                     controller.removeBTRcspEventCallback(this);
                 }
             }
         };
-        //注册RCSP事件监听器
+        //Register the RCSP event listener
         controller.addBTRcspEventCallback(eventCallback);
-        //执行获取场景降噪信息的接口
+        //Run the interface to get scene noise-reduction info
         controller.getSceneDenoising(usingDevice, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功
-                //结果将在 BTRcspEventCallback#onVoiceFunctionChange 回调
+                //Callback: operation succeeded
+                //The result is delivered via the BTRcspEventCallback#onVoiceFunctionChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败
+                //Callback: operation failed
                 controller.removeBTRcspEventCallback(eventCallback);
             }
         });
@@ -422,54 +422,54 @@ public class ANCDemo {
 
     public void setSceneDenoising() {
         if(!isSupportSceneDenoising()) return;
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return;
         DeviceInfo deviceInfo = controller.getDeviceInfo(usingDevice);
-        if (null == deviceInfo) return; //设备未初始化
-        //获取缓存的场景降噪信息
+        if (null == deviceInfo) return; //Device not initialized
+        //Get cached scene noise-reduction info
         SceneDenoising sceneDenoising = deviceInfo.getSceneDenoising();
-        if (null == sceneDenoising) { //可以通过 RCSPController#getSceneDenoising 接口获取
+        if (null == sceneDenoising) { //Can be obtained through the RCSPController#getSceneDenoising interface
             sceneDenoising = new SceneDenoising();
         }
-        //设置智能模式
+        //Set smart mode
         sceneDenoising.setMode(SceneDenoising.MODE_SMART);
         final BTRcspEventCallback eventCallback = new BTRcspEventCallback() {
             @Override
             public void onVoiceFunctionChange(BluetoothDevice device, VoiceFunc voiceFunc) {
                 if (null == device || null == voiceFunc) return;
                 if (voiceFunc instanceof SceneDenoising) {
-                    //回调场景降噪信息
+                    //Call back scene noise-reduction info
                     controller.removeBTRcspEventCallback(this);
                 }
             }
         };
-        //注册RCSP事件监听器
+        //Register the RCSP event listener
         controller.addBTRcspEventCallback(eventCallback);
-        //执行设置场景降噪参数的接口
+        //Run the interface to set scene noise-reduction parameters
         controller.setSceneDenoising(usingDevice, sceneDenoising, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功
-                //结果将在 BTRcspEventCallback#onVoiceFunctionChange 回调
+                //Callback: operation succeeded
+                //The result is delivered via the BTRcspEventCallback#onVoiceFunctionChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败
+                //Callback: operation failed
                 controller.removeBTRcspEventCallback(eventCallback);
             }
         });
     }
 
-    /// 风燥监测
+    /// Wind-noise monitoring
 
     public boolean isSupportWindNoiseDetection(){
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return false;
         return controller.isSupportWindNoiseDetection(usingDevice);
@@ -477,39 +477,39 @@ public class ANCDemo {
 
     public void getWindNoiseDetection(){
         if(!isSupportWindNoiseDetection()) return;
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return;
         DeviceInfo deviceInfo = controller.getDeviceInfo(usingDevice);
-        if (null == deviceInfo) return; //设备未初始化
-        boolean isForceRead = true; //是否强制读取
+        if (null == deviceInfo) return; //Device not initialized
+        boolean isForceRead = true; //Whether to force a read
         WindNoiseDetection windNoiseDetection = deviceInfo.getWindNoiseDetection();
-        if (!isForceRead && windNoiseDetection != null) return; //已有缓存信息
+        if (!isForceRead && windNoiseDetection != null) return; //Cached info already exists
         final BTRcspEventCallback eventCallback = new BTRcspEventCallback() {
             @Override
             public void onVoiceFunctionChange(BluetoothDevice device, VoiceFunc voiceFunc) {
                 if (null == device || null == voiceFunc) return;
                 if (voiceFunc instanceof WindNoiseDetection) {
-                    //回调风噪监测信息
+                    //Call back wind-noise monitoring info
                     controller.removeBTRcspEventCallback(this);
                 }
             }
         };
-        //注册RCSP事件监听器
+        //Register the RCSP event listener
         controller.addBTRcspEventCallback(eventCallback);
-        //执行获取风噪监测信息的接口
+        //Run the interface to get wind-noise monitoring info
         controller.getWindNoiseDetection(usingDevice, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功
-                //结果将在 BTRcspEventCallback#onVoiceFunctionChange 回调
+                //Callback: operation succeeded
+                //The result is delivered via the BTRcspEventCallback#onVoiceFunctionChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败
+                //Callback: operation failed
                 controller.removeBTRcspEventCallback(eventCallback);
             }
         });
@@ -517,54 +517,54 @@ public class ANCDemo {
 
     public void setWindNoiseDetection() {
         if(!isSupportWindNoiseDetection()) return;
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return;
         DeviceInfo deviceInfo = controller.getDeviceInfo(usingDevice);
-        if (null == deviceInfo) return; //设备未初始化
-        //获取缓存的风噪监测信息
+        if (null == deviceInfo) return; //Device not initialized
+        //Get cached wind-noise monitoring info
         WindNoiseDetection windNoiseDetection = deviceInfo.getWindNoiseDetection();
-        if (null == windNoiseDetection) { //可以通过 RCSPController#getWindNoiseDetection 接口获取
+        if (null == windNoiseDetection) { //Can be obtained through the RCSPController#getWindNoiseDetection interface
             windNoiseDetection = new WindNoiseDetection();
         }
-        //置反开关状态
+        //Invert the switch state
         windNoiseDetection.setOn(!windNoiseDetection.isOn());
         final BTRcspEventCallback eventCallback = new BTRcspEventCallback() {
             @Override
             public void onVoiceFunctionChange(BluetoothDevice device, VoiceFunc voiceFunc) {
                 if (null == device || null == voiceFunc) return;
                 if (voiceFunc instanceof WindNoiseDetection) {
-                    //回调风噪监测信息
+                    //Call back wind-noise monitoring info
                     controller.removeBTRcspEventCallback(this);
                 }
             }
         };
-        //注册RCSP事件监听器
+        //Register the RCSP event listener
         controller.addBTRcspEventCallback(eventCallback);
-        //执行设置风噪监测参数的接口
+        //Run the interface to set wind-noise monitoring parameters
         controller.setWindNoiseDetection(usingDevice, windNoiseDetection, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功
-                //结果将在 BTRcspEventCallback#onVoiceFunctionChange 回调
+                //Callback: operation succeeded
+                //The result is delivered via the BTRcspEventCallback#onVoiceFunctionChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败
+                //Callback: operation failed
                 controller.removeBTRcspEventCallback(eventCallback);
             }
         });
     }
 
-    /// 人声增强
+    /// Voice enhancement
 
     public boolean isSupportVocalBooster(){
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return false;
         return controller.isSupportVocalBooster(usingDevice);
@@ -572,39 +572,39 @@ public class ANCDemo {
 
     public void getVocalBooster(){
         if(!isSupportVocalBooster()) return;
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return;
         DeviceInfo deviceInfo = controller.getDeviceInfo(usingDevice);
-        if (null == deviceInfo) return; //设备未初始化
-        boolean isForceRead = true; //是否强制读取
+        if (null == deviceInfo) return; //Device not initialized
+        boolean isForceRead = true; //Whether to force a read
         VocalBooster vocalBooster = deviceInfo.getVocalBooster();
-        if (!isForceRead && vocalBooster != null) return; //已有缓存信息
+        if (!isForceRead && vocalBooster != null) return; //Cached info already exists
         final BTRcspEventCallback eventCallback = new BTRcspEventCallback() {
             @Override
             public void onVoiceFunctionChange(BluetoothDevice device, VoiceFunc voiceFunc) {
                 if (null == device || null == voiceFunc) return;
                 if (voiceFunc instanceof VocalBooster) {
-                    //回调人声增强信息
+                    //Call back voice enhancement info
                     controller.removeBTRcspEventCallback(this);
                 }
             }
         };
-        //注册RCSP事件监听器
+        //Register the RCSP event listener
         controller.addBTRcspEventCallback(eventCallback);
-        //执行获取人声增强信息的接口
+        //Run the interface to get voice enhancement info
         controller.getVocalBooster(usingDevice, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功
-                //结果将在 BTRcspEventCallback#onVoiceFunctionChange 回调
+                //Callback: operation succeeded
+                //The result is delivered via the BTRcspEventCallback#onVoiceFunctionChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败
+                //Callback: operation failed
                 controller.removeBTRcspEventCallback(eventCallback);
             }
         });
@@ -612,43 +612,43 @@ public class ANCDemo {
 
     public void setVocalBooster() {
         if(!isSupportVocalBooster()) return;
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return;
         DeviceInfo deviceInfo = controller.getDeviceInfo(usingDevice);
-        if (null == deviceInfo) return; //设备未初始化
-        //获取缓存的人声增强信息
+        if (null == deviceInfo) return; //Device not initialized
+        //Get cached voice enhancement info
         VocalBooster vocalBooster = deviceInfo.getVocalBooster();
-        if (null == vocalBooster) { //可以通过 RCSPController#getVocalBooster 接口获取
+        if (null == vocalBooster) { //Can be obtained through the RCSPController#getVocalBooster interface
             vocalBooster = new VocalBooster();
         }
-        //置反开关状态
+        //Invert the switch state
         vocalBooster.setOn(!vocalBooster.isOn());
         final BTRcspEventCallback eventCallback = new BTRcspEventCallback() {
             @Override
             public void onVoiceFunctionChange(BluetoothDevice device, VoiceFunc voiceFunc) {
                 if (null == device || null == voiceFunc) return;
                 if (voiceFunc instanceof VocalBooster) {
-                    //回调人声增强信息
+                    //Call back voice enhancement info
                     controller.removeBTRcspEventCallback(this);
                 }
             }
         };
-        //注册RCSP事件监听器
+        //Register the RCSP event listener
         controller.addBTRcspEventCallback(eventCallback);
-        //执行设置人声增强参数的接口
+        //Run the interface to set voice enhancement parameters
         controller.setVocalBooster(usingDevice, vocalBooster, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //回调操作成功
-                //结果将在 BTRcspEventCallback#onVoiceFunctionChange 回调
+                //Callback: operation succeeded
+                //The result is delivered via the BTRcspEventCallback#onVoiceFunctionChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败
+                //Callback: operation failed
                 controller.removeBTRcspEventCallback(eventCallback);
             }
         });

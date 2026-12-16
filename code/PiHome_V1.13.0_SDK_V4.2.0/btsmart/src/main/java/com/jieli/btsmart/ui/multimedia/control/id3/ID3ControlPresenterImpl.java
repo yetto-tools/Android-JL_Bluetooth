@@ -18,7 +18,7 @@ import com.jieli.btsmart.util.AppUtil;
 import com.jieli.component.utils.SystemUtil;
 
 /**
- * ID3控制逻辑实现
+ * ID3 control logic
  *
  * @author zqjasonZhong
  * @since 2020/6/5
@@ -97,9 +97,9 @@ public class ID3ControlPresenterImpl extends BluetoothBasePresenter implements I
     }
 
     /**
-     * 播放暂停ID3音乐
+     * Play/pause ID3 music
      *
-     * @param srcPlayState 当前的ID3播放状态
+     * @param srcPlayState current ID3 playback state
      */
     @Override
     public void playOrPauseID3(boolean srcPlayState) {

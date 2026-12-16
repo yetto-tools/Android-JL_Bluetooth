@@ -15,13 +15,13 @@ import com.jieli.btsmart.R;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 日历日期适配器
+ * @desc Calendar date adapter
  * @since 2025/9/1
  */
 public class CalendarDayAdapter extends BaseQuickAdapter<CalendarDay, BaseViewHolder> {
 
     /**
-     * 已选中的日期
+     * Selected date
      */
     private CalendarDay selectedItem;
 

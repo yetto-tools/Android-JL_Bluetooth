@@ -33,7 +33,7 @@ import java.util.regex.Pattern;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 通知栏处理类
+ * @desc Notification bar handling class
  * @since 2021/4/28
  */
 public class NotificationUtil {
@@ -92,9 +92,9 @@ public class NotificationUtil {
     }
 
     /**
-     * 开启通知监听服务界面
+     * Screen for enabling the notification listener service
      *
-     * @param launcher 请求
+     * @param launcher request launcher
      */
     public static void openNotificationListenerSettings(@NonNull ActivityResultLauncher<Intent> launcher) {
         Intent intent = new Intent(ACTION_NOTIFICATION_LISTENER_SETTINGS);
@@ -102,10 +102,10 @@ public class NotificationUtil {
     }
 
     /**
-     * 判断应用是否具有通知权限
+     * Check whether the app has notification permission
      *
-     * @param context 上下文
-     * @return 结果
+     * @param context context
+     * @return result
      */
     public static boolean isNotificationEnable(Context context) {
         NotificationManagerCompat notificationManagerCompat = NotificationManagerCompat.from(context);
@@ -113,10 +113,10 @@ public class NotificationUtil {
     }
 
     /**
-     * 打开应用通知设置界面
+     * Open the app notification settings screen
      *
-     * @param context  上下文
-     * @param launcher 请求
+     * @param context  context
+     * @param launcher request launcher
      */
     public static void openAppNotificationSettings(@NonNull Context context, @NonNull ActivityResultLauncher<Intent> launcher) {
         Intent intent = new Intent();
@@ -195,24 +195,24 @@ public class NotificationUtil {
     }
 
     /**
-     * 转换消息信息
+     * Convert message info
      *
-     * @param sbn 状态栏通知
-     * @return 消息信息
+     * @param sbn status bar notification
+     * @return message info
      */
     public static MessageInfo convertMessageInfo(StatusBarNotification sbn) {
         if (null == sbn) return null;
         String packageName = sbn.getPackageName();
         Notification notification = sbn.getNotification();
         Bundle bundle = notification.extras;
-        CharSequence title = bundle.getCharSequence(Notification.EXTRA_TITLE);//通知title
-        CharSequence content = bundle.getCharSequence(Notification.EXTRA_TEXT); //通知内容
-        CharSequence bigText = null; //长文本
+        CharSequence title = bundle.getCharSequence(Notification.EXTRA_TITLE);//Notification title
+        CharSequence content = bundle.getCharSequence(Notification.EXTRA_TEXT); //Notification content
+        CharSequence bigText = null; //Long text
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             bigText = bundle.getCharSequence(Notification.EXTRA_BIG_TEXT);
         }
-        CharSequence subContent = bundle.getCharSequence(Notification.EXTRA_SUB_TEXT); //通知内容子内容
-        CharSequence externalContent = bundle.getCharSequence(Notification.EXTRA_INFO_TEXT); //额外信息
+        CharSequence subContent = bundle.getCharSequence(Notification.EXTRA_SUB_TEXT); //Notification sub-content
+        CharSequence externalContent = bundle.getCharSequence(Notification.EXTRA_INFO_TEXT); //Extra info
         CharSequence tickerText = notification.tickerText;
         long time = notification.when;
         int flags = notification.flags;
@@ -237,7 +237,7 @@ public class NotificationUtil {
                         "\ntickerText : %s\ntime : %s,\tcategory : %s,\tflags : %d",
                 packageName, title, content, subContent, externalContent, bigText, tickerText, time, category, flags));
         if (TextUtils.isEmpty(contentStr)) return null;
-        if (category == null || category.equals(Notification.CATEGORY_MESSAGE)) { //只关心通知信息
+        if (category == null || category.equals(Notification.CATEGORY_MESSAGE)) { //Only care about notification info
             contentStr = formatContent(packageName, contentStr);
             return new MessageInfo(packageName,
                     getNotificationFlag(packageName),

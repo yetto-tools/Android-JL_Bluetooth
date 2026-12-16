@@ -21,7 +21,7 @@ import java.util.Calendar;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 设备请求操作处理器
+ * @desc Device request operation handler
  * @since 2021/12/13
  */
 public class DeviceOpHandler extends BTRcspEventCallback {
@@ -35,7 +35,7 @@ public class DeviceOpHandler extends BTRcspEventCallback {
     private final Handler mUIHandler = new Handler(Looper.getMainLooper(), msg -> {
         if (msg.what == MSG_RECONNECT_DEVICE_TIMEOUT) {
             if (isReconnecting()) {
-                if (!mRCSPController.isDeviceConnected(mReConnectDevice)) { //设备回连失败
+                if (!mRCSPController.isDeviceConnected(mReConnectDevice)) { //Device reconnect failed
                     mRCSPController.getCallbackManager().onConnection(mReConnectDevice, StateCode.CONNECTION_DISCONNECT);
                 }
                 setReConnectDevice(null);
@@ -71,13 +71,13 @@ public class DeviceOpHandler extends BTRcspEventCallback {
     @Override
     public void onConnection(BluetoothDevice device, int status) {
         if (BluetoothUtil.deviceEquals(device, mReConnectDevice)) {
-            if (status == StateCode.CONNECTION_DISCONNECT) {//判断回连设备断开
+            if (status == StateCode.CONNECTION_DISCONNECT) {//Check whether the reconnect device has disconnected
                 mUIHandler.postDelayed(() -> {
-                    if (!mUIHandler.hasMessages(MSG_RECONNECT_DEVICE_TIMEOUT)) { //未开始回连设备
+                    if (!mUIHandler.hasMessages(MSG_RECONNECT_DEVICE_TIMEOUT)) { //Reconnect not started
                         JL_Log.d(DeviceOpHandler.class.getSimpleName(), "RECONNECT_DEVICE", "start reconnect");
-                        //回连设备
+                        //Reconnect device
                         BTRcspHelper.connectDeviceByMessage(mRCSPController, mReConnectDevice, null);
-                        //开始回连设备超时任务
+                        //Start the reconnect device timeout task
                         mUIHandler.sendEmptyMessageDelayed(MSG_RECONNECT_DEVICE_TIMEOUT, RECONNECT_TIMEOUT);
                     }
                 }, 1000);
@@ -113,7 +113,7 @@ public class DeviceOpHandler extends BTRcspEventCallback {
                 break;
             case Constants.ADV_REQUEST_OP_RECONNECT_DEVICE:
                 IBluetoothOperation operation = mRCSPController.getBtOperation();
-                if (operation != null && operation.isConnectedBLEDevice(device) && !isReconnecting()) {//判断是走BLE方式才需要主从切换时回连
+                if (operation != null && operation.isConnectedBLEDevice(device) && !isReconnecting()) {//Only reconnect during master/slave switching when the connection uses BLE
                     setReConnectDevice(device);
                 }
                 break;

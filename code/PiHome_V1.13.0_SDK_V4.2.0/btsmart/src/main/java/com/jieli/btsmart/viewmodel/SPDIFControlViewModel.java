@@ -12,7 +12,7 @@ import com.jieli.btsmart.viewmodel.base.BtBasicVM;
 
 /**
  * @ClassName: SPDIFControlViewModel
- * @Description: java类作用描述
+ * @Description: description of the Java class's purpose
  * @Author: ZhangHuanMing
  * @CreateDate: 2024/9/25 10:59
  */
@@ -44,7 +44,7 @@ public class SPDIFControlViewModel extends BtBasicVM {
     }
 
     /**
-     * 播放暂停
+     * Play/pause
      */
     public void playOrPause() {
         SPDIFPlayStatusInfo spdifPlayStatusInfo = new SPDIFPlayStatusInfo();

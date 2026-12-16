@@ -15,7 +15,7 @@ import com.jieli.btsmart.viewmodel.base.BtBasicVM;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 智能免摘逻辑实现
+ * @desc Smart no-pick logic implementation
  * @since 2023/2/21
  */
 public class SmartNoPickViewModel extends BtBasicVM {

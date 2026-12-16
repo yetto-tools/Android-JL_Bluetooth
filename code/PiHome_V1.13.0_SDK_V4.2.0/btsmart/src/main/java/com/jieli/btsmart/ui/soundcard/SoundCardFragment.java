@@ -38,18 +38,18 @@ import java.io.InputStream;
 
 
 /**
- * 声卡效果页面
+ * Sound card effect page
  */
 public class SoundCardFragment extends BaseFragment implements NetworkHelper.OnNetworkEventCallback, NetworkStateHelper.Listener, ProductCacheManager.OnUpdateListener {
     private final RCSPController mRCSPController = RCSPController.getInstance();
     private boolean hasCache = false;
-    private final static boolean USE_LOCAL = true;//没有获取到服务器配置文件时是否使用本地的配置文件
+    private final static boolean USE_LOCAL = true;//Whether to use the local config file when the server config file cannot be fetched
     private TextView tvRightBtn;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        //eq弹出按钮
+        //EQ popup button
         tvRightBtn = requireActivity().findViewById(R.id.tv_right);
         tvRightBtn.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, R.drawable.ic_eq_nol, 0);
         tvRightBtn.setOnClickListener(v -> new SoundCardEqDialog().show(getChildFragmentManager(), SoundCardEqDialog.class.getCanonicalName()));
@@ -82,7 +82,7 @@ public class SoundCardFragment extends BaseFragment implements NetworkHelper.OnN
     @Override
     public void onUpdateImage() {
         if (hasCache || getView() == null) return;
-        //检测文件是否已经下载到本地，如没有则返回
+        //Check whether the file has been downloaded locally; if not, return
         DeviceInfo deviceInfo = mRCSPController.getDeviceInfo();
         if (deviceInfo == null) return;
         String scene = ProductModel.MODEL_PRODUCT_SOUND_CARD.getValue();
@@ -97,8 +97,8 @@ public class SoundCardFragment extends BaseFragment implements NetworkHelper.OnN
         String json = readJson();
         SoundCard soundCard = null;
         try {
-            soundCard = new Gson().fromJson(json, SoundCard.class);//json解析异常直接执行finally代码块
-            tvRightBtn.setVisibility(soundCard.hasEq ? View.VISIBLE : View.INVISIBLE);//soundCard为null时会抛异常直接执行finally代码块
+            soundCard = new Gson().fromJson(json, SoundCard.class);//On JSON parse exception, run the finally block directly
+            tvRightBtn.setVisibility(soundCard.hasEq ? View.VISIBLE : View.INVISIBLE);//If soundCard is null, an exception is thrown and the finally block runs directly
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
@@ -153,9 +153,9 @@ public class SoundCardFragment extends BaseFragment implements NetworkHelper.OnN
         return path;
     }
 
-    //生成ui
+    //Generate UI
     private View generateUI(SoundCard soundCard) {
-        //控件父容器
+        //Control parent container
         LinearLayout linearLayout = new LinearLayout(getContext());
         linearLayout.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         linearLayout.setOrientation(LinearLayout.VERTICAL);
@@ -165,7 +165,7 @@ public class SoundCardFragment extends BaseFragment implements NetworkHelper.OnN
         view.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ValueUtil.dp2px(getContext(), 10)));
         linearLayout.addView(view);
 
-        //没有读取到json配置，显示tip
+        //No JSON config read; show a tip
         if (soundCard == null) {
             View noDataView = LayoutInflater.from(getContext()).inflate(R.layout.view_no_data, null);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -178,7 +178,7 @@ public class SoundCardFragment extends BaseFragment implements NetworkHelper.OnN
         boolean firstFunctions = true;
 
         for (SoundCard.Functions functions : soundCard.function) {
-            //标题
+            //Title
             LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
             titleLp.leftMargin = ValueUtil.dp2px(getContext(), 18);
             titleLp.topMargin = ValueUtil.dp2px(requireContext(), firstFunctions ? 18 : 28);
@@ -186,7 +186,7 @@ public class SoundCardFragment extends BaseFragment implements NetworkHelper.OnN
             TitleView titleView = new TitleView(functions, getContext());
             titleView.setLayoutParams(titleLp);
             linearLayout.addView(titleView);
-            //功能内容
+            //Feature content
             View itemView;
             if (functions.paging) {
                 PageContainer pageContainer = new PageContainer(getContext(), functions);

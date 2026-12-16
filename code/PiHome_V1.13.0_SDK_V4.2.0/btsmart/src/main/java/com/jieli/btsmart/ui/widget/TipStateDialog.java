@@ -20,7 +20,7 @@ import com.jieli.btsmart.databinding.DialogTipStateBinding;
 import com.jieli.btsmart.ui.base.BaseDialogFragment;
 
 /**
- * FM提示状态窗
+ * FM status prompt window
  *
  * @author zqjasonZhong
  * @since 2020/6/6
@@ -34,16 +34,16 @@ public class TipStateDialog extends BaseDialogFragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         if (getDialog() != null) {
-            //设置dialog的基本样式参数
+            //Set the basic style parameters of the dialog
             getDialog().requestWindowFeature(Window.FEATURE_NO_TITLE);
             Window window = getDialog().getWindow();
             if (window != null) {
-                //去掉dialog默认的padding
+                //Remove the dialog's default padding
                 window.getDecorView().setPadding(0, 0, 0, 0);
                 WindowManager.LayoutParams lp = window.getAttributes();
                 lp.width = WindowManager.LayoutParams.WRAP_CONTENT;
                 lp.height = WindowManager.LayoutParams.WRAP_CONTENT;
-//                //设置dialog的位置在底部
+//                //Set the dialog position to the bottom
                 lp.gravity = Gravity.CENTER;
                 lp.dimAmount = 0.15f;
 

@@ -11,17 +11,17 @@ import com.jieli.btsmart.tool.ai.doubao.translate.model.request.Configuration;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译音频流参数
+ * @desc Translation audio stream parameters
  * @since 2025/9/4
  */
 public class TranslateAudioParam extends TranslateParam {
     /**
-     * 配置信息
+     * Configuration info
      */
     @NonNull
     private final Configuration configuration;
     /**
-     * 音频类型
+     * Audio type
      */
     @AudioType
     private final int audioType;

@@ -56,18 +56,18 @@ import okhttp3.ResponseBody;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 同步天气任务
+ * @desc Weather sync task
  * @since 2024/4/29
  */
 public class SyncWeatherTask {
     private final String tag = getClass().getSimpleName();
 
     /**
-     * 成功间隔 - 5分钟
+     * Success interval - 5 minutes
      */
     private final static long SUCCESS_INTERVAL = 5 * 60 * 1000L;
     /**
-     * 失败间隔 - 2分钟
+     * Failure interval - 2 minutes
      */
     private final static long FAIL_INTERVAL = 2 * 60 * 1000L;
 
@@ -179,9 +179,9 @@ public class SyncWeatherTask {
         JL_Log.i(tag, "handleFinishEvent", "code = " + code + ", " + message);
         uiHandler.removeMessages(MSG_EXECUTE_TASK);
         if (!isRunning()) return;
-        if (code == 0) { //成功
+        if (code == 0) { //Success
             uiHandler.sendEmptyMessageDelayed(MSG_EXECUTE_TASK, interval);
-        } else { //失败
+        } else { //Failure
             uiHandler.sendEmptyMessageDelayed(MSG_EXECUTE_TASK, FAIL_INTERVAL);
         }
     }
@@ -273,7 +273,7 @@ public class SyncWeatherTask {
                         .setLocationMode(AMapLocationClientOption.AMapLocationMode.Hight_Accuracy);
                 locationClient.setLocationOption(option);
             }
-            //设置场景模式后最好调用一次stop，再调用start以保证场景模式生效
+            //After setting the scene mode, it is best to call stop once and then start to make sure the scene mode takes effect
             locationClient.stopLocation();
             JL_Log.d(tag, "requestLocationBySDK", "startLocation");
             locationClient.startLocation();

@@ -15,79 +15,79 @@ import java.util.UUID;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 蓝牙读写数据示例代码
+ * @desc Bluetooth read/write data example code
  * @since 2024/12/7
  */
 class BtIODemo {
 
 
     void receiveData() {
-        //获取蓝牙操作对象
+        //Get the Bluetooth operation object
         final JL_BluetoothManager btManager = RCSPController.getInstance().getBluetoothManager();
-        if (null == btManager) return; //自定义蓝牙实现，btManager为空
-        //获取蓝牙功能实现对象
+        if (null == btManager) return; //Custom Bluetooth implementation; btManager is null
+        //Get the Bluetooth feature implementation object
         final IBluetoothOperation btOp = btManager.getBluetoothOperation();
-        //蓝牙事件回调
+        //Bluetooth event callback
         final BluetoothCallbackImpl bluetoothCallback = new BluetoothCallbackImpl() {
             @Override
             public void onBleDataNotification(BluetoothDevice device, UUID serviceUuid, UUID characteristicsUuid, byte[] data) {
-                //回调接收到的BLE数据
+                //Callback: received BLE data
             }
 
             @Override
             public void onSppDataNotification(BluetoothDevice device, byte[] data) {
-                //回调接收到的SPP数据
+                //Callback: received SPP data
             }
         };
-        //注册蓝牙事件回调
+        //Register the Bluetooth event callback
         btOp.registerBluetoothCallback(bluetoothCallback);
-        //注销蓝牙事件回调
+        //Unregister the Bluetooth event callback
 //        btOp.unregisterBluetoothCallback(bluetoothCallback);
     }
 
 
     void sendData() {
-        //获取蓝牙操作对象
+        //Get the Bluetooth operation object
         final JL_BluetoothManager btManager = RCSPController.getInstance().getBluetoothManager();
-        if (null == btManager) return; //自定义蓝牙实现，btManager为空
-        final BluetoothDevice device = BluetoothUtil.getRemoteDevice("目标设备地址");
+        if (null == btManager) return; //Custom Bluetooth implementation; btManager is null
+        final BluetoothDevice device = BluetoothUtil.getRemoteDevice("target device address");
         if (null == device) return;
-        //data  --- 发送数据
+        //data  --- data to send
         byte[] data = new byte[0];
-        //执行发数操作
-        //ret --- 操作结果
+        //Run the send-data operation
+        //ret --- operation result
         boolean ret = btManager.sendDataToDevice(device, data);
     }
 
 
     void sendDataByBle() {
-        //获取蓝牙操作对象
+        //Get the Bluetooth operation object
         final JL_BluetoothManager btManager = RCSPController.getInstance().getBluetoothManager();
-        if (null == btManager) return; //自定义蓝牙实现，btManager为空
-        //获取蓝牙功能实现对象
+        if (null == btManager) return; //Custom Bluetooth implementation; btManager is null
+        //Get the Bluetooth feature implementation object
         final IBluetoothOperation btOp = btManager.getBluetoothOperation();
-        final BluetoothDevice device = BluetoothUtil.getRemoteDevice("目标设备地址");
+        final BluetoothDevice device = BluetoothUtil.getRemoteDevice("target device address");
         if (null == device) return;
-        //data  --- 发送数据
+        //data  --- data to send
         byte[] data = new byte[0];
-        //执行发数操作
-        //ret --- 操作结果
-        boolean ret = btOp.writeDataToBLEDevice(device, UUID.fromString("服务UUID"), UUID.fromString("写特征UUID"), data);
+        //Run the send-data operation
+        //ret --- operation result
+        boolean ret = btOp.writeDataToBLEDevice(device, UUID.fromString("service UUID"), UUID.fromString("write characteristic UUID"), data);
     }
 
 
     void sendDataBySpp() {
-        //获取蓝牙操作对象
+        //Get the Bluetooth operation object
         final JL_BluetoothManager btManager = RCSPController.getInstance().getBluetoothManager();
-        if (null == btManager) return; //自定义蓝牙实现，btManager为空
-        //获取蓝牙功能实现对象
+        if (null == btManager) return; //Custom Bluetooth implementation; btManager is null
+        //Get the Bluetooth feature implementation object
         final IBluetoothOperation btOp = btManager.getBluetoothOperation();
-        final BluetoothDevice device = BluetoothUtil.getRemoteDevice("目标设备地址");
+        final BluetoothDevice device = BluetoothUtil.getRemoteDevice("target device address");
         if (null == device) return;
-        //data  --- 发送数据
+        //data  --- data to send
         byte[] data = new byte[0];
-        //执行发数操作
-        //ret --- 操作结果
-        boolean ret = btOp.writeDataToSppDevice(device, UUID.fromString("通讯SPP的UUID"), data);
+        //Run the send-data operation
+        //ret --- operation result
+        boolean ret = btOp.writeDataToSppDevice(device, UUID.fromString("communication SPP UUID"), data);
     }
 }

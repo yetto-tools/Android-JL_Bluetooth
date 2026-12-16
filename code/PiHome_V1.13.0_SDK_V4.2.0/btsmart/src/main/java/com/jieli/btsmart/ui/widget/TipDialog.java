@@ -20,7 +20,7 @@ import androidx.fragment.app.FragmentTransaction;
 import com.jieli.btsmart.R;
 
 /**
- * 辅听写入确认弹窗
+ * Assistive-listening write confirmation dialog
  *
  * @author zqjasonZhong
  * @date 2019/7/31

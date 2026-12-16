@@ -19,21 +19,21 @@ import java.util.UUID;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 自定义UUID使用示例
+ * @desc Custom UUID usage example
  * <p>
- * 适用情况：客户除了想使用RCSP的UUID，还想使用其他UUID来传输自定义协议数据
+ * Use case: the customer wants to use other UUIDs, in addition to the RCSP UUID, to transfer custom protocol data
  * </p>
  * @since 2022/12/30
  */
 public class CustomUuidDemo {
     private final String TAG = CustomUuidDemo.class.getSimpleName();
-    private final RCSPController mController = RCSPController.getInstance(); //初始化RCSPController对象
+    private final RCSPController mController = RCSPController.getInstance(); //Initialize the RCSPController object
 
-    private final UUID serverUUID = UUID.fromString("自定义的服务UUID");
-    private final UUID writeCharacteristicUUID = UUID.fromString("自定义的写特征UUID");
-    private final UUID notifyCharacteristicUUID = UUID.fromString("自定义的通知特征UUID");
+    private final UUID serverUUID = UUID.fromString("custom service UUID");
+    private final UUID writeCharacteristicUUID = UUID.fromString("custom write characteristic UUID");
+    private final UUID notifyCharacteristicUUID = UUID.fromString("custom notify characteristic UUID");
 
-    private boolean isEnableOk;   //是否自定义通知使能成功
+    private boolean isEnableOk;   //Whether enabling the custom notification succeeded
 
     private static final int DEFAULT_TIMEOUT = 6000;
 
@@ -42,19 +42,19 @@ public class CustomUuidDemo {
     private final Handler mUIHandler = new Handler(Looper.getMainLooper(), msg -> {
         switch (msg.what) {
             case MSG_DISCOVERY_SERVER: {
-                //发现服务超时， 视为发现服务失败情况处理
+                //Service discovery timed out; handle it as a failed service discovery
                 if (msg.obj instanceof BluetoothGatt) {
                     BluetoothGatt gatt = (BluetoothGatt) msg.obj;
-                    //TODO: 回调设备连接异常
-//                    gatt.disconnect(); //可以判断异常BLE链接
+                    //TODO: callback for abnormal device connection
+//                    gatt.disconnect(); //can be used to detect an abnormal BLE link
                 }
                 break;
             }
             case MSG_ENABLE_CUSTOM_UUID: {
-                //使能UUID超时，按照使能UUID失败处理
+                //Enabling the UUID timed out; handle it as an enable failure
                 if (msg.obj instanceof BluetoothGatt) {
                     BluetoothGatt gatt = (BluetoothGatt) msg.obj;
-                    //TODO: 处理使能UUID失败的情况
+                    //TODO: handle the case where enabling the UUID failed
                 }
                 break;
             }
@@ -64,18 +64,18 @@ public class CustomUuidDemo {
 
 
     public void init() {
-        //可以在配置RCSPController设置，也可以在连接设备前重新配置
-//        mController.getBtOperation().getBluetoothOption().setUseDeviceAuth(false); //是否开启设备认证，根据项目需求
-        mController.getBtOperation().registerBluetoothCallback(bluetoothCallback);   //注册蓝牙事件监听回调，对自定义UUID进行使能
+        //Can be set in the RCSPController configuration, or reconfigured before connecting the device
+//        mController.getBtOperation().getBluetoothOption().setUseDeviceAuth(false); //whether to enable device authentication, depending on project requirements
+        mController.getBtOperation().registerBluetoothCallback(bluetoothCallback);   //Register the Bluetooth event listener callback to enable the custom UUID
     }
 
 
     public boolean sendCustomData(byte[] data) {
-        if (!mController.isDeviceConnected()) { //设备未连接
+        if (!mController.isDeviceConnected()) { //Device not connected
             return false;
         }
-        //TODO: 视情况而定，如果需要设备回复数据的，必须等待使能成功。反之，则不用
-        if (!isEnableOk) { //还没使能成功
+        //TODO: depending on the case: if the device must reply with data, wait for the enable to succeed; otherwise it is not needed
+        if (!isEnableOk) { //Enable not yet successful
             return false;
         }
         boolean ret = mController.getBtOperation().writeDataToBLEDevice(getConnectedDevice(), serverUUID, writeCharacteristicUUID, data);
@@ -86,11 +86,11 @@ public class CustomUuidDemo {
 
     public void release() {
         isEnableOk = false;
-        //断开设备
+        //Disconnect device
         mController.getBtOperation().disconnectBtDevice(getConnectedDevice());
-        //注销回调
+        //Unregister callback
         mController.getBtOperation().unregisterBluetoothCallback(bluetoothCallback);
-        //如果不需要用 RCSPController， 也可以释放
+        //If RCSPController is not needed, it can also be released
 //        mController.destroy();
         mUIHandler.removeCallbacksAndMessages(null);
     }
@@ -104,18 +104,18 @@ public class CustomUuidDemo {
         public void onConnection(BluetoothDevice device, int status) {
             isEnableOk = false;
             if (status == StateCode.CONNECTION_OK) {
-                //设备连接成功
+                //Device connected successfully
                 DeviceInfo deviceInfo = mController.getDeviceInfo(device);
-                if (!deviceInfo.isMandatoryUpgrade()) { //设备不需要强制升级，正常模式
-                    if (mController.getBtOperation().isConnectedGattDevice(device)) { //是BLE连接成功
-                        //使能自定义通知特征UUID
+                if (!deviceInfo.isMandatoryUpgrade()) { //Device does not need a forced upgrade; normal mode
+                    if (mController.getBtOperation().isConnectedGattDevice(device)) { //BLE connection succeeded
+                        //Enable the custom notification characteristic UUID
                         BluetoothGatt gatt = mController.getBtOperation().getDeviceGatt(device);
                         List<BluetoothGattService> services = gatt.getServices();
                         if (services != null && !services.isEmpty()) {
                             onBleServiceDiscovery(device, BluetoothGatt.GATT_SUCCESS, services);
                         } else {
                             if (!gatt.discoverServices()) {
-                                //TODO: 发现服务失败, 可以考虑延时重试
+                                //TODO: service discovery failed; consider retrying after a delay
                             } else {
                                 mUIHandler.removeMessages(MSG_DISCOVERY_SERVER);
                                 mUIHandler.sendMessageDelayed(mUIHandler.obtainMessage(MSG_DISCOVERY_SERVER, gatt), DEFAULT_TIMEOUT);
@@ -124,7 +124,7 @@ public class CustomUuidDemo {
                         return;
                     }
                 }
-                //TODO: 可以在此处回调设备连接成功状态
+                //TODO: the device connected state can be called back here
             }
         }
 
@@ -133,18 +133,18 @@ public class CustomUuidDemo {
             mUIHandler.removeMessages(MSG_DISCOVERY_SERVER);
             if (status != BluetoothGatt.GATT_SUCCESS || services == null) return;
             for (BluetoothGattService service : services) {
-                if (serverUUID.equals(service.getUuid())) { //找到自定义ServerUUID
+                if (serverUUID.equals(service.getUuid())) { //Found the custom Server UUID
                     BluetoothGattCharacteristic characteristic = service.getCharacteristic(notifyCharacteristicUUID);
-                    if (characteristic != null) { //找到自定义通知特征UUID
+                    if (characteristic != null) { //Found the custom notification characteristic UUID
                         BluetoothGatt gatt = mController.getBtOperation().getDeviceGatt(device);
                         BleCharacteristic bleCharacteristic = new BleCharacteristic(serverUUID, notifyCharacteristicUUID,
                                 BluetoothGattCharacteristic.PROPERTY_NOTIFY);
                         boolean ret = mController.getBtOperation().enableBLEDeviceNotification(gatt, bleCharacteristic);
                         System.out.printf("开始使能[%s]的操作结果:%s\n", notifyCharacteristicUUID, ret);
                         if (!ret) {
-                            //TODO: 使能失败处理
+                            //TODO: handle enable failure
                         } else {
-                            //开启一个使能UUID回调超时任务
+                            //Start an enable-UUID callback timeout task
                             mUIHandler.removeMessages(MSG_ENABLE_CUSTOM_UUID);
                             mUIHandler.sendMessageDelayed(mUIHandler.obtainMessage(MSG_ENABLE_CUSTOM_UUID, gatt), DEFAULT_TIMEOUT);
                         }
@@ -156,21 +156,21 @@ public class CustomUuidDemo {
 
         @Override
         public void onBleNotificationStatus(BluetoothDevice device, UUID serviceUuid, UUID characteristicUuid, boolean bEnabled) {
-            //回调BLE的使能结果
+            //Callback: BLE enable result
             if (serverUUID.equals(serviceUuid) && notifyCharacteristicUUID.equals(characteristicUuid) && mUIHandler.hasMessages(MSG_ENABLE_CUSTOM_UUID)) {
                 mUIHandler.removeMessages(MSG_ENABLE_CUSTOM_UUID);
-                //自定义UUID的使能结果
+                //Custom UUID enable result
                 isEnableOk = bEnabled;
-                //使能自定义UUID的流程完成，可以开始发数据到自定义通道
-                //TODO: 可以在此处回调设备连接成功状态
+                //Custom UUID enable flow complete; data can now be sent to the custom channel
+                //TODO: the device connected state can be called back here
             }
         }
 
         @Override
         public void onBleDataNotification(BluetoothDevice device, UUID serviceUuid, UUID characteristicsUuid, byte[] data) {
             if (serverUUID.equals(serviceUuid) && notifyCharacteristicUUID.equals(characteristicsUuid)) {
-                //设备通知的数据，走自定义服务通道
-                //TODO: 可以回调到上层使用
+                //Data notified by the device goes through the custom service channel
+                //TODO: can be called back for upper-layer use
             }
         }
     };

@@ -17,7 +17,7 @@ import com.jieli.bluetooth.utils.BluetoothUtil;
 
 /**
  * @ClassName: FittingViewModel
- * @Description: 辅听
+ * @Description: Assistive listening
  * @Author: ZhangHuanMing
  * @CreateDate: 2022/7/1 17:49
  */

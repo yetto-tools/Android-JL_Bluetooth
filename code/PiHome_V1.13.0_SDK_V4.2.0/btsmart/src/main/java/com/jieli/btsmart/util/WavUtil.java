@@ -22,22 +22,22 @@ import java.nio.charset.StandardCharsets;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc Wav工具类
+ * @desc WAV utility class
  * @since 2025/7/1
  */
 public class WavUtil {
 
     private static final String TAG = WavUtil.class.getSimpleName();
 
-    private static final int RIFF_SIZE_OFFSET = 4;     // RIFF chunk size 位置
-    private static final int DATA_SIZE_OFFSET = 40;    // data chunk size 位置
-    private static final int WAV_HEADER_SIZE = 44;     // 标准WAV头部长度
+    private static final int RIFF_SIZE_OFFSET = 4;     // RIFF chunk size position
+    private static final int DATA_SIZE_OFFSET = 40;    // data chunk size position
+    private static final int WAV_HEADER_SIZE = 44;     // Standard WAV header length
 
     /**
-     * 是否WAV文件
+     * Whether it is a WAV file
      *
-     * @param path String 文件路径
-     * @return boolean 结果
+     * @param path String file path
+     * @return boolean result
      */
     public static boolean isWavFile(String path) {
         if (TextUtils.isEmpty(path)) return false;
@@ -45,54 +45,54 @@ public class WavUtil {
     }
 
     /**
-     * PCM转码成WAV
+     * Transcode PCM to WAV
      *
-     * @param pcmFilePath String PCM文件路径
-     * @param wavFilePath String WAV文件路径
-     * @return boolean 转码结果
+     * @param pcmFilePath String PCM file path
+     * @param wavFilePath String WAV file path
+     * @return boolean transcode result
      */
     public static boolean pcmToWav(String pcmFilePath, String wavFilePath) {
         return pcmToWav(pcmFilePath, wavFilePath, 16000, 1, 16);
     }
 
     /**
-     * PCM转码成WAV
+     * Transcode PCM to WAV
      *
-     * @param pcmFilePath String PCM文件路径
-     * @param wavFilePath String WAV文件路径
-     * @param sampleRate  int 采样率
-     * @param channels    int 声道数
-     * @param bitDepth    int 位深
-     * @return boolean 转码结果
+     * @param pcmFilePath String PCM file path
+     * @param wavFilePath String WAV file path
+     * @param sampleRate  int sample rate
+     * @param channels    int channel count
+     * @param bitDepth    int bit depth
+     * @return boolean transcode result
      */
     public static boolean pcmToWav(String pcmFilePath, String wavFilePath, int sampleRate, int channels, int bitDepth) {
         return pcmToWav(FileUtil.getBytes(pcmFilePath), wavFilePath, sampleRate, channels, bitDepth);
     }
 
     /**
-     * PCM转码成WAV
+     * Transcode PCM to WAV
      *
-     * @param pcmData     byte[] PCM数据
-     * @param wavFilePath String WAV文件路径
-     * @return boolean 转码结果
+     * @param pcmData     byte[] PCM data
+     * @param wavFilePath String WAV file path
+     * @return boolean transcode result
      */
     public static boolean pcmToWav(byte[] pcmData, String wavFilePath) {
         return pcmToWav(pcmData, wavFilePath, 16000, 1, 16);
     }
 
     /**
-     * PCM转码成WAV
+     * Transcode PCM to WAV
      *
-     * @param pcmData     byte[] PCM数据
-     * @param wavFilePath String WAV文件路径
-     * @param sampleRate  int 采样率
-     * @param channels    int 声道数
-     * @param bitDepth    int 位深
-     * @return boolean 转码结果
+     * @param pcmData     byte[] PCM data
+     * @param wavFilePath String WAV file path
+     * @param sampleRate  int sample rate
+     * @param channels    int channel count
+     * @param bitDepth    int bit depth
+     * @return boolean transcode result
      */
     public static boolean pcmToWav(byte[] pcmData, String wavFilePath, int sampleRate, int channels, int bitDepth) {
         if (null == pcmData || pcmData.length == 0 || null == wavFilePath) return false;
-        //计算WAV文件参数
+        //Compute WAV file parameters
         int byteRate = sampleRate * channels * bitDepth / 8;
         int blockAlign = channels * bitDepth / 8;
         int dataSize = pcmData.length;
@@ -109,8 +109,8 @@ public class WavUtil {
 
             // fmt Subchunk
             writeString(fos, "fmt ");      // Subchunk1ID
-            writeInt(fos, 16);             // Subchunk1Size (固定为16)
-            writeShort(fos, (short) 1);          // AudioFormat (1 表示 PCM)
+            writeInt(fos, 16);             // Subchunk1Size (fixed at 16)
+            writeShort(fos, (short) 1);          // AudioFormat (1 means PCM)
             writeShort(fos, (short) channels);   // NumChannels
             writeInt(fos, sampleRate);           // SampleRate
             writeInt(fos, byteRate);             // ByteRate
@@ -137,10 +137,10 @@ public class WavUtil {
     }
 
     /**
-     * 从WAV文件读取PCM数据
+     * Read PCM data from a WAV file
      *
-     * @param wavFilePath String WAV文件路径
-     * @return byte[] PCM数据
+     * @param wavFilePath String WAV file path
+     * @return byte[] PCM data
      */
     public static byte[] wavToPcm(String wavFilePath) {
         if (null == wavFilePath) return new byte[0];
@@ -148,9 +148,9 @@ public class WavUtil {
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         try {
             fis = new FileInputStream(wavFilePath);
-            // 跳过WAV文件头（前44字节）
+            // Skip the WAV file header (first 44 bytes)
             fis.skip(44);
-            // 读取剩余数据（即PCM数据）
+            // Read the remaining data (the PCM data)
             byte[] data = new byte[1024];
             int readSize;
             while ((readSize = fis.read(data)) != -1) {
@@ -172,7 +172,7 @@ public class WavUtil {
 
     public static int getWavDuration(String filePath) {
         try (RandomAccessFile file = new RandomAccessFile(filePath, "r")) {
-            // 检查RIFF标识
+            // Check the RIFF marker
             byte[] riff = new byte[4];
             file.read(riff);
             if (!new String(riff, 0, 4).equals("RIFF")) {
@@ -180,10 +180,10 @@ public class WavUtil {
                 return 0;
             }
 
-            // 跳过文件大小
+            // Skip the file size
             file.seek(8);
 
-            // 检查WAVE标识
+            // Check the WAVE marker
             byte[] wave = new byte[4];
             file.read(wave);
             if (!new String(wave, 0, 4).equals("WAVE")) {
@@ -191,7 +191,7 @@ public class WavUtil {
                 return 0;
             }
 
-            // 查找 "fmt " 块
+            // Find the "fmt " chunk
             while (file.getFilePointer() < file.length()) {
                 byte[] chunkId = new byte[4];
                 int size = file.read(chunkId);
@@ -201,7 +201,7 @@ public class WavUtil {
                 int chunkSize = Integer.reverseBytes(file.readInt());
 
                 if (chunkName.equals("fmt ")) {
-                    // 读取fmt块数据
+                    // Read the fmt chunk data
                     int audioFormat = Short.reverseBytes(file.readShort());
                     int numChannels = Short.reverseBytes(file.readShort());
                     int sampleRate = Integer.reverseBytes(file.readInt());
@@ -209,10 +209,10 @@ public class WavUtil {
                     int blockAlign = Short.reverseBytes(file.readShort());
                     int bitsPerSample = Short.reverseBytes(file.readShort());
 
-                    // 跳过可能的附加信息
+                    // Skip possible extra info
                     file.seek(file.getFilePointer() + chunkSize - 16);
 
-                    // 查找 "data" 块
+                    // Find the "data" chunk
                     while (file.getFilePointer() < file.length()) {
                         byte[] dataChunkId = new byte[4];
                         file.read(dataChunkId);
@@ -221,17 +221,17 @@ public class WavUtil {
                         int dataSize = Integer.reverseBytes(file.readInt());
 
                         if (dataChunkName.equals("data")) {
-                            // 计算时长（秒）
+                            // Compute duration (seconds)
                             float duration = (float) dataSize / byteRate;
                             return Math.round(duration);
                         } else {
-                            // 跳过非数据块
+                            // Skip non-data chunks
                             file.seek(file.getFilePointer() + dataSize);
                         }
                     }
                     JL_Log.w(TAG, "getWavDuration", "Data chunk not found");
                 } else {
-                    // 跳过非fmt块
+                    // Skip non-fmt chunks
                     file.seek(file.getFilePointer() + chunkSize);
                 }
             }
@@ -243,18 +243,18 @@ public class WavUtil {
     }
 
     /**
-     * 合并两个WAV文件
+     * Merge two WAV files
      *
-     * @param wavFile1       String 第一个WAV文件路径
-     * @param wavFile2       String 第二个WAV文件路径
-     * @return boolean       结果
+     * @param wavFile1       String first WAV file path
+     * @param wavFile2       String second WAV file path
+     * @return boolean       result
      */
     public static boolean mergeWavFiles(String wavFile1, String wavFile2) {
         RandomAccessFile targetRAF = null;
         FileInputStream sourceFIS = null;
 
         try {
-            // 1. 以读写模式打开目标文件
+            // 1. Open the target file in read/write mode
             targetRAF = new RandomAccessFile(wavFile1, "rw");
             if (targetRAF.length() < 44) {
                 JL_Log.w(TAG, "mergeWavFiles", "WavFile1 is not a valid WAV file.\nWavFile1 : " + wavFile1);
@@ -266,29 +266,29 @@ public class WavUtil {
                 return false;
             }
 
-            // 2. 读取两个文件的头部信息
+            // 2. Read the header info of both files
             byte[] headData = new byte[44];
             targetRAF.read(headData);
             WavHeader targetHeader = readWavHeader(headData);
             sourceFIS.read(headData);
             WavHeader sourceHeader = readWavHeader(headData);
 
-            // 3. 验证格式是否兼容
+            // 3. Verify the formats are compatible
             if (!targetHeader.isCompatibleWith(sourceHeader)) {
                 JL_Log.w(TAG, "mergeWavFiles", "The audio parameters of the two WAV files do not match and cannot be merged.\n" +
                         "WavFile1 : " + wavFile2 + ",\n WavFile2 : " + wavFile2);
                 return false;
             }
 
-            /// 4. 计算合并后的数据大小
+            /// 4. Compute the size of the merged data
             int newDataSize = targetHeader.dataSize + sourceHeader.dataSize;
-            int newRiffSize = 36 + newDataSize; // 36 = RIFF头固定部分长度
+            int newRiffSize = 36 + newDataSize; // 36 = fixed length of the RIFF header
 
-            // 5. 将文件指针移动到目标文件末尾
+            // 5. Move the file pointer to the end of the target file
             targetRAF.seek(targetRAF.length());
 
-            // 6. 打开源文件，跳过其头部，将音频数据追加到目标文件末尾
-            sourceFIS.skip(WAV_HEADER_SIZE); // 跳过源文件的WAV头部
+            // 6. Open the source file, skip its header, and append the audio data to the end of the target file
+            sourceFIS.skip(WAV_HEADER_SIZE); // Skip the source file's WAV header
 
             byte[] buffer = new byte[8192];
             int bytesRead;
@@ -296,11 +296,11 @@ public class WavUtil {
                 targetRAF.write(buffer, 0, bytesRead);
             }
 
-            // 移动指针到 RIFF size 位置并写入新值
+            // Move the pointer to the RIFF size position and write the new value
             targetRAF.seek(RIFF_SIZE_OFFSET);
-            targetRAF.writeInt(Integer.reverseBytes(newRiffSize)); // RandomAccessFile.writeInt 是大端序，WAV是小端序
+            targetRAF.writeInt(Integer.reverseBytes(newRiffSize)); // RandomAccessFile.writeInt is big-endian, but WAV is little-endian
 
-            // 移动指针到 data size 位置并写入新值
+            // Move the pointer to the data size position and write the new value
             targetRAF.seek(DATA_SIZE_OFFSET);
             targetRAF.writeInt(Integer.reverseBytes(newDataSize));
 
@@ -340,7 +340,7 @@ public class WavUtil {
     }
 
     /**
-     * 读取WAV文件头部信息
+     * Read WAV file header info
      */
     private static WavHeader readWavHeader(@NonNull byte[] headData) throws IOException {
         ByteBuffer buffer = ByteBuffer.wrap(headData);
@@ -350,7 +350,7 @@ public class WavUtil {
         byte[] buf = new byte[4];
         buffer.get(buf);
         header.riffTag = new String(buf);
-        header.riffSize = buffer.getInt(); // 小端序
+        header.riffSize = buffer.getInt(); // Little-endian
         buffer.get(buf);
         header.waveTag = new String(buf);
         buffer.get(buf);
@@ -370,7 +370,7 @@ public class WavUtil {
     }
 
     /**
-     * WAV 头部信息类
+     * WAV header info class
      */
     private static class WavHeader {
         String riffTag;

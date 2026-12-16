@@ -13,7 +13,7 @@ import com.jieli.btsmart.constant.SConstant;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/11/16 11:47 AM
- * @desc :弹窗超时检查,如超时则取消弹窗
+ * @desc : Dialog timeout check; cancel the dialog on timeout
  */
 class ShowTimeOutTask extends BTRcspEventCallback implements View.OnAttachStateChangeListener {
     private final RCSPController mRCSPController = RCSPController.getInstance();
@@ -39,7 +39,7 @@ class ShowTimeOutTask extends BTRcspEventCallback implements View.OnAttachStateC
     @Override
     public void onShowDialog(BluetoothDevice device, BleScanMessage bleScanMessage) {
         super.onShowDialog(device, bleScanMessage);
-        //是否同一个设备
+        //Whether it is the same device
         boolean sameDevice = bleScanMessage.baseEquals(root.bleScanMessage);
         if (sameDevice) {
             root.removeCallbacks(task);

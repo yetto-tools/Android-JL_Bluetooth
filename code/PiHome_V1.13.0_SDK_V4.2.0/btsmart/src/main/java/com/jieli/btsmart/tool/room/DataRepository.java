@@ -23,7 +23,7 @@ import java.util.concurrent.ExecutorService;
  * @author : HuanMing
  * @e-mail :
  * @date : 2020/6/29 9:49
- * @desc :存储库-RoomTest
+ * @desc : Repository - RoomTest
  */
 public class DataRepository {
     private final String tag = DataRepository.class.getSimpleName();
@@ -56,10 +56,10 @@ public class DataRepository {
     }
 
     /**
-     * 添加用户信息
+     * Add user info
      *
-     * @param entity   UserEntity 用户信息
-     * @param callback DataRepositoryCallback 操作结果
+     * @param entity   UserEntity user info
+     * @param callback DataRepositoryCallback operation result
      */
     public void insertUser(UserEntity entity, DataRepositoryCallback callback) {
         executeTask(() -> {
@@ -77,19 +77,19 @@ public class DataRepository {
     }
 
     /**
-     * 删除用户信息
+     * Delete user info
      *
-     * @param entity 用户信息
+     * @param entity user info
      */
     public void deleteUser(UserEntity entity) {
         executeTask(() -> mDatabase.userDao().delete(entity));
     }
 
     /**
-     * 添加FM收藏信息
+     * Add FM favorite info
      *
-     * @param entity   FMCollectInfoEntity FM收藏信息
-     * @param callback DataRepositoryCallback 操作结果
+     * @param entity   FMCollectInfoEntity FM favorite info
+     * @param callback DataRepositoryCallback operation result
      */
     public void insertFMCollectInfo(FMCollectInfoEntity entity, DataRepositoryCallback callback) {
         executeTask(() -> {
@@ -105,7 +105,7 @@ public class DataRepository {
     }
 
     /**
-     * 删除FM收藏信息
+     * Delete FM favorite info
      */
     public void deleteFMCollectInfo(FMCollectInfoEntity entity) {
         executeTask(() -> mDatabase.fmCollectInfoDao().delete(entity));
@@ -114,9 +114,9 @@ public class DataRepository {
     private final List<LiveData<List<NetRadioInfoEntity>>> mCollectedNetRadioSource = new ArrayList<>();
 
     /**
-     * 获取用户收藏的网络电台信息
+     * Get the internet radio info favorited by the user
      *
-     * @param userId 用户的userId(UserEntity)
+     * @param userId user's userId (UserEntity)
      */
     public MediatorLiveData<List<NetRadioListInfo>> getCollectedNetRadiosByUserId(int userId) {
         if (!mCollectedNetRadioSource.isEmpty()) {
@@ -146,10 +146,10 @@ public class DataRepository {
     }
 
     /**
-     * 添加用户收藏的网络电台
+     * Add an internet radio favorited by the user
      *
-     * @param netRadioCollectAndUserEntity 用户信息和网络电台信息的关系表
-     * @param radioListInfo                网络电台信息
+     * @param netRadioCollectAndUserEntity relationship table between user info and internet radio info
+     * @param radioListInfo                internet radio info
      */
     public void insertNetRadioCollect(NetRadioCollectAndUserEntity netRadioCollectAndUserEntity,
                                       NetRadioListInfo radioListInfo, DataRepositoryCallback callback) {
@@ -177,18 +177,18 @@ public class DataRepository {
     }
 
     /**
-     * 删除网络电台收藏
+     * Delete an internet radio favorite
      *
-     * @param entity 用户信息和网络电台信息的关系表
+     * @param entity relationship table between user info and internet radio info
      */
     public void deleteNetRadioCollect(NetRadioCollectAndUserEntity entity) {
         executeTask(() -> mDatabase.netRadioInfoDao().deleteCollectByUserAndRadio(entity));
     }
 
     /**
-     * 检查网络电台是否已经收藏
+     * Check whether the internet radio is already favorited
      *
-     * @param entity 用户信息和网络电台信息的关系表
+     * @param entity relationship table between user info and internet radio info
      */
     public void checkNetRadioIsCollected(NetRadioCollectAndUserEntity entity, DataRepositoryCallback callback) {
         executeTask(() -> {
@@ -200,14 +200,14 @@ public class DataRepository {
     }
 
     /**
-     * 查询网络电台播放列表
+     * Query the internet radio playlist
      */
     public MutableLiveData<List<NetRadioListInfo>> getNetRadioPlayList() {
         MutableLiveData<List<NetRadioListInfo>> listMutableLiveData = new MutableLiveData<>();
         executeTask(() -> {
             List<NetRadioPlayInfoEntity> entitys = mDatabase.netRadioInfoDao().getAllNetRadioPlayInfo();
             List<NetRadioListInfo> listInfo = new ArrayList<>();
-            if (!entitys.isEmpty()) {//有历史播放记录
+            if (!entitys.isEmpty()) {//Has playback history
                 ArrayList<NetRadioListInfo> arrayList = new ArrayList<>();
                 for (int i = 0; i < entitys.size(); i++) {
                     NetRadioPlayInfoEntity entity = entitys.get(i);
@@ -229,7 +229,7 @@ public class DataRepository {
     }
 
     /**
-     * 查询网络电台当前播放
+     * Query the internet radio currently playing
      */
     public MutableLiveData<NetRadioListInfo> getCurrentNetRadioPlayInfo() {
         MutableLiveData<NetRadioListInfo> liveData = new MutableLiveData<>();
@@ -250,9 +250,9 @@ public class DataRepository {
     }
 
     /**
-     * 保存新的网络电台播放列表
+     * Save a new internet radio playlist
      *
-     * @param playInfos 网络电台列表
+     * @param playInfos internet radio list
      */
     public void saveNetRadioPlayList(List<NetRadioListInfo> playInfos, DataRepositoryCallback callback) {
         JL_Log.d(tag, "saveNetRadioPlayList", "playInfos : " + playInfos);
@@ -301,7 +301,7 @@ public class DataRepository {
     }
 
     /**
-     * 更新播放状态
+     * Update playback state
      */
     public void updateNetRadioCurrentPlayInfo(List<NetRadioUpdateSelectData> entitys, DataRepositoryCallback callback) {
         if (entitys == null) return;

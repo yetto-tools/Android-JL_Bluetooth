@@ -13,20 +13,20 @@ import java.util.List;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译配置
+ * @desc Translation config
  * @since 2025/6/24
  */
 public class Configuration implements Parcelable {
     /**
-     * 源语言
+     * Source language
      */
     private final String SourceLanguage;
     /**
-     * 目标语言
+     * Target language
      */
     private final List<String> TargetLanguages;
     /**
-     * 热词
+     * Hotwords
      */
     private final List<HotWord> HotWordList;
 

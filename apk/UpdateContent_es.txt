@@ -1,0 +1,28 @@
+btsmart-V1.13.0-202601231637-113126-debug
+
+Contenido de la actualización:
+1. Nuevas funciones
+1.1 Se añade la coexistencia de LE Audio y RCSP
+1.2 Se añade la función de traducción con IA
+1.3 Se añade Auracast Broadcast
+1.4 Se añade compatibilidad con la conexión Gatt Over BR/EDR
+2. Funciones optimizadas
+2.1 Se añade el tratamiento de compatibilidad con Android 15
+3. Problemas corregidos
+3.1 Se modifican los recursos locales de la carcasa con pantalla
+
+
+
+
+Descripción de la prueba de la función de traducción con IA:
+Como los servicios en la nube del modelo grande Doubao Volcano Engine tienen límites de tráfico, la prueba de la función de traducción con IA que ofrece Jieli requiere verificación mediante escaneo.
+Como el código QR de escaneo caduca normalmente a la semana (7 días), antes de probar la función de traducción con IA hay que verificar la identidad escaneando el código.
+
+Si el código QR de autorización caduca, póngase en contacto con el responsable del SDK para actualizarlo.
+
+Recomendación: el cliente puede sustituirlo por su propia cuenta de Doubao Volcano Engine Large Model para hacer las pruebas, o cambiar a otra plataforma de IA.
+
+Para cambiar de cuenta basta con modificar la información de DoubaoTranslationMessage y DoubaoTTSMessage.
+
+
+Registro de cuenta de Doubao Volcano Engine Large Model: https://www.volcengine.com/docs/6561/163043?lang=zh

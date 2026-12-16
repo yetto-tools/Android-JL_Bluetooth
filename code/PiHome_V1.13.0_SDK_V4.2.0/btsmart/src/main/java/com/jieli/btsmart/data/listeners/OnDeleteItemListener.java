@@ -5,7 +5,7 @@ import android.view.View;
 import com.jieli.bluetooth.bean.history.HistoryBluetoothDevice;
 
 /**
- * 删除历史记录监听器
+ * Delete history record listener
  *
  * @author zqjasonZhong
  * @since 2020/9/28

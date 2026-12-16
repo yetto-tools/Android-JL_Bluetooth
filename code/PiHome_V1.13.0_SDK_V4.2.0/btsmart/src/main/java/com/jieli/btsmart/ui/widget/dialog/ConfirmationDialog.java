@@ -16,7 +16,7 @@ import com.jieli.btsmart.databinding.DialogConfirmationBinding;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 确认对话框
+ * @desc Confirmation dialog
  * @since 2025/2/19
  */
 public class ConfirmationDialog extends CommonDialog {

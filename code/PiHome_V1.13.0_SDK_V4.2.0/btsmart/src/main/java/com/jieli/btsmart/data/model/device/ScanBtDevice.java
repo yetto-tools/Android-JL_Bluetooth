@@ -8,7 +8,7 @@ import com.jieli.bluetooth.bean.BleScanMessage;
 import com.jieli.bluetooth.constant.StateCode;
 
 /**
- * 扫描设备数据
+ * Scanned device data
  *
  * @author zqjasonZhong
  * @since 2020/5/20

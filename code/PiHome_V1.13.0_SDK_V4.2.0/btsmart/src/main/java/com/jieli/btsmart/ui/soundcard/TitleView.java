@@ -34,7 +34,7 @@ class TitleView extends LinearLayout {
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
         addView(imageView);
         String url = functions.icon_url;
-        //如果是本地文件的时候, 需要在url前面加上文件夹路径
+        //For local files, the folder path must be prepended to the URL
         if (!functions.icon_url.startsWith("http")) {
             url = "file:///android_asset/sound_card/icon/" + functions.icon_url;
         }

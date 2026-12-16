@@ -31,7 +31,7 @@ import com.jieli.jl_http.bean.ProductModel;
 import static com.bumptech.glide.request.target.Target.SIZE_ORIGINAL;
 
 /**
- * 设备使用说明
+ * Device user manual
  */
 public class DeviceInstructionFragmentModify extends BaseFragment implements ProductCacheManager.OnUpdateListener, NetworkStateHelper.Listener {
 
@@ -98,7 +98,7 @@ public class DeviceInstructionFragmentModify extends BaseFragment implements Pro
         String url = getUrl();
         JL_Log.d(TAG, "mImageUrl:" + url);
         if (TextUtils.isEmpty(url)) {
-            //没有使用说明书
+            //No user manual available
             mNoDataView.setVisibility(View.VISIBLE);
             mNoNetworkView.setVisibility(View.GONE);
             ivDeviceInstruction.setVisibility(View.GONE);

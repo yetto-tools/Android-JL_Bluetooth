@@ -11,7 +11,7 @@ import com.jieli.btsmart.ui.base.bluetooth.IBluetoothBase;
 import java.util.List;
 
 /**
- * 搜索设备接口
+ * Search device interface
  *
  * @author zqjasonZhong
  * @since 2020/7/8

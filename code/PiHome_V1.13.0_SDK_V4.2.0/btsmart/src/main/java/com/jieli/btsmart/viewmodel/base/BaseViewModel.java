@@ -7,7 +7,7 @@ import androidx.lifecycle.ViewModel;
 import com.jieli.btsmart.MainApplication;
 
 /**
- * ViewModel基类
+ * ViewModel base class
  */
 public class BaseViewModel extends ViewModel {
     protected String tag = getClass().getSimpleName();

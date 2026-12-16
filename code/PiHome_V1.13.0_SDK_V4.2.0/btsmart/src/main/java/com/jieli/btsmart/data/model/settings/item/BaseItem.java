@@ -7,7 +7,7 @@ import com.chad.library.adapter.base.entity.MultiItemEntity;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc Item基类
+ * @desc Item base class
  * @since 2025/2/28
  */
 public abstract class BaseItem implements MultiItemEntity {
@@ -17,11 +17,11 @@ public abstract class BaseItem implements MultiItemEntity {
     public static final int ITEM_SWITCH = 2;
 
     /**
-     * 项目项类型
+     * Item type
      */
     private final int itemType;
     /**
-     * 数据
+     * Data
      */
     private Object data;
 

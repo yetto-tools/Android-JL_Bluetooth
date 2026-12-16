@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 自动关闭时间设置界面
+ * Auto-off time settings screen
  */
 public class CloseTimeFragment extends DeviceControlFragment {
 

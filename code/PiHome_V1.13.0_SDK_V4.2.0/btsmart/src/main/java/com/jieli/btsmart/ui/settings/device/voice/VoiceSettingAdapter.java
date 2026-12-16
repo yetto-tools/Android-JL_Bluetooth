@@ -14,7 +14,7 @@ import com.jieli.btsmart.R;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 声音设置适配器
+ * @desc Sound settings adapter
  * @since 2023/2/21
  */
 public class VoiceSettingAdapter extends BaseQuickAdapter<VoiceSetting, BaseViewHolder> {

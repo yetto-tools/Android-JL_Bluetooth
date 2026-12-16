@@ -49,116 +49,116 @@ import java.util.List;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译功能逻辑实现
+ * @desc Translation feature logic implementation
  * @since 2025/5/27
  */
 public class TranslateViewModel extends BtBasicVM {
     /**
-     * 进入翻译模式操作
+     * Enter translation mode
      */
     public static final int OP_ENTER_MODE = 0x20;
     /**
-     * 退出翻译模式操作
+     * Exit translation mode
      */
     public static final int OP_EXIT_MODE = 0x21;
     /**
-     * 调节音量
+     * Adjust volume
      */
     public static final int OP_ADJUST_VOLUME = 0x22;
     /**
-     * 设备录音
+     * Device recording
      */
     public static final int OP_DEVICE_RECORD = 0x23;
     /**
-     * AI翻译
+     * AI translation
      */
     public static final int OP_AI_TRANSLATION = 0x24;
     /**
-     * 同步翻译模式
+     * Sync translation mode
      */
     public static final int OP_SYNC_TRANSLATION_MODE = 0x25;
 
     /**
-     * 工作时间计数消息
+     * Work time count message
      */
     private static final int MSG_COUNT_WORK_TIME = 0x3211;
 
     private static final int INIT_SESSION_ID = -1;
 
     /**
-     * 操作设备
+     * Target device
      */
     @NonNull
     private final BluetoothDevice mDevice;
     /**
-     * AI云翻译代理实现
+     * AI cloud translation proxy implementation
      */
     private final AITranslationImpl mAITranslation;
     /**
-     * 翻译功能实现
+     * Translation feature implementation
      */
     private final TranslationImpl mTranslation;
     /**
-     * 翻译数据库操作
+     * Translation database operations
      */
     private final TranslationRepository mRepository;
     /**
-     * 配置管理工具
+     * Config management utility
      */
     private final ConfigureKit mConfigureKit;
     /**
-     * 录音
+     * Recording
      */
     private RecordOpImpl mRecordOp;
 
     /**
-     * 初始化结果回调
+     * Initialization result callback
      */
     public final MutableLiveData<Integer> initMLD = new MutableLiveData<>();
     /**
-     * 静音状态回调
+     * Mute state callback
      */
     public final MutableLiveData<Boolean> muteStateMLD = new MutableLiveData<>();
     /**
-     * 模式切换回调
+     * Mode switch callback
      */
     public final MutableLiveData<TranslationMode> modeChangeMLD = new MutableLiveData<>();
     /**
-     * 工作时间回调
+     * Work time callback
      */
     public final MutableLiveData<Integer> workTimeMLD = new MutableLiveData<>();
     /**
-     * 操作结果回调
+     * Operation result callback
      */
     public final MutableLiveData<OpResult<Object>> opResultMLD = new MutableLiveData<>();
     /**
-     * 翻译状态回调
+     * Translation state callback
      */
     public final MutableLiveData<TranslateState> translateStateMLD = new MutableLiveData<>();
     /**
-     * 翻译结果回调
+     * Translation result callback
      */
     public final MutableLiveData<OpResult<TranslationRecord>> translationRecordMLD = new MutableLiveData<>();
     /**
-     * 设备录音回调
+     * Device recording callback
      */
     public final MutableLiveData<StateResult<Boolean>> deviceRecordStateMLD = new MutableLiveData<>();
     /**
-     * 保存会议记录结果回调
+     * Save meeting record result callback
      */
     public final MutableLiveData<OpResult<Integer>> saveSessionRecordMLD = new MutableLiveData<>();
 
     /**
-     * 翻译会议ID
+     * Translation meeting ID
      */
     private int sessionId = INIT_SESSION_ID;
     /**
-     * 当前音量
+     * Current volume
      */
     private final int currentVol;
 
     /**
-     * UI处理
+     * UI processing
      */
     private final Handler mHandler = new Handler(Looper.getMainLooper(), msg -> {
         if (msg.what == MSG_COUNT_WORK_TIME) {
@@ -168,7 +168,7 @@ public class TranslateViewModel extends BtBasicVM {
     });
 
     /**
-     * 翻译事件回调
+     * Translation event callback
      */
     private final TranslationCallback mTranslationCallback = new TranslationCallback() {
         @Override
@@ -190,18 +190,18 @@ public class TranslateViewModel extends BtBasicVM {
     };
 
     /**
-     * RCSP事件回调
+     * RCSP event callback
      */
     private final BTRcspEventCallbackManager mRcspEventCallbackManager = new BTRcspEventCallbackManager() {
 
         @Override
         public void onPhoneCallStatusChange(BluetoothDevice device, int status) {
-            //回调来电状态
+            //Incoming call state callback
             final TranslationMode mode = getTranslationMode();
             final int translationMode = TranslateUtil.getTranslationMode(mode);
             if (null != mode && isTranslating() && status == 1 && translationMode != TranslationMode.MODE_CALL_TRANSLATION
                     && TranslateUtil.isPhoneInCall(getContext())) {
-                //非通话翻译模式，翻译过程中来电， APP主动退出翻译模式
+                //Not in call-translation mode: if a call comes in during translation, the app exits translation mode itself
                 JL_Log.w(tag, "onPhoneCallStatusChange", "device : " + device + ", status : " + status + ",\n Because the translation mode is interrupted by the incoming call.");
                 exitMode();
             }
@@ -506,7 +506,7 @@ public class TranslateViewModel extends BtBasicVM {
 
     private void syncDeviceState() {
         mAITranslation.setUseA2DP(mTranslation.isUseA2DPPlay());
-        //同步当前翻译模式
+        //Sync the current translation mode
         mTranslation.requestTranslationMode(new OnRcspActionCallback<TranslationMode>() {
             @Override
             public void onSuccess(BluetoothDevice device, TranslationMode message) {
@@ -523,7 +523,7 @@ public class TranslateViewModel extends BtBasicVM {
                         .setMessage(error.getMessage()));
             }
         });
-        //同步电话状态
+        //Sync phone state
         syncPhoneState();
     }
 
@@ -544,7 +544,7 @@ public class TranslateViewModel extends BtBasicVM {
             session.setTitle(TranslateUtil.formatSessionTime(currentTime));
             session.setEndTime(0);
             JL_Log.d(tag, "handleModeChange", "try to insert session. " + session);
-            //保存翻译会议信息
+            //Save translation meeting info
             mRepository.addTranslationSession(session, id -> {
                 sessionId = id;
                 mAITranslation.setSessionId(id);
@@ -570,7 +570,7 @@ public class TranslateViewModel extends BtBasicVM {
                     final TranslationMode translationMode = modeChangeMLD.getValue();
                     int cacheMode = TranslateUtil.getTranslationMode(translationMode);
                     if (translationRecords.isEmpty() || (translationRecords.size() == 1 && cacheMode == TranslationMode.MODE_CALL_TRANSLATION)) {
-                        //翻译记录为空，无效的翻译会话，删除数据库记录
+                        //No translation records; invalid translation session, delete the database record
                         mRepository.removeTranslationSession(sessionId, result -> {
                             JL_Log.d(tag, "handleModeChange", "remove session success. id = " + sessionId);
                             sessionId = INIT_SESSION_ID;
@@ -579,7 +579,7 @@ public class TranslateViewModel extends BtBasicVM {
                                     .setMessage(ErrorCode.code2Msg(code)));
                         });
                     } else {
-                        //有效翻译记录，更新结束时间
+                        //Valid translation records; update the end time
                         mRepository.updateSessionEndTime(sessionId, TranslateUtil.currentTime(), result -> {
                             JL_Log.d(tag, "handleModeChange", "update session success. id = " + sessionId);
                             saveSessionRecordMLD.postValue(new OpResult<Integer>().setCode(OpResult.RES_SUCCESS)

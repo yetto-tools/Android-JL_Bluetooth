@@ -31,7 +31,7 @@ import java.util.List;
  * @author zqjasonZhong
  * @since 2025/5/7
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 默认铃声界面
+ * @desc Default ringtone screen
  */
 public class DefaultBellFragment extends BaseFragment {
     private AlarmDefaultBellAdapter mBellAdapter;
@@ -62,12 +62,12 @@ public class DefaultBellFragment extends BaseFragment {
         mBellAdapter = new AlarmDefaultBellAdapter(new ArrayList<>());
 
         mBellAdapter.setOnItemClickListener((adapter, view, position) -> {
-            //重复点选中，则重新试听
+            //If the same item is selected again, play the preview again
             if (mBellAdapter.getData().get(position).isSelected()) {
                 audition(mBellAdapter.getData().get(position));
                 return;
             }
-            //将其他项状态修改为false
+            //Set the state of other items to false
             for (int i = 0; i < mBellAdapter.getData().size(); i++) {
                 if (mBellAdapter.getData().get(i).isSelected()) {
                     mBellAdapter.getData().get(i).setSelected(false);

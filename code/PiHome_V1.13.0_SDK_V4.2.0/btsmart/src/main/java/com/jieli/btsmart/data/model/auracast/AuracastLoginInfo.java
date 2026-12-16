@@ -8,15 +8,15 @@ import com.jieli.btsmart.tool.configure.ConfigureKit;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/11/24
- * note: Auracast设备登录信息
+ * note: Auracast device login info
  */
 public class AuracastLoginInfo {
     /**
-     * 设备名称
+     * Device name
      */
     private String deviceName;
     /**
-     * 登录密码
+     * Login password
      */
     private String loginPassword;
 

@@ -24,53 +24,53 @@ import java.util.UUID;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc BLE设备
+ * @desc BLE device
  * @since 2022/12/5
  */
 public class BleDevice {
     private final String tag = "BleManager";
 
-    private final static int MAX_RETRY_CONNECT_COUNT = 1;//最大尝试连接次数
+    private final static int MAX_RETRY_CONNECT_COUNT = 1;//Maximum number of connection attempts
 
     /**
-     * 上下文
+     * Context
      */
     @NonNull
     private final Context context;
     /**
-     * 蓝牙设备类型
+     * Bluetooth device type
      */
     private final BluetoothDevice device;
     /**
-     * 重连次数限制
+     * Reconnect count limit
      */
     private final int reconnectLimit;
     /**
-     * 连接状态
+     * Connection state
      */
     private int connection = BluetoothProfile.STATE_DISCONNECTED;
     /**
-     * GATT对象
+     * GATT object
      */
     private BluetoothGatt gatt;
     /**
-     * 协商后的MTU值
+     * Negotiated MTU value
      */
     private int mtu = BluetoothConstant.BLE_MTU_MIN;
     /**
-     * 连接时间戳
+     * Connection timestamp
      */
     private long connectedTime;
     /**
-     * 发送数据线程
+     * Send-data thread
      */
     private SendBleDataThread sendDataThread;
     /**
-     * 重连次数
+     * Reconnect count
      */
     private int reconnectCount = 0;
     /**
-     * 是否需要主动回连
+     * Whether an active reconnect is needed
      */
     private boolean isNeedReconnect;
 

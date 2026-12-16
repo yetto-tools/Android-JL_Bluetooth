@@ -26,36 +26,36 @@ import org.junit.Test;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 查找设备测试
+ * @desc Find-device test
  * @since 2021/12/2
  */
 public class SearchDeviceDemo {
 
     @Test
     public void searchDevice(int way) {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
         //way : 0 -- all  1 -- left  2 -- right
-        //执行搜索设备功能并等待结果回调
+        //Run the device search feature and wait for the result callback
         controller.searchDev(controller.getUsingDevice(), Constants.RING_OP_OPEN, 60, way, Constants.RING_PLAYER_APP, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
     @Test
     public void searchPhone() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //注册蓝牙RCSP事件监听器
+        //Register the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
             @Override
             public void onSearchDevice(BluetoothDevice device, SearchDevParam searchDevParam) {
@@ -71,70 +71,70 @@ public class SearchDeviceDemo {
 
     @Test
     public void stopSearch() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //执行停止搜索设备功能并等待结果回调
+        //Run the stop-device-search feature and wait for the result callback
         controller.stopSearchDevice(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
     public void syncSearchDeviceStatus() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //获取已连接和正在使用的设备
+        //Get the connected and in-use device
         final BluetoothDevice device = controller.getUsingDevice();
-        //执行同步查找设备状态功能并等待回调
+        //Run the sync find-device state feature and wait for the callback
         controller.syncSearchDeviceStatus(device, new OnRcspActionCallback<SearchDevStatusResponse>() {
             @Override
             public void onSuccess(BluetoothDevice device, SearchDevStatusResponse message) {
-                //成功回调
-                //message -- 查询设备状态
+                //Success callback
+                //message -- queried device state
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
     public void syncSearchDeviceStatusV0(Context context) {
-        //Step0: 获取JL_BluetoothManager对象
+        //Step0: get the JL_BluetoothManager object
         final JL_BluetoothManager manager = JL_BluetoothManager.getInstance(context);
-        //获取已连接和正在使用的设备
+        //Get the connected and in-use device
         final BluetoothDevice device = manager.getConnectedDevice();
-        //Step1: 构建命令 --- 查询查找设备状态
+        //Step1: build the command --- query the find-device state
         CommandBase searchDevStatus = CommandBuilder.buildSearchDevStatusCmd();
-        //Step2: 执行查询查找设备状态功能并等待结果回调
+        //Step2: run the query find-device state feature and wait for the result callback
         manager.sendRcspCommand(device, searchDevStatus, new RcspCommandCallback() {
             @Override
             public void onCommandResponse(BluetoothDevice device, CommandBase cmd) {
-                //Step3: 检查设备状态
-                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //设备状态异常，进行异常处理
+                //Step3: check the device state
+                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //Abnormal device state; handle the exception
                     onErrCode(device, new BaseError(ErrorCode.SUB_ERR_RESPONSE_BAD_STATUS, "Device reply an bad status: " + cmd.getStatus()));
                     return;
                 }
-                //成功回调
+                //Success callback
                 SearchDevCmd searchDevCmd = (SearchDevCmd) cmd;
                 SearchDevStatusResponse response = (SearchDevStatusResponse) searchDevCmd.getResponse();
-                //response -- 查询设备状态
+                //response -- queried device state
             }
 
             @Override
             public void onErrCode(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }

@@ -11,7 +11,7 @@ import com.jieli.btsmart.R;
 import com.jieli.btsmart.data.model.settings.SettingsItem;
 
 /**
- * 功能适配器
+ * Feature adapter
  *
  * @author zqjasonZhong
  * @since 2020/5/15

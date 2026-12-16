@@ -60,7 +60,7 @@ public class LightModeDialog extends DialogFragment {
         RecyclerView recyclerView = view.findViewById(R.id.rv_light_mode);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
-        //适配器数据初始化
+        //Initialize adapter data
         String[] modes = AppUtil.getContext().getResources().getStringArray(R.array.light_mode_name);
         TypedArray modeRes = getResources().obtainTypedArray(R.array.light_mode_res);
         List<LightMode> list = new ArrayList<>();

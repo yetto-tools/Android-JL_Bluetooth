@@ -22,7 +22,7 @@ import java.util.ArrayList;
  * @author zqjasonZhong
  * @since 2025/5/9
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 网路电台控制界面
+ * @desc Internet radio control screen
  */
 public class NetRadioControlFragment extends BaseViewModelFragment<FragmentNetRadioControlBinding> {
 

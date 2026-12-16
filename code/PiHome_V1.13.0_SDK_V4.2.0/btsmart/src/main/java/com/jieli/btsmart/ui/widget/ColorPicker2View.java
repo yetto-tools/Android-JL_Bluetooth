@@ -195,7 +195,7 @@ public class ColorPicker2View extends FrameLayout {
             Log.i(TAG, "onDraw: ");
             colorWheelBitmap = createColorWheelBitmap(colorWheelRadius * 2, colorWheelRadius * 2);
             Log.i(TAG, "onDraw: " + colorWheelBitmap.getWidth() + ",  " + colorWheelBitmap.getHeight());
-            //绘制色盘
+            //Draw color wheel
             if (isFirstInitView) {
                 isFirstInitView = false;
                 markerPoint.x = colorWheelBitmap.getWidth() / 2;
@@ -204,7 +204,7 @@ public class ColorPicker2View extends FrameLayout {
             canvas.drawBitmap(colorWheelBitmap, /*mColorWheelRect.left*/0, 0/*mColorWheelRect.top*/, null);
         }
 
-        //创建色盘Bitmap
+        //Create the color wheel Bitmap
         private Bitmap createColorWheelBitmap(int width, int height) {
             Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
             int colorCount = 12;
@@ -213,7 +213,7 @@ public class ColorPicker2View extends FrameLayout {
             float hsv[] = new float[]{0f, 1f, 1f};
             for (int i = 0; i < colors.length; i++) {
                 hsv[0] = 360 - (i * colorAngleStep) % 360;
-            /*int h = 360 - (i * colorAngleStep) % 360;//这里用HSL还是HSV都一样，因为两者的H是一样的
+            /*int h = 360 - (i * colorAngleStep) % 360;//Using HSL or HSV makes no difference here, because their H values are the same
             ColorRGB colorRGB = RGB2HSLUtil.HSLtoRGB(new ColorHSL(h, 100, 50));
             int color = Color.rgb(colorRGB.getRed(), colorRGB.getGreen(), colorRGB.getBlue());
             colors[i] =color;*/
@@ -227,13 +227,13 @@ public class ColorPicker2View extends FrameLayout {
             Canvas canvas = new Canvas(bitmap);
             canvas.drawCircle(width / 2, height / 2, colorWheelRadius, colorWheelPaint);
 
-            //默认取圆心颜色，给一个默认颜色用于显示点标记
+            //Default to the center color; use a default color to display the point marker
             currentColor = getColorAtPoint(markerPoint.x, markerPoint.y);
             return bitmap;
         }
 
-        private int colorTmp;///用于判断颜色是否发生改变
-        private PointF downPointF = new PointF();//按下的位置
+        private int colorTmp;///Used to check whether the color has changed
+        private PointF downPointF = new PointF();//Touch-down position
 
         @Override
         public boolean onTouchEvent(MotionEvent event) {
@@ -271,7 +271,7 @@ public class ColorPicker2View extends FrameLayout {
         }
 
         /**
-         * 刷新s色盘所选择的颜色
+         * Refresh the color selected on the color wheel
          *
          * @param eventX
          * @param eventY
@@ -280,22 +280,22 @@ public class ColorPicker2View extends FrameLayout {
             float x = eventX - centerWheelX;
             float y = eventY - centerWheelY;
             double r = Math.sqrt(x * x + y * y);
-            //判断是否在圆内
+            //Check whether the point is inside the circle
             if (r > colorWheelRadius) {
-                //不在圆形范围内
+                //Not inside the circle
                 return;
             }
             currentPoint.x = x + centerWheelX;
             currentPoint.y = y + centerWheelY;
-            markerPoint.x = currentPoint.x;//改变点标记位置
+            markerPoint.x = currentPoint.x;//Change the marker position
             markerPoint.y = currentPoint.y;
-            currentColor = getColorAtPoint(eventX, eventY);//获取到的颜色
+            currentColor = getColorAtPoint(eventX, eventY);//Obtained color
 
             markerImageViewMoveListener.onMarkerImageViewMove((int) markerPoint.x, (int) markerPoint.y, RGB2HSLUtil.checkIsTendToWhite(currentColor, 90));
         }
 
         /**
-         * 获取两条线的夹角
+         * Get the angle between two lines
          *
          * @param centerX
          * @param centerY
@@ -309,14 +309,14 @@ public class ColorPicker2View extends FrameLayout {
             double k2 = (double) (yInView - centerY) / (xInView - centerX);
             double tmpDegree = Math.atan((Math.abs(k1 - k2)) / (1 + k1 * k2)) / Math.PI * 180;
 
-            if (xInView > centerX && yInView < centerY) {  //第一象限
+            if (xInView > centerX && yInView < centerY) {  //First quadrant
                 rotation = 90 - tmpDegree;
-            } else if (xInView > centerX && yInView > centerY) //第二象限
+            } else if (xInView > centerX && yInView > centerY) //Second quadrant
             {
                 rotation = 90 + tmpDegree;
-            } else if (xInView < centerX && yInView > centerY) { //第三象限
+            } else if (xInView < centerX && yInView > centerY) { //Third quadrant
                 rotation = 270 - tmpDegree;
-            } else if (xInView < centerX && yInView < centerY) { //第四象限
+            } else if (xInView < centerX && yInView < centerY) { //Fourth quadrant
                 rotation = 270 + tmpDegree;
             } else if (xInView == centerX && yInView < centerY) {
                 rotation = 0;
@@ -332,7 +332,7 @@ public class ColorPicker2View extends FrameLayout {
         }
 
         /**
-         * 根据坐标获取颜色
+         * Get the color from coordinates
          *
          * @param eventX
          * @param eventY
@@ -373,25 +373,25 @@ public class ColorPicker2View extends FrameLayout {
                 //hsv
                 float[] hsv = {0, 0, 1};
                 Color.colorToHSV(color, hsv);
-                //根据hsv角度及半径获取坐标
-                //根据角度和半径获取坐标
+                //Get coordinates from the HSV angle and radius
+                //Get coordinates from angle and radius
                 float radian = (float) Math.toRadians(-hsv[0]);
                 float colorDotRadius = hsv[1] * colorWheelRadius;
                 float colorDotX = (float) (centerWheelX + Math.cos(radian) * colorDotRadius);
                 float colorDotY = (float) (centerWheelY + Math.sin(radian) * colorDotRadius);
-                //设置marker位置
+                //Set marker position
                 hue = hsv[0];
                 saturation = hsv[1];
                 markerPoint.x = colorDotX;
                 markerPoint.y = colorDotY;
-                currentColor = getColorAtPoint(markerPoint.x, markerPoint.y);//设置当前颜色
-                //设置色环按钮位置
+                currentColor = getColorAtPoint(markerPoint.x, markerPoint.y);//Set current color
+                //Set color ring button position
                 markerImageViewMoveListener.onMarkerImageViewMove((int) markerPoint.x, (int) markerPoint.y, RGB2HSLUtil.checkIsTendToWhite(currentColor, 90));
             } else {
                 //hsl
                 ColorHSL colorHSL = RGB2HSLUtil.RGBtoHSL(color);
-                //根据hsv角度及半径获取坐标
-                //根据角度和半径获取坐标
+                //Get coordinates from the HSV angle and radius
+                //Get coordinates from angle and radius
 //                float l = colorHSL.getSaturation();
                 float radian = (float) Math.toRadians(-colorHSL.getHue());
                 float colorDotRadius = (colorHSL.getSaturation() / 100) * colorWheelRadius;
@@ -399,29 +399,29 @@ public class ColorPicker2View extends FrameLayout {
                 float colorDotY = (float) (centerWheelY + Math.sin(radian) * colorDotRadius);
                 hue = colorHSL.getHue();
                 saturation = colorHSL.getSaturation() / 100;
-                //设置marker位置
+                //Set marker position
                 markerPoint.x = colorDotX;
                 markerPoint.y = colorDotY;
-                currentColor = getColorAtPoint(markerPoint.x, markerPoint.y);//设置当前颜色
-                //设置色环按钮位置
+                currentColor = getColorAtPoint(markerPoint.x, markerPoint.y);//Set current color
+                //Set color ring button position
                 markerImageViewMoveListener.onMarkerImageViewMove((int) markerPoint.x, (int) markerPoint.y, RGB2HSLUtil.checkIsTendToWhite(currentColor, 90));
             }
         }
 
         public void setHueAndSaturation(float hue, float saturation) {
             if (this.hue == hue && this.saturation == saturation) return;
-            //根据hsv角度及半径获取坐标
-            //根据角度和半径获取坐标
+            //Get coordinates from the HSV angle and radius
+            //Get coordinates from angle and radius
 //            float l = saturation;
             float radian = (float) Math.toRadians(-hue);
             float colorDotRadius = (saturation / 100) * colorWheelRadius;
             float colorDotX = (float) (centerWheelX + Math.cos(radian) * colorDotRadius);
             float colorDotY = (float) (centerWheelY + Math.sin(radian) * colorDotRadius);
-            //设置marker位置
+            //Set marker position
             markerPoint.x = colorDotX;
             markerPoint.y = colorDotY;
-            currentColor = getColorAtPoint(markerPoint.x, markerPoint.y);//设置当前颜色
-            //设置色环按钮位置
+            currentColor = getColorAtPoint(markerPoint.x, markerPoint.y);//Set current color
+            //Set color ring button position
             markerImageViewMoveListener.onMarkerImageViewMove((int) markerPoint.x, (int) markerPoint.y, RGB2HSLUtil.checkIsTendToWhite(currentColor, 90));
         }
 

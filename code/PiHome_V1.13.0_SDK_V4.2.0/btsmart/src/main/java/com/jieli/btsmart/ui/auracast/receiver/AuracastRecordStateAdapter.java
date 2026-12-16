@@ -25,7 +25,7 @@ import java.util.List;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/11/19
- * note: 广播历史记录适配器
+ * note: Broadcast history adapter
  */
 public class AuracastRecordStateAdapter extends BaseQuickAdapter<AuracastRecordState, BaseViewHolder> {
 
@@ -51,7 +51,7 @@ public class AuracastRecordStateAdapter extends BaseQuickAdapter<AuracastRecordS
         AVLoadingIndicatorView avSyncing = holder.getView(R.id.aiv_syncing);
         int syncState = item.getSyncState();
         switch (syncState) {
-            case StateCode.STATE_SYNCING: { //同步中
+            case StateCode.STATE_SYNCING: { //Syncing
                 Drawable drawable = ivState.getDrawable();
                 if (drawable instanceof AnimationDrawable) {
                     AnimationDrawable animationDrawable = (AnimationDrawable) drawable;
@@ -66,7 +66,7 @@ public class AuracastRecordStateAdapter extends BaseQuickAdapter<AuracastRecordS
                 avSyncing.show();
                 break;
             }
-            case StateCode.STATE_SYNC_OK: { //同步成功
+            case StateCode.STATE_SYNC_OK: { //Sync succeeded
                 ivState.setImageResource(R.drawable.anim_audio_broadcast);
                 Drawable drawable = ivState.getDrawable();
                 if (drawable instanceof AnimationDrawable) {
@@ -81,7 +81,7 @@ public class AuracastRecordStateAdapter extends BaseQuickAdapter<AuracastRecordS
                 UIHelper.hide(avSyncing);
                 break;
             }
-            default: { //未同步 或 同步失败
+            default: { //Not synced or sync failed
                 Drawable drawable = ivState.getDrawable();
                 if (drawable instanceof AnimationDrawable) {
                     AnimationDrawable animationDrawable = (AnimationDrawable) drawable;

@@ -16,7 +16,7 @@ import com.jieli.btsmart.data.model.language.LanguageInfo;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 选择语言适配器
+ * @desc Language selection adapter
  * @since 2025/5/27
  */
 class SelectLanguageAdapter extends BaseQuickAdapter<LanguageInfo, BaseViewHolder> {

@@ -7,21 +7,21 @@ import com.jieli.btsmart.tool.ai.doubao.basic.AIConfig;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 豆包语音合成认证信息
+ * @desc Doubao speech-synthesis authentication info
  * @since 2025/9/15
  */
 public class DoubaoTTSMessage {
 
     /**
-     * 应用标识
+     * App ID
      */
     private String appId;
     /**
-     * 访问凭证
+     * Access token
      */
     private String accessToken;
     /**
-     * 加密密钥
+     * Encryption key
      */
     private String secretKey;
 

@@ -40,7 +40,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 扫描设备弹框
+ * Scan device dialog
  *
  * @author zqjasonZhong
  * @since 2020/5/16
@@ -65,18 +65,18 @@ public class ScanDeviceDialog extends DialogFragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         if (getDialog() != null) {
-            //设置dialog的基本样式参数
+            //Set the basic style parameters of the dialog
             requireDialog().requestWindowFeature(Window.FEATURE_NO_TITLE);
             Window window = requireDialog().getWindow();
             if (window != null) {
-                //去掉dialog默认的padding
+                //Remove the dialog's default padding
                 window.getDecorView().setPadding(0, 0, 0, 0);
                 WindowManager.LayoutParams lp = window.getAttributes();
                 lp.width = getScreenWidth() == 0 ? WindowManager.LayoutParams.MATCH_PARENT : getScreenWidth();
                 lp.height = getScreenHeight() == 0 ? WindowManager.LayoutParams.WRAP_CONTENT : getScreenHeight();
-                //设置dialog的位置在底部
+                //Set the dialog position to the bottom
                 lp.gravity = Gravity.BOTTOM;
-                //设置dialog的动画
+                //Set the dialog animation
                 lp.windowAnimations = R.style.BottomToTopAnim;
                 window.setAttributes(lp);
                 window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));

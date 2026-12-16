@@ -1,0 +1,24 @@
+==================================================================
+||  Versión de prueba                                           ||
+||  Las siguientes versiones corrigen problemas reportados por los clientes tras la publicación del SDK oficial  ||
+||  Nota importante: la versión de prueba no representa la versión oficial final; solo se ofrece para pruebas     ||
+==================================================================
+
+jl_bluetooth_rcsp_V4.2.0_beta1_40255_20260318
+
+Contenido de la actualización:
+1. Se añade una macro para activar o desactivar el mecanismo de eliminación de comandos duplicados
+(BluetoothConstant#ENABLE_SKIP_SAME_CMD, valor predeterminado: true)
+2. Problemas corregidos:
+a. Se corrige un retraso excesivo en la devolución de datos de la exploración de archivos, que causaba desorden en las devoluciones de datos durante operaciones rápidas.
+
+PS: el mecanismo de eliminación de comandos duplicados garantiza que, cuando una señal Bluetooth débil provoca reenvíos a nivel inferior, no se produzcan anomalías al transferir archivos grandes.
+
+
+jl_bluetooth_rcsp_V4.2.0_beta1_40253_20260309
+
+Contenido de la actualización:
+1. Compatibilidad con un formato de versión no válido de los dispositivos con carcasa de carga con pantalla
+2. Problemas corregidos:
+a. Se corrige el problema por el que la modificación de UUID no tenía efecto al conectar mediante Gatt Over BR/EDR
+b. Se corrige el fallo de verificación de datos causado por la lectura simultánea de datos durante la transferencia de archivos

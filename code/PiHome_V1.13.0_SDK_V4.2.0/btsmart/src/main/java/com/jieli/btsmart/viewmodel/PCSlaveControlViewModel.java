@@ -12,7 +12,7 @@ import com.jieli.btsmart.viewmodel.base.BtBasicVM;
 
 /**
  * @ClassName: SPDIFControlViewModel
- * @Description: java类作用描述
+ * @Description: description of the Java class's purpose
  * @Author: ZhangHuanMing
  * @CreateDate: 2024/9/25 10:59
  */
@@ -40,7 +40,7 @@ public class PCSlaveControlViewModel extends BtBasicVM {
         mRCSPController.getPCSlavePlayStatusInfo(mRCSPController.getUsingDevice(), null);
     }
     /**
-     * 播放暂停
+     * Play/pause
      */
     public void playOrPause() {
         PCSlavePlayStatusInfo pcSlavePlayStatusInfo = new PCSlavePlayStatusInfo();
@@ -49,14 +49,14 @@ public class PCSlaveControlViewModel extends BtBasicVM {
     }
 
     /**
-     * 播放下一曲
+     * Play next track
      */
     public void playNextSong() {
         mRCSPController.pcSlavePlayNext(getConnectedDevice(), null);
     }
 
     /**
-     * 播放上一曲
+     * Play previous track
      */
     public void playPreSong() {
         mRCSPController.pcSlavePlayPrev(getConnectedDevice(), null);

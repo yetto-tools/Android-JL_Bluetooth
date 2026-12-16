@@ -11,25 +11,25 @@ import java.util.List;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译文本参数
+ * @desc Translation text parameters
  * @since 2025/9/4
  */
 public class TranslateTextParam extends TranslateParam {
 
     /**
-     * 原文语言
+     * Source language
      * <p>
-     * 若不填，则为服务器自动推测
+     * If left empty, the server infers it automatically
      * </p>
      */
     private final String srcLanguage;
     /**
-     * 翻译语言
+     * Translation language
      */
     @NonNull
     private final String targetLanguage;
     /**
-     * 原文
+     * Source text
      */
     @NonNull
     private final List<String> srcTextList;

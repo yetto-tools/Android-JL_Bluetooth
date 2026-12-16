@@ -22,7 +22,7 @@ import retrofit2.Response;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/12/9 8:53 AM
- * @desc :资源文件下载
+ * @desc : Download resource files
  */
 class DownloadTaskInfo extends TaskInfo {
     ProductDesignMessage message;
@@ -53,25 +53,25 @@ class DownloadTaskInfo extends TaskInfo {
                 + File.separator + fileName + ".json";
         File file = new File(outPath);
         String key = Util.toResKey(bleScanMessage, message.getScene());
-        //已下载直接返回true
+        //If already downloaded, return true directly
         if (file.exists()) {
-            message.setUrl(outPath);//将服务器链接修改为本地连接
+            message.setUrl(outPath);//Change the server link to the local link
             String value = new Gson().toJson(message);
             Util.save(key, value);
             return;
         }
         Response<ResponseBody> response = httpApi.downloadFileByUrl(message.getUrl()).execute();
         if (!response.isSuccessful()) {
-            throw new IOException("服务器请求失败");
+            throw new IOException("Server request failed");
         }
         message.setUrl(outPath);
         if(null == response.body()) return;
         boolean ret = writeDataToFile(response.body().byteStream(), outPath);
         if (!ret) {
             JL_Log.e(tag, "保存json文件失败--->" + ret);
-            throw new IOException("文件数据写入失败");
+            throw new IOException("Failed to write file data");
         }
-        message.setUrl(outPath);//将服务器链接修改为本地连接
+        message.setUrl(outPath);//Change the server link to the local link
         String value = new Gson().toJson(message);
         Util.save(key, value);
         taskManager.getListenerHandler().onJsonUpdate(bleScanMessage, outPath);

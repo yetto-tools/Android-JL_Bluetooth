@@ -40,7 +40,7 @@ import java.util.List;
  * @author zqjasonZhong
  * @since 2025/5/9
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 多媒体界面逻辑实现
+ * @desc Media screen logic
  */
 public class MultiMediaVM extends BtBasicVM {
 
@@ -48,16 +48,16 @@ public class MultiMediaVM extends BtBasicVM {
     private AudioFocusManager mAudioFocusManager;
 
     /**
-     * 功能列表回调
+     * Feature list callback
      */
     public MutableLiveData<List<FunctionItemData>> functionListMLD = new MutableLiveData<>();
     /**
-     * 当前功能回调
+     * Current feature callback
      */
     public MutableLiveData<Integer> currentFunctionMLD = new MutableLiveData<>();
 
     /**
-     * 操作设备
+     * Target device
      */
     private BluetoothDevice targetDevice;
 
@@ -183,7 +183,7 @@ public class MultiMediaVM extends BtBasicVM {
         if (null == deviceInfo) return AttrAndFunCode.SYS_INFO_FUNCTION_PUBLIC;
         final int playMode = getPlayMode();
         switch (deviceInfo.getCurFunction()) {
-            case AttrAndFunCode.SYS_INFO_FUNCTION_BT: //蓝牙模式
+            case AttrAndFunCode.SYS_INFO_FUNCTION_BT: //Bluetooth mode
                 if (playMode == PlayControlImpl.MODE_BT) {
                     if (showPlayerFlag == ID3ControlPresenterImpl.PLAYER_FLAG_OTHER) {
                         return MultiMediaPresenterImpl.FRAGMENT_ID3;
@@ -199,7 +199,7 @@ public class MultiMediaVM extends BtBasicVM {
                     return FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_NET_RADIO;
                 }
                 return FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_LOCAL;
-            case AttrAndFunCode.SYS_INFO_FUNCTION_MUSIC: //设备音乐模式
+            case AttrAndFunCode.SYS_INFO_FUNCTION_MUSIC: //Device music mode
                 MusicStatusInfo musicStatusInfo = deviceInfo.getMusicStatusInfo();
                 if (musicStatusInfo != null) {
                     int index = musicStatusInfo.getCurrentDev();
@@ -215,23 +215,23 @@ public class MultiMediaVM extends BtBasicVM {
                     return FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_SD_CARD;
                 }
                 return FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_USB;
-            case AttrAndFunCode.SYS_INFO_FUNCTION_RTC:   //时钟模式
+            case AttrAndFunCode.SYS_INFO_FUNCTION_RTC:   //Clock mode
                 return FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_ALARM;
-            case AttrAndFunCode.SYS_INFO_FUNCTION_AUX:   //线控模式
+            case AttrAndFunCode.SYS_INFO_FUNCTION_AUX:   //Inline-control mode
                 return FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_LINEIN;
-            case AttrAndFunCode.SYS_INFO_FUNCTION_FM:    //广播电台模式
+            case AttrAndFunCode.SYS_INFO_FUNCTION_FM:    //Radio (FM) mode
                 return FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_FM;
-            case AttrAndFunCode.SYS_INFO_FUNCTION_LIGHT: //灯光模式
+            case AttrAndFunCode.SYS_INFO_FUNCTION_LIGHT: //Light mode
                 return FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_LIGHT_SETTINGS;
-            case AttrAndFunCode.SYS_INFO_ATTR_FM_TX:     //发射广播模式
+            case AttrAndFunCode.SYS_INFO_ATTR_FM_TX:     //FM transmit mode
                 return FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_FM_TX;
         }
         return AttrAndFunCode.SYS_INFO_FUNCTION_PUBLIC;
     }
 
     private void syncFunctionList() {
-        List<FunctionItemData> defaultFunctionList = getDefaultFunctionList(); //获取所有支持的功能列表
-        if (!isConnectedDevice(targetDevice)) { //设备未连接
+        List<FunctionItemData> defaultFunctionList = getDefaultFunctionList(); //Get the list of all supported features
+        if (!isConnectedDevice(targetDevice)) { //Device not connected
             functionListMLD.postValue(defaultFunctionList);
             return;
         }
@@ -240,7 +240,7 @@ public class MultiMediaVM extends BtBasicVM {
             functionListMLD.postValue(defaultFunctionList);
             return;
         }
-        //设备已连接
+        //Device connected
         final List<FunctionItemData> list = new ArrayList<>();
         if (isBtEnable(deviceInfo)) {
             addFunctionItem(list, defaultFunctionList.get(FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_LOCAL));
@@ -284,15 +284,15 @@ public class MultiMediaVM extends BtBasicVM {
         if (deviceInfo.isSupportSoundCard()) {
             addFunctionItem(list, defaultFunctionList.get(FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_SOUND_CARD));
         }
-        /*//@note 暂时关闭支持SPDIF功能
+        /*//@note SPDIF support is temporarily disabled
         if (deviceInfo.isSPDIFEnable()) {
             addFunctionItem(list, defaultFunctionList.get(FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_SPDIF));
         }
-        //@note 暂时关闭支持PC从机功能
+        //@note PC slave-mode support is temporarily disabled
         if (deviceInfo.isPCSlaveEnable()) {
             addFunctionItem(list, defaultFunctionList.get(FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_PC_SLAVE));
         }*/
-        if (isSupportTranslation()) { //是否支持翻译功能
+        if (isSupportTranslation()) { //Whether translation is supported
             addFunctionItem(list, defaultFunctionList.get(FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_TRANSLATE));
             addFunctionItem(list, defaultFunctionList.get(FunctionItemData.FunctionItemType.FUNCTION_ITEM_TYPE_TRANSLATE_RECORD));
         }

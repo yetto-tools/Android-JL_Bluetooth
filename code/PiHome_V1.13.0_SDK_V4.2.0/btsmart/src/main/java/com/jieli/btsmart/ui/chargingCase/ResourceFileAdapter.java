@@ -30,55 +30,55 @@ import java.util.List;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 资源文件适配器
+ * @desc Resource file adapter
  * @since 2023/12/7
  */
 public class ResourceFileAdapter extends BaseMultiItemQuickAdapter<BaseMultiItem<ResourceFile>, BaseViewHolder> {
     /**
-     * 添加资源布局
+     * Add resource layout
      */
     public static final int TYPE_ADD_ITEM = 1;
     /**
-     * 资源布局
+     * Resource layout
      */
     public static final int TYPE_FILE_ITEM = 2;
 
     /**
-     * 正常模式
+     * Normal mode
      */
     public static final int MODE_NORMAL = 1;
     /**
-     * 编辑模式
+     * Edit mode
      */
     public static final int MODE_EDIT = 2;
     /**
-     * 全选模式
+     * Select-all mode
      */
     public static final int MODE_EDIT_ALL_SELECTED = 3;
 
     /**
-     * 是否显示编辑图标
+     * Whether to show the edit icon
      */
     private final boolean isShowEditIcon;
     /**
-     * 状态监听器
+     * State listener
      */
     private final OnStateListener listener;
     /**
-     * 当前状态
+     * Current state
      */
     private int state = MODE_NORMAL;
 
     /**
-     * 正在使用资源信息
+     * Info on resources in use
      */
     private ResourceFile usingFile;
     /**
-     * 已选择的文件列表
+     * List of selected files
      */
     private final List<ResourceFile> selectedFiles = new ArrayList<>();
     /**
-     * 芯片类型
+     * Chip type
      */
     public int chip = SDKMessage.CHIP_701N;
 
@@ -270,7 +270,7 @@ public class ResourceFileAdapter extends BaseMultiItemQuickAdapter<BaseMultiItem
         }
         final ResourceFile oldFile = usingFile;
         if (oldFile == null || !oldFile.equals(file)) {
-            if (oldFile != null) { //重置设备状态
+            if (oldFile != null) { //Reset device state
                 ResourceFile cache = findItemByFilePath(oldFile.getPath());
                 if (null != cache && cache.isDeviceUsing()) {
                     boolean isAllowMultiResource = cache.getType() == ChargingCaseInfo.TYPE_WALLPAPER;

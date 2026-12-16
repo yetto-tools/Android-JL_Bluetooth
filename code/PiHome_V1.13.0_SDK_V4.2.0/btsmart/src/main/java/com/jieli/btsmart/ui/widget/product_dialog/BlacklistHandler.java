@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 黑名单管理
+ * Blacklist management
  *
  * @author zqjasonZhong
  * @date 2019/8/8
@@ -34,8 +34,8 @@ public class BlacklistHandler {
     });*/
 
     /**
-     * 黑名单
-     * 作用: 拦截已拒绝的设备显示</p>
+     * Blacklist
+     * Purpose: block the display of rejected devices</p>
      */
     private final List<BlackFlagInfo> mBlacklist = new ArrayList<>();
 
@@ -69,7 +69,7 @@ public class BlacklistHandler {
             mBlacklist.add(info);
         }
 
-        if (mBlacklist.size() >= 200) { //上限是200个
+        if (mBlacklist.size() >= 200) { //Limit is 200 entries
             mBlacklist.remove(0);
         }
     }
@@ -95,7 +95,7 @@ public class BlacklistHandler {
 //        if (item != null && !mBlacklist.contains(item)) {
 //            mBlacklist.add(item);
 ////            startTimeTask();
-//            if (mBlacklist.size() >= 200) { //上限是200个
+//            if (mBlacklist.size() >= 200) { //Limit is 200 entries
 //                mBlacklist.remove(0);
 //            }
 //        }

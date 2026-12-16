@@ -3,15 +3,15 @@ package com.jieli.btsmart.data.model.bluetooth;
 import androidx.annotation.NonNull;
 
 /**
- * FM状态信息
+ * FM status info
  */
 public class FmStatusInfo {
-    private boolean isPlay; //是否正在播放
+    private boolean isPlay; //Whether currently playing
 
-    private int channel; //频点
-    private float freq;   //频率
+    private int channel; //Frequency channel
+    private float freq;   //Frequency
 
-    private int mode;  //模式
+    private int mode;  //Mode
 
     public FmStatusInfo() {
 

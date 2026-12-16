@@ -10,15 +10,15 @@ import com.jieli.btsmart.ui.widget.visualizer.record.data.State;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 录音状态回调
+ * @desc Recording state callback
  * @since 2025/7/9
  */
 public interface OnRecordStateCallback {
 
     /**
-     * 状态改变回调
+     * State change callback
      *
-     * @param state RecordState 录音状态
+     * @param state RecordState recording state
      */
     void onChange(@NonNull State state);
 }

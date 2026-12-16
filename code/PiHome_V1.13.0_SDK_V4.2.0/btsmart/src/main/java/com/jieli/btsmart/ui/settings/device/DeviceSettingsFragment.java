@@ -90,7 +90,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 设备设置界面
+ * Device settings screen
  */
 public class DeviceSettingsFragment extends DeviceControlFragment {
 
@@ -539,29 +539,29 @@ public class DeviceSettingsFragment extends DeviceControlFragment {
         Map<Integer, ArrayList<KeyBean>> keyBeanMap = new HashMap<>();
         JL_Log.d(TAG, "getKeyListFromADVInfo", "keySettingsList size:" + keySettingsList.size());
         for (ADVInfoResponse.KeySettings keySettings : keySettingsList) {
-            if (keySettings.getKeyNum() == SConstant.KEY_NUM_IDLE) continue;//按键空闲，不使用
+            if (keySettings.getKeyNum() == SConstant.KEY_NUM_IDLE) continue;//Key idle; not used
             ArrayList<KeyBean> keyBeanArrayList;
             int resId;
             String key;
             int mapKey;
-            if (advVersion == SConstant.ADV_INFO_VERSION_NECK_HEADSET) {//挂脖耳机分组是按keyNum
+            if (advVersion == SConstant.ADV_INFO_VERSION_NECK_HEADSET) {//Neck-band headset groups are by keyNum
                 mapKey = keySettings.getKeyNum();
                 keyBeanArrayList = keyBeanMap.get(mapKey);
                 key = ProductUtil.getKeySettingsName(getContext(), advInfo.getVid(), advInfo.getUid(), advInfo.getPid(),
                         SConstant.KEY_FIELD_KEY_ACTION, keySettings.getAction());
-                if (keySettings.getAction() == 1) {//单击
+                if (keySettings.getAction() == 1) {//Single tap
                     resId = R.drawable.ic_once_click;
-                } else {//多次点击
+                } else {//Multiple taps
                     resId = R.drawable.ic_double_click;
                 }
-            } else {//普通的tws耳机是按action分组
+            } else {//Regular TWS earbuds are grouped by action
                 mapKey = keySettings.getAction();
                 keyBeanArrayList = keyBeanMap.get(mapKey);
                 key = ProductUtil.getKeySettingsName(getContext(), advInfo.getVid(), advInfo.getUid(), advInfo.getPid(),
                         SConstant.KEY_FIELD_KEY_NUM, keySettings.getKeyNum());
-                if (keySettings.getKeyNum() == 1) {//左耳
+                if (keySettings.getKeyNum() == 1) {//Left ear
                     resId = R.drawable.ic_headset_left_settings;
-                } else {//右耳
+                } else {//Right ear
                     resId = R.drawable.ic_headset_right_settings;
                 }
             }
@@ -592,14 +592,14 @@ public class DeviceSettingsFragment extends DeviceControlFragment {
             String action;
             if (keyArrayList.isEmpty()) continue;
             KeyBean keyBean = keyArrayList.get(0);
-            if (advVersion == SConstant.ADV_INFO_VERSION_NECK_HEADSET) {//挂脖耳机的头布局是 keynum的描述
+            if (advVersion == SConstant.ADV_INFO_VERSION_NECK_HEADSET) {//The neck-band headset's header layout is the keyNum description
                 action = ProductUtil.getKeySettingsName(getContext(), advInfo.getVid(), advInfo.getUid(), advInfo.getPid(),
                         SConstant.KEY_FIELD_KEY_NUM, keyBean.getKeyId());
-            } else {//普通的tws耳机头布局是action描述
+            } else {//Regular TWS earbuds' header layout is the action description
                 action = ProductUtil.getKeySettingsName(getContext(), advInfo.getVid(), advInfo.getUid(), advInfo.getPid(),
                         SConstant.KEY_FIELD_KEY_ACTION, keyBean.getActionId());
             }
-            headerBean.setAction(action);//不管是tws还是挂脖，头描述都放aciton里面
+            headerBean.setAction(action);//Whether TWS or neck-band, the header description is placed in action
             list.add(headerBean);
             list.addAll(keyArrayList);
         }
@@ -850,7 +850,7 @@ public class DeviceSettingsFragment extends DeviceControlFragment {
 
     private void updateDualDevConnect() {
         if (isInvalid()) return;
-        boolean isSupportDualDev = mViewModel.isSupportDoubleConnection(); //目前固件暂不支持
+        boolean isSupportDualDev = mViewModel.isSupportDoubleConnection(); //Not currently supported by the firmware
         JL_Log.d(TAG, "updateDualDevConnect", "isSupportDualDev : " + isSupportDualDev);
         if (!isSupportDualDev) {
             UIHelper.gone(mBinding.viewDualDevConnect.getRoot());
@@ -887,7 +887,7 @@ public class DeviceSettingsFragment extends DeviceControlFragment {
         }
         UIHelper.show(mBinding.viewNoiseControl.getRoot());
         mModeItemList = convertItemList(list);
-        //获取当前模式
+        //Get the current mode
         int currentMode = -1;
         final VoiceMode mode = mViewModel.getCurrentVoiceMode();
         JL_Log.d(TAG, "updateNoiseCtrlUI", "mode : " + mode);
@@ -1248,10 +1248,10 @@ public class DeviceSettingsFragment extends DeviceControlFragment {
         UIHelper.show(mBinding.viewSyncWeather.getRoot());
         mBinding.viewSyncWeather.getRoot().setBackgroundResource(R.drawable.bg_card_white_12_shape);
         boolean isSyncMessage = mViewModel.isSyncMessage();
-        if (isSyncMessage) { //如果开启同步消息，检查下应用权限。怀疑部分手机会回收权限
+        if (isSyncMessage) { //If message sync is enabled, check the app permission; some phones may revoke it
             if (!NotificationUtil.isNotificationEnable(requireContext())
                     || !NotificationUtil.isNotificationServiceEnabled(requireContext())) {
-                //检查权限，如果权限没有，就设置为false
+                //Check the permission; if it is missing, set it to false
                 mViewModel.closeSyncMessage();
                 isSyncMessage = false;
             }

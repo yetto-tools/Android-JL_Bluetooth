@@ -21,7 +21,7 @@ import java.util.List;
 
 /**
  * @ClassName: UpdateDeviceBQTask
- * @Description: 用于不会主动推送刷新电量的设备，实现刷新
+ * @Description: For devices that do not actively push battery updates; implements a refresh
  * @Author: ZhangHuanMing
  * @CreateDate: 2020/11/19 10:21
  */
@@ -41,7 +41,7 @@ public class ActiveUpdateDeviceBQTask extends BTEventCallback {
     private final static int FAIL_RETRY_TIME = 500;
     private final int MSG_UPDATE_DEVICE_BATTERY = 0x1237;
 
-    //todo 要不要做息屏不同步电量或者onPause不同步电量
+    //todo Should we sync the battery level when the screen turns off, or on onPause?
     public ActiveUpdateDeviceBQTask() {
         BluetoothHelper.getInstance().registerBTEventCallback(this);
     }
@@ -90,7 +90,7 @@ public class ActiveUpdateDeviceBQTask extends BTEventCallback {
     }
 
     private void refreshNeedUpdateDevicesBQ() {
-        //todo 正在刷新的时候就不应该再刷新
+        //todo Should not refresh again while a refresh is in progress
         mHandler.sendEmptyMessageDelayed(MSG_UPDATE_DEVICE_BATTERY, UPDATE_TIME);
         if (needActiveUpdateBQDevices.isEmpty()) return;
         for (BluetoothDevice needUpdateDev : needActiveUpdateBQDevices) {

@@ -12,7 +12,7 @@ import java.util.List;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 停止广播信息流处理
+ * @desc Stop advertising-info stream processing
  * @since 2021/12/9
  */
 public class StopAdvStreamHandler {

@@ -16,7 +16,7 @@ import com.jieli.btsmart.ui.base.bluetooth.IBluetoothBase;
 import java.util.List;
 
 /**
- * 设备设置接口
+ * Device settings interface
  *
  * @author zqjasonZhong
  * @since 2020/5/15

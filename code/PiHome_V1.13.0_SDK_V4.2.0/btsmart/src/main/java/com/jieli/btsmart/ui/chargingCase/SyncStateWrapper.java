@@ -5,28 +5,28 @@ package com.jieli.btsmart.ui.chargingCase;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 同步设备资源状态包装器
+ * @desc Wrapper for syncing device resource state
  * @since 2025/2/14
  */
 class SyncStateWrapper {
     /**
-     * 是否正在同步
+     * Whether syncing is in progress
      */
     private boolean isSyncing = false;
     /**
-     * 是否跳过屏幕亮度
+     * Whether to skip screen brightness
      */
     private boolean isSkipBrightness = false;
     /**
-     * 是否跳过当前屏幕保护程序
+     * Whether to skip the current screensaver
      */
     private boolean isSkipCurrentScreenSaver = false;
     /**
-     * 是否跳过当前开机动画
+     * Whether to skip the current boot animation
      */
     private boolean isSkipCurrentBootAnim = false;
     /**
-     * 是否跳过墙纸
+     * Whether to skip the wallpaper
      */
     private boolean isSkipWallpaper = false;
 

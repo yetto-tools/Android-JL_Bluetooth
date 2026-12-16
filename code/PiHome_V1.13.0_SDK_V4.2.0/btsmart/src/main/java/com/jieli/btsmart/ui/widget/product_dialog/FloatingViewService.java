@@ -88,7 +88,7 @@ public class FloatingViewService extends Service {
     @Override
     public void onCreate() {
         super.onCreate();
-        // 获取WindowManager服务
+        // Get the WindowManager service
         mWindowManager = (WindowManager) getSystemService(WINDOW_SERVICE);
 
         createNotification();
@@ -199,7 +199,7 @@ public class FloatingViewService extends Service {
                 } else {
                     layoutParams.type = WindowManager.LayoutParams.TYPE_PHONE;
                 }
-                //去除刘海屏限制
+                //Remove the notch-screen restriction
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                     layoutParams.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
                 }
@@ -348,7 +348,7 @@ public class FloatingViewService extends Service {
             } else {
                 resetTimeout(bleScanMessage);
             }
-            if (isSameBleMsg) { //因为数据相同，不再更新UI
+            if (isSameBleMsg) { //Data is the same, so the UI is not updated again
                 if (bleScanMessage.getAction() == ProductAction.DEVICE_ACTION_CONNECTED) {
                     mPackCount++;
                     if (mPackCount > 200) {
@@ -369,7 +369,7 @@ public class FloatingViewService extends Service {
                     dismissWindow(false);
                     return;
                 }
-                //TODO:经典蓝牙正在连接，不处理。
+                //TODO: classic Bluetooth is connecting; do not handle it.
                 JL_Log.w("zzc_product", "onShowDialog : edr is connecting...");
                 bleScanMessage.setAction(ProductAction.DEVICE_ACTION_CONNECTING);
             }
@@ -506,14 +506,14 @@ public class FloatingViewService extends Service {
         public void onClick(View view) {
             if (view != null) {
                 final int viewId = view.getId();
-                if (viewId == R.id.product_message_close) { //关闭
+                if (viewId == R.id.product_message_close) { //Close
                     JL_Log.w(TAG, "click :: dismiss.");
                     dismissWindow(true);
-                } else if (viewId == R.id.product_message_connect_btn) { //连接
+                } else if (viewId == R.id.product_message_connect_btn) { //Connect
                     callbackConnect(mScanDevice, mBleScanMessage);
-                } else if (viewId == R.id.product_message_check_tv) { //查看
+                } else if (viewId == R.id.product_message_check_tv) { //View
                     callbackSettings(mScanDevice, mBleScanMessage);
-                } else if (viewId == R.id.product_message_finish_tv) { //完成
+                } else if (viewId == R.id.product_message_finish_tv) { //Done
                     callbackFinish(mScanDevice, mBleScanMessage);
                 }
             }

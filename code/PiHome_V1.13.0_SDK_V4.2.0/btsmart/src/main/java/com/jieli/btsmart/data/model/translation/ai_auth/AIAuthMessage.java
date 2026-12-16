@@ -10,42 +10,42 @@ import java.util.Calendar;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc AI认证信息
+ * @desc AI authentication info
  * @since 2025/9/15
  */
 public class AIAuthMessage {
 
     /**
-     * 豆包火山大模型
+     * Doubao (Volcano Engine) large model
      */
     public static final String PLATFORM_DOUBAO = "doubao";
     /**
-     * 有效期 --- 7天
+     * Validity period --- 7 days
      */
     public static final long VALIDITY = 3600 * 24 * 7L;
 
     /**
-     * 平台
+     * Platform
      */
     private String platform;
     /**
-     * 翻译功能认证信息
+     * Translation feature authentication info
      */
     private String translation;
     /**
-     * TTS功能认证信息
+     * TTS feature authentication info
      */
     private String tts;
     /**
-     * 更新时间戳
+     * Update timestamp
      * <p>
-     * 单位: 毫秒
+     * Unit: milliseconds
      */
     private long updateTime;
     /**
-     * 有效期
+     * Validity period
      * <p>
-     * 单位: 秒
+     * Unit: seconds
      */
     private long validity;
 

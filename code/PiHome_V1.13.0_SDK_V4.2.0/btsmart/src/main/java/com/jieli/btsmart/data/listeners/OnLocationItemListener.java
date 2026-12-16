@@ -5,7 +5,7 @@ import android.view.View;
 import com.jieli.bluetooth.bean.history.HistoryBluetoothDevice;
 
 /**
- * 定位标志触发监听器
+ * Location-flag trigger listener
  *
  * @author zqjasonZhong
  * @since 2020/9/28

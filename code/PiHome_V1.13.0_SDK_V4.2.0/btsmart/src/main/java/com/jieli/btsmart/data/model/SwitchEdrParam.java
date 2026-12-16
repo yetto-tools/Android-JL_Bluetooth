@@ -3,7 +3,7 @@ package com.jieli.btsmart.data.model;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 切换经典蓝牙参数
+ * @desc Switch classic Bluetooth parameters
  * @since 2023/11/6
  */
 public class SwitchEdrParam {

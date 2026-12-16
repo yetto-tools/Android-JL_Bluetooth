@@ -5,7 +5,7 @@ import com.jieli.btsmart.ui.widget.wheelview.view.WheelView;
 import java.util.TimerTask;
 
 /**
- * 平滑滚动的实现
+ * Smooth scroll implementation
  *
  * @author 小嵩
  */
@@ -28,7 +28,7 @@ public final class SmoothScrollTimerTask extends TimerTask {
         if (realTotalOffset == Integer.MAX_VALUE) {
             realTotalOffset = offset;
         }
-        //把要滚动的范围细分成10小份，按10小份单位来重绘
+        //Divide the scroll range into 10 small parts and redraw per part
         realOffset = (int) ((float) realTotalOffset * 0.1F);
 
         if (realOffset == 0) {
@@ -45,7 +45,7 @@ public final class SmoothScrollTimerTask extends TimerTask {
         } else {
             wheelView.setTotalScrollY(wheelView.getTotalScrollY() + realOffset);
 
-            //这里如果不是循环模式，则点击空白位置需要回滚，不然就会出现选到－1 item的 情况
+            //If not in cyclic mode, tapping an empty area must scroll back; otherwise item -1 can be selected
             if (!wheelView.isLoop()) {
                 float itemHeight = wheelView.getItemHeight();
                 float top = (float) (-wheelView.getInitPosition()) * itemHeight;

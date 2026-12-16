@@ -24,7 +24,7 @@ import java.util.regex.Pattern;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译功能示例代码
+ * @desc Translation feature example code
  * @since 2025/1/5
  */
 public class TranslationDemo {
@@ -35,7 +35,7 @@ public class TranslationDemo {
         translationImpl = new TranslationImpl(RCSPController.getInstance().getRcspOp(),
                 new TranslationInitDemo.CustomAITranslation());
         boolean isSupportTranslation = translationImpl.isSupportTranslation();
-        if(!isSupportTranslation){ //不支持翻译功能
+        if(!isSupportTranslation){ //Translation feature not supported
             translationImpl.destroy();
             translationImpl = null;
             return;
@@ -43,17 +43,17 @@ public class TranslationDemo {
         final TranslationCallback callback = new TranslationCallback() {
             @Override
             public void onModeChange(@NonNull BluetoothDevice device, @NonNull TranslationMode mode) {
-                //回调翻译模式改变
+                //Callback: translation mode changed
             }
 
             @Override
             public void onReceiveAudioData(@NonNull BluetoothDevice device, @NonNull AudioData audioData) {
-                //回调接收到的音频数据
+                //Callback: received audio data
             }
 
             @Override
             public void onError(BluetoothDevice device, int code, String message) {
-                //回调错误事件
+                //Callback: error event
             }
         };
         translationImpl.addTranslationCallback(callback);
@@ -71,25 +71,25 @@ public class TranslationDemo {
             System.out.println("TranslationImpl is not initialized or the device does not support translation functionality.");
             return;
         }
-        //构建翻译模式信息
+        //Build the translation mode info
         TranslationMode mode = new TranslationMode(TranslationMode.MODE_RECORDING_TRANSLATION,
                 Constants.AUDIO_TYPE_OPUS);
-        //执行进入模式操作
+        //Run the enter-mode operation
         translationImpl.enterMode(mode, new TranslationCallback() {
             @Override
             public void onModeChange(@NonNull BluetoothDevice device, @NonNull TranslationMode mode) {
-                //回调翻译模式改变
+                //Callback: translation mode changed
             }
 
             @Override
             public void onReceiveAudioData(@NonNull BluetoothDevice device, @NonNull AudioData audioData) {
-                //回调接收到的音频数据
+                //Callback: received audio data
             }
 
             @Override
             public void onError(BluetoothDevice device, int code, String message) {
-                //回调错误事件
-                if (code == ErrorCode.SUB_ERR_RESPONSE_BAD_RESULT) { //错误结果
+                //Callback: error event
+                if (code == ErrorCode.SUB_ERR_RESPONSE_BAD_RESULT) { //Error result
                     if(message == null) return;
                     Pattern pattern = Pattern.compile("result : (\\d+),");
                     Matcher matcher = pattern.matcher(message);
@@ -127,21 +127,21 @@ public class TranslationDemo {
             System.out.println("TranslationImpl is not initialized or the device does not support translation functionality.");
             return;
         }
-        //不处于翻译模式
+        //Not in translation mode
         if (!translationImpl.isWorking()) {
             System.out.println("Not in translation mode.");
             return;
         }
-        //执行退出模式操作
+        //Run the exit-mode operation
         translationImpl.exitMode(new OnRcspActionCallback<Integer>() {
             @Override
             public void onSuccess(BluetoothDevice device, Integer message) {
-                //回调操作成功
+                //Callback: operation succeeded
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //回调操作失败
+                //Callback: operation failed
             }
         });
     }

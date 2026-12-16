@@ -42,46 +42,46 @@ import com.jieli.jl_dialog.Jl_Dialog;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/11/20
- * note: Auracast发射端UI实现
+ * note: Auracast transmitter UI implementation
  */
 public class AuracastTransmitterFragment extends DeviceControlFragment {
 
     /**
-     * 操作延时
+     * Operation delay
      */
     private static final long OPERATION_DELAY = 300L;
 
     /**
-     * 配置设备功能
+     * Configure device features
      */
     private static final int MSG_CONFIGURE_SETTINGS = 0x3510;
 
     /**
-     * Auracast发射端功能逻辑实现
+     * Auracast transmitter feature logic implementation
      */
     public static AuracastTransmitterViewModel viewModel;
     /**
-     * Auracast发射端UI实现
+     * Auracast transmitter UI implementation
      */
     private FragmentAuracastTransmitterBinding binding;
 
     /**
-     * 输入广播名弹窗
+     * Enter broadcast name dialog
      */
     private InputNameDialog inputNameDialog;
 
     /**
-     * 提示框
+     * Dialog box
      */
     private Jl_Dialog tipsDialog;
 
     /**
-     * 保存二维码弹窗
+     * Save QR code dialog
      */
     private SaveQRCodeDialog saveQRCodeDialog;
 
     /**
-     * UI处理
+     * UI processing
      */
     private final Handler uiHandler = new Handler(Looper.getMainLooper(), msg -> {
         if (msg.what == MSG_CONFIGURE_SETTINGS) {
@@ -145,16 +145,16 @@ public class AuracastTransmitterFragment extends DeviceControlFragment {
         binding.viewToolBar.tvTitle.setText(getString(R.string.configure_auracast_broadcast));
         binding.viewToolBar.tvLeft.setOnClickListener(v -> exit());
 
-        //设备设置
+        //Device settings
         binding.viewVolume.sbProgress.setMax(100);
         binding.viewTransmitPower.sbProgress.setMax(10);
-        //广播名
+        //Broadcast name
         UIHelper.updateItemSettingsTextUI(binding.viewBroadcastName, getString(R.string.broadcast_name), "", true, false, v -> {
             final TransmitterSettings settings = viewModel.getSettingsInfo();
-            if (null == settings) return; //未读取配置，不允许操作
+            if (null == settings) return; //Config not read; operation not allowed
             showInputNameDialog(settings.getBroadcastName());
         });
-        //音量
+        //Volume
         UIHelper.updateItemSettingsProgressUI(binding.viewVolume, getString(R.string.volume), 0, new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
@@ -171,7 +171,7 @@ public class AuracastTransmitterFragment extends DeviceControlFragment {
 
             }
         });
-        //发射功率
+        //Transmit power
         UIHelper.updateItemSettingsProgressUI(binding.viewTransmitPower, getString(R.string.transmit_power), 0, "0",
                 new SeekBar.OnSeekBarChangeListener() {
                     @Override
@@ -186,7 +186,7 @@ public class AuracastTransmitterFragment extends DeviceControlFragment {
 
                     @Override
                     public void onStopTrackingTouch(SeekBar seekBar) {
-                        //操作延时300ml, 避免频繁设置广播功耗
+                        //Operation delay 300 ms, to avoid frequently setting the broadcast power consumption
                         int progress = seekBar.getProgress();
                         uiHandler.removeMessages(MSG_CONFIGURE_SETTINGS);
                         uiHandler.sendMessageDelayed(uiHandler.obtainMessage(MSG_CONFIGURE_SETTINGS, AuracastAssistantViewModel.OP_SET_TRANSMIT_POWER,
@@ -194,17 +194,17 @@ public class AuracastTransmitterFragment extends DeviceControlFragment {
                     }
                 });
 
-        /// 基础配置
-        // 广播配置
+        /// Basic config
+        // Broadcast config
         UIHelper.updateItemSettingsTextUI(binding.viewBroadcastConfiguration, getString(R.string.broadcast_configuration), "", true, false,
                 v -> {
-                    //暂不支持
+                    //Not supported yet
                 });
-        // 密钥开关
+        // Key switch
         UIHelper.updateItemSettingsSwitchUI(binding.viewEncryptionSettings, getString(R.string.encryption_settings), 0, false, (buttonView, isChecked) -> {
             updateEncryptionSettingsUI(isChecked);
             final TransmitterSettings settings = viewModel.getSettingsInfo();
-            if (null == settings) return; //未读取配置，不允许操作
+            if (null == settings) return; //Config not read; operation not allowed
             boolean isEncryption = viewModel.isEncryption();
             if (isEncryption != isChecked) {
                 byte[] broadcastCode = null;
@@ -218,34 +218,34 @@ public class AuracastTransmitterFragment extends DeviceControlFragment {
                 viewModel.setEncryptionSettings(new EncryptionSettings(isChecked, broadcastCode));
             }
         });
-        // 密钥设置
+        // Key settings
         UIHelper.updateItemSettingsTextUI(binding.viewBroadcastCode, getString(R.string.broadcast_code), "", true, false, v -> {
             if (!binding.viewEncryptionSettings.switchBtn.isChecked()) return;
             OpResult<Object> opResult = viewModel.opResultMLD.getValue();
             if (opResult != null && opResult.getOp() == AuracastAssistantViewModel.OP_SET_ENCRYPTION_SETTINGS) {
-                viewModel.opResultMLD.setValue(null); //进入设置界面之前，清空上一次操作结果
+                viewModel.opResultMLD.setValue(null); //Before entering the settings screen, clear the previous operation result
             }
             ContentActivity.startActivity(requireContext(), SetBroadcastCodeFragment.class.getCanonicalName(), getString(R.string.broadcast_code));
         });
         updateEncryptionSettingsUI(false);
-        // 音频格式
+        // Audio format
         UIHelper.updateItemSettingsTextUI(binding.viewAudioFormat, getString(R.string.audio_format), "", true, false, v -> {
             OpResult<Object> opResult = viewModel.opResultMLD.getValue();
             if (opResult != null && opResult.getOp() == AuracastAssistantViewModel.OP_SET_AUDIO_FORMAT) {
-                viewModel.opResultMLD.setValue(null); //进入设置界面之前，清空上一次操作结果
+                viewModel.opResultMLD.setValue(null); //Before entering the settings screen, clear the previous operation result
             }
             ContentActivity.startActivity(requireContext(), AudioFormatFragment.class.getCanonicalName(), getString(R.string.audio_format));
         });
-        /// 安全设置
-        // 密码
+        /// Security settings
+        // Password
         UIHelper.updateItemSettingsTextUI(binding.viewLoginPassword, getString(R.string.password), "", true, false, v -> {
             ContentActivity.startActivity(requireContext(), ModifyLoginPwdFragment.class.getCanonicalName(), getString(R.string.password));
         });
 
-        //生成二维码
+        //Generate QR code
         binding.btnCreateQrCode.setOnClickListener(v -> {
             final TransmitterSettings settings = viewModel.getSettingsInfo();
-            if (null == settings) return; //未读取配置，不允许操作
+            if (null == settings) return; //Config not read; operation not allowed
             final EncryptionSettings encryptionSettings = settings.getEncryptionSettings();
             String password;
             try {
@@ -284,7 +284,7 @@ public class AuracastTransmitterFragment extends DeviceControlFragment {
     }
 
     private void exit() {
-        if (viewModel.isSettingsChange) { //配置被修改
+        if (viewModel.isSettingsChange) { //Config has been changed
             showTipsDialog();
             return;
         }

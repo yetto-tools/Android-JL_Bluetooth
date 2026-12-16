@@ -11,31 +11,31 @@ import com.jieli.btsmart.tool.ai.doubao.basic.AIConfig;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 应用信息
+ * @desc App info
  * @since 2025/6/24
  */
 public class App implements Parcelable {
 
     /**
-     * 应用标识
+     * App ID
      *
-     * <p>必要项</p>
+     * <p>Required</p>
      */
     @SerializedName("appid")
     private final String appId;
     /**
-     * 应用令牌
+     * App token
      *
      * <p>
-     * 必要项<br/>
-     * 目前未生效，使用默认值即可
+     * Required<br/>
+     * Currently not in effect; the default value is fine
      * </p>
      */
     private final String token;
     /**
-     * 业务集群
+     * Business cluster
      * <p>
-     * 必要项
+     * Required
      * </p>
      */
     private final String cluster;

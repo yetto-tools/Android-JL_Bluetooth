@@ -6,7 +6,7 @@ import com.jieli.btsmart.ui.widget.wheelview.view.WheelView;
 
 
 /**
- * 手势监听
+ * Gesture listener
  */
 public final class LoopViewGestureListener extends android.view.GestureDetector.SimpleOnGestureListener {
 

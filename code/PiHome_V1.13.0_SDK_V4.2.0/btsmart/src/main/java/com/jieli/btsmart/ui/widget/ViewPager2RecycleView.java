@@ -40,12 +40,12 @@ public class ViewPager2RecycleView extends RecyclerView {
         if (action == MotionEvent.ACTION_DOWN) {
             mDownEvent = e;
             mStartX = e.getX();
-            setViewPager2InputEnable(false);//禁止viewPager2的滑动处理
+            setViewPager2InputEnable(false);//Disable swipe handling of viewPager2
         } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
             setViewPager2InputEnable(true);
             mDownEvent = null;
         } else if (action == MotionEvent.ACTION_MOVE) {
-            //判断第一次移动是否需要禁止ViewPager2的滑动
+            //Check whether swiping of ViewPager2 needs to be disabled on the first move
             if (mDownEvent != null) {
                 float x = e.getX();
                 float div = x - mStartX;

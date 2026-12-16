@@ -40,7 +40,7 @@ import java.util.List;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 选择语言界面
+ * @desc Language selection screen
  * @since 2025/5/27
  */
 public class SelectLanguageFragment extends DeviceControlFragment {

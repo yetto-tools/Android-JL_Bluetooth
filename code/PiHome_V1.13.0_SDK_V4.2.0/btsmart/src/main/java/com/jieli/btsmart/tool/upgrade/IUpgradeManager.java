@@ -1,7 +1,7 @@
 package com.jieli.btsmart.tool.upgrade;
 
 /**
- * 升级管理模块接口
+ * Upgrade management module interface
  *
  * @author zqjasonZhong
  * @date 2018/12/24

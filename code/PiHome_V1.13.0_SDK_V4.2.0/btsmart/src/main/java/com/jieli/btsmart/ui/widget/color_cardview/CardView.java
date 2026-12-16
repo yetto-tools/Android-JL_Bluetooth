@@ -326,7 +326,7 @@ public class CardView extends FrameLayout {
     /**
      * Updates the background color of the CardView
      *
-     * 使用之前确保添加了shadowColorStart和shadowColorEnd，否则会出错Class转化异常
+     * Before use, make sure shadowColorStart and shadowColorEnd are added; otherwise a Class conversion exception occurs
      * @param color The new color to set for the card background
      *
      * @attr ref android.support.v7.cardview.R.styleable#CardView_cardBackgroundColor

@@ -150,16 +150,16 @@ public class MyDevicePresenterImpl extends BluetoothBasePresenter implements IMy
     }
 
     /*
-     * 判断是否能用TWS命令
+     * Check whether TWS commands can be used
      *
-     * @return 结果
+     * @return result
      */
     @Override
     public boolean isCanUseTws() {
         return UIHelper.isSupportTws(mRCSPController, getConnectingDevice());
     }
 
-    //检测是否可以去连接设备
+    //Check whether the device can be connected
     private boolean checkCanConnectToDevice(BluetoothDevice device) {
         if (device == null) {
             return false;
@@ -169,7 +169,7 @@ public class MyDevicePresenterImpl extends BluetoothBasePresenter implements IMy
         } else if (isDevConnecting()) {
             mView.onDevConnectionError(SConstant.ERR_DEV_CONNECTING, MainApplication.getApplication().getString(R.string.device_connecting_tips));
             return false;
-        } else if (checkConnectedEdrIsOverLimit(device)) { //连接设备已达到上限
+        } else if (checkConnectedEdrIsOverLimit(device)) { //Connected devices have reached the limit
             mView.onDevConnectionError(SConstant.ERR_EDR_MAX_CONNECTION, MainApplication.getApplication().getString(R.string.connect_device_over_limit));
             return false;
         }
@@ -207,7 +207,7 @@ public class MyDevicePresenterImpl extends BluetoothBasePresenter implements IMy
         for (BluetoothDevice edrDevice : devices) {
             if (edrDevice.getType() == BluetoothDevice.DEVICE_TYPE_CLASSIC ||
                     edrDevice.getType() == BluetoothDevice.DEVICE_TYPE_UNKNOWN) {
-                //是相同设备，但是未连接通讯协议
+                //Same device, but the communication protocol is not connected
                 if (DeviceAddrManager.getInstance().isMatchDevice(edrDevice, device) && !isConnectedDevice(device)) {
                     return false;
                 }

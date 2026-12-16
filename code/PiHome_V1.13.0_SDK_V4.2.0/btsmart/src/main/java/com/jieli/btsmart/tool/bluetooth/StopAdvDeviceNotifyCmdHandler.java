@@ -38,7 +38,7 @@ public class StopAdvDeviceNotifyCmdHandler extends BTEventCallback {
             BluetoothHelper.getInstance().sendCommand(device, CommandBuilder.buildStopDeviceNotifyADVInfoCmd(), null);
         }
 //        else if (cmd.getId() == Command.CMD_ADV_DEV_REQUEST_OPERATION) {
-//            //暂时没有使用这个功能
+//            //Not used for now
 //            RequestAdvOpCmd requestAdvOpCmd = (RequestAdvOpCmd) cmd;
 //            RequestAdvOpParam param = requestAdvOpCmd.getParam();
 //            if (param.getOp() == Constants.ADV_REQUEST_OP_UPDATE_CONFIGURE) {

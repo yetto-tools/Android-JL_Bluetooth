@@ -17,7 +17,7 @@ import java.util.List;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 噪声处理适配器
+ * @desc Noise-processing adapter
  * @since 2021/3/26
  */
 public class VoiceModeAdapter extends BaseQuickAdapter<VoiceModeItem, BaseViewHolder> {
@@ -60,10 +60,10 @@ public class VoiceModeAdapter extends BaseQuickAdapter<VoiceModeItem, BaseViewHo
     @SuppressLint("NotifyDataSetChanged")
     public void handleVoiceModeItem(VoiceModeItem item) {
         if (item != null) {
-            if (!selectList.contains(item)) {//不在列表内，添加
+            if (!selectList.contains(item)) {//Not in the list; add it
                 selectList.add(item);
             } else {
-                if (selectList.size() > 2) { //2个以上才能删除降噪模式
+                if (selectList.size() > 2) { //Noise-reduction mode can only be removed when more than 2 are selected
                     selectList.remove(item);
                 }
             }

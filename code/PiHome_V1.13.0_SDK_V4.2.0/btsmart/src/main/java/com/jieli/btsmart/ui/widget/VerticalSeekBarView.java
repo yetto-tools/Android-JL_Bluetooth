@@ -101,7 +101,7 @@ public class VerticalSeekBarView extends View {
         float x = getWidth() / 2f;
         Bitmap bitmap = isActive() ? thumbSelectedImage : thumbImage;
         canvas.drawLine(x, getProgressStartY(), x, getProgressEndY(), mProgressPaint);
-        //处理部分手机startY和endY相同时起点无效并自动默认为原点（0,0）的问题，目前发现三星SM-G9200有此问题
+        //Handles the issue on some phones where startY and endY are the same, making the start point invalid so it defaults to the origin (0,0); currently found on Samsung SM-G9200
         if (currentProgressY != getProgressEndY()) {
             canvas.drawLine(x, currentProgressY, x, getProgressEndY(), mSelectedProgressPaint);
         }
@@ -207,9 +207,9 @@ public class VerticalSeekBarView extends View {
 
 
     public void setValue(int value) {
-        //去设置抖动问题
+        //Fix jitter when setting values
         if (isActive()) {
-            //滑动状态或者值相等则忽略设置值
+            //If sliding or the value is equal, ignore the set
             return;
         }
 

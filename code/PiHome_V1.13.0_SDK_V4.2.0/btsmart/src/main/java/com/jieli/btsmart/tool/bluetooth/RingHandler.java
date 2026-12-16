@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 铃声处理类
+ * Ringtone handling class
  *
  * @author zqjasonZhong
  * @since 2020/7/24
@@ -81,13 +81,13 @@ public class RingHandler {
     }
 
     /**
-     * 从系统中获取当前闹钟铃声
+     * Get the current alarm ringtone from the system
      *
-     * @return 当前闹钟铃声
+     * @return current alarm ringtone
      */
     private Ringtone getCurrentAlarmRing() {
 //        Uri currentAlarm = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
-        Uri currentAlarm = RingtoneManager.getActualDefaultRingtoneUri(mContext, RingtoneManager.TYPE_ALARM); //系统当前  闹钟铃声
+        Uri currentAlarm = RingtoneManager.getActualDefaultRingtoneUri(mContext, RingtoneManager.TYPE_ALARM); //System current alarm ringtone
         Ringtone ringtone = RingtoneManager.getRingtone(mContext, currentAlarm);
         JL_Log.d(TAG, "getCurrentAlarmRing : " + currentAlarm + ", ringtone : " + ringtone);
         if (ringtone == null) {
@@ -99,9 +99,9 @@ public class RingHandler {
     }
 
     /**
-     * 获取当前闹钟铃声
+     * Get the current alarm ringtone
      *
-     * @return 当前闹钟铃声
+     * @return current alarm ringtone
      */
     public Ringtone getAlarmRing() {
         if (mAlarmRing == null) {
@@ -111,23 +111,23 @@ public class RingHandler {
     }
 
     /**
-     * 当前铃声是否播放
+     * Whether the current ringtone is playing
      *
-     * @return 结果
+     * @return result
      */
     public boolean isPlayAlarmRing() {
         return mAlarmRing != null && mAlarmRing.isPlaying();
     }
 
     /**
-     * 播放闹钟铃声
+     * Play the alarm ringtone
      */
     public void playAlarmRing(int type, long timeout) {
         if (mAlarmRing == null) {
             mAlarmRing = getCurrentAlarmRing();
         }
         if (mAlarmRing != null) {
-            if (PlayControlImpl.getInstance().isPlay()) { //有正在播放音乐，先暂停
+            if (PlayControlImpl.getInstance().isPlay()) { //Music is playing; pause it first
                 PlayControlImpl.getInstance().pause();
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -136,11 +136,11 @@ public class RingHandler {
             }
             AudioAttributes audioAttributes;
             AudioAttributes.Builder build;
-            if (type == Constants.SEARCH_TYPE_DEVICE) { //找设备
+            if (type == Constants.SEARCH_TYPE_DEVICE) { //Find device
                 build = new AudioAttributes.Builder()
                         .setLegacyStreamType(AudioManager.STREAM_MUSIC)
                         .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC);
-            } else { //找手机
+            } else { //Find phone
                 build = new AudioAttributes.Builder()
                         .setLegacyStreamType(AudioManager.STREAM_RING);
             }
@@ -167,7 +167,7 @@ public class RingHandler {
     }
 
     /**
-     * 关闭闹钟铃声
+     * Stop the alarm ringtone
      */
     public void stopAlarmRing() {
         if (mAlarmRing != null && mAlarmRing.isPlaying()) {

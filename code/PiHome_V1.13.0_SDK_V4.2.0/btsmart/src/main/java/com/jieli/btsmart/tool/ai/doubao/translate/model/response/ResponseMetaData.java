@@ -10,32 +10,32 @@ import com.jieli.btsmart.tool.ai.doubao.basic.AIConfig;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 回复元数据
+ * @desc Response metadata
  * @since 2025/6/24
  */
 public class ResponseMetaData implements Parcelable {
     /**
-     * 请求ID
+     * Request ID
      */
     private final String RequestId;
     /**
-     * 操作行为
+     * Operation action
      */
     private final String Action;
     /**
-     * 版本
+     * Version
      */
     private final String Version;
     /**
-     * 服务类型
+     * Service type
      */
     private final String Service;
     /**
-     * 地区
+     * Region
      */
     private final String Region;
     /**
-     * 错误信息
+     * Error info
      */
     private final Error Error;
 

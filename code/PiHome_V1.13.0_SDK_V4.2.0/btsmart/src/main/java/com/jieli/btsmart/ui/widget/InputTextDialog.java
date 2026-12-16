@@ -25,7 +25,7 @@ import androidx.fragment.app.FragmentTransaction;
 import com.jieli.btsmart.R;
 
 /**
- * 输入文本弹框
+ * Text input dialog
  *
  * @author zqjasonZhong
  * @date 2019/7/31

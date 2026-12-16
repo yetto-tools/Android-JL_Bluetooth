@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * 广播包信息处理
+ * Advertising packet info handling
  *
  * @author zqjasonZhong
  * @date 2019/8/6
@@ -129,38 +129,38 @@ public class BleScanMessageHandler {
             chargingBin = fillProductDesign(scanMessage, action, isCharging, chargingBinQuantity, scene, failedRes);
         }
         /*
-         * 左耳存在（默认左耳是主机）
-         * 电量为0，视为设备不存在
-         * 电量大于0，视为设备存在
+         * Left earbud present (the left earbud is the primary by default)
+         * Battery level 0: treat the device as not present
+         * Battery level above 0: treat the device as present
          */
         if (leftQuantity > 0) {
             ProductDesignItem firstItem = new ProductDesignItem();
             ProductDesignItem secondItem = null;
 
-            //第一视图
-            firstItem.setFirstProduct(left);  //增加视图1的第一产品信息
+            //First view
+            firstItem.setFirstProduct(left);  //Add the first product info to view 1
 
-            if (rightQuantity > 0) { //右耳存在
-                if (chargingBinQuantity > 0) { //充电仓存在， 说明是两只耳机在仓的情况
-                    firstItem.setSecondProduct(right); //增加视图1的第二产品信息
-                    firstItem.setType(ProductDesignItem.VIEW_TYPE_DOUBLE); //修改为双设备布局
+            if (rightQuantity > 0) { //Right earbud present
+                if (chargingBinQuantity > 0) { //Charging case present: both earbuds are in the case
+                    firstItem.setSecondProduct(right); //Add the second product info to view 1
+                    firstItem.setType(ProductDesignItem.VIEW_TYPE_DOUBLE); //Change to the dual-device layout
 
-                    //第二视图
+                    //Second view
                     secondItem = new ProductDesignItem();
-                    secondItem.setType(ProductDesignItem.VIEW_TYPE_SINGLE); //默认是单设备布局
-                    secondItem.setFirstProduct(chargingBin); //增加充电仓产品设计
-                } else { //充电仓不在
-                    //左耳不在充电状态和右耳不在充电状态，而且是耳机类型
+                    secondItem.setType(ProductDesignItem.VIEW_TYPE_SINGLE); //Default is the single-device layout
+                    secondItem.setFirstProduct(chargingBin); //Add the charging case product design
+                } else { //Charging case not present
+                    //Left earbud is not charging and right earbud is not charging, and the device is an earphone type
                     boolean isHeadset = scanMessage.getDeviceType() == JL_DeviceType.JL_DEVICE_TYPE_TWS_HEADSET_V1 || scanMessage.getDeviceType() == JL_DeviceType.JL_DEVICE_TYPE_TWS_HEADSET_V2;
                     if (!scanMessage.isLeftCharging() && !scanMessage.isRightCharging() && isHeadset) {
-                        //重置为双耳机产品信息
+                        //Reset to the dual-earbud product info
                         scene = ProductModel.MODEL_DOUBLE_HEADSET.getValue();
                         isCharging = false;
                         failedRes = DefaultResFactory.createByDeviceType(scanMessage.getDeviceType(),scanMessage.getVersion()).getDoubleImg();
-                        int quantity = Math.min(leftQuantity, rightQuantity);//取最低值显示
+                        int quantity = Math.min(leftQuantity, rightQuantity);//Show the lowest value
                         ProductDesign doubleDesign = fillProductDesign(scanMessage, action, isCharging, quantity, scene, failedRes);
                         firstItem.setFirstProduct(doubleDesign);
-                        firstItem.setType(ProductDesignItem.VIEW_TYPE_SINGLE); //设备单设备布局
+                        firstItem.setType(ProductDesignItem.VIEW_TYPE_SINGLE); //Single-device layout
                     } else {
                         firstItem.setType(ProductDesignItem.VIEW_TYPE_SINGLE);
 
@@ -170,29 +170,29 @@ public class BleScanMessageHandler {
                     }
                 }
             } else {
-                if (chargingBinQuantity > 0) { //充电仓存在， 说明是一只耳机在仓的情况
-                    //第二视图
+                if (chargingBinQuantity > 0) { //Charging case present: one earbud is in the case
+                    //Second view
                     secondItem = new ProductDesignItem();
-                    secondItem.setType(ProductDesignItem.VIEW_TYPE_SINGLE); //默认是单设备布局
-                    secondItem.setFirstProduct(chargingBin); //增加充电仓产品设计
+                    secondItem.setType(ProductDesignItem.VIEW_TYPE_SINGLE); //Default is the single-device layout
+                    secondItem.setFirstProduct(chargingBin); //Add the charging case product design
                 }
             }
             itemList.add(firstItem);
             if (secondItem != null) {
                 itemList.add(secondItem);
             }
-        } else if (rightQuantity > 0) { //右设备在线，考虑到音箱的情况
+        } else if (rightQuantity > 0) { //Right device online; this considers the speaker case
             ProductDesignItem firstItem = new ProductDesignItem();
             firstItem.setType(ProductDesignItem.VIEW_TYPE_SINGLE);
-            //第一设备布局
-            firstItem.setFirstProduct(right);  //默认右耳机产品设计
+            //First device layout
+            firstItem.setFirstProduct(right);  //Default right-earbud product design
             itemList.add(firstItem);
 
-            if (chargingBinQuantity > 0) { //充电仓存在， 说明是一只耳机在仓的情况
-                //第二视图
+            if (chargingBinQuantity > 0) { //Charging case present: one earbud is in the case
+                //Second view
                 ProductDesignItem secondItem = new ProductDesignItem();
-                secondItem.setType(ProductDesignItem.VIEW_TYPE_SINGLE); //默认是单设备布局
-                secondItem.setFirstProduct(chargingBin); //增加充电仓产品设计
+                secondItem.setType(ProductDesignItem.VIEW_TYPE_SINGLE); //Default is the single-device layout
+                secondItem.setFirstProduct(chargingBin); //Add the charging case product design
                 itemList.add(secondItem);
             }
         }
@@ -212,24 +212,24 @@ public class BleScanMessageHandler {
         design.setAction(action);
         design.setCharging(isCharging);
         design.setQuantity(quantity);
-        //设置布局的场景
+        //Scene for setting the layout
         design.setScene(scene);
-        //获取缓存的服务器图片
+        //Get cached server image
         String fileUrl = ProductUtil.findCacheDesign(mContext, vid, uid, pid, scene);
-        if (!TextUtils.isEmpty(fileUrl)) { //获取缓存图片地址成功
+        if (!TextUtils.isEmpty(fileUrl)) { //Cached image address obtained successfully
             design.setImageUrl(fileUrl);
             design.setGif(ProductUtil.isGifFile(fileUrl));
         }
-        //设置设备默认图(判断是音箱还是耳机)
+        //Set the device default image (determine whether it is a speaker or earphone)
         design.setFailedRes(failedRes);
         return design;
     }
 
     public void requestProductDesignFromService(final BleScanMessage scanMessage, final List<ProductDesignItem> dataList, final OnServiceUpdateCallback callback) {
         if (mContext == null || scanMessage == null) return;
-        if (!ProductUtil.getUpdateService(scanMessage.getEdrAddr()) && !isContainsInterceptor(scanMessage.getEdrAddr())) { //检查是否已经从服务器更新过数据
+        if (!ProductUtil.getUpdateService(scanMessage.getEdrAddr()) && !isContainsInterceptor(scanMessage.getEdrAddr())) { //Check whether data has already been updated from the server
             JL_Log.i(TAG, "requestProductDesign :: " + scanMessage);
-            interceptor.add(scanMessage.getEdrAddr()); //添加下载黑名单列表
+            interceptor.add(scanMessage.getEdrAddr()); //Add the blacklist download
             JL_HttpClient.getInstance().requestProductDesign(scanMessage.getUid(), scanMessage.getPid(), new IActionListener<List<ProductDesignMessage>>() {
                 @Override
                 public void onSuccess(List<ProductDesignMessage> response) {
@@ -263,14 +263,14 @@ public class BleScanMessageHandler {
         List<ProductDesignItem> itemList = new ArrayList<>();
         ProductDesignItem firstItem = new ProductDesignItem();
         ProductDesignItem secondItem = new ProductDesignItem();
-        //第一设备布局
+        //First device layout
         String scene = ProductModel.MODEL_DOUBLE_HEADSET.getValue();
         boolean isCharging = scanMessage.isLeftCharging() && scanMessage.isRightCharging();
         int failedRes = DefaultResFactory.createByDeviceType(scanMessage.getDeviceType(),scanMessage.getVersion()).getDoubleImg();
         int quantity = Math.min(scanMessage.getLeftDeviceQuantity(), scanMessage.getRightDeviceQuantity());
         ProductDesign doubleHeadset = fillProductDesign(scanMessage, action, isCharging, quantity, scene, failedRes);
         firstItem.setType(ProductDesignItem.VIEW_TYPE_SINGLE);
-        firstItem.setFirstProduct(doubleHeadset);  //默认左耳机产品设计
+        firstItem.setFirstProduct(doubleHeadset);  //Default left-earbud product design
 
 //        ProductDesign second = new ProductDesign();
 //        second.setAction(action);
@@ -286,17 +286,17 @@ public class BleScanMessageHandler {
 //            second.setImageUrl(null);
 //            second.setGif(false);
 //        }
-//        firstItem.setSecondProduct(second); //默认右耳机产品设计
+//        firstItem.setSecondProduct(second); //Default right-earbud product design
         firstItem.setType(ProductDesignItem.VIEW_TYPE_SINGLE);
 
-        //第二设备布局
+        //Second device layout
         secondItem.setType(ProductDesignItem.VIEW_TYPE_SINGLE);
         scene = ProductModel.MODEL_DEVICE_CHARGING_BIN_IDLE.getValue();
         isCharging = scanMessage.isDeviceCharging();
         failedRes = DefaultResFactory.createByDeviceType(scanMessage.getDeviceType(),scanMessage.getVersion()).getBinImg();
         quantity = scanMessage.getChargingBinQuantity();
         ProductDesign chargingBin = fillProductDesign(scanMessage, action, isCharging, quantity, scene, failedRes);
-        secondItem.setFirstProduct(chargingBin);  //默认充电仓产品设计
+        secondItem.setFirstProduct(chargingBin);  //Default charging case product design
 
         itemList.add(firstItem);
         itemList.add(secondItem);
@@ -308,16 +308,16 @@ public class BleScanMessageHandler {
         List<ProductDesignItem> itemList = new ArrayList<>();
         ProductDesignItem firstItem = new ProductDesignItem();
         ProductDesignItem secondItem = null;
-        //第一设备布局
+        //First device layout
         String scene = ProductModel.MODEL_DEVICE_LEFT_IDLE.getValue();
         boolean isCharging = scanMessage.isLeftCharging();
         int failedRes = DefaultResFactory.createByDeviceType(scanMessage.getDeviceType(),scanMessage.getVersion()).getLeftImg();
         int quantity = scanMessage.getLeftDeviceQuantity();
         ProductDesign left = fillProductDesign(scanMessage, action, isCharging, quantity, scene, failedRes);
-        firstItem.setFirstProduct(left);  //默认第一音箱产品设计
+        firstItem.setFirstProduct(left);  //Default first speaker product design
         firstItem.setType(ProductDesignItem.VIEW_TYPE_SINGLE);
 
-        //第二设备布局
+        //Second device layout
         if (scanMessage.getRightDeviceQuantity() > 0) {
             secondItem = new ProductDesignItem();
             secondItem.setType(ProductDesignItem.VIEW_TYPE_SINGLE);
@@ -326,7 +326,7 @@ public class BleScanMessageHandler {
             failedRes = DefaultResFactory.createByDeviceType(scanMessage.getDeviceType(),scanMessage.getVersion()).getRightImg();
             quantity = scanMessage.getRightDeviceQuantity();
             ProductDesign right = fillProductDesign(scanMessage, action, isCharging, quantity, scene, failedRes);
-            secondItem.setFirstProduct(right);  //默认第二音箱产品设计
+            secondItem.setFirstProduct(right);  //Default second speaker product design
         }
 
         itemList.add(firstItem);
@@ -351,7 +351,7 @@ public class BleScanMessageHandler {
     public void handleGetProductMessage(List<ProductDesignMessage> response, BleScanMessage scanMessage,
                                         List<ProductDesignItem> dataList, OnServiceUpdateCallback callback) {
         if (response != null && response.size() > 0) {
-            if (hashTaskList == null || hashTaskList.size() == 0) { //记录加载任务
+            if (hashTaskList == null || hashTaskList.size() == 0) { //Record the loading task
                 hashTaskList = new HashSet<>();
                 for (ProductDesignMessage data : response) {
                     if (!TextUtils.isEmpty(data.getUrl())) {
@@ -365,7 +365,7 @@ public class BleScanMessageHandler {
                 if (!TextUtils.isEmpty(url)) {
                     String outPathUrl = ProductUtil.formatOutPath(mContext, scanMessage.getVid(), scanMessage.getUid(), scanMessage.getPid(),
                             message.getScene(), message.getHash(), message.getType());
-                    if (FileUtil.checkFileExist(outPathUrl)) { //确认文件是否存在
+                    if (FileUtil.checkFileExist(outPathUrl)) { //Check whether the file exists
                         if (design != null && !outPathUrl.equals(design.getImageUrl())) {
                             design.setImageUrl(outPathUrl);
                             if (ProductDesignMessage.TYPE_GIF.equals(message.getType())) {
@@ -382,9 +382,9 @@ public class BleScanMessageHandler {
                             ProductUtil.saveProductMessage(mContext, scanMessage.getVid(), scanMessage.getUid(), scanMessage.getPid(), json);
                         }
                         removeTaskList(scanMessage.getEdrAddr(), message.getHash());
-                    } else { //文件不存在，下载文件
+                    } else { //File does not exist; download it
                         String fileUrl = ProductUtil.findCacheDesign(mContext, scanMessage.getVid(), scanMessage.getUid(), scanMessage.getPid(), message.getScene());
-                        if (!TextUtils.isEmpty(fileUrl) && FileUtil.checkFileExist(fileUrl)) { //删除旧产品图片
+                        if (!TextUtils.isEmpty(fileUrl) && FileUtil.checkFileExist(fileUrl)) { //Delete the old product image
                             JL_Log.w(TAG, "old file path : " + fileUrl);
                             FileUtil.deleteFile(new File(fileUrl));
                         }

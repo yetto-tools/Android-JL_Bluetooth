@@ -27,23 +27,23 @@ import java.util.concurrent.Executors;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译功能存储器
+ * @desc Translation feature storage
  * @since 2025/8/12
  */
 public class TranslationRepository {
 
     private static final String TAG = TranslationRepository.class.getSimpleName();
     /**
-     * 单例对象
+     * Singleton instance
      */
     private static volatile TranslationRepository instance;
     /**
-     * 翻译记录操作
+     * Translation record operations
      */
     @NonNull
     private final TranslationDao mDao;
     /**
-     * 任务线程池
+     * Task thread pool
      */
     private final ExecutorService service;
 

@@ -26,7 +26,7 @@ import com.jieli.filebrowse.bean.SDCardBean;
 
 
 /**
- * 设备音乐控制器
+ * Device music controller
  */
 public class MusicControlFragment extends BaseFragment {
 
@@ -104,11 +104,11 @@ public class MusicControlFragment extends BaseFragment {
 
     private void toMusicListByFun() {
         if (!mRCSPController.isDeviceConnected()) return;
-//        todo 跳转到音乐列表
+//        todo Navigate to the music list
         if (PlayControlImpl.getInstance().getMode() == PlayControlImpl.MODE_BT) {
             ContentActivity.startActivity(requireContext(), LocalMusicFragment.class.getCanonicalName(), getString(R.string.multi_media_local));
         } else if (PlayControlImpl.getInstance().getMode() == PlayControlImpl.MODE_MUSIC) {
-            //如果时音乐模式，则跳转到对应的文件列表
+            //If in music mode, navigate to the corresponding file list
             JL_Log.d(TAG, "toMusicListByFun : >>> music , " + mRCSPController.getDeviceInfo().getCurrentDevIndex());
             Bundle bundle = new Bundle();
             bundle.putInt(ContainerFragment.KEY_TYPE, mRCSPController.getDeviceInfo().getCurrentDevIndex() == SDCardBean.INDEX_USB ? SDCardBean.USB : SDCardBean.SD);
@@ -146,7 +146,7 @@ public class MusicControlFragment extends BaseFragment {
         @Override
         public void onModeChange(int mode) {
             super.onModeChange(mode);
-            //当在模式变为音乐模式且处于可见状态时，onStart一下
+            //When the mode changes to music mode and the screen is visible, call onStart
             if (isResumed() && mode == PlayControlImpl.MODE_MUSIC) {
                 PlayControlImpl.getInstance().onStart();
             }

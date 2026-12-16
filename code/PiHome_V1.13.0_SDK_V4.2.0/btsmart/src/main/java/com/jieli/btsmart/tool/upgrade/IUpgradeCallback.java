@@ -3,7 +3,7 @@ package com.jieli.btsmart.tool.upgrade;
 import com.jieli.bluetooth.bean.base.BaseError;
 
 /**
- * 升级流程的回调
+ * Upgrade flow callbacks
  *
  * @author zqjasonZhong
  * @date 2018/12/24
@@ -12,32 +12,32 @@ public interface IUpgradeCallback {
 
 
     /**
-     * OTA开始
+     * OTA started
      */
     void onStartOTA();
 
     /**
-     * 进度回调
+     * Progress callback
      *
-     * @param type 类型 <p>参数 : 0 - 数据校验, 1 - 数据传输</p>
-     * @param progress 进度
+     * @param type type <p>parameter: 0 - data verification, 1 - data transfer</p>
+     * @param progress progress
      */
     void onProgress(int type, float progress);
 
     /**
-     *  OTA结束
+     *  OTA ended
      */
     void onStopOTA();
 
     /**
-     * OTA取消
+     * OTA cancelled
      */
     void onCancelOTA();
 
     /**
-     * OTA失败
+     * OTA failed
      *
-     * @param error 错误信息
+     * @param error error info
      */
     void onError(BaseError error);
 }

@@ -28,7 +28,7 @@ import java.util.List;
  * @author zqjasonZhong
  * @since 2025/5/8
  * @email zhongzhuocheng@zh-jieli.com
- * @desc EQ模式对话框
+ * @desc EQ mode dialog
  */
 public class EqModeDialog extends CommonDialog {
 
@@ -65,7 +65,7 @@ public class EqModeDialog extends CommonDialog {
                 if (callback != null) {
                     EqInfo eqInfo = mAdapter.getItem(position).copy();
                     if (eqInfo.getMode() == EqInfo.MODE_CUSTOM) {
-                        //如果增益是0x7f时认为时切换到自定义模式
+                        //If the gain is 0x7f, treat it as switching to custom mode
                         byte[] value = new byte[eqInfo.getCount()];
                         Arrays.fill(value, (byte) 0x7f);
                         eqInfo.setValue(value);

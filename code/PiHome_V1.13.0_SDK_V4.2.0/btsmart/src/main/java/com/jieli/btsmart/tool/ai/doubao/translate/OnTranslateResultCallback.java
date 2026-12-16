@@ -10,14 +10,14 @@ import com.jieli.btsmart.data.model.translation.TranslationRecord;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译结果回调
+ * @desc Translation result callback
  * @since 2025/8/11
  */
 public interface OnTranslateResultCallback extends AITranslationCallback {
     /**
-     * 回调翻译记录
+     * Translation record callback
      *
-     * @param record TranslationRecord 翻译记录
+     * @param record TranslationRecord translation record
      */
     void onTranslateRecord(@NonNull TranslationRecord record);
 }

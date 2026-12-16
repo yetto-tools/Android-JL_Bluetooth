@@ -52,10 +52,10 @@ public class MultiMediaViewModel extends BtBasicVM {
                 removeList.add(allList.get(2));
             } else {
                 if (mDeviceMask != -1) {
-                    if ((mDeviceMask & 0x01) != 0x01) {//u盘
+                    if ((mDeviceMask & 0x01) != 0x01) {//USB drive
                         removeList.add(allList.get(1));
                     }
-                    if ((mDeviceMask & 0x02) != 0x02 && (mDeviceMask & 0x04) != 0x04) {//SD卡
+                    if ((mDeviceMask & 0x02) != 0x02 && (mDeviceMask & 0x04) != 0x04) {//SD card
                         removeList.add(allList.get(2));
                     }
                 } else {

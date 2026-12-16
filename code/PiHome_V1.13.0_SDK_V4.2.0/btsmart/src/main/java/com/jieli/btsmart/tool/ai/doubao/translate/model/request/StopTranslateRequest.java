@@ -10,13 +10,13 @@ import com.jieli.btsmart.tool.ai.doubao.basic.AIConfig;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 停止翻译指令
+ * @desc Stop-translation command
  * @since 2025/6/24
  */
 public class StopTranslateRequest implements Parcelable {
 
     /**
-     * 是否发完音频数据
+     * Whether all audio data has been sent
      */
     private final boolean End;
 

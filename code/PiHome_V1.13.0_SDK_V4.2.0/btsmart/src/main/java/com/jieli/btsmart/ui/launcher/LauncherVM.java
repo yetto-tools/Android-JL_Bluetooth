@@ -11,7 +11,7 @@ import com.jieli.btsmart.viewmodel.base.BaseViewModel;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 运行逻辑实现
+ * @desc Runtime logic
  * @since 2023/11/6
  */
 public class LauncherVM extends BaseViewModel {

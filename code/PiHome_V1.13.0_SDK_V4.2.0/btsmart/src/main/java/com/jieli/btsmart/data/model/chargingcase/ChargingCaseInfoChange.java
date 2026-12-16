@@ -9,7 +9,7 @@ import com.jieli.bluetooth.bean.charging_case.ChargingCaseInfo;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 彩屏仓信息改变参数
+ * @desc Parameters for changing color-screen charging case info
  * @since 2025/2/18
  */
 public class ChargingCaseInfoChange {

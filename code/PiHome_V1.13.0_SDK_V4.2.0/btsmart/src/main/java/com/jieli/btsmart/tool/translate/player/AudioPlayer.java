@@ -25,83 +25,83 @@ import java.util.concurrent.LinkedBlockingQueue;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 音频播放器
+ * @desc Audio player
  * @since 2025/8/18
  */
 public class AudioPlayer {
 
     private static final String TAG = AudioPlayer.class.getSimpleName();
     /**
-     * 声道数 --- 单声道
+     * Channels --- mono
      */
     public static final int CHANNEL_NUM = AudioFormat.CHANNEL_OUT_MONO;
     /**
-     * 音频格式 --- PCM_16Bit
+     * Audio format --- PCM_16Bit
      */
     public static final int AUDIO_FORMAT = AudioFormat.ENCODING_PCM_16BIT;
     /**
-     * 采样率 --- 16kHz
+     * Sample rate --- 16kHz
      */
     public static final int SAMPLE_RATE = 16000;
 
 
     /**
-     * 空闲状态
+     * Idle state
      */
     public static final int STATE_IDLE = 0;
     /**
-     * 正在播放
+     * Playing
      */
     public static final int STATE_PLAYING = 1;
     /**
-     * 暂停播放
+     * Paused
      */
     public static final int STATE_PAUSE = 2;
 
 
     /**
-     * PCM类型
+     * PCM type
      */
     private static final int TYPE_PCM = 0;
     /**
-     * WAV类型
+     * WAV type
      */
     private static final int TYPE_WAV = 1;
 
     /**
-     * 检查间隔
+     * Check interval
      */
     private static final long CHECK_INTERVAL = 50L;
     /**
-     * 检查超时
+     * Check timeout
      */
     private static final long CHECK_TIMEOUT = 3000L;
 
     /**
-     * 单例对象
+     * Singleton instance
      */
     private static volatile AudioPlayer instance;
 
     /**
-     * PCM播放器
+     * PCM player
      */
     @NonNull
     private final AudioTrack mAudioTrack;
     /**
-     * 音频播放器
+     * Audio player
      */
     @NonNull
     private final MediaPlayer mMediaPlayer;
     /**
-     * 任务线程池
+     * Task thread pool
      */
     private ExecutorService mThreadPool;
     /**
-     * 处理任务线程
+     * Processing task thread
      */
     private HandleTaskThread mHandleTaskThread;
     /**
-     * 播放音乐封装器
+     * Music playback wrapper
      */
     private volatile PlayMusicWrapper mWrapper;
 
@@ -115,9 +115,9 @@ public class AudioPlayer {
                         .setEncoding(AUDIO_FORMAT)
                         .setChannelMask(CHANNEL_NUM)
                         .build(),
-                AudioTrack.getMinBufferSize(SAMPLE_RATE, CHANNEL_NUM, AUDIO_FORMAT), //缓冲区大小
-                AudioTrack.MODE_STREAM, //流模式
-                AudioManager.AUDIO_SESSION_ID_GENERATE); //自动生成会话ID
+                AudioTrack.getMinBufferSize(SAMPLE_RATE, CHANNEL_NUM, AUDIO_FORMAT), //Buffer size
+                AudioTrack.MODE_STREAM, //Stream mode
+                AudioManager.AUDIO_SESSION_ID_GENERATE); //Auto-generate session ID
         mMediaPlayer = new MediaPlayer();
         mMediaPlayer.setOnCompletionListener(mp -> {
             JL_Log.i(TAG, "OnCompletion", "play finish.");
@@ -130,7 +130,7 @@ public class AudioPlayer {
         });
         mMediaPlayer.setOnPreparedListener(mp -> {
             JL_Log.i(TAG, "onPrepared", "---> start play");
-            mp.start(); //开始播放
+            mp.start(); //Start playback
             callbackStart(mp.getDuration(), 0);
         });
     }
@@ -360,11 +360,11 @@ public class AudioPlayer {
                 int progress = mMediaPlayer.getCurrentPosition();
                 int duration = mMediaPlayer.getDuration();
                 if (progress >= duration) {
-                    //播放完成
+                    //Playback complete
                     JL_Log.d(TAG, "calcProcess", "Play finish.");
                     return;
                 }
-                //回调进度
+                //Progress callback
                 final OnMusicStateCallback callback = wrapper.callback;
                 if (null != callback) {
                     callback.onProgress(filePath, progress);
@@ -390,12 +390,12 @@ public class AudioPlayer {
                 int position = mAudioTrack.getPlaybackHeadPosition();
                 int totalFrames = dataSize / 2;
                 if (position >= totalFrames) {
-                    //播放完成
+                    //Playback complete
                     JL_Log.d(TAG, "checkPlaybackStatus", "Play finish.");
                     callbackCompletion();
                     return;
                 }
-                //回调进度
+                //Progress callback
                 final OnMusicStateCallback callback = wrapper.callback;
                 if (null != callback) {
                     callback.onProgress(filePath, position);
@@ -570,8 +570,8 @@ public class AudioPlayer {
                 JL_Log.d(TAG, "switchToSpeaker", "originalVolume =  " + originalVolume + ", originalRouting : " + originalRouting);
                 long timeout = 0;
                 isScoConnected = false;
-                // 关闭蓝牙SCO
-                if (isBluetoothHeadsetConnected(audioManager)) { // 需要先检查蓝牙耳机是否连接
+                // Close Bluetooth SCO
+                if (isBluetoothHeadsetConnected(audioManager)) { // Check first whether the Bluetooth headset is connected
                     isScoConnected = audioManager.isBluetoothScoOn();
                     JL_Log.d(TAG, "switchToSpeaker", "isScoConnected --->  " + isScoConnected);
                     if (isScoConnected) {
@@ -596,9 +596,9 @@ public class AudioPlayer {
                     }
                 }
                 JL_Log.d(TAG, "switchToSpeaker", "mode --->  " + audioManager.getMode());
-                // 设置扬声器开启
+                // Turn on the speaker
                 JL_Log.d(TAG, "switchToSpeaker", "setSpeakerphoneOn --->  true");
-                audioManager.setSpeakerphoneOn(true); // 开启扬声器
+                audioManager.setSpeakerphoneOn(true); // Turn on the speaker
                 while (!audioManager.isSpeakerphoneOn()) {
                     try {
                         Thread.sleep(CHECK_INTERVAL);
@@ -612,15 +612,15 @@ public class AudioPlayer {
                     }
                 }
                 JL_Log.d(TAG, "switchToSpeaker", "isSpeakerphoneOn --->  " + audioManager.isSpeakerphoneOn());
-                // 调整音量到合适水平
+                // Adjust the volume to an appropriate level
                 int maxVolume = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
-                int targetVolume = (int) (maxVolume * 0.7); // 70%音量
+                int targetVolume = (int) (maxVolume * 0.7); // 70% volume
                 audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, targetVolume, 0);
 
                 JL_Log.d(TAG, "switchToSpeaker", "current volume : " + targetVolume + "/" + maxVolume);
 
-                // 再次检查SCO状态，关闭蓝牙SCO
-                if (isBluetoothHeadsetConnected(audioManager)) { // 需要先检查蓝牙耳机是否连接
+                // Check the SCO state again and close Bluetooth SCO
+                if (isBluetoothHeadsetConnected(audioManager)) { // Check first whether the Bluetooth headset is connected
                     boolean isScoConnected = audioManager.isBluetoothScoOn();
                     JL_Log.d(TAG, "switchToSpeaker", "check again, isScoConnected --->  " + isScoConnected);
                     if (isScoConnected) {
@@ -639,7 +639,7 @@ public class AudioPlayer {
             try {
                 long timeout = 0;
                 JL_Log.d(TAG, "resetAudioMode", "setSpeakerphoneOn --->  false");
-                audioManager.setSpeakerphoneOn(false); // 关闭扬声器
+                audioManager.setSpeakerphoneOn(false); // Turn off the speaker
                 while (audioManager.isSpeakerphoneOn()) {
                     try {
                         Thread.sleep(CHECK_INTERVAL);
@@ -654,7 +654,7 @@ public class AudioPlayer {
                 }
                 JL_Log.d(TAG, "resetAudioMode", "isSpeakerphoneOn --->  " + audioManager.isSpeakerphoneOn());
 
-                // 如果是蓝牙耳机并需要重新连接
+                // If it is a Bluetooth headset that needs to reconnect
                 if (isBluetoothHeadsetConnected(audioManager)) {
                     if (isScoConnected) {
                         JL_Log.d(TAG, "resetAudioMode", "start sco connect");
@@ -663,11 +663,11 @@ public class AudioPlayer {
                         audioManager.setBluetoothScoOn(true);
                     }
                 }
-                //恢复音量
+                //Restore the volume
                 audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, originalVolume, 0);
 
                 JL_Log.d(TAG, "resetAudioMode", "setMode ---> " + originalRouting);
-                audioManager.setMode(originalRouting); // 恢复普通模式
+                audioManager.setMode(originalRouting); // Restore normal mode
                 while (audioManager.getMode() != originalRouting) {
                     try {
                         Thread.sleep(CHECK_INTERVAL);

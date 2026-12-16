@@ -34,7 +34,7 @@ public class FMRulerView extends View {
      */
     private int mTextColor = Color.BLACK;
     /**
-     * Scale distance interval (dp）
+     * Scale distance interval (dp)
      */
     private float mScaleDistanceInterval = 0f;
     /**

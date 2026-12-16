@@ -18,7 +18,7 @@ import com.jieli.btsmart.MainApplication;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 设备双连信息缓存
+ * @desc Cache for dual-connection device info
  * @since 2023/9/20
  */
 public class DoubleConnectionSp {

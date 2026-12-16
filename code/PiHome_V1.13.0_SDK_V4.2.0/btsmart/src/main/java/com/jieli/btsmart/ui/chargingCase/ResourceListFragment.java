@@ -36,7 +36,7 @@ import java.util.List;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 资源列表界面
+ * @desc Resource list screen
  * @since 2023/12/7
  */
 public class ResourceListFragment extends SelectPhotoFragment {
@@ -62,29 +62,29 @@ public class ResourceListFragment extends SelectPhotoFragment {
     }
 
     /**
-     * 资源列表UI处理
+     * Resource list UI handling
      */
     private FragmentResourceListBinding mBinding;
     /**
-     * 资源列表逻辑
+     * Resource list logic
      */
     private ChargingCaseSettingViewModel mViewModel;
     /**
-     * 资源文件适配器
+     * Resource file adapter
      */
     private ResourceFileAdapter mAdapter;
 
     /**
-     * 顶部栏左上角控件
+     * Top bar upper-left control
      */
     private TextView tvTopLeft;
     /**
-     * 顶部栏右上角控件
+     * Top bar upper-right control
      */
     private TextView tvTopRight;
 
     /**
-     * 资源类型
+     * Resource type
      */
     @ChargingCaseInfo.ResourceType
     private int resourceType;
@@ -265,7 +265,7 @@ public class ResourceListFragment extends SelectPhotoFragment {
 
     private void handleEditState(int state) {
         switch (state) {
-            case ResourceFileAdapter.MODE_EDIT: { //编辑模式
+            case ResourceFileAdapter.MODE_EDIT: { //Edit mode
                 if (tvTopLeft != null) {
                     tvTopLeft.setText(getString(R.string.cancel));
                     tvTopLeft.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0);
@@ -277,7 +277,7 @@ public class ResourceListFragment extends SelectPhotoFragment {
                 UIHelper.show(mBinding.tvDelete);
                 break;
             }
-            case ResourceFileAdapter.MODE_EDIT_ALL_SELECTED: { //全选模式
+            case ResourceFileAdapter.MODE_EDIT_ALL_SELECTED: { //Select-all mode
                 if (tvTopLeft != null) {
                     tvTopLeft.setText(getString(R.string.cancel));
                     tvTopLeft.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0);
@@ -288,7 +288,7 @@ public class ResourceListFragment extends SelectPhotoFragment {
                 }
                 break;
             }
-            default: { //正常模式
+            default: { //Normal mode
                 if (tvTopLeft != null) {
                     tvTopLeft.setText("");
                     tvTopLeft.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_back_black, 0, 0, 0);

@@ -31,26 +31,26 @@ import java.util.List;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/11/20
- * note: Auracast发射端逻辑实现
+ * note: Auracast transmitter logic implementation
  */
 public class AuracastTransmitterViewModel extends AuracastAssistantViewModel {
 
     /**
-     * 回调登录状态
+     * Login state callback
      */
     public final MutableLiveData<Boolean> loginStateMLD = new MutableLiveData<>();
 
     /**
-     * 回调发射端设置信息
+     * Transmitter settings info callback
      */
     public final MutableLiveData<TransmitterSettings> transmitterSettingsMLD = new MutableLiveData<>();
 
     /**
-     * 配置是否被更改
+     * Whether the config was changed
      */
     public boolean isSettingsChange;
     /**
-     * 是否自动登录
+     * Whether to auto-login
      */
     private boolean isAutoLogin;
 
@@ -88,7 +88,7 @@ public class AuracastTransmitterViewModel extends AuracastAssistantViewModel {
                     return;
                 }
                 if (isAutoLogin && message == Constants.RESULT_BAD_PASSWORD) {
-                    //密码被修改了，清除记录的密码
+                    //The password was changed; clear the saved password
                     ConfigureKit.getInstance().deleteLoginPassword(getMac());
                 }
                 onError(device, new BaseError(ErrorCode.SUB_ERR_OP_FAILED, "Failed to login. reason : " + message)
@@ -130,7 +130,7 @@ public class AuracastTransmitterViewModel extends AuracastAssistantViewModel {
             @Override
             public void onSuccess(BluetoothDevice device, Integer message) {
                 if (message == Constants.RESULT_OK) {
-                    //重置密码成功，清除记录的登录密码
+                    //Password reset succeeded; clear the saved login password
                     ConfigureKit.getInstance().deleteLoginPassword(getMac());
                     opResultMLD.postValue(new OpResult<>(OP_MODIFY_LOGIN_PWD)
                             .setCode(OpResult.RES_SUCCESS));
@@ -217,7 +217,7 @@ public class AuracastTransmitterViewModel extends AuracastAssistantViewModel {
     private class SetResultCallback implements OnRcspActionCallback<List<SetResult>> {
 
         /**
-         * 操作码
+         * Operation code
          */
         private final int op;
 

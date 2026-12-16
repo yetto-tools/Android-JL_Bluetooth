@@ -15,12 +15,12 @@ import com.jieli.btsmart.R;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/11/24
- * note: 音频格式适配器
+ * note: Audio format adapter
  */
 public class AudioFormatAdapter extends BaseQuickAdapter<AudioFormat, BaseViewHolder> {
 
     /**
-     * 已选择的算法ID
+     * Selected algorithm ID
      */
     private int selectedId = 0;
 

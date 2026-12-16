@@ -34,16 +34,16 @@ import java.util.List;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 彩屏充电仓工具类
+ * @desc Color-screen charging case utility class
  * @since 2025/2/10
  */
 public class ChargingBinUtil {
 
     /**
-     * 是否GIF文件
+     * Whether it is a GIF file
      *
-     * @param filePath String 文件路径
-     * @return boolean 结果
+     * @param filePath String file path
+     * @return boolean result
      */
     public static boolean isGif(String filePath) {
         if (TextUtils.isEmpty(filePath)) return false;
@@ -51,21 +51,21 @@ public class ChargingBinUtil {
     }
 
     /**
-     * 从文件路径中获取文件名
+     * Get the file name from the file path
      *
-     * @param filePath String 文件路径
-     * @return String 文件名
+     * @param filePath String file path
+     * @return String file name
      */
     public static String getFileNameByPath(String filePath) {
         return getFileNameByPath(filePath, false);
     }
 
     /**
-     * 从文件路径中获取文件名
+     * Get the file name from the file path
      *
-     * @param filePath     String 文件路径
-     * @param isSkipSuffix boolean 是否跳过后缀名
-     * @return String 文件名
+     * @param filePath     String file path
+     * @param isSkipSuffix boolean whether to skip the suffix
+     * @return String file name
      */
     public static String getFileNameByPath(String filePath, boolean isSkipSuffix) {
         if (TextUtils.isEmpty(filePath)) return "";
@@ -118,21 +118,21 @@ public class ChargingBinUtil {
     }
 
     /**
-     * 读取文件列表
+     * Read file list
      *
-     * @param dirPath String 文件夹路径
-     * @param list    List\<File\> 输出文件列表
+     * @param dirPath String folder path
+     * @param list    List\<File\> output file list
      */
     public static void readFileByDir(@NonNull String dirPath, @NonNull List<File> list) {
         readFileByDir(dirPath, "", list);
     }
 
     /**
-     * 读取文件列表
+     * Read file list
      *
-     * @param dirPath   String 文件夹路径
-     * @param ignoreDir String 忽略文件夹名
-     * @param list      List\<File\> 输出文件列表
+     * @param dirPath   String folder path
+     * @param ignoreDir String folder name to ignore
+     * @param list      List\<File\> output file list
      */
     public static void readFileByDir(@NonNull String dirPath, @NonNull String ignoreDir, @NonNull List<File> list) {
         File dir = new File(dirPath);
@@ -156,16 +156,16 @@ public class ChargingBinUtil {
     }
 
     /**
-     * 复制assets资源
+     * Copy assets resources
      *
-     * @param context Context 上下文
-     * @param oldPath String assets路径
-     * @param newPath String 复制资源路径
+     * @param context Context context
+     * @param oldPath String assets path
+     * @param newPath String destination path for the copy
      */
     public static void copyAssets(@NonNull Context context, String oldPath, String newPath) {
         try {
-            String[] fileNames = context.getAssets().list(oldPath);// 获取assets目录下的所有文件及目录名
-            if (fileNames == null || fileNames.length == 0) {// 如果是文件
+            String[] fileNames = context.getAssets().list(oldPath);// Get the names of all files and directories under the assets folder
+            if (fileNames == null || fileNames.length == 0) {// If it is a file
                 InputStream is = context.getAssets().open(oldPath);
                 File file = new File(newPath);
                 if (file.exists() && file.isFile() && is.available() == file.length()) {
@@ -174,19 +174,19 @@ public class ChargingBinUtil {
                 FileOutputStream fos = new FileOutputStream(newPath);
                 byte[] buffer = new byte[1024];
                 int byteCount;
-                while ((byteCount = is.read(buffer)) != -1) {// 循环从输入流读取
-                    // buffer字节
-                    fos.write(buffer, 0, byteCount);// 将读取的输入流写入到输出流
+                while ((byteCount = is.read(buffer)) != -1) {// Read from the input stream in a loop
+                    // Buffer bytes
+                    fos.write(buffer, 0, byteCount);// Write the data read from the input stream to the output stream
                 }
-                fos.flush();// 刷新缓冲区
+                fos.flush();// Flush the buffer
                 is.close();
                 fos.close();
                 return;
             }
-            //如果是文件夹
+            //If it is a folder
             File file = new File(newPath);
             if (!file.exists()) {
-                boolean ret = file.mkdirs();// 如果文件夹不存在，则递归
+                boolean ret = file.mkdirs();// If the folder does not exist, recurse
                 if (!ret) return;
             }
             for (String fileName : fileNames) {
@@ -198,10 +198,10 @@ public class ChargingBinUtil {
     }
 
     /**
-     * 计算文件CRC
+     * Compute file CRC
      *
-     * @param file File 文件
-     * @return 计算的CRC
+     * @param file File file
+     * @return computed CRC
      */
     public static short calcCrcByFile(File file) {
         try {
@@ -319,7 +319,7 @@ public class ChargingBinUtil {
                 list.add(new BaseMultiItem<ResourceFile>(ResourceFileAdapter.TYPE_FILE_ITEM).setData(resourceFile));
             }
         }
-        String dirName = AppUtil.formatString("%dx%d", info.getScreenWidth(), info.getScreenHeight()); //动态调整屏幕分辨率
+        String dirName = AppUtil.formatString("%dx%d", info.getScreenWidth(), info.getScreenHeight()); //Dynamically adjust the screen resolution
         String resourceDirPath = FileUtil.createFilePath(context, context.getPackageName(),
                 SConstant.DIR_RESOURCE, SConstant.DIR_CHARGING_CASE, dirName, getFolderName(resourceType));
         List<File> files = new ArrayList<>();
@@ -364,13 +364,13 @@ public class ChargingBinUtil {
     }
 
     public static void jumpResourceFragment(@NonNull Context context, @NonNull ResourceMsg resourceMsg) {
-        //跳转对应的处理页面
+        //Navigate to the corresponding page
         switch (resourceMsg.getResourceType()) {
-            case ChargingCaseInfo.TYPE_SCREEN_SAVER: //屏保
+            case ChargingCaseInfo.TYPE_SCREEN_SAVER: //Screensaver
                 ConfirmScreenSaversFragment.goToFragment(context, resourceMsg);
                 break;
-            case ChargingCaseInfo.TYPE_BOOT_ANIM:  //开机动画
-            case ChargingCaseInfo.TYPE_WALLPAPER:   //墙纸
+            case ChargingCaseInfo.TYPE_BOOT_ANIM:  //Boot animation
+            case ChargingCaseInfo.TYPE_WALLPAPER:   //Wallpaper
                 UploadResourceFragment.goToFragment(context, resourceMsg);
                 break;
         }
@@ -408,14 +408,14 @@ public class ChargingBinUtil {
     }
 
     /**
-     * 获取映射的文件名
+     * Get the mapped file name
      *
-     * @return 映射的文件名
+     * @return mapped file name
      */
     public static String getResourceMappedName(ResourceInfo resourceInfo) {
         if (null == resourceInfo) return "";
         String fileName = resourceInfo.getFilename();
-        if (isCustomFile(resourceInfo)) { //自定义屏保 或者 自定义墙纸
+        if (isCustomFile(resourceInfo)) { //Custom screensaver or custom wallpaper
             int index = fileName.lastIndexOf(".");
             String name;
             String suffix;

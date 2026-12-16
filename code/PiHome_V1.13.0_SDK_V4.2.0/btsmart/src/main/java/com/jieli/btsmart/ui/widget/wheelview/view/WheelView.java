@@ -33,21 +33,21 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 /**
- * 3d滚轮控件
+ * 3D wheel control
  */
 public class WheelView extends View {
 
-    public enum ACTION { // 点击，滑翔(滑到尽头)，拖拽事件
+    public enum ACTION { // Tap, fling (to the end), and drag events
         CLICK, FLING, DAGGLE
     }
 
-    public enum DividerType { // 分隔线类型
+    public enum DividerType { // Divider line type
         FILL, WRAP, CIRCLE
     }
 
     private static final String[] TIME_NUM = {"00", "01", "02", "03", "04", "05", "06", "07", "08", "09"};
 
-    private DividerType dividerType;//分隔线类型
+    private DividerType dividerType;//Divider line type
 
     private Context context;
     private Handler handler;
@@ -67,12 +67,12 @@ public class WheelView extends View {
 
     private WheelAdapter adapter;
 
-    private String label;//附加单位
-    private int textSize;//选项的文字大小
+    private String label;//Additional unit
+    private int textSize;//Option text size
     private int maxTextWidth;
     private int maxTextHeight;
     private int textXOffset;
-    private float itemHeight;//每行高度
+    private float itemHeight;//Row height
 
 
     private Typeface typeface =Typeface.DEFAULT;;
@@ -81,51 +81,51 @@ public class WheelView extends View {
     private int dividerColor;
     private int dividerWidth;
 
-    // 条目间距倍数
+    // Item spacing multiplier
     private float lineSpacingMultiplier = 1.6F;
     private boolean isLoop;
 
-    // 第一条线Y坐标值
+    // Y coordinate of the first line
     private float firstLineY;
-    //第二条线Y坐标
+    //Y coordinate of the second line
     private float secondLineY;
-    //中间label绘制的Y坐标
+    //Y coordinate for drawing the middle label
     private float centerY;
 
-    //当前滚动总高度y值
+    //Current total scroll height (y)
     private float totalScrollY;
 
-    //初始化默认选中项
+    //Initialize the default selected item
     private int initPosition;
 
-    //选中的Item是第几个
+    //Index of the selected item
     private int selectedItem;
     private int preCurrentIndex;
 
-    // 绘制几个条目，实际上第一项和最后一项Y轴压缩成0%了，所以可见的数目实际为9
+    // Number of items to draw; the first and last items are actually compressed to 0% on the Y axis, so the number of visible items is actually 9
     private int itemsVisible = 11;
 
-    private int measuredHeight;// WheelView 控件高度
-    private int measuredWidth;// WheelView 控件宽度
+    private int measuredHeight;// WheelView control height
+    private int measuredWidth;// WheelView control width
 
-    // 半径
+    // Radius
     private int radius;
 
     private int mOffset = 0;
     private float previousY = 0;
     private long startTime = 0;
 
-    // 修改这个值可以改变滑行速度
+    // Changing this value changes the fling speed
     private static final int VELOCITY_FLING = 5;
     private int widthMeasureSpec;
 
     private int mGravity = Gravity.CENTER;
-    private int drawCenterContentStart = 0;//中间选中文字开始绘制位置
-    private int drawOutContentStart = 0;//非中间文字开始绘制位置
-    private static final float SCALE_CONTENT = 0.8F;//非中间文字则用此控制高度，压扁形成3d错觉
-    private float CENTER_CONTENT_OFFSET;//偏移量
+    private int drawCenterContentStart = 0;//Start position for drawing the selected text in the middle
+    private int drawOutContentStart = 0;//Start position for drawing non-middle text
+    private static final float SCALE_CONTENT = 0.8F;//Non-middle text uses this to control its height, flattening it to create a 3D illusion
+    private float CENTER_CONTENT_OFFSET;//Offset
 
-    private boolean isAlphaGradient = false; //透明度渐变
+    private boolean isAlphaGradient = false; //Opacity gradient
 
     private int dividerMore = -12;
 
@@ -137,15 +137,15 @@ public class WheelView extends View {
         super(context, attrs);
 
 
-//        textSize = getResources().getDimensionPixelSize(R.dimen.pickerview_textsize);//默认大小
+//        textSize = getResources().getDimensionPixelSize(R.dimen.pickerview_textsize);//Default size
         final float fontScale = context.getResources().getDisplayMetrics().scaledDensity;
         textSize = (int) (16 * fontScale + 0.5f);
 
 
         DisplayMetrics dm = getResources().getDisplayMetrics();
-        float density = dm.density; // 屏幕密度比（0.75/1.0/1.5/2.0/3.0）
+        float density = dm.density; // Screen density ratio (0.75/1.0/1.5/2.0/3.0)
 
-        if (density < 1) {//根据密度不同进行适配
+        if (density < 1) {//Adapt to different densities
             CENTER_CONTENT_OFFSET = 2.4F;
         } else if (1 <= density && density < 2) {
             CENTER_CONTENT_OFFSET = 4.0F;
@@ -164,7 +164,7 @@ public class WheelView extends View {
             dividerWidth = a.getDimensionPixelSize(R.styleable.wheelview_wDividerWidth, 2);
             textSize = a.getDimensionPixelOffset(R.styleable.wheelview_wTextSize, textSize);
             lineSpacingMultiplier = a.getFloat(R.styleable.wheelview_lineSpacingMultiplier, lineSpacingMultiplier);
-            a.recycle();//回收内存
+            a.recycle();//Release memory
         }
 
         judgeLineSpace();
@@ -172,7 +172,7 @@ public class WheelView extends View {
     }
 
     /**
-     * 判断间距是否在1.0-4.0之间
+     * Check whether the spacing is between 1.0 and 4.0
      */
     private void judgeLineSpace() {
         if (lineSpacingMultiplier < 1.0f) {
@@ -218,26 +218,26 @@ public class WheelView extends View {
     }
 
 
-    private void reMeasure() {//重新测量
+    private void reMeasure() {//Re-measure
         if (adapter == null) {
             return;
         }
         measureTextWidthHeight();
 
-        //半圆的周长 = item高度乘以item数目-1
+        //Semicircle circumference = item height × (number of items − 1)
         int halfCircumference = (int) (itemHeight * (itemsVisible - 1));
-        //整个圆的周长除以PI得到直径，这个直径用作控件的总高度
+        //Divide the full circle's circumference by PI to get the diameter; this diameter is used as the control's total height
         measuredHeight = (int) ((halfCircumference * 2) / Math.PI);
-        //求出半径
+        //Compute the radius
         radius = (int) (halfCircumference / Math.PI);
-        //控件宽度，这里支持weight
+        //Control width; weight is supported here
         measuredWidth = MeasureSpec.getSize(widthMeasureSpec);
-        //计算两条横线 和 选中项画笔的基线Y位置
+        //Compute the baseline Y position of the two horizontal lines and the selected-item paint
         firstLineY = (measuredHeight - itemHeight) / 2.0F;
         secondLineY = (measuredHeight + itemHeight) / 2.0F;
         centerY = secondLineY - (itemHeight - maxTextHeight) / 2.0f - CENTER_CONTENT_OFFSET;
 
-        //初始化显示的item的position
+        //Initial position of the displayed item
         if (initPosition == -1) {
             if (isLoop) {
                 initPosition = (adapter.getItemsCount() + 1) / 2;
@@ -249,7 +249,7 @@ public class WheelView extends View {
     }
 
     /**
-     * 计算最大length的Text的宽高度
+     * Compute the width and height of the text with the maximum length
      */
     private void measureTextWidthHeight() {
         Rect rect = new Rect();
@@ -262,26 +262,26 @@ public class WheelView extends View {
                 maxTextWidth = textWidth;
             }
         }
-        paintCenterText.getTextBounds("\u661F\u671F", 0, 2, rect); // 星期的字符编码（以它为标准高度）
+        paintCenterText.getTextBounds("\u661F\u671F", 0, 2, rect); // Character of the weekday (used as the standard height)
         maxTextHeight = rect.height() + 2;
         itemHeight = lineSpacingMultiplier * maxTextHeight;
     }
 
-    public void smoothScroll(ACTION action) {//平滑滚动的实现
+    public void smoothScroll(ACTION action) {//Smooth scroll implementation
         cancelFuture();
         if (action == ACTION.FLING || action == ACTION.DAGGLE) {
             mOffset = (int) ((totalScrollY % itemHeight + itemHeight) % itemHeight);
-            if ((float) mOffset > itemHeight / 2.0F) {//如果超过Item高度的一半，滚动到下一个Item去
+            if ((float) mOffset > itemHeight / 2.0F) {//If it exceeds half the item height, scroll to the next item
                 mOffset = (int) (itemHeight - (float) mOffset);
             } else {
                 mOffset = -mOffset;
             }
         }
-        //停止的时候，位置有偏移，不是全部都能正确停止到中间位置的，这里把文字位置挪回中间去
+        //When stopping, the position may be offset and not always stop exactly in the middle; move the text back to the middle here
         mFuture = mExecutor.scheduleWithFixedDelay(new SmoothScrollTimerTask(this, mOffset), 0, 10, TimeUnit.MILLISECONDS);
     }
 
-    public final void scrollBy(float velocityY) {//滚动惯性的实现
+    public final void scrollBy(float velocityY) {//Scroll inertia implementation
         cancelFuture();
         mFuture = mExecutor.scheduleWithFixedDelay(new InertiaTimerTask(this, velocityY), 0, VELOCITY_FLING, TimeUnit.MILLISECONDS);
     }
@@ -294,9 +294,9 @@ public class WheelView extends View {
     }
 
     /**
-     * 设置是否循环滚动
+     * Set whether to scroll cyclically
      *
-     * @param cyclic 是否循环
+     * @param cyclic whether to loop
      */
     public final void setCyclic(boolean cyclic) {
         isLoop = cyclic;
@@ -317,10 +317,10 @@ public class WheelView extends View {
     }
 
     public final void setCurrentItem(int currentItem) {
-        //不添加这句,当这个wheelView不可见时,默认都是0,会导致获取到的时间错误
+        //Without this line, when the wheelView is not visible its values default to 0, which makes the retrieved time wrong
         this.selectedItem = currentItem;
         this.initPosition = currentItem;
-        totalScrollY = 0;//回归顶部，不然重设setCurrentItem的话位置会偏移的，就会显示出不对位置的数据
+        totalScrollY = 0;//Return to the top; otherwise resetting setCurrentItem would offset the position and show data at the wrong place
         invalidate();
     }
 
@@ -338,7 +338,7 @@ public class WheelView extends View {
         if (visibleCount % 2 == 0) {
             visibleCount += 1;
         }
-        this.itemsVisible = visibleCount + 2; //第一条和最后一条
+        this.itemsVisible = visibleCount + 2; //First and last item
     }
 
     public void setAlphaGradient(boolean alphaGradient) {
@@ -367,7 +367,7 @@ public class WheelView extends View {
                 public void run() {
                     onItemSelectedListener.onItemSelected(getCurrentItem());
                 }
-            }, 0L);//从原来的延时200ms改为0，原因：滑动已停止，不能及时回调给外层
+            }, 0L);//Changed the previous 200 ms delay to 0: the scroll has already stopped and the callback to the outer layer must not be delayed
         }
     }
 
@@ -383,52 +383,52 @@ public class WheelView extends View {
             return;
         }
 //        canvas.drawColor(Color.RED);
-        //initPosition越界会造成preCurrentIndex的值不正确
+        //initPosition out of bounds causes an incorrect preCurrentIndex value
         initPosition = Math.min(Math.max(0, initPosition), adapter.getItemsCount() - 1);
 
-        //滚动的Y值高度除去每行Item的高度，得到滚动了多少个item，即change数
-        //滚动偏移值,用于记录滚动了多少个item
+        //Divide the scrolled Y height by the row item height to get how many items were scrolled (the change count)
+        //Scroll offset value, used to record how many items were scrolled
         int change = (int) (totalScrollY / itemHeight);
         // Log.d("change", "" + change);
 
         try {
-            //滚动中实际的预选中的item(即经过了中间位置的item) ＝ 滑动前的位置 ＋ 滑动相对位置
+            //The actual pre-selected item during scrolling (the item that passed the middle position) = position before the scroll + relative scroll position
             preCurrentIndex = initPosition + change % adapter.getItemsCount();
 
         } catch (ArithmeticException e) {
             Log.e("WheelView", "出错了！adapter.getItemsCount() == 0，联动数据不匹配");
         }
-        if (!isLoop) {//不循环的情况
+        if (!isLoop) {//Non-cyclic case
             if (preCurrentIndex < 0) {
                 preCurrentIndex = 0;
             }
             if (preCurrentIndex > adapter.getItemsCount() - 1) {
                 preCurrentIndex = adapter.getItemsCount() - 1;
             }
-        } else {//循环
-            if (preCurrentIndex < 0) {//举个例子：如果总数是5，preCurrentIndex ＝ －1，那么preCurrentIndex按循环来说，其实是0的上面，也就是4的位置
+        } else {//Cyclic
+            if (preCurrentIndex < 0) {//For example: if the total is 5 and preCurrentIndex = -1, then in cyclic terms preCurrentIndex is just above 0, i.e. position 4
                 preCurrentIndex = adapter.getItemsCount() + preCurrentIndex;
             }
-            if (preCurrentIndex > adapter.getItemsCount() - 1) {//同理上面,自己脑补一下
+            if (preCurrentIndex > adapter.getItemsCount() - 1) {//Same logic as above; work it out yourself
                 preCurrentIndex = preCurrentIndex - adapter.getItemsCount();
             }
         }
-        //跟滚动流畅度有关，总滑动距离与每个item高度取余，即并不是一格格的滚动，每个item不一定滚到对应Rect里的，这个item对应格子的偏移值
+        //Related to scroll smoothness: the total scroll distance modulo each item's height gives the offset of the cell for this item, since scrolling is not cell by cell and each item does not necessarily scroll into its corresponding rect
         float itemHeightOffset = (totalScrollY % itemHeight);
 
 
-        //绘制中间两条横线
-        if (dividerType == DividerType.WRAP) {//横线长度仅包裹内容
+        //Draw the two middle horizontal lines
+        if (dividerType == DividerType.WRAP) {//Line length wraps the content only
             float startX;
             float endX;
 
-            if (TextUtils.isEmpty(label)) {//隐藏Label的情况
+            if (TextUtils.isEmpty(label)) {//Case where the label is hidden
                 startX = (measuredWidth - maxTextWidth) / 2 - dividerMore;
             } else {
                 startX = (measuredWidth - maxTextWidth) / 4 - dividerMore;
             }
 
-            if (startX <= 0) {//如果超过了WheelView的边缘
+            if (startX <= 0) {//If it exceeds the edge of the WheelView
                 startX = 10;
             }
             endX = measuredWidth - startX;
@@ -444,22 +444,22 @@ public class WheelView extends View {
 //            canvas.drawLine(10, secondLineY - 10, measuredWidth - 10, secondLineY - 10, paintIndicator);
 
         } else if (dividerType == DividerType.CIRCLE) {
-            //分割线为圆圈形状
+            //Divider line is in a circle shape
             paintIndicator.setStyle(Paint.Style.STROKE);
 
             paintIndicator.setStrokeWidth(dividerWidth);
             float startX;
             float endX;
-            if (TextUtils.isEmpty(label)) {//隐藏Label的情况
+            if (TextUtils.isEmpty(label)) {//Case where the label is hidden
                 startX = (measuredWidth - maxTextWidth) / 2f - dividerMore;
             } else {
                 startX = (measuredWidth - maxTextWidth) / 4f - dividerMore;
             }
-            if (startX <= 0) {//如果超过了WheelView的边缘
+            if (startX <= 0) {//If it exceeds the edge of the WheelView
                 startX = 10;
             }
             endX = measuredWidth - startX;
-            //半径始终以宽高中最大的来算
+            //The radius is always computed from the larger of width and height
             float radius = Math.max((endX - startX), itemHeight) / 1.8f;
             canvas.drawCircle(measuredWidth / 2f, measuredHeight / 2f, radius, paintIndicator);
         } else {
@@ -467,20 +467,20 @@ public class WheelView extends View {
             canvas.drawLine(0.0F, secondLineY, measuredWidth, secondLineY, paintIndicator);
         }
 
-        //只显示选中项Label文字的模式，并且Label文字不为空，则进行绘制
+        //Mode showing only the selected item's label; draw it if the label text is not empty
         if (!TextUtils.isEmpty(label) && isCenterLabel) {
-            //绘制文字，靠右并留出空隙
+            //Draw the text aligned right with a gap
             int drawRightContentStart = measuredWidth - getTextWidth(paintCenterText, label);
             canvas.drawText(label, drawRightContentStart - CENTER_CONTENT_OFFSET, centerY, paintCenterText);
         }
 
-        // 设置数组中每个元素的值
+        // Set the value of each element in the array
         int counter = 0;
         while (counter < itemsVisible) {
             Object showText;
-            int index = preCurrentIndex - (itemsVisible / 2 - counter);//索引值，即当前在控件中间的item看作数据源的中间，计算出相对源数据源的index值
+            int index = preCurrentIndex - (itemsVisible / 2 - counter);//Index value: the item currently in the middle of the control is treated as the middle of the data source; compute the index relative to the source data
 
-            //判断是否循环，如果是循环数据源也使用相对循环的position获取对应的item值，如果不是循环则超出数据源范围使用""空白字符串填充，在界面上形成空白无数据的item项
+            //Check whether cyclic: if cyclic, the data source also uses a position relative to the cycle to fetch the item; if not cyclic, positions beyond the data source are filled with empty strings, which creates blank items with no data on screen
             if (isLoop) {
                 index = getLoopMappingIndex(index);
                 showText = adapter.getItem(index);
@@ -493,37 +493,37 @@ public class WheelView extends View {
             }
 
             canvas.save();
-            // 弧长 L = itemHeight * counter - itemHeightOffset
-            // 求弧度 α = L / r  (弧长/半径) [0,π]
+            // Arc length L = itemHeight * counter - itemHeightOffset
+            // Compute the angle in radians α = L / r (arc length / radius) [0, π]
             double radian = ((itemHeight * counter - itemHeightOffset)) / radius;
-            // 弧度转换成角度(把半圆以Y轴为轴心向右转90度，使其处于第一象限及第四象限
+            // Convert radians to degrees (rotate the semicircle 90° to the right around the Y axis so it lies in the first and fourth quadrants)
             // angle [-90°,90°]
-            float angle = (float) (90D - (radian / Math.PI) * 180D);//item第一项,从90度开始，逐渐递减到 -90度
+            float angle = (float) (90D - (radian / Math.PI) * 180D);//The first item starts at 90° and gradually decreases to -90°
 
-            // 计算取值可能有细微偏差，保证负90°到90°以外的不绘制
+            // Computed values may deviate slightly; make sure nothing outside −90° to 90° is drawn
             if (angle > 90F || angle < -90F) {
                 canvas.restore();
             } else {
-                //获取内容文字
+                //Get the content text
                 String contentText;
-                //如果是label每项都显示的模式，并且item内容不为空、label 也不为空
+                //If every item shows its label and both the item content and the label are not empty
                 if (!isCenterLabel && !TextUtils.isEmpty(label) && !TextUtils.isEmpty(getContentText(showText))) {
                     contentText = getContentText(showText) + label;
                 } else {
                     contentText = getContentText(showText);
                 }
-                // 根据当前角度计算出偏差系数，用以在绘制时控制文字的 水平移动 透明度 倾斜程度.
+                // Compute the deviation coefficient from the current angle, used when drawing to control the text's horizontal shift, opacity and tilt.
                 float offsetCoefficient = (float) Math.pow(Math.abs(angle) / 90f, 2.2);
 
                 reMeasureTextSize(contentText);
-                //计算开始绘制的位置
+                //Compute the drawing start position
                 measuredCenterContentStart(contentText);
                 measuredOutContentStart(contentText);
                 float translateY = (float) (radius - Math.cos(radian) * radius - (Math.sin(radian) * maxTextHeight) / 2D);
-                //根据Math.sin(radian)来更改canvas坐标系原点，然后缩放画布，使得文字高度进行缩放，形成弧形3d视觉差
+                //Change the canvas origin based on Math.sin(radian), then scale the canvas so the text height scales, creating an arc-shaped 3D parallax
                 canvas.translate(0.0F, translateY);
                 if (translateY <= firstLineY && maxTextHeight + translateY >= firstLineY) {
-                    // 条目经过第一条线
+                    // Item passes the first line
                     canvas.save();
                     canvas.clipRect(0, 0, measuredWidth, firstLineY - translateY);
                     canvas.scale(1.0F, (float) Math.sin(radian) * SCALE_CONTENT);
@@ -536,7 +536,7 @@ public class WheelView extends View {
                     canvas.drawText(contentText, drawCenterContentStart, maxTextHeight - CENTER_CONTENT_OFFSET, paintCenterText);
                     canvas.restore();
                 } else if (translateY <= secondLineY && maxTextHeight + translateY >= secondLineY) {
-                    // 条目经过第二条线
+                    // Item passes the second line
                     canvas.save();
                     canvas.clipRect(0, 0, measuredWidth, secondLineY - translateY);
                     canvas.scale(1.0F, (float) Math.sin(radian) * 1.0F);
@@ -549,20 +549,20 @@ public class WheelView extends View {
                     canvas.drawText(contentText, drawOutContentStart, maxTextHeight, paintOuterText);
                     canvas.restore();
                 } else if (translateY >= firstLineY && maxTextHeight + translateY <= secondLineY) {
-                    // 中间条目
+                    // Middle item
                     // canvas.clipRect(0, 0, measuredWidth, maxTextHeight);
-                    //让文字居中
-                    float Y = maxTextHeight - CENTER_CONTENT_OFFSET;//因为圆弧角换算的向下取值，导致角度稍微有点偏差，加上画笔的基线会偏上，因此需要偏移量修正一下
+                    //Center the text
+                    float Y = maxTextHeight - CENTER_CONTENT_OFFSET;//Because converting the arc angle rounds down, the angle is slightly off, and the paint baseline sits high, so an offset correction is needed
                     canvas.drawText(contentText, drawCenterContentStart, Y, paintCenterText);
-                    //设置选中项
+                    //Set the selected item
                     selectedItem = preCurrentIndex - (itemsVisible / 2 - counter);
                 } else {
-                    // 其他条目
+                    // Other items
                     canvas.save();
                     canvas.clipRect(0, 0, measuredWidth, (int) (itemHeight));
                     canvas.scale(1.0F, (float) Math.sin(radian) * SCALE_CONTENT);
                     setOutPaintStyle(offsetCoefficient, angle);
-                    // 控制文字水平偏移距离
+                    // Control the horizontal offset distance of the text
                     canvas.drawText(contentText, drawOutContentStart + textXOffset * offsetCoefficient, maxTextHeight, paintOuterText);
                     canvas.restore();
                 }
@@ -573,9 +573,9 @@ public class WheelView extends View {
         }
     }
 
-    //设置文字倾斜角度，透明度
+    //Set the text tilt angle and opacity
     private void setOutPaintStyle(float offsetCoefficient, float angle) {
-        // 控制文字倾斜角度
+        // Control the text tilt angle
         float DEFAULT_TEXT_TARGET_SKEW_X = 0.5f;
         int multiplier = 0;
         if (textXOffset > 0) {
@@ -585,7 +585,7 @@ public class WheelView extends View {
         }
         paintOuterText.setTextSkewX(multiplier * (angle > 0 ? -1 : 1) * DEFAULT_TEXT_TARGET_SKEW_X * offsetCoefficient);
 
-        // 控制透明度
+        // Control the opacity
         int alpha = isAlphaGradient ? (int) ((90F - Math.abs(angle)) / 90f * 255) : 255;
         // Log.d("WheelView", "alpha:" + alpha);
         paintOuterText.setAlpha(alpha);
@@ -603,17 +603,17 @@ public class WheelView extends View {
         int size = textSize;
         while (width > measuredWidth) {
             size--;
-            //设置2条横线中间的文字大小
+            //Set the text size between the two horizontal lines
             paintCenterText.setTextSize(size);
             paintCenterText.getTextBounds(contentText, 0, contentText.length(), rect);
             width = rect.width();
         }
-        //设置2条横线外面的文字大小
+        //Set the text size outside the two horizontal lines
         paintOuterText.setTextSize(size);
     }
 
 
-    //递归计算出对应的index
+    //Recursively compute the corresponding index
     private int getLoopMappingIndex(int index) {
         if (index < 0) {
             index = index + adapter.getItemsCount();
@@ -626,10 +626,10 @@ public class WheelView extends View {
     }
 
     /**
-     * 获取所显示的数据源
+     * Get the data source being displayed
      *
      * @param item data resource
-     * @return 对应显示的字符串
+     * @return the corresponding displayed string
      */
     private String getContentText(Object item) {
         if (item == null) {
@@ -637,7 +637,7 @@ public class WheelView extends View {
         } else if (item instanceof IPickerViewData) {
             return ((IPickerViewData) item).getPickerViewText();
         } else if (item instanceof Integer) {
-            //如果为整形则最少保留两位数.
+            //If it is an integer, keep at least two digits.
             return getFixNum((int) item);
         }
         return item.toString();
@@ -651,18 +651,18 @@ public class WheelView extends View {
         Rect rect = new Rect();
         paintCenterText.getTextBounds(content, 0, content.length(), rect);
         switch (mGravity) {
-            case Gravity.CENTER://显示内容居中
+            case Gravity.CENTER://Center the displayed content
                 if (isOptions || label == null || label.equals("") || !isCenterLabel) {
                     drawCenterContentStart = measuredWidth / 2;//(int) ((measuredWidth - rect.width()) * 0.5);
                     paintCenterText.setTextAlign(Paint.Align.CENTER);
-                } else {//只显示中间label时，时间选择器内容偏左一点，留出空间绘制单位标签
+                } else {//When only the middle label is shown, shift the time picker content slightly to the left to leave space for the unit label
                     drawCenterContentStart = (int) ((measuredWidth - rect.width()) * 0.25);
                 }
                 break;
             case Gravity.LEFT:
                 drawCenterContentStart = 0;
                 break;
-            case Gravity.RIGHT://添加偏移量
+            case Gravity.RIGHT://Add the offset
                 drawCenterContentStart = measuredWidth - rect.width() - (int) CENTER_CONTENT_OFFSET;
                 break;
         }
@@ -677,7 +677,7 @@ public class WheelView extends View {
 //                    drawOutContentStart = (int) ((measuredWidth - rect.width()) * 0.5);
                     drawOutContentStart = measuredWidth / 2;
                     paintOuterText.setTextAlign(Paint.Align.CENTER);
-                } else {//只显示中间label时，时间选择器内容偏左一点，留出空间绘制单位标签
+                } else {//When only the middle label is shown, shift the time picker content slightly to the left to leave space for the unit label
                     drawOutContentStart = (int) ((measuredWidth - rect.width()) * 0.25);
                 }
                 break;
@@ -700,7 +700,7 @@ public class WheelView extends View {
     @Override
     public boolean onTouchEvent(MotionEvent event) {
         boolean eventConsumed = gestureDetector.onTouchEvent(event);
-        boolean isIgnore = false;//超过边界滑动时，不再绘制UI。
+        boolean isIgnore = false;//When sliding past the boundary, stop drawing the UI.
 
         float top = -initPosition * itemHeight;
         float bottom = (adapter.getItemsCount() - 1 - initPosition) * itemHeight;
@@ -718,11 +718,11 @@ public class WheelView extends View {
                 previousY = event.getRawY();
                 totalScrollY = totalScrollY + dy;
 
-                // normal mode。
+                // Normal mode.
                 if (!isLoop) {
                     if ((totalScrollY - itemHeight * ratio < top && dy < 0)
                             || (totalScrollY + itemHeight * ratio > bottom && dy > 0)) {
-                        //快滑动到边界了，设置已滑动到边界的标志
+                        //Nearly at the boundary; set the flag that the boundary was reached
                         totalScrollY -= dy;
                         isIgnore = true;
                     } else {
@@ -733,33 +733,33 @@ public class WheelView extends View {
 
             case MotionEvent.ACTION_UP:
             default:
-                if (!eventConsumed) {//未消费掉事件
+                if (!eventConsumed) {//Event not consumed
 
                     /**
-                     *@describe <关于弧长的计算>
+                     *@describe <About the arc length computation>
                      *
-                     * 弧长公式： L = α*R
-                     * 反余弦公式：arccos(cosα) = α
-                     * 由于之前是有顺时针偏移90度，
-                     * 所以实际弧度范围α2的值 ：α2 = π/2-α    （α=[0,π] α2 = [-π/2,π/2]）
-                     * 根据正弦余弦转换公式 cosα = sin(π/2-α)
-                     * 代入，得： cosα = sin(π/2-α) = sinα2 = (R - y) / R
-                     * 所以弧长 L = arccos(cosα)*R = arccos((R - y) / R)*R
+                     * Arc length formula: L = α*R
+                     * Inverse cosine formula: arccos(cosα) = α
+                     * Because there was a clockwise offset of 90° earlier,
+                     * so the actual angle range α2 is: α2 = π/2 − α (α=[0,π], α2=[−π/2, π/2])
+                     * Using the sine/cosine identity cosα = sin(π/2 − α)
+                     * Substituting gives: cosα = sin(π/2 − α) = sinα2 = (R − y) / R
+                     * So the arc length L = arccos(cosα)*R = arccos((R − y) / R)*R
                      */
 
                     float y = event.getY();
                     double L = Math.acos((radius - y) / radius) * radius;
-                    //item0 有一半是在不可见区域，所以需要加上 itemHeight / 2
+                    //Half of item 0 is outside the visible area, so itemHeight / 2 must be added
                     int circlePosition = (int) ((L + itemHeight / 2) / itemHeight);
                     float extraOffset = (totalScrollY % itemHeight + itemHeight) % itemHeight;
-                    //已滑动的弧长值
+                    //Arc length already scrolled
                     mOffset = (int) ((circlePosition - itemsVisible / 2) * itemHeight - extraOffset);
 
                     if ((System.currentTimeMillis() - startTime) > 120) {
-                        // 处理拖拽事件
+                        // Handle drag events
                         smoothScroll(ACTION.DAGGLE);
                     } else {
-                        // 处理条目点击事件
+                        // Handle item tap events
                         smoothScroll(ACTION.CLICK);
                     }
                 }

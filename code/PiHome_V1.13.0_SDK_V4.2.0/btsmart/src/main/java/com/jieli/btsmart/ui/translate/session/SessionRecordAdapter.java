@@ -27,7 +27,7 @@ import java.util.Locale;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 会议记录适配器
+ * @desc Meeting record adapter
  * @since 2025/8/29
  */
 public class SessionRecordAdapter extends BaseQuickAdapter<TranslationSessionRecord, BaseViewHolder> {
@@ -64,7 +64,7 @@ public class SessionRecordAdapter extends BaseQuickAdapter<TranslationSessionRec
             ConstraintLayout.LayoutParams lp = (ConstraintLayout.LayoutParams) clContent.getLayoutParams();
             lp.setMargins(ValueUtil.dp2px(getContext(), 4), marginTop, 0, 0);
             clContent.setLayoutParams(lp);
-            ivSelectState.post(() -> { //解决首次获取不到真实宽度
+            ivSelectState.post(() -> { //Fix: the actual width cannot be obtained the first time
                 clContent.setTranslationX(ivSelectState.getWidth());
             });
         } else {
@@ -183,17 +183,17 @@ public class SessionRecordAdapter extends BaseQuickAdapter<TranslationSessionRec
 
     public interface OnStateListener {
         /**
-         * 回调编辑模式改变
+         * Edit mode changed callback
          *
-         * @param isEditMode boolean 是否编辑模式
+         * @param isEditMode boolean whether in edit mode
          */
         void onEditMode(boolean isEditMode);
 
         /**
-         * 回调选择项的变化
+         * Selection change callback
          *
-         * @param selected int 选中项数量
-         * @param itemSize int 数据项数量
+         * @param selected int number of selected items
+         * @param itemSize int number of data items
          */
         void onSelectItem(int selected, int itemSize);
     }

@@ -47,7 +47,7 @@ public class EqCacheUtil {
     public static void saveEqValue(EqInfo eqInfo) {
         String lastValue = getEqInfoString(eqInfo);
         String currentValue = eqInfo2String(eqInfo);
-        //上次的值和本次值不同时删除生成的图片且自定义不生成图片
+        //If the previous value differs from this one, delete the generated image; a custom one does not generate an image
         if (!lastValue.equals(currentValue) && eqInfo.getMode() != 6) {
             String path = generateCacheBitmapPath(eqInfo);
             FileUtil.deleteFile(new File(path));
@@ -133,9 +133,9 @@ public class EqCacheUtil {
     }
 
     private static String createBitmapAndSave(EqInfo eqInfo) {
-        //图片绘制
+        //Image drawing
         Bitmap bitmap = createBitmap(eqInfo);
-        //图片保存
+        //Save image
         String path = generateCacheBitmapPath(eqInfo);
         FileUtil.bitmapToFile(bitmap, path, 100);
         return path;
@@ -145,7 +145,7 @@ public class EqCacheUtil {
     public static Bitmap createBitmap(EqInfo eqInfo) {
         int w = ValueUtil.dp2px(AppUtil.getContext(), 250);
         int h = ValueUtil.dp2px(AppUtil.getContext(), 50);
-        //点计算
+        //Point calculation
         int[] freqs = eqInfo.getFreqs();
         byte[] values = eqInfo.getValue();
         EQPlotCore eqPlotCore = new EQPlotCore(w, freqs.length, freqs);
@@ -155,10 +155,10 @@ public class EqCacheUtil {
             eqPlotCore.getEQPlotData(pData, i);
         }
 
-        //点转换
+        //Point conversion
         EqCovertUtil eqCovertUtil = new EqCovertUtil(w, h);
         float[] sData = eqCovertUtil.pPoint2SPoint(pData);
-        //图片绘制
+        //Image drawing
         Bitmap bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.RGB_565);
         Canvas canvas = new Canvas(bitmap);
         canvas.drawColor(Color.WHITE);

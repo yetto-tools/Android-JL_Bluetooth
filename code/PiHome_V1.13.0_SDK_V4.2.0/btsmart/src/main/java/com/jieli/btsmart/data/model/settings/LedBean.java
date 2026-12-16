@@ -8,7 +8,7 @@ import com.chad.library.adapter.base.entity.MultiItemEntity;
 import com.jieli.bluetooth.constant.AttrAndFunCode;
 
 /**
- * 闪灯设置数据
+ * Flashing-light setting data
  *
  * @author zqjasonZhong
  * @since 2020/5/18
@@ -16,9 +16,9 @@ import com.jieli.bluetooth.constant.AttrAndFunCode;
 @SuppressWarnings("UnusedReturnValue")
 public class LedBean implements Parcelable, MultiItemEntity {
     private int sceneId;
-    private String scene; //场景
+    private String scene; //Scene
     private int effectId;
-    private String effect; //效果
+    private String effect; //Effect
     private int attrType = AttrAndFunCode.ADV_TYPE_LED_SETTINGS;
     private int itemType;
 

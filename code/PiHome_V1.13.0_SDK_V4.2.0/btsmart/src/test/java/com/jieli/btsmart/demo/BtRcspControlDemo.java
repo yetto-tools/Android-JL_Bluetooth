@@ -61,54 +61,54 @@ import java.util.List;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 蓝牙控制库测试
+ * @desc Bluetooth control library test
  * @since 2021/12/2
  */
 public class BtRcspControlDemo {
 
 
     public void getDeviceInfo() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //执行请求设备功能并等待结果回调
+        //Run the request-device feature and wait for the result callback
         controller.requestDeviceInfo(controller.getUsingDevice(), 0xffffffff, new OnRcspActionCallback<DeviceInfo>() {
             @Override
             public void onSuccess(BluetoothDevice device, DeviceInfo message) {
-                //成功回调
-                //message - 设备信息
+                //Success callback
+                //message - device info
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
-        //第二种方式，获取缓存的设备信息
+        //Second way: get the cached device info
         DeviceInfo deviceInfo = controller.getDeviceInfo();
     }
 
 
     public void getDeviceInfoV0(Context context, int mask) {
-        //获取JL_BluetoothManager对象
+        //Get the JL_BluetoothManager object
         JL_BluetoothManager manager = JL_BluetoothManager.getInstance(context);
-        //构造功能命令
-        //mask = 0xffffffff;  -- 获取所有属性
+        //Build the feature command
+        //mask = 0xffffffff;  -- get all attributes
         CommandBase getDeviceInfoCmd = CommandBuilder.buildGetDeviceInfoCmd(mask);
-        //执行获取设备信息功能并等待结果回调
+        //Run the get-device-info feature and wait for the result callback
         manager.sendCommandAsync(manager.getConnectedDevice(), getDeviceInfoCmd, manager.getBluetoothOption().getTimeoutMs(), new RcspCommandCallback() {
             @Override
             public void onCommandResponse(BluetoothDevice device, CommandBase cmd) {
-                //检查设备状态
-                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //设备状态异常，进行异常处理
+                //Check the device state
+                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //Abnormal device state; handle the exception
                     onErrCode(device, new BaseError(ErrorCode.SUB_ERR_RESPONSE_BAD_STATUS, "Device reply an bad status: " + cmd.getStatus()));
                     return;
                 }
-                //成功回调
-                //获取对应的命令数据
+                //Success callback
+                //Get the corresponding command data
                 GetTargetInfoCmd command = (GetTargetInfoCmd) cmd;
-                //获取回复数据
-                //注意 - 如果是没有回复数据的命令，回复数据为null
+                //Get the reply data
+                //Note: for a command with no reply data, the reply data is null
                 boolean isHasResponse = command.getType() == CommandBase.FLAG_HAVE_PARAMETER_AND_RESPONSE
                         || command.getType() == CommandBase.FLAG_NO_PARAMETER_AND_RESPONSE;
                 if (isHasResponse) {
@@ -117,639 +117,639 @@ public class BtRcspControlDemo {
                         onErrCode(device, new BaseError(ErrorCode.SUB_ERR_DATA_FORMAT, "Response data is error."));
                         return;
                     }
-                    //处理设备回复数据
+                    //Process the device's reply data
                 }
             }
 
             @Override
             public void onErrCode(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     public void getSysInfo() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //添加蓝牙RCSP事件监听器
+        //Add the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
 
             @Override
             public void onDevStorageInfoChange(BluetoothDevice device, DevStorageInfo storageInfo) {
-                //此处将会回调设备存储信息
+                //The device storage info will be called back here
             }
 
             @Override
             public void onDeviceModeChange(BluetoothDevice device, int mode) {
-                //此处将会回调设备模式
+                //The device mode will be called back here
             }
         });
-        int func = AttrAndFunCode.SYS_INFO_FUNCTION_PUBLIC; //公共属性
-        //查询当前设备模式和设备存储信息
+        int func = AttrAndFunCode.SYS_INFO_FUNCTION_PUBLIC; //Common attributes
+        //Query the current device mode and device storage info
         int mask = 0x01 << AttrAndFunCode.SYS_INFO_ATTR_CUR_MODE_TYPE | 0x01 << AttrAndFunCode.SYS_INFO_ATTR_MUSIC_DEV_STATUS;
-        //执行查询设备系统信息并等待结果回调
+        //Run the query-device-system-info feature and wait for the result callback
         controller.getDevSysInfo(controller.getUsingDevice(), func, mask, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //结果将会在BTRcspEventCallback#onDeviceModeChange回调
+                //Success callback
+                //The result is delivered via the BTRcspEventCallback#onDeviceModeChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
     public void getSysInfoV0(Context context) {
-        //Step0: 获取JL_BluetoothManager对象
+        //Step0: get the JL_BluetoothManager object
         JL_BluetoothManager manager = JL_BluetoothManager.getInstance(context);
-        //Step1: 构造查询设备系统信息命令
-        //功能码
-        int function = AttrAndFunCode.SYS_INFO_FUNCTION_PUBLIC; //公共属性
-        //查询当前设备模式和设备存储信息
+        //Step1: build the query-device-system-info command
+        //Function code
+        int function = AttrAndFunCode.SYS_INFO_FUNCTION_PUBLIC; //Common attributes
+        //Query the current device mode and device storage info
         int mask = 0x01 << AttrAndFunCode.SYS_INFO_ATTR_CUR_MODE_TYPE | 0x01 << AttrAndFunCode.SYS_INFO_ATTR_MUSIC_DEV_STATUS;
         CommandBase getSysInfoCmd = CommandBuilder.buildGetSysInfoCmd((byte) function, mask);
-        //Step2: 执行操作命令并等待结果回调
+        //Step2: run the operation command and wait for the result callback
         manager.sendCommandAsync(manager.getConnectedDevice(), getSysInfoCmd, manager.getBluetoothOption().getTimeoutMs(), new RcspCommandCallback() {
-            //回调回复命令
-            //注意: 无回复命时，回复命令本身
+            //Callback: reply command
+            //Note: when there is no reply, the command itself is returned
             @Override
             public void onCommandResponse(BluetoothDevice device, CommandBase cmd) {
-                //Step3: 检查设备状态
-                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //设备状态异常，进行异常处理
+                //Step3: check the device state
+                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //Abnormal device state; handle the exception
                     onErrCode(device, new BaseError(ErrorCode.SUB_ERR_RESPONSE_BAD_STATUS, "Device reply an bad status: " + cmd.getStatus()));
                     return;
                 }
-                //成功回调
-                //Step4: 判断是否有回复数据
-                //注意 - 如果是没有回复数据的命令，回复数据为null
+                //Success callback
+                //Step4: check whether there is reply data
+                //Note: for a command with no reply data, the reply data is null
                 boolean isHasResponse = cmd.getType() == CommandBase.FLAG_HAVE_PARAMETER_AND_RESPONSE
                         || cmd.getType() == CommandBase.FLAG_NO_PARAMETER_AND_RESPONSE;
                 if (isHasResponse) {
-                    //Step5: 获取对应的命令数据
+                    //Step5: get the corresponding command data
                     GetSysInfoCmd command = (GetSysInfoCmd) cmd;
-                    //Step6: 获取回复数据
+                    //Step6: get the reply data
                     SysInfoResponse response = command.getResponse();
-                    if (null == response) { //回复数据为空，证明设备回复的数据有问题，进行异常处理
+                    if (null == response) { //Reply data is empty, which means the device's reply is faulty; handle the exception
                         onErrCode(device, new BaseError(ErrorCode.SUB_ERR_DATA_FORMAT, "Response data is error."));
                         return;
                     }
-                    //处理设备回复数据
-                    //response.getFunction(); //功能码
-                    //response.getAttrs();    //功能属性
+                    //Process the device's reply data
+                    //response.getFunction(); //Function code
+                    //response.getAttrs();    //Function attributes
                 }
             }
 
             @Override
             public void onErrCode(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     public void getDeviceModeInfo() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //添加蓝牙RCSP事件监听器
+        //Add the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
             @Override
             public void onDeviceModeChange(BluetoothDevice device, int mode) {
-                //回调设备模式
+                //Callback: device mode
             }
         });
-        //执行获取设备模式信息并等待结果回调
+        //Run the get-device-mode-info feature and wait for the result callback
         controller.getCurrentDevModeInfo(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //结果将会在BTRcspEventCallback#onDeviceModeChange回调
+                //Success callback
+                //The result is delivered via the BTRcspEventCallback#onDeviceModeChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
     public void getDeviceModeInfoV0(Context context) {
-        //Step0: 获取JL_BluetoothManager对象
+        //Step0: get the JL_BluetoothManager object
         JL_BluetoothManager manager = JL_BluetoothManager.getInstance(context);
-        //Step1: 构造查询设备系统信息命令
+        //Step1: build the query-device-system-info command
         CommandBase getCurrentModeCmd = CommandBuilder.buildGetSysInfoCmd(AttrAndFunCode.SYS_INFO_FUNCTION_PUBLIC,
                 0x01 << AttrAndFunCode.SYS_INFO_ATTR_CUR_MODE_TYPE);
-        //Step2: 执行操作命令并等待结果回调
+        //Step2: run the operation command and wait for the result callback
         manager.sendCommandAsync(manager.getConnectedDevice(), getCurrentModeCmd, manager.getBluetoothOption().getTimeoutMs(), new RcspCommandCallback() {
-            //回调回复命令
-            //注意: 无回复命时，回复命令本身
+            //Callback: reply command
+            //Note: when there is no reply, the command itself is returned
             @Override
             public void onCommandResponse(BluetoothDevice device, CommandBase cmd) {
-                //Step3: 检查设备状态
-                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //设备状态异常，进行异常处理
+                //Step3: check the device state
+                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //Abnormal device state; handle the exception
                     onErrCode(device, new BaseError(ErrorCode.SUB_ERR_RESPONSE_BAD_STATUS, "Device reply an bad status: " + cmd.getStatus()));
                     return;
                 }
-                //成功回调
-                //Step4: 判断是否有回复数据
-                //注意 - 如果是没有回复数据的命令，回复数据为null
+                //Success callback
+                //Step4: check whether there is reply data
+                //Note: for a command with no reply data, the reply data is null
                 boolean isHasResponse = cmd.getType() == CommandBase.FLAG_HAVE_PARAMETER_AND_RESPONSE
                         || cmd.getType() == CommandBase.FLAG_NO_PARAMETER_AND_RESPONSE;
                 if (isHasResponse) {
-                    //Step5: 获取对应的命令数据
+                    //Step5: get the corresponding command data
                     GetSysInfoCmd command = (GetSysInfoCmd) cmd;
-                    //Step6: 获取回复数据
+                    //Step6: get the reply data
                     SysInfoResponse response = command.getResponse();
-                    if (null == response) { //回复数据为空，证明设备回复的数据有问题，进行异常处理
+                    if (null == response) { //Reply data is empty, which means the device's reply is faulty; handle the exception
                         onErrCode(device, new BaseError(ErrorCode.SUB_ERR_DATA_FORMAT, "Response data is error."));
                         return;
                     }
-                    //处理设备回复数据
-                    //response.getFunction(); //功能码
-                    //response.getAttrs();    //功能属性
+                    //Process the device's reply data
+                    //response.getFunction(); //Function code
+                    //response.getAttrs();    //Function attributes
                 }
             }
 
             @Override
             public void onErrCode(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     public void getDevStorageInfo() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //添加蓝牙RCSP事件监听器
+        //Add the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
             @Override
             public void onDevStorageInfoChange(BluetoothDevice device, DevStorageInfo storageInfo) {
-                //回调设备存储信息
+                //Callback: device storage info
             }
         });
-        //执行获取设备存储信息并等待结果回调
+        //Run the get-device-storage-info feature and wait for the result callback
         controller.getDevStorageInfo(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //结果将会在BTRcspEventCallback#onDevStorageInfoChange回调
+                //Success callback
+                //The result is delivered via the BTRcspEventCallback#onDevStorageInfoChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     public void setSysInfo() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        int fun = AttrAndFunCode.SYS_INFO_FUNCTION_PUBLIC; //公共属性
-        //设置设备音量 - 14
+        int fun = AttrAndFunCode.SYS_INFO_FUNCTION_PUBLIC; //Common attributes
+        //Set device volume - 14
         AttrBean attrBean = new AttrBean();
         attrBean.setType(AttrAndFunCode.SYS_INFO_ATTR_VOLUME);
         attrBean.setAttrData(new byte[]{(byte) 0x0E});
         List<AttrBean> data = new ArrayList<>();
         data.add(attrBean);
-        //执行设置设备系统属性并等待结果回调
+        //Run the set-device-system-property feature and wait for the result callback
         controller.setDevSysInfo(controller.getUsingDevice(), fun, data, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     public void setSysInfoV0(Context context) {
-        //Step0: 获取JL_BluetoothManager对象
+        //Step0: get the JL_BluetoothManager object
         JL_BluetoothManager manager = JL_BluetoothManager.getInstance(context);
-        //Step1: 构造设置设备系统属性命令
-        //功能码
-        int function = AttrAndFunCode.SYS_INFO_FUNCTION_PUBLIC; //公共属性
-        //数据列表
+        //Step1: build the set-device-system-property command
+        //Function code
+        int function = AttrAndFunCode.SYS_INFO_FUNCTION_PUBLIC; //Common attributes
+        //Data list
         AttrBean attrBean = new AttrBean();
-        attrBean.setType(AttrAndFunCode.SYS_INFO_ATTR_VOLUME);  //系统音量
-        attrBean.setAttrData(new byte[]{(byte) 0x0E}); //14等级
+        attrBean.setType(AttrAndFunCode.SYS_INFO_ATTR_VOLUME);  //System volume
+        attrBean.setAttrData(new byte[]{(byte) 0x0E}); //Level 14
         List<AttrBean> data = new ArrayList<>();
         data.add(attrBean);
         CommandBase setSysInfoCmd = CommandBuilder.buildSetSysInfoCmd((byte) function, data);
-        //Step2: 执行操作命令并等待结果回调
+        //Step2: run the operation command and wait for the result callback
         manager.sendCommandAsync(manager.getConnectedDevice(), setSysInfoCmd, manager.getBluetoothOption().getTimeoutMs(), new RcspCommandCallback() {
-            //回调回复命令
-            //注意: 无回复命时，回复命令本身
+            //Callback: reply command
+            //Note: when there is no reply, the command itself is returned
             @Override
             public void onCommandResponse(BluetoothDevice device, CommandBase cmd) {
-                //Step3: 检查设备状态
-                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //设备状态异常，进行异常处理
+                //Step3: check the device state
+                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //Abnormal device state; handle the exception
                     onErrCode(device, new BaseError(ErrorCode.SUB_ERR_RESPONSE_BAD_STATUS, "Device reply an bad status: " + cmd.getStatus()));
                     return;
                 }
-                //成功回调
-                //等待系统调整成功后，通过更新设备系统信息命令通知
+                //Success callback
+                //After the system adjustment succeeds, notify via the update-device-system-info command
             }
 
             @Override
             public void onErrCode(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     public void receiveSysInfo() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //定义蓝牙RCSP事件监听器
+        //Define the Bluetooth RCSP event listener
         final BTRcspEventCallback callback = new BTRcspEventCallback() {
             @Override
             public void onDeviceModeChange(BluetoothDevice device, int mode) {
-                //回调设备模式
+                //Callback: device mode
             }
 
             @Override
             public void onVolumeChange(BluetoothDevice device, VolumeInfo volume) {
-                //回调设备音量信息
+                //Callback: device volume info
             }
 
             @Override
             public void onEqChange(BluetoothDevice device, EqInfo eqInfo) {
-                //回调均衡器调节参数
+                //Callback: equalizer adjustment parameters
             }
 
             @Override
             public void onDevStorageInfoChange(BluetoothDevice device, DevStorageInfo storageInfo) {
-                //回调设备存储信息
+                //Callback: device storage info
             }
 
             @Override
             public void onFileFormatChange(BluetoothDevice device, String fileFormat) {
-                //回调支持的播放格式
+                //Callback: supported playback formats
             }
 
             @Override
             public void onMusicNameChange(BluetoothDevice device, MusicNameInfo nameInfo) {
-                //回调音乐名信息
+                //Callback: music name info
             }
 
             @Override
             public void onMusicStatusChange(BluetoothDevice device, MusicStatusInfo statusInfo) {
-                //回调音乐状态信息
+                //Callback: music state info
             }
 
             @Override
             public void onPlayModeChange(BluetoothDevice device, PlayModeInfo playModeInfo) {
-                //回调播放模式信息
+                //Callback: playback mode info
             }
 
             @Override
             public void onAuxStatusChange(BluetoothDevice device, boolean isPlay) {
-                //回调外接设备播放状态
+                //Callback: external device playback state
             }
 
             @Override
             public void onFmChannelsChange(BluetoothDevice device, List<ChannelInfo> channels) {
-                //回调FM频道列表信息
+                //Callback: FM channel list info
             }
 
             @Override
             public void onFmStatusChange(BluetoothDevice device, FmStatusInfo fmStatusInfo) {
-                //回调FM状态信息
+                //Callback: FM status info
             }
 
             @Override
             public void onAlarmListChange(BluetoothDevice device, AlarmListInfo alarmListInfo) {
-                //回调闹钟列表信息
+                //Callback: alarm list info
             }
 
             @Override
             public void onAlarmDefaultBellListChange(BluetoothDevice device, List<DefaultAlarmBell> bells) {
-                //回调闹钟默认铃声列表
+                //Callback: alarm default ringtone list
             }
 
             @Override
             public void onAlarmNotify(BluetoothDevice device, AlarmBean alarmBean) {
-                //回调闹钟提醒
+                //Callback: alarm reminder
             }
 
             @Override
             public void onAlarmStop(BluetoothDevice device, AlarmBean alarmBean) {
-                //回调闹钟停止
+                //Callback: alarm stopped
             }
 
             @Override
             public void onID3MusicInfo(BluetoothDevice device, ID3MusicInfo id3MusicInfo) {
-                //回调ID3音乐信息
+                //Callback: ID3 music info
             }
 
             @Override
             public void onHighAndBassChange(BluetoothDevice device, int high, int bass) {
-                //回调高低音信息
+                //Callback: treble/bass info
             }
 
             @Override
             public void onEqPresetChange(BluetoothDevice device, EqPresetInfo eqPresetInfo) {
-                //回调均衡器预设值信息
+                //Callback: equalizer preset info
             }
 
             @Override
             public void onPhoneCallStatusChange(BluetoothDevice device, int status) {
-                //回调电话状态
+                //Callback: phone call state
             }
 
             @Override
             public void onExpandFunction(BluetoothDevice device, int type, byte[] data) {
-                //回调拓展功能信息
+                //Callback: extended function info
             }
 
             @Override
             public void onLightControlInfo(BluetoothDevice device, LightControlInfo lightControlInfo) {
-                //回调灯光控制信息
+                //Callback: light control info
             }
 
             @Override
             public void onSoundCardEqChange(BluetoothDevice device, EqInfo eqInfo) {
-                //回调声卡信息
+                //Callback: sound card info
             }
 
             @Override
             public void onSoundCardStatusChange(BluetoothDevice device, long mask, byte[] values) {
-                //回调声卡的状态信息
+                //Callback: sound card state info
             }
 
             @Override
             public void onCurrentVoiceMode(BluetoothDevice device, VoiceMode voiceMode) {
-                //回调当前噪声处理模式信息
+                //Callback: current noise-processing mode info
             }
 
             @Override
             public void onVoiceModeList(BluetoothDevice device, List<VoiceMode> voiceModes) {
-                //回调噪声处理列表信息
+                //Callback: noise-processing list info
             }
 
             @Override
             public void onSearchDevice(BluetoothDevice device, SearchDevParam searchDevParam) {
-                //回调查找设备参数
+                //Callback: find-device parameters
             }
 
             @Override
             public void onReverberation(BluetoothDevice device, ReverberationParam param) {
-                //回调混响参数
+                //Callback: reverberation parameters
             }
 
             @Override
             public void onDynamicLimiter(BluetoothDevice device, DynamicLimiterParam param) {
-                //回调动态限幅参数
+                //Callback: dynamic limiter parameters
             }
 
             @Override
             public void onBatteryChange(BluetoothDevice device, BatteryInfo batteryInfo) {
-                //回调电量信息
+                //Callback: battery info
             }
 
             @Override
             public void onHearingAssistInfo(BluetoothDevice device, HearingAssistInfo hearingAssistInfo) {
-                //回调辅听信息
+                //Callback: assistive-listening info
             }
 
             @Override
             public void onHearingChannelsStatus(BluetoothDevice device, HearingChannelsStatus hearingChannelsStatus) {
-                //回调辅听通道状态
+                //Callback: assistive-listening channel state
             }
 
             @Override
             public void onVoiceFunctionChange(BluetoothDevice device, VoiceFunc voiceFunc) {
-                //回调音效功能改变
+                //Callback: sound effect feature changed
             }
 
             @Override
             public void onDoubleConnectionChange(BluetoothDevice device, DoubleConnectionState state) {
-                //回调设备双连状态
+                //Callback: dual-connection state
             }
 
             @Override
             public void onConnectedBtInfo(BluetoothDevice device, ConnectedBtInfo info) {
-                //回调已连接设备的设备信息
+                //Callback: info of connected devices
             }
         };
-        //添加蓝牙RCSP事件监听器
+        //Add the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(callback);
-        //移除蓝牙RCSP事件监听器
-        //TODO: 注意每次添加事件监听器，不需要使用后，都需要移除监听器，避免多次回调数据。
+        //Remove the Bluetooth RCSP event listener
+        //TODO: Each time an event listener is added, it must be removed once it is no longer needed, to avoid receiving duplicate callbacks.
 //        controller.removeBTRcspEventCallback(callback);
     }
 
 
     public void receiveSysInfoV0(Context context) {
-        //获取JL_BluetoothManager对象
+        //Get the JL_BluetoothManager object
         JL_BluetoothManager manager = JL_BluetoothManager.getInstance(context);
-        //定义蓝牙RCSP事件监听器
+        //Define the Bluetooth RCSP event listener
         final BTRcspEventCallback callback = new BTRcspEventCallback() {
             @Override
             public void onDeviceModeChange(BluetoothDevice device, int mode) {
-                //回调设备模式
+                //Callback: device mode
             }
 
             @Override
             public void onVolumeChange(BluetoothDevice device, VolumeInfo volume) {
-                //回调设备音量信息
+                //Callback: device volume info
             }
 
             @Override
             public void onEqChange(BluetoothDevice device, EqInfo eqInfo) {
-                //回调均衡器调节参数
+                //Callback: equalizer adjustment parameters
             }
 
             @Override
             public void onDevStorageInfoChange(BluetoothDevice device, DevStorageInfo storageInfo) {
-                //回调设备存储信息
+                //Callback: device storage info
             }
 
             @Override
             public void onFileFormatChange(BluetoothDevice device, String fileFormat) {
-                //回调支持的播放格式
+                //Callback: supported playback formats
             }
 
             @Override
             public void onMusicNameChange(BluetoothDevice device, MusicNameInfo nameInfo) {
-                //回调音乐名信息
+                //Callback: music name info
             }
 
             @Override
             public void onMusicStatusChange(BluetoothDevice device, MusicStatusInfo statusInfo) {
-                //回调音乐状态信息
+                //Callback: music state info
             }
 
             @Override
             public void onPlayModeChange(BluetoothDevice device, PlayModeInfo playModeInfo) {
-                //回调播放模式信息
+                //Callback: playback mode info
             }
 
             @Override
             public void onAuxStatusChange(BluetoothDevice device, boolean isPlay) {
-                //回调外接设备播放状态
+                //Callback: external device playback state
             }
 
             @Override
             public void onFmChannelsChange(BluetoothDevice device, List<ChannelInfo> channels) {
-                //回调FM频道列表信息
+                //Callback: FM channel list info
             }
 
             @Override
             public void onFmStatusChange(BluetoothDevice device, FmStatusInfo fmStatusInfo) {
-                //回调FM状态信息
+                //Callback: FM status info
             }
 
             @Override
             public void onAlarmListChange(BluetoothDevice device, AlarmListInfo alarmListInfo) {
-                //回调闹钟列表信息
+                //Callback: alarm list info
             }
 
             @Override
             public void onAlarmDefaultBellListChange(BluetoothDevice device, List<DefaultAlarmBell> bells) {
-                //回调闹钟默认铃声列表
+                //Callback: alarm default ringtone list
             }
 
             @Override
             public void onAlarmNotify(BluetoothDevice device, AlarmBean alarmBean) {
-                //回调闹钟提醒
+                //Callback: alarm reminder
             }
 
             @Override
             public void onAlarmStop(BluetoothDevice device, AlarmBean alarmBean) {
-                //回调闹钟停止
+                //Callback: alarm stopped
             }
 
             @Override
             public void onID3MusicInfo(BluetoothDevice device, ID3MusicInfo id3MusicInfo) {
-                //回调ID3音乐信息
+                //Callback: ID3 music info
             }
 
             @Override
             public void onHighAndBassChange(BluetoothDevice device, int high, int bass) {
-                //回调高低音信息
+                //Callback: treble/bass info
             }
 
             @Override
             public void onEqPresetChange(BluetoothDevice device, EqPresetInfo eqPresetInfo) {
-                //回调均衡器预设值信息
+                //Callback: equalizer preset info
             }
 
             @Override
             public void onPhoneCallStatusChange(BluetoothDevice device, int status) {
-                //回调电话状态
+                //Callback: phone call state
             }
 
             @Override
             public void onExpandFunction(BluetoothDevice device, int type, byte[] data) {
-                //回调拓展功能信息
+                //Callback: extended function info
             }
 
             @Override
             public void onLightControlInfo(BluetoothDevice device, LightControlInfo lightControlInfo) {
-                //回调灯光控制信息
+                //Callback: light control info
             }
 
             @Override
             public void onSoundCardEqChange(BluetoothDevice device, EqInfo eqInfo) {
-                //回调声卡信息
+                //Callback: sound card info
             }
 
             @Override
             public void onSoundCardStatusChange(BluetoothDevice device, long mask, byte[] values) {
-                //回调声卡的状态信息
+                //Callback: sound card state info
             }
 
             @Override
             public void onCurrentVoiceMode(BluetoothDevice device, VoiceMode voiceMode) {
-                //回调当前噪声处理模式信息
+                //Callback: current noise-processing mode info
             }
 
             @Override
             public void onVoiceModeList(BluetoothDevice device, List<VoiceMode> voiceModes) {
-                //回调噪声处理列表信息
+                //Callback: noise-processing list info
             }
 
             @Override
             public void onSearchDevice(BluetoothDevice device, SearchDevParam searchDevParam) {
-                //回调查找设备参数
+                //Callback: find-device parameters
             }
 
             @Override
             public void onReverberation(BluetoothDevice device, ReverberationParam param) {
-                //回调混响参数
+                //Callback: reverberation parameters
             }
 
             @Override
             public void onDynamicLimiter(BluetoothDevice device, DynamicLimiterParam param) {
-                //回调动态限幅参数
+                //Callback: dynamic limiter parameters
             }
 
             @Override
             public void onBatteryChange(BluetoothDevice device, BatteryInfo batteryInfo) {
-                //回调电量信息
+                //Callback: battery info
             }
 
             @Override
             public void onHearingAssistInfo(BluetoothDevice device, HearingAssistInfo hearingAssistInfo) {
-                //回调辅听信息
+                //Callback: assistive-listening info
             }
 
             @Override
             public void onHearingChannelsStatus(BluetoothDevice device, HearingChannelsStatus hearingChannelsStatus) {
-                //回调辅听通道状态
+                //Callback: assistive-listening channel state
             }
 
             @Override
             public void onVoiceFunctionChange(BluetoothDevice device, VoiceFunc voiceFunc) {
-                //回调音效功能改变
+                //Callback: sound effect feature changed
             }
 
             @Override
             public void onDoubleConnectionChange(BluetoothDevice device, DoubleConnectionState state) {
-                //回调设备双连状态
+                //Callback: dual-connection state
             }
 
             @Override
             public void onConnectedBtInfo(BluetoothDevice device, ConnectedBtInfo info) {
-                //回调已连接设备的设备信息
+                //Callback: info of connected devices
             }
         };
-        //添加蓝牙RCSP事件监听器
+        //Add the Bluetooth RCSP event listener
         manager.addEventListener(callback);
-        //移除蓝牙RCSP事件监听器
-        //TODO: 注意每次添加事件监听器，不需要使用后，都需要移除监听器，避免多次回调数据。
+        //Remove the Bluetooth RCSP event listener
+        //TODO: Each time an event listener is added, it must be removed once it is no longer needed, to avoid receiving duplicate callbacks.
 //        manager.removeEventListener(callback);
     }
 
 
     public void switchDeviceMode(byte mode) {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //注册蓝牙RCSP事件监听器
+        //Register the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
             @Override
             public void onDeviceModeChange(BluetoothDevice device, int mode) {
-                //回调设备模式
+                //Callback: device mode
             }
         });
         //byte SYS_INFO_FUNCTION_BT :  0 //Bluetooth mode
@@ -758,141 +758,141 @@ public class BtRcspControlDemo {
         //byte SYS_INFO_FUNCTION_AUX : 3   //Linein mode
         //byte SYS_INFO_FUNCTION_FM  : 4   //FM mode
         //byte SYS_INFO_FUNCTION_LIGHT : 5 //Light mode
-        //执行切换设备模式功能并等待结果回调
+        //Run the switch-device-mode feature and wait for the result callback
         controller.switchDeviceMode(controller.getUsingDevice(), mode, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //结果将会在BTRcspEventCallback#onDeviceModeChange回调
+                //Success callback
+                //The result is delivered via the BTRcspEventCallback#onDeviceModeChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     public void switchDeviceModeV0(Context context) {
-        //Step0: 获取JL_BluetoothManager对象
+        //Step0: get the JL_BluetoothManager object
         JL_BluetoothManager manager = JL_BluetoothManager.getInstance(context);
-        //Step1: 构建命令
-        byte mode = AttrAndFunCode.SYS_INFO_FUNCTION_BT;   //-- 蓝牙模式
-//                    AttrAndFunCode.SYS_INFO_FUNCTION_MUSIC -- 设备音乐模式
-//                    AttrAndFunCode.SYS_INFO_FUNCTION_RTC   -- 时钟模式(闹钟，秒表)
-//                    AttrAndFunCode.SYS_INFO_FUNCTION_AUX   -- 外部输入控制模式
-//                    AttrAndFunCode.SYS_INFO_FUNCTION_FM    -- FM控制模式
-//                    AttrAndFunCode.SYS_INFO_FUNCTION_LIGHT -- 灯光模式
+        //Step1: build the command
+        byte mode = AttrAndFunCode.SYS_INFO_FUNCTION_BT;   //-- Bluetooth mode
+//                    AttrAndFunCode.SYS_INFO_FUNCTION_MUSIC -- device music mode
+//                    AttrAndFunCode.SYS_INFO_FUNCTION_RTC   -- clock mode (alarm, stopwatch)
+//                    AttrAndFunCode.SYS_INFO_FUNCTION_AUX   -- external input control mode
+//                    AttrAndFunCode.SYS_INFO_FUNCTION_FM    -- FM control mode
+//                    AttrAndFunCode.SYS_INFO_FUNCTION_LIGHT -- light mode
         CommandBase switchDevModeCmd = CommandBuilder.buildSwitchModeCmd(mode);
-        //Step2: 执行操作命令并等待结果回调
+        //Step2: run the operation command and wait for the result callback
         manager.sendCommandAsync(manager.getConnectedDevice(), switchDevModeCmd, manager.getBluetoothOption().getTimeoutMs(), new RcspCommandCallback() {
-            //回调回复命令
-            //注意: 无回复命时，回复命令本身
+            //Callback: reply command
+            //Note: when there is no reply, the command itself is returned
             @Override
             public void onCommandResponse(BluetoothDevice device, CommandBase cmd) {
-                //Step3: 检查设备状态
-                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //设备状态异常，进行异常处理
+                //Step3: check the device state
+                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //Abnormal device state; handle the exception
                     onErrCode(device, new BaseError(ErrorCode.SUB_ERR_RESPONSE_BAD_STATUS, "Device reply an bad status: " + cmd.getStatus()));
                     return;
                 }
-                //成功回调
-                //等待系统调整成功后，通过更新设备系统信息命令通知
+                //Success callback
+                //After the system adjustment succeeds, notify via the update-device-system-info command
             }
 
             @Override
             public void onErrCode(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     public void rebootDevice() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //执行重启设备功能并等待结果回调
+        //Run the restart-device feature and wait for the result callback
         controller.rebootDevice(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     public void rebootDeviceV0(Context context) {
-        //Step0: 获取JL_BluetoothManager对象
+        //Step0: get the JL_BluetoothManager object
         JL_BluetoothManager manager = JL_BluetoothManager.getInstance(context);
-        //Step1: 构建重启命令
+        //Step1: build the restart command
         CommandBase rebootCmd = CommandBuilder.buildRebootCmd();
-        //Step2: 发送重启命令并等待结果回调
+        //Step2: send the restart command and wait for the result callback
         manager.sendCommandAsync(manager.getConnectedDevice(), rebootCmd, manager.getBluetoothOption().getTimeoutMs(), new RcspCommandCallback() {
             @Override
             public void onCommandResponse(BluetoothDevice device, CommandBase cmd) {
-                //Step3: 检查设备状态
-                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //设备状态异常，进行异常处理
+                //Step3: check the device state
+                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //Abnormal device state; handle the exception
                     onErrCode(device, new BaseError(ErrorCode.SUB_ERR_RESPONSE_BAD_STATUS, "Device reply an bad status: " + cmd.getStatus()));
                     return;
                 }
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onErrCode(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     public void receiveCommandAndResponse(Context context) {
-        //Step0: 获取JL_BluetoothManager对象
+        //Step0: get the JL_BluetoothManager object
         JL_BluetoothManager manager = JL_BluetoothManager.getInstance(context);
-        //Step1: 添加蓝牙RCSP事件回调器
+        //Step1: add the Bluetooth RCSP event callback
         manager.addEventListener(new BTRcspEventCallback() {
-            //回调设备发送的命令
+            //Callback: command sent by the device
             @Override
             public void onDeviceCommand(BluetoothDevice device, CommandBase cmd) {
                 super.onDeviceCommand(device, cmd);
-                //Step2: 处理命令
+                //Step2: process the command
                 if (cmd.getId() != Command.CMD_ADV_DEV_REQUEST_OPERATION) {
-                    //过滤命令
+                    //Filter the command
                     return;
                 }
-                //Step3: 判断是否需要回复命令
-                //需要回复的命令，处理完后需要回复结果
-                //不需要回复的命令，处理完就完成了
+                //Step3: check whether a reply command is needed
+                //Commands that need a reply: send the result back after processing
+                //Commands that do not need a reply are complete after processing
                 boolean isHasResponse = cmd.getType() == CommandBase.FLAG_HAVE_PARAMETER_AND_RESPONSE
                         || cmd.getType() == CommandBase.FLAG_NO_PARAMETER_AND_RESPONSE;
-                //只处理目标命令 - 请求操作
+                //Only handle the target command - request operation
                 RequestAdvOpCmd requestAdvOpCmd = (RequestAdvOpCmd) cmd;
-                //Step4: 获取参数
+                //Step4: get the parameters
                 RequestAdvOpParam param = requestAdvOpCmd.getParam();
-                if (null == param) return; //异常处理
-                //Step5: 处理数据
+                if (null == param) return; //Exception handling
+                //Step5: process the data
                 switch (param.getOp()) {
-                    case Constants.ADV_REQUEST_OP_UPDATE_CONFIGURE: //更新配置
+                    case Constants.ADV_REQUEST_OP_UPDATE_CONFIGURE: //Update the config
                         break;
-                    case Constants.ADV_REQUEST_OP_SYNC_TIME: //同步时间
+                    case Constants.ADV_REQUEST_OP_SYNC_TIME: //Sync the time
                         break;
                 }
-                //Step6. 回复结果
+                //Step6. Reply with the result
                 if (isHasResponse) {
-                    //组装结果
+                    //Assemble the result
                     requestAdvOpCmd.setStatus(StateCode.STATUS_SUCCESS);
-                    //组装参数
+                    //Assemble the parameters
                     requestAdvOpCmd.setParam(null);
-                    //发送回复命令
+                    //Send the reply command
                     manager.sendCommandResponse(device, requestAdvOpCmd);
                 }
             }
@@ -901,40 +901,40 @@ public class BtRcspControlDemo {
 
 
     public void sendDataHandle(Context context, int responseOpId, byte[] data) {
-        //Step0: 获取JL_BluetoothManager对象
+        //Step0: get the JL_BluetoothManager object
         JL_BluetoothManager manager = JL_BluetoothManager.getInstance(context);
-        //Step1: 构造功能命令 - 比如, 构建命令包
-        DataParam param = new DataParam(data);   //设置数据
-        param.setXmOpCode(responseOpId);         //设置响应命令号
+        //Step1: build the feature command (e.g., build the command packet)
+        DataParam param = new DataParam(data);   //Set the data
+        param.setXmOpCode(responseOpId);         //Set the response command number
         CommandBase dataCmd = new DataCmd(param);
-        //默认数据包没有回复, 如果需要数据包有回复
+        //By default the data packet has no reply; set this if a reply is needed
 //        dataCmd = new DataHasResponseCmd(param);
-        //Step2: 执行操作命令并等待结果回调
+        //Step2: run the operation command and wait for the result callback
         manager.sendCommandAsync(manager.getConnectedDevice(), dataCmd, manager.getBluetoothOption().getTimeoutMs(), new RcspCommandCallback() {
-            //回调回复命令
-            //注意: 无回复命时，回复命令本身
+            //Callback: reply command
+            //Note: when there is no reply, the command itself is returned
             @Override
             public void onCommandResponse(BluetoothDevice device, CommandBase cmd) {
-                //Step3: 检查设备状态
-                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //设备状态异常，进行异常处理
+                //Step3: check the device state
+                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //Abnormal device state; handle the exception
                     onErrCode(device, new BaseError(ErrorCode.SUB_ERR_RESPONSE_BAD_STATUS, "Device reply an bad status: " + cmd.getStatus()));
                     return;
                 }
-                //成功回调
-                //Step4: 判断是否有回复数据
-                //注意 - 如果是没有回复数据的命令，回复数据为null
+                //Success callback
+                //Step4: check whether there is reply data
+                //Note: for a command with no reply data, the reply data is null
                 boolean isHasResponse = cmd.getType() == CommandBase.FLAG_HAVE_PARAMETER_AND_RESPONSE
                         || cmd.getType() == CommandBase.FLAG_NO_PARAMETER_AND_RESPONSE;
                 if (isHasResponse) {
-                    //Step5: 获取对应的命令数据
+                    //Step5: get the corresponding command data
                     DataHasResponseCmd dataCmd = (DataHasResponseCmd) cmd;
-                    //Step6: 获取回复数据
+                    //Step6: get the reply data
                     CommonResponse response = dataCmd.getResponse();
-                    if (null == response) { //回复数据为空，证明设备回复的数据有问题，进行异常处理
+                    if (null == response) { //Reply data is empty, which means the device's reply is faulty; handle the exception
                         onErrCode(device, new BaseError(ErrorCode.SUB_ERR_DATA_FORMAT, "Response data is error."));
                         return;
                     }
-                    //处理设备回复数据
+                    //Process the device's reply data
                     int responseOpID = dataCmd.getParam().getXmOpCode();
                     byte[] data = response.getRawData();
                     //parseData(data);
@@ -943,8 +943,8 @@ public class BtRcspControlDemo {
 
             @Override
             public void onErrCode(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
@@ -952,61 +952,61 @@ public class BtRcspControlDemo {
 
 
     public void receiveSysInfo(Context context) {
-        //Step0: 获取JL_BluetoothManager对象
+        //Step0: get the JL_BluetoothManager object
         JL_BluetoothManager manager = JL_BluetoothManager.getInstance(context);
-        //Step1: 添加蓝牙RCSP事件回调器
+        //Step1: add the Bluetooth RCSP event callback
         manager.addEventListener(new BTRcspEventCallback() {
-            //回调设备发送的命令
+            //Callback: command sent by the device
             @Override
             public void onDeviceCommand(BluetoothDevice device, CommandBase cmd) {
                 super.onDeviceCommand(device, cmd);
-                //Step2: 处理命令
+                //Step2: process the command
                 if (cmd.getId() != Command.CMD_SYS_INFO_AUTO_UPDATE) {
-                    //过滤命令
+                    //Filter the command
                     return;
                 }
-                //只处理目标命令 - 通知设备系统信息
+                //Only handle the target command - notify device system info
                 UpdateSysInfoCmd updateSysInfoCmd = (UpdateSysInfoCmd) cmd;
-                //Step4: 获取参数
+                //Step4: get the parameters
                 UpdateSysInfoParam param = updateSysInfoCmd.getParam();
-                if (null == param) return; //异常处理
-                //Step5: 处理数据
-//                param.getFunction();  //功能码
-//                param.getParamData(); //功能属性
+                if (null == param) return; //Exception handling
+                //Step5: process the data
+//                param.getFunction();  //Function code
+//                param.getParamData(); //Function attributes
             }
         });
     }
 
 
     public void setFunction(Context context) {
-        //Step0: 获取JL_BluetoothManager对象
+        //Step0: get the JL_BluetoothManager object
         JL_BluetoothManager manager = JL_BluetoothManager.getInstance(context);
-        //Step1: 构造设置功能命令
-        //功能码
-        int function = AttrAndFunCode.SYS_INFO_FUNCTION_PUBLIC; //公共属性
-        //标识
+        //Step1: build the set-feature command
+        //Function code
+        int function = AttrAndFunCode.SYS_INFO_FUNCTION_PUBLIC; //Common attributes
+        //Flag
         int flag = 0;
-        // 拓展参数
+        // Extended parameters
         byte[] extend = null;
         CommandBase setFunctionCmd = CommandBuilder.buildFunctionCmd((byte) function, (byte) flag, extend);
-        //Step2: 执行操作命令并等待结果回调
+        //Step2: run the operation command and wait for the result callback
         manager.sendCommandAsync(manager.getConnectedDevice(), setFunctionCmd, manager.getBluetoothOption().getTimeoutMs(), new RcspCommandCallback() {
-            //回调回复命令
-            //注意: 无回复命时，回复命令本身
+            //Callback: reply command
+            //Note: when there is no reply, the command itself is returned
             @Override
             public void onCommandResponse(BluetoothDevice device, CommandBase cmd) {
-                //Step3: 检查设备状态
-                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //设备状态异常，进行异常处理
+                //Step3: check the device state
+                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //Abnormal device state; handle the exception
                     onErrCode(device, new BaseError(ErrorCode.SUB_ERR_RESPONSE_BAD_STATUS, "Device reply an bad status: " + cmd.getStatus()));
                     return;
                 }
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onErrCode(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
@@ -1014,12 +1014,12 @@ public class BtRcspControlDemo {
     public void buildCmd() {
         CommandBase getCurrentModeCmd = CommandBuilder.buildGetSysInfoCmd(AttrAndFunCode.SYS_INFO_FUNCTION_PUBLIC,
                 0x01 << AttrAndFunCode.SYS_INFO_ATTR_CUR_MODE_TYPE);
-        byte mode = AttrAndFunCode.SYS_INFO_FUNCTION_BT;   //-- 蓝牙模式
-//                    AttrAndFunCode.SYS_INFO_FUNCTION_MUSIC -- 设备音乐模式
-//                    AttrAndFunCode.SYS_INFO_FUNCTION_RTC   -- 时钟模式(闹钟，秒表)
-//                    AttrAndFunCode.SYS_INFO_FUNCTION_AUX   -- 外部输入控制模式
-//                    AttrAndFunCode.SYS_INFO_FUNCTION_FM    -- FM控制模式
-//                    AttrAndFunCode.SYS_INFO_FUNCTION_LIGHT -- 灯光模式
+        byte mode = AttrAndFunCode.SYS_INFO_FUNCTION_BT;   //-- Bluetooth mode
+//                    AttrAndFunCode.SYS_INFO_FUNCTION_MUSIC -- device music mode
+//                    AttrAndFunCode.SYS_INFO_FUNCTION_RTC   -- clock mode (alarm, stopwatch)
+//                    AttrAndFunCode.SYS_INFO_FUNCTION_AUX   -- external input control mode
+//                    AttrAndFunCode.SYS_INFO_FUNCTION_FM    -- FM control mode
+//                    AttrAndFunCode.SYS_INFO_FUNCTION_LIGHT -- light mode
         CommandBase switchDevModeCmd = CommandBuilder.buildSwitchModeCmd(mode);
         CommandBase getMusicDevStatusCmd = CommandBuilder.buildGetSysInfoCmd(AttrAndFunCode.SYS_INFO_FUNCTION_PUBLIC,
                 0x01 << AttrAndFunCode.SYS_INFO_ATTR_MUSIC_DEV_STATUS);

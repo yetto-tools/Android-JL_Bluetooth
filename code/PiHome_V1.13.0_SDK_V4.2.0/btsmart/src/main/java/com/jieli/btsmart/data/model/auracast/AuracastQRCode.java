@@ -10,7 +10,7 @@ import android.util.Base64;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/11/19
- * note: Auracast广播二维码
+ * note: Auracast broadcast QR code
  */
 public class AuracastQRCode implements Parcelable {
 
@@ -57,11 +57,11 @@ public class AuracastQRCode implements Parcelable {
     }
 
     /**
-     * 广播名称
+     * Broadcast name
      */
     private String name;
     /**
-     * 广播密钥
+     * Broadcast key
      */
     private String code;
 

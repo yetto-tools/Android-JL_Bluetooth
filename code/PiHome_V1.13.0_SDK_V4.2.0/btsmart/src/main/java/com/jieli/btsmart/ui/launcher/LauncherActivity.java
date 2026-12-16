@@ -36,7 +36,7 @@ import com.jieli.component.utils.SystemUtil;
 import com.jieli.jl_dialog.Jl_Dialog;
 
 /**
- * 启动页界面
+ * Splash screen
  */
 public class LauncherActivity extends BaseActivity {
     private LauncherVM mViewModel;

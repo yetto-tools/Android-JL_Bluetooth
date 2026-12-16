@@ -10,7 +10,7 @@ import java.util.Objects;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 噪声处理模式
+ * @desc Noise-processing mode
  * @since 2021/3/26
  */
 public class VoiceModeItem {

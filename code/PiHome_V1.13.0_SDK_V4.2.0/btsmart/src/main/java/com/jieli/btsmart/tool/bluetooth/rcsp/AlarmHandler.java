@@ -16,7 +16,7 @@ import com.jieli.jl_dialog.Jl_Dialog;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 闹钟操作处理器
+ * @desc Alarm operation handler
  * @since 2021/12/13
  */
 public class AlarmHandler extends BTRcspEventCallback {
@@ -60,7 +60,7 @@ public class AlarmHandler extends BTRcspEventCallback {
         FragmentActivity activity = (FragmentActivity) ActivityManager.getInstance().getCurrentActivity();
         if (activity != null) {
             if (activity.getSupportFragmentManager().findFragmentByTag("alarm_notify") != null) {
-                //如果对话框已显示则返回
+                //If the dialog is already shown, return
                 JL_Log.i(tag, "alarm dialog is showing");
                 return;
             }

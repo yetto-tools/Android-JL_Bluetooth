@@ -32,7 +32,7 @@ import java.util.List;
  * @author : HuanMing
  * @e-mail :
  * @date : 2020/8/18 14:17
- * @desc :查找历史设备列表Fragment
+ * @desc : Fragment for the history device list lookup
  */
 public class SearchDeviceListFragment extends DeviceControlFragment {
     private FragmentSearchDeviceListBinding mBinding;
@@ -40,7 +40,7 @@ public class SearchDeviceListFragment extends DeviceControlFragment {
     private SearchDeviceListAdapter mAdapter;
 
     /**
-     * 查询位置信息的任务列表
+     * Task list for querying location info
      */
     private final List<LatLonPoint> taskList = new ArrayList<>();
     private boolean isTaskStart = false;
@@ -166,7 +166,7 @@ public class SearchDeviceListFragment extends DeviceControlFragment {
         LatLonPoint destLocationPoint = regeocodeResult.getRegeocodeQuery() != null ? regeocodeResult.getRegeocodeQuery().getPoint() : null;
         if (null == destLocationPoint) {
             failedCount++;
-            if (failedCount >= 3) { //失败太多次，尝试下一个任务
+            if (failedCount >= 3) { //Too many failures; try the next task
                 taskList.remove(0);
             } else {
                 return;
@@ -184,7 +184,7 @@ public class SearchDeviceListFragment extends DeviceControlFragment {
                     break;
                 }
             }
-            if (position != -1) { //有位置信息更新
+            if (position != -1) { //Location info updated
                 mAdapter.notifyItemChanged(position);
             }
             taskList.remove(destLocationPoint);
@@ -207,27 +207,27 @@ public class SearchDeviceListFragment extends DeviceControlFragment {
 
     private String getLocationMsg(AMapLocation location) {
         if (null == location) return null;
-        String message = location.getProvince(); //省信息
+        String message = location.getProvince(); //Province info
         String city = location.getCity();
-        if (TextUtils.isEmpty(message)) { //城市信息
+        if (TextUtils.isEmpty(message)) { //City info
             message = city;
         } else {
             message += city;
         }
         String district = location.getDistrict();
-        if (TextUtils.isEmpty(message)) { //城区信息
+        if (TextUtils.isEmpty(message)) { //District info
             message = district;
         } else {
             message += district;
         }
         String street = location.getStreet();
-        if (TextUtils.isEmpty(message)) { //街道信息
+        if (TextUtils.isEmpty(message)) { //Street info
             message = street;
         } else {
             message += street;
         }
         String streetNum = location.getStreetNum();
-        if (TextUtils.isEmpty(message)) { //街道门牌号信息
+        if (TextUtils.isEmpty(message)) { //Street number info
             message = streetNum;
         } else {
             message += streetNum;

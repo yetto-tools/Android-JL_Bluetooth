@@ -30,7 +30,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 闪灯设置界面
+ * Blink settings screen
  */
 public class LedSettingsFragment extends DeviceControlFragment {
 

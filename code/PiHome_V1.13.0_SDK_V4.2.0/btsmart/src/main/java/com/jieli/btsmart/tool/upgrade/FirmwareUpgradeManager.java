@@ -62,7 +62,7 @@ import java.io.IOException;
 import java.util.Date;
 
 /**
- * 升级管理器
+ * Upgrade manager
  *
  * @author zqjasonZhong
  * @date 2018/12/24
@@ -77,15 +77,15 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
     private ReadFileThread mReadFileThread;
     private IUpgradeCallback mCallback;
 
-    private String upgradeFilePath; //固件升级文件路径
+    private String upgradeFilePath; //Firmware upgrade file path
     private byte[] mUpgradeDataBuf;
     private boolean isOTA = false;
-    private long timeout_ms = 30 * 1000; //接收命令超时时间
-    private int mUpdateContentSize = 0;  //升级需要数据的总长度
-    private int mCurrentSumFileSize = 0; //当前已发生数据的累计长度
-    private long mStartTime = 0; //开始时间
-    private long mTotalTime = 0; //总共花费时间
-    private boolean isNeedBanDialog = false; //是否需要禁止弹窗
+    private long timeout_ms = 30 * 1000; //Command receive timeout
+    private int mUpdateContentSize = 0;  //Total length of data required for the upgrade
+    private int mCurrentSumFileSize = 0; //Cumulative length of data sent so far
+    private long mStartTime = 0; //Start time
+    private long mTotalTime = 0; //Total elapsed time
+    private boolean isNeedBanDialog = false; //Whether dialogs need to be suppressed
 
     /*------------------------------------------------------------------
      * Error Code
@@ -253,14 +253,14 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
     }
 
     /*
-     * 升级流程第一步骤
+     * Upgrade flow step 1
      */
     private void upgradeStep01() {
         if (!isOTA) {
             JL_Log.d(TAG, "upgradeStep01 : ota has exited.");
             return;
         }
-        //Step01.发送询问升级文件信息偏移命令
+        //Step01. Send command to query the offset of the upgrade file info
         mRCSPController.sendRcspCommand(mRCSPController.getUsingDevice(), new GetUpdateFileOffsetCmd(), new RcspCommandCallback() {
             @Override
             public void onCommandResponse(BluetoothDevice device, CommandBase cmd) {
@@ -272,10 +272,10 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
                         int len = response.getUpdateFileFlagLen();
                         int offset = response.getUpdateFileFlagOffset();
                         upgradeStep02(offset, len);
-                    } else { //回复错误
+                    } else { //Error reply
                         callbackError(new BaseError(ERROR_RESPONSE_IS_EMPTY, AppUtil.getContext().getString(R.string.ota_error_msg_response_empty)));
                     }
-                } else { //回复失败
+                } else { //Reply failed
                     callbackError(new BaseError(ERROR_RESPONSE_FAILED, AppUtil.getContext().getString(R.string.ota_error_msg_response_status_error) + cmd.getStatus()));
                 }
             }
@@ -289,10 +289,10 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
     }
 
     /*
-     * 升级流程第二步骤
+     * Upgrade flow step 2
      *
-     * @param offset 偏移地址
-     * @param len 长度
+     * @param offset offset address
+     * @param len length
      */
     private void upgradeStep02(int offset, int len) {
         if (!isOTA) {
@@ -300,7 +300,7 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
             return;
         }
         if (len >= 0 && offset >= 0) {
-            //Step02.发送升级文件校验信息，确认是否可以升级
+            //Step02. Send the upgrade file checksum info and confirm whether the upgrade can proceed
             InquireUpdateParam param = new InquireUpdateParam();
             if (len > 0) {
                 param.setUpdateFileFlagData(readBlockData(offset, len));
@@ -321,22 +321,22 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
                         if (response != null) {
                             int canUpdateFlag = response.getCanUpdateFlag();
                             switch (canUpdateFlag) {
-                                case StateCode.RESULT_CAN_UPDATE: //可以升级
+                                case StateCode.RESULT_CAN_UPDATE: //Upgrade allowed
                                     DeviceInfo deviceInfo = mRCSPController.getDeviceInfo(device);
-                                    if (deviceInfo != null && deviceInfo.isNeedBootLoader()) { //需要下载boot loader
+                                    if (deviceInfo != null && deviceInfo.isNeedBootLoader()) { //Boot loader download required
                                         DeviceStatusManager.getInstance().updateDeviceMaxCommunicationMtu(device, Constants.OTA_PROTOCOL_MTU);
                                         startReceiveCmdTimeout();
                                     } else {
                                         upgradeStep03();
                                     }
                                     break;
-                                case StateCode.RESULT_DEVICE_LOW_VOLTAGE_EQUIPMENT: //低电量
+                                case StateCode.RESULT_DEVICE_LOW_VOLTAGE_EQUIPMENT: //Low battery
                                     callbackError(new BaseError(ERROR_DEVICE_LOW_VOLTAGE, AppUtil.getContext().getString(R.string.ota_error_msg_low_equipmeent)));
                                     break;
-                                case StateCode.RESULT_FIRMWARE_INFO_ERROR: //文件信息错误
+                                case StateCode.RESULT_FIRMWARE_INFO_ERROR: //File info error
                                     callbackError(new BaseError(ERROR_CHECK_UPGRADE_FILE, AppUtil.getContext().getString(R.string.ota_error_msg_check_upgrade_file_failed)));
                                     break;
-                                case StateCode.RESULT_FIRMWARE_VERSION_NO_CHANGE: //升级版本一致
+                                case StateCode.RESULT_FIRMWARE_VERSION_NO_CHANGE: //Upgrade version is the same
                                     callbackError(new BaseError(ERROR_UPGRADE_FILE_VERSION_SAME, AppUtil.getContext().getString(R.string.ota_error_msg_upgrade_file_version_no_change)));
                                     break;
                                 case StateCode.RESULT_TWS_NOT_CONNECT:
@@ -349,10 +349,10 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
                                     callbackError(new BaseError(ERROR_UNKNOWN, AppUtil.getContext().getString(R.string.ota_error_msg_error_unkonwn)));
                                     break;
                             }
-                        } else { //回复错误
+                        } else { //Error reply
                             callbackError(new BaseError(ERROR_RESPONSE_IS_EMPTY, AppUtil.getContext().getString(R.string.ota_error_msg_response_empty)));
                         }
-                    } else { //回复失败
+                    } else { //Reply failed
                         callbackError(new BaseError(ERROR_RESPONSE_FAILED, AppUtil.getContext().getString(R.string.ota_error_msg_response_status_error) + cmd.getStatus()));
                     }
                 }
@@ -363,20 +363,20 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
                     callbackError(error);
                 }
             });
-        } else { //参数错误
+        } else { //Parameter error
             callbackError(new BaseError(ErrorCode.SUB_ERR_PARAMETER, AppUtil.getContext().getString(R.string.ota_error_msg_error_param)));
         }
     }
 
     /*
-     * 升级流程第三步骤
+     * Upgrade flow step 3
      */
     private void upgradeStep03() {
         if (!isOTA) {
             JL_Log.d(TAG, "upgradeStep03 : ota has exited.");
             return;
         }
-        //Step03.请求进入升级模式
+        //Step03. Request to enter upgrade mode
         mRCSPController.sendRcspCommand(mRCSPController.getUsingDevice(), new EnterUpdateModeCmd(), new RcspCommandCallback() {
             @Override
             public void onCommandResponse(BluetoothDevice device, CommandBase cmd) {
@@ -386,17 +386,17 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
                     EnterUpdateModeResponse response = enterUpdateModeCmd.getResponse();
                     if (response != null) {
                         int canUpdateFlag = response.getCanUpdateFlag();
-                        if (canUpdateFlag == StateCode.RESULT_OK) { //进入升级模式成功
+                        if (canUpdateFlag == StateCode.RESULT_OK) { //Entered upgrade mode successfully
                             JL_Log.w(TAG, "enter upgrade mode success, waiting for device command.");
                             DeviceStatusManager.getInstance().updateDeviceMaxCommunicationMtu(device, Constants.OTA_PROTOCOL_MTU);
                             startReceiveCmdTimeout();
-                        } else { //进入升级模式失败
+                        } else { //Failed to enter upgrade mode
                             callbackError(new BaseError(ERROR_ENTER_UPDATE_MODE_FAILED, AppUtil.getContext().getString(R.string.ota_error_msg_enter_update_mode_failed)));
                         }
-                    } else { //回复错误
+                    } else { //Error reply
                         callbackError(new BaseError(ERROR_RESPONSE_IS_EMPTY, AppUtil.getContext().getString(R.string.ota_error_msg_response_empty)));
                     }
-                } else { //回复失败
+                } else { //Reply failed
                     callbackError(new BaseError(ERROR_RESPONSE_FAILED, AppUtil.getContext().getString(R.string.ota_error_msg_response_status_error) + cmd.getStatus()));
                 }
             }
@@ -410,19 +410,19 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
     }
 
     /*
-     * 升级流程第四步骤
+     * Upgrade flow step 4
      *
-     * @param firmwareUpdateBlockCmd 发送升级数据命令
-     * @param offset  偏移地址
-     * @param length  长度
+     * @param firmwareUpdateBlockCmd command to send upgrade data
+     * @param offset  offset address
+     * @param length  length
      */
     private void upgradeStep04(BluetoothDevice device, FirmwareUpdateBlockCmd firmwareUpdateBlockCmd, int offset, int length) {
         if (!isOTA) {
             JL_Log.d(TAG, "upgradeStep04 : ota has exited.");
             return;
         }
-        //Step04.发送升级数据
-        if (offset == 0 && length == 0) { //设备通知传输数据结束
+        //Step04. Send upgrade data
+        if (offset == 0 && length == 0) { //Device reports the data transfer has ended
             JL_Log.e(TAG, "upgradeStep04 ::::: over .....");
             firmwareUpdateBlockCmd.setParam(null);
             firmwareUpdateBlockCmd.setStatus(StateCode.STATUS_SUCCESS);
@@ -445,14 +445,14 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
     }
 
     /*
-     * 升级流程第五步骤
+     * Upgrade flow step 5
      */
     private void upgradeStep05(BluetoothDevice device) {
         if (!isOTA) {
             JL_Log.d(TAG, "upgradeStep05 : ota has exited.");
             return;
         }
-        //Step04.询问升级状态
+        //Step04. Query upgrade status
         mRCSPController.sendRcspCommand(device, new FirmwareUpdateStatusCmd(), new RcspCommandCallback() {
             @Override
             public void onCommandResponse(BluetoothDevice device1, CommandBase cmd) {
@@ -463,36 +463,36 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
                     if (response != null) {
                         int updateStatus = response.getResult();
                         switch (updateStatus) {
-                            case StateCode.UPGRADE_RESULT_COMPLETE: //升级完成
+                            case StateCode.UPGRADE_RESULT_COMPLETE: //Upgrade complete
                                 callbackProgress(device1, 100f);
                                 callbackStopOTA();
                                 rebootDevice(device1);
                                 break;
-                            case StateCode.UPGRADE_RESULT_DATA_CHECK_ERROR: //数据校验失败
+                            case StateCode.UPGRADE_RESULT_DATA_CHECK_ERROR: //Data verification failed
                                 callbackError(new BaseError(ERROR_CHECK_RECEIVED_DATA_FAILED, AppUtil.getContext().getString(R.string.ota_error_msg_receive_error_data)));
                                 break;
-                            case StateCode.UPGRADE_RESULT_FAIL: //升级失败
+                            case StateCode.UPGRADE_RESULT_FAIL: //Upgrade failed
                                 callbackError(new BaseError(ERROR_UPGRADE_FAILED, AppUtil.getContext().getString(R.string.ota_error_msg_upgrade_failed)));
                                 break;
-                            case StateCode.UPGRADE_RESULT_ENCRYPTED_KEY_NOT_MATCH: //升级失败，加密Key不匹配
+                            case StateCode.UPGRADE_RESULT_ENCRYPTED_KEY_NOT_MATCH: //Upgrade failed: encryption key mismatch
                                 callbackError(new BaseError(ERROR_UPGRADE_KEY_NOT_MATCH, AppUtil.getContext().getString(R.string.ota_error_msg_key_not_match)));
                                 break;
-                            case StateCode.UPGRADE_RESULT_UPGRADE_FILE_ERROR://升级失败，升级文件出错
+                            case StateCode.UPGRADE_RESULT_UPGRADE_FILE_ERROR://Upgrade failed: upgrade file error
                                 callbackError(new BaseError(ERROR_CHECK_UPGRADE_FILE, AppUtil.getContext().getString(R.string.ota_error_msg_check_file_error)));
                                 break;
-                            case StateCode.UPGRADE_RESULT_UPGRADE_TYPE_ERROR://升级失败，升级类型错误
+                            case StateCode.UPGRADE_RESULT_UPGRADE_TYPE_ERROR://Upgrade failed: wrong upgrade type
                                 callbackError(new BaseError(ERROR_UPGRADE_TYPE_NOT_MATCH, AppUtil.getContext().getString(R.string.ota_error_msg_type_not_match)));
                                 break;
-                            case StateCode.UPGRADE_RESULT_ERROR_LENGTH: //升级失败，数据长度错误
+                            case StateCode.UPGRADE_RESULT_ERROR_LENGTH: //Upgrade failed: data length error
                                 callbackError(new BaseError(ERROR_DATA_LENGTH_INVALID, AppUtil.getContext().getString(R.string.ota_error_msg_data_length_error)));
                                 break;
-                            case StateCode.UPGRADE_RESULT_FLASH_READ://升级失败，flash读写失败
+                            case StateCode.UPGRADE_RESULT_FLASH_READ://Upgrade failed: flash read/write failed
                                 callbackError(new BaseError(ERROR_FLASH_READ, AppUtil.getContext().getString(R.string.ota_error_msg_flash_read_error)));
                                 break;
-                            case StateCode.UPGRADE_RESULT_CMD_TIMEOUT://升级失败，命令处理超时
+                            case StateCode.UPGRADE_RESULT_CMD_TIMEOUT://Upgrade failed: command processing timed out
                                 callbackError(new BaseError(ERROR_RECEIVE_CMD_TIMEOUT, AppUtil.getContext().getString(R.string.ota_error_msg_handler_cmd_timeout)));
                                 break;
-                            case StateCode.UPGRADE_RESULT_DOWNLOAD_BOOT_LOADER_SUCCESS: { //下载boot loader 成功
+                            case StateCode.UPGRADE_RESULT_DOWNLOAD_BOOT_LOADER_SUCCESS: { //Boot loader download succeeded
                                 resetTotalTime();
                                 upgradeStep03();
                                 break;
@@ -501,10 +501,10 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
                                 callbackError(new BaseError(ERROR_UNKNOWN, AppUtil.getContext().getString(R.string.ota_error_msg_response_status_error) + updateStatus));
                                 break;
                         }
-                    } else { //回复错误
+                    } else { //Error reply
                         callbackError(new BaseError(ERROR_RESPONSE_IS_EMPTY, AppUtil.getContext().getString(R.string.ota_error_msg_response_empty)));
                     }
-                } else { //回复失败
+                } else { //Reply failed
                     callbackError(new BaseError(ERROR_RESPONSE_FAILED, AppUtil.getContext().getString(R.string.ota_error_msg_response_status_error) + cmd.getStatus()));
                 }
             }
@@ -524,7 +524,7 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
         }
         DeviceInfo deviceInfo = mRCSPController.getDeviceInfo(device);
         if (deviceInfo != null && deviceInfo.isSupportDoubleBackup()) {
-            setIsOTA(false); //先禁止其他命令的影响
+            setIsOTA(false); //First block the effect of other commands
             mRCSPController.sendRcspCommand(device, new ExitUpdateModeCmd(), new RcspCommandCallback() {
                 @Override
                 public void onCommandResponse(BluetoothDevice device1, CommandBase cmd) {
@@ -536,10 +536,10 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
                             if (result == StateCode.RESULT_OK) {
                                 callbackCancelOTA();
                             }
-                        } else { //回复错误
+                        } else { //Error reply
                             callbackError(new BaseError(ERROR_RESPONSE_IS_EMPTY, AppUtil.getContext().getString(R.string.ota_error_msg_response_empty)));
                         }
-                    } else { //回复失败
+                    } else { //Reply failed
                         callbackError(new BaseError(ERROR_RESPONSE_FAILED, AppUtil.getContext().getString(R.string.ota_error_msg_response_status_error) + cmd.getStatus()));
                     }
                 }
@@ -666,12 +666,12 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
     }
 
     /**
-     * 获取服务器OTA最新文件
+     * Get the latest OTA file from the server
      *
-     * @param callback 回调
+     * @param callback callback
      */
     public void requestServerOTAFile(BluetoothDevice device, IActionCallback<OtaMessage> callback) {
-        //TODO：测试账号[authKey : hE9yfseX6UdK7rFh, projectCode : AI_SDK_test1]
+        //TODO: test account [authKey : hE9yfseX6UdK7rFh, projectCode : AI_SDK_test1]
         String authKey = "";
         String projectCode = "";
         if (mRCSPController.isDeviceConnected(device)) {
@@ -797,7 +797,7 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
         public void run() {
             if (mRCSPController.isDeviceConnected()) {
                 if (!TextUtils.isEmpty(mUpgradeFilePath) && FileUtil.checkFileExist(mUpgradeFilePath)) {
-                    // Step00.检查文件的合法性，缓存数据
+                    // Step00. Check the file's validity and cache the data
                     FileInputStream inputStream = null;
                     try {
                         inputStream = new FileInputStream(mUpgradeFilePath);
@@ -823,7 +823,7 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
                 } else {
                     notifyError(new BaseError(ERROR_FILE_NOT_EXIST, AppUtil.getContext().getString(R.string.ota_error_msg_file_not_exist)));
                 }
-            } else { //设备未连接
+            } else { //Device not connected
                 notifyError(new BaseError(ERROR_BLUETOOTH_DEVICE_NOT_CONNECT, AppUtil.getContext().getString(R.string.ota_error_msg_bluetooth_not_connected)));
 
             }
@@ -890,11 +890,11 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
             boolean isReConnect = reConnectManager.checkIsReconnectDevice(device);
             boolean isMandatoryUpgrade = DeviceStatusManager.getInstance().isMandatoryUpgrade(device);
             if (status == StateCode.CONNECTION_FAILED || status == StateCode.CONNECTION_DISCONNECT) {
-                if (!isWaitingForUpdate && isOTA) { //升级过程中异常断开
+                if (!isWaitingForUpdate && isOTA) { //Abnormal disconnect during the upgrade process
                     callbackError(new BaseError(ERROR_BLUETOOTH_DEVICE_NOT_CONNECT, AppUtil.getContext().getString(R.string.ota_error_msg_device_disconnected)));
                 }
             } else if (status == StateCode.CONNECTION_OK) {
-                if (!isReConnect && !isWaitingForUpdate && isOTA) {//清标志位
+                if (!isReConnect && !isWaitingForUpdate && isOTA) {//Clear the flag bits
                     if (!isMandatoryUpgrade) {
                         setIsOTA(false);
                     }
@@ -905,7 +905,7 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
 
         @Override
         public void onDeviceCommand(BluetoothDevice device, CommandBase cmd) {
-            if (BluetoothUtil.deviceEquals(mRCSPController.getUsingDevice(), device) && cmd != null) { //确定设备
+            if (BluetoothUtil.deviceEquals(mRCSPController.getUsingDevice(), device) && cmd != null) { //Confirm the device
                 int opCode = cmd.getId();
                 JL_Log.i(TAG, "-onDeviceCommand- opcode : " + opCode);
                 switch (opCode) {
@@ -914,7 +914,7 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
                         JL_Log.i(TAG, "-onDeviceCommand- firmwareUpdateBlockCmd : " + firmwareUpdateBlockCmd.toString());
                         stopReceiveCmdTimeout();
                         if (isOTA) {
-                            //关闭延时发数模式
+                            //Turn off delayed-send mode
                             DeviceStatusManager.getInstance().updateDeviceIsEnableLatencyMode(device, false);
                             FirmwareUpdateBlockParam param = firmwareUpdateBlockCmd.getParam();
                             if (param != null) {
@@ -940,7 +940,7 @@ public class FirmwareUpgradeManager implements IUpgradeManager {
                         JL_Log.e(TAG, "-onDeviceCommand- notifyUpdateContentSizeCmd : " + notifyUpdateContentSizeCmd);
                         if (isOTA) {
                             NotifyUpdateContentSizeParam param = notifyUpdateContentSizeCmd.getParam();
-                            if (param != null && param.getContentSize() > 0) { //开始统计升级进度
+                            if (param != null && param.getContentSize() > 0) { //Start tracking upgrade progress
                                 mStartTime = new Date().getTime();
                                 mCurrentSumFileSize = param.getCurrentProgress();
                                 mUpdateContentSize = param.getContentSize();

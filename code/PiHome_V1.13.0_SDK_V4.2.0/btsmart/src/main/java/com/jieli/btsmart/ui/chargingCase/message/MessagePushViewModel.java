@@ -20,7 +20,7 @@ import java.util.List;
 
 public class MessagePushViewModel extends BtBasicVM {
     /**
-     * 操作设备
+     * Target device
      */
     @NonNull
     public final BluetoothDevice mDevice;

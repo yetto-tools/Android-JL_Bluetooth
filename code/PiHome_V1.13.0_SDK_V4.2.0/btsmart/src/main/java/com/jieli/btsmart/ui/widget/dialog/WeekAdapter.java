@@ -11,7 +11,7 @@ import com.jieli.btsmart.R;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 周末适配器
+ * @desc Weekend adapter
  * @since 2025/9/1
  */
 public class WeekAdapter extends BaseQuickAdapter<String, BaseViewHolder> {

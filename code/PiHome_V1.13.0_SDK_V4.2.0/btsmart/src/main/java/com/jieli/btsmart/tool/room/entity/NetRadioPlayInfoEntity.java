@@ -10,7 +10,7 @@ import com.jieli.audio.media_player.Music;
  * @author : HuanMing
  * @e-mail :
  * @date : 2020/7/11 15:29
- * @desc :当前播放的电台列表信息
+ * @desc : Info of the radio list currently playing
  */
 @Entity
 public class NetRadioPlayInfoEntity {
@@ -38,9 +38,9 @@ public class NetRadioPlayInfoEntity {
     private String coverUrl;
     private boolean selected;
     private boolean collect;
-    private int local; //0:本地 ,1:网络 ,5:图灵H5类型,2.短音频 3:m3u8
-    private int download;   //    1：未下载，2：已下载,3：正在下载
-    private int listType;//歌单类型 1：本地 2：国家 3：省市 4：收藏
+    private int local; //0: local, 1: network, 5: Turing H5 type, 2. short audio, 3: m3u8
+    private int download;   //    1: not downloaded, 2: downloaded, 3: downloading
+    private int listType;//Playlist type 1: local 2: country 3: province/city 4: favorites
     private String auth;
     private int position = 0;
 

@@ -12,11 +12,11 @@ import java.util.List;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/11/25 3:47 PM
- * @desc : 资源更新回调
+ * @desc : Resource update callback
  */
 class ListenerHandler implements ProductCacheManager.OnUpdateListener {
 
-    private final List<ProductCacheManager.OnUpdateListener> listeners = new ArrayList<>();//信息更新回调
+    private final List<ProductCacheManager.OnUpdateListener> listeners = new ArrayList<>();//Info update callback
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     public void registerListener(ProductCacheManager.OnUpdateListener listener) {

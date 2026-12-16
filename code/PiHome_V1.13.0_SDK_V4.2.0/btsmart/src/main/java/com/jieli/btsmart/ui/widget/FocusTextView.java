@@ -12,7 +12,7 @@ import androidx.appcompat.widget.AppCompatTextView;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 默认焦点的TextView
+ * @desc TextView with default focus
  * @since 2025/7/25
  */
 public class FocusTextView extends AppCompatTextView {

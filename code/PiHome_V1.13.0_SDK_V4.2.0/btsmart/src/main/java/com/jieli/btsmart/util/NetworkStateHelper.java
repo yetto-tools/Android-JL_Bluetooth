@@ -24,7 +24,7 @@ import java.util.concurrent.TimeUnit;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/11/24 2:37 PM
- * @desc : 网络状态监测助手
+ * @desc : Network status monitoring helper
  */
 public class NetworkStateHelper {
     private static final NetworkStateHelper instance = new NetworkStateHelper();
@@ -60,7 +60,7 @@ public class NetworkStateHelper {
                             || checkNetworkIsAvailable("www.aliyun.com", 1) || checkNetworkIsAvailable("www.aliyun.com", 2)
                             || checkNetworkIsAvailable("www.qq.com", 1) || checkNetworkIsAvailable("www.qq.com", 2);
                     JL_Log.d(tag, "onAvailable  " + type + "\tthread==" + Thread.currentThread().getName() + "\tavailabe=" + available);
-                    if (cm.getNetworkInfo(network) == null) return;//网络检测的过程中，该网络已失效
+                    if (cm.getNetworkInfo(network) == null) return;//During network detection, this network became invalid
                     setNetworkIsAvailable(available);
                     mCallbackManager.onNetworkStateChange(type, available);
                 }
@@ -143,10 +143,10 @@ public class NetworkStateHelper {
         try {
             String command;
             switch (pingWay) {
-                case 1://输出数据不进行ip与主机名反查
+                case 1://Do not reverse-resolve IP addresses to host names in the output
                     command = "/system/bin/ping  -n 1 -w 1000 " + ip;
                     break;
-                case 2://ping的次数
+                case 2://Number of pings
                 default:
                     command = "/system/bin/ping  -c 1 -w 1000 " + ip;
                     break;

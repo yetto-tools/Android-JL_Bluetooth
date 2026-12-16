@@ -21,7 +21,7 @@ import org.junit.Test;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 自定义命令测试
+ * @desc Custom command test
  * @since 2021/12/2
  */
 public class CustomCmdDemo {
@@ -29,65 +29,65 @@ public class CustomCmdDemo {
 
     @Test
     void sendCustomCmd(byte[] data) {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //创建自定义命令
+        //Create a custom command
         CommandBase customCmd = CommandBuilder.buildCustomCmd(data);
-        //发送自定义命令并等待结果回调
+        //Send the custom command and wait for the result callback
         controller.sendRcspCommand(controller.getUsingDevice(), customCmd, new RcspCommandCallback() {
             @Override
             public void onCommandResponse(BluetoothDevice device, CommandBase cmd) {
-                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //固件回复失败状态
+                if (cmd.getStatus() != StateCode.STATUS_SUCCESS) { //Firmware replied with a failure status
                     BaseError error = new BaseError(ErrorCode.SUB_ERR_RESPONSE_BAD_STATUS, "Device response an bad status : " + cmd.getStatus());
                     error.setOpCode(Command.CMD_EXTRA_CUSTOM);
                     onErrCode(device, error);
                     return;
                 }
-                //发送成功回调, 需要回复设备
+                //Send-success callback; the device needs a reply
                 CustomCmd customCmd = (CustomCmd) cmd;
                 CustomResponse response = customCmd.getResponse();
                 if (null == response) return;
-                byte[] data = response.getData(); //自定义回复数据
-                //处理设备回复数据
+                byte[] data = response.getData(); //Custom reply data
+                //Process the device's reply data
             }
 
             @Override
             public void onErrCode(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
     @Test
     void receiveCustomCmd() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         final RCSPController controller = RCSPController.getInstance();
-        //注册蓝牙RCSP事件监听器
+        //Register the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
             @Override
             public void onDeviceCommand(BluetoothDevice device, CommandBase cmd) {
-                //此处将回调设备发送的命令
-                if (cmd.getId() == Command.CMD_EXTRA_CUSTOM) { //只处理自定义命令数据
+                //The command sent by the device will be called back here
+                if (cmd.getId() == Command.CMD_EXTRA_CUSTOM) { //Only handle custom command data
                     CustomCmd customCmd = (CustomCmd) cmd;
                     CustomParam param = customCmd.getParam();
                     boolean isNeedResponse = cmd.getType() == CommandBase.FLAG_HAVE_PARAMETER_AND_RESPONSE || cmd.getType() == CommandBase.FLAG_NO_PARAMETER_AND_RESPONSE;
                     if (null == param) {
-                        if (isNeedResponse) { //需要回复
-                            byte[] responseData = new byte[0]; //可以设置回复的数据
+                        if (isNeedResponse) { //Reply needed
+                            byte[] responseData = new byte[0]; //Reply data can be set
                             customCmd.setParam(new CustomParam(responseData));
                             customCmd.setStatus(StateCode.STATUS_SUCCESS);
-                            controller.sendRcspResponse(device, customCmd); //发送命令回复
+                            controller.sendRcspResponse(device, customCmd); //Send command reply
                         }
                         return;
                     }
-                    byte[] data = param.getData(); //自定义数据
+                    byte[] data = param.getData(); //Custom data
                     //parseCustomData(data);
-                    if (isNeedResponse) { //需要回复
-                        byte[] responseData = new byte[0]; //可以设置回复的数据
+                    if (isNeedResponse) { //Reply needed
+                        byte[] responseData = new byte[0]; //Reply data can be set
                         customCmd.setParam(new CustomParam(responseData));
                         customCmd.setStatus(StateCode.STATUS_SUCCESS);
-                        controller.sendRcspResponse(device, customCmd); //发送命令回复
+                        controller.sendRcspResponse(device, customCmd); //Send command reply
                     }
                 }
             }
@@ -95,11 +95,11 @@ public class CustomCmdDemo {
     }
 
     public void calcCustomDataLimit() {
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice device = RCSPController.getInstance().getUsingDevice();
-        //获取最大发送值
+        //Get the maximum send value
         int max = DeviceStatusManager.getInstance().getMaxReceiveMtu(device);
-        //计算自定义数据最大长度
+        //Compute the maximum length of custom data
         int size = max - 20;
     }
 }

@@ -45,7 +45,7 @@ public class EqWaveView extends View {
 
 
     public void setFreqs(int[] freqs) {
-        //如果频率相同则不更新频率
+        //If the frequency is the same, do not update it
         if (freqs.length == mDefaultFreqs.length) {
             boolean same = true;
             for (int i = 0; i < freqs.length; i++) {
@@ -138,7 +138,7 @@ public class EqWaveView extends View {
         }
     }
 
-    //刷新所有频率的增益
+    //Refresh the gain of all frequencies
     public void setData(int[] value) {
         for (int i = 0; i < mDefaultFreqs.length && i < value.length; i++) {
             mEQPlotCore.updatePara(i, mDefaultFreqs[i], value[i]);
@@ -153,7 +153,7 @@ public class EqWaveView extends View {
     }
 
 
-    //刷新指定频率的增益
+    //Refresh the gain of a specified frequency
     public void updateData(int index, int value) {
         mEqValues[index] = value;
         mEQPlotCore.updatePara(index, mDefaultFreqs[index], value);

@@ -18,7 +18,7 @@ import java.util.List;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 打印文件逻辑实现
+ * @desc Print file logic implementation
  * @since 2024/11/6
  */
 public class LogFileViewModel extends ViewModel {

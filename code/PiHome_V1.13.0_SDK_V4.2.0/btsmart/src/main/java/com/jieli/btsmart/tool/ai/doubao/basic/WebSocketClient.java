@@ -21,17 +21,17 @@ import okio.ByteString;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc WebSocket客户端
+ * @desc WebSocket client
  * @since 2025/6/24
  */
 public class WebSocketClient {
     private final String tag = getClass().getSimpleName();
     /**
-     * WebSocket对象
+     * WebSocket object
      */
     private WebSocket mWebSocket;
     /**
-     * 是否连接上服务器
+     * Whether connected to the server
      */
     private volatile boolean isConnected;
 
@@ -46,7 +46,7 @@ public class WebSocketClient {
             public void onClosed(@NonNull WebSocket webSocket, int code, @NonNull String reason) {
                 JL_Log.w(tag, "onClosed", CommonUtil.formatString("code : %s, reason : %s",
                         CommonUtil.formatInt(code), reason));
-                isConnected = false; //连接已关闭
+                isConnected = false; //Connection closed
                 if (webSocket.equals(mWebSocket)) {
                     mWebSocket = null;
                 }
@@ -59,7 +59,7 @@ public class WebSocketClient {
             public void onClosing(@NonNull WebSocket webSocket, int code, @NonNull String reason) {
                 JL_Log.i(tag, "onClosing", CommonUtil.formatString("code : %s, reason : %s",
                         CommonUtil.formatInt(code), reason));
-                // 当服务端发送关闭连接的请求时触发
+                // Triggered when the server sends a request to close the connection
                 webSocket.close(code, reason);
                 if (null != listener) {
                     listener.onClosing(webSocket, code, reason);
@@ -69,7 +69,7 @@ public class WebSocketClient {
             @Override
             public void onFailure(@NonNull WebSocket webSocket, @NonNull Throwable t, @Nullable Response response) {
                 JL_Log.w(tag, "onFailure", "throwable : " + t.getMessage());
-                // 发生错误时的操作
+                // Action on error
                 isConnected = false;
                 if (webSocket.equals(mWebSocket)) {
                     mWebSocket = null;
@@ -82,7 +82,7 @@ public class WebSocketClient {
             @Override
             public void onMessage(@NonNull WebSocket webSocket, @NonNull String text) {
                 JL_Log.d(tag, "onMessage", "<<< text : " + text);
-                // 收到消息时的操作
+                // Action when a message is received
                 if (null != listener) {
                     listener.onMessage(webSocket, text);
                 }
@@ -91,7 +91,7 @@ public class WebSocketClient {
             @Override
             public void onMessage(@NonNull WebSocket webSocket, @NonNull ByteString bytes) {
                 JL_Log.d(tag, "onMessage", CommonUtil.formatString("<<< data : [%s]", CHexConver.byte2HexStr(bytes.toByteArray())));
-                // 收到二进制消息时的操作
+                // Action when a binary message is received
                 if (null != listener) {
                     listener.onMessage(webSocket, bytes);
                 }
@@ -100,7 +100,7 @@ public class WebSocketClient {
             @Override
             public void onOpen(@NonNull WebSocket webSocket, @NonNull Response response) {
                 JL_Log.i(tag, "onOpen", "response : " + response);
-                // 连接打开时的操作
+                // Action when the connection opens
                 isConnected = true;
                 if (null != listener) {
                     listener.onOpen(webSocket, response);

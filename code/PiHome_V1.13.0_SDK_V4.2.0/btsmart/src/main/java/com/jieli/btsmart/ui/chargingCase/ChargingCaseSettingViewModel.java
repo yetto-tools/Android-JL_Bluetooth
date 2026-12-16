@@ -39,39 +39,39 @@ import java.util.concurrent.Executors;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 智能充电仓设置逻辑实现
+ * @desc Smart charging case settings logic
  * @since 2023/12/5
  */
 public class ChargingCaseSettingViewModel extends BtBasicVM {
 
     /**
-     * 彩屏仓功能实现
+     * Color-screen charging case feature implementation
      */
     @NonNull
     private final ChargingCaseOpImpl mChargingCaseOp;
 
     /**
-     * 初始化回调
+     * Initialization callback
      */
     public final MutableLiveData<Boolean> initMLD = new MutableLiveData<>();
     /**
-     * 资源路径回调
+     * Resource path callback
      */
     public final MutableLiveData<String> resourcePathMLD = new MutableLiveData<>();
     /**
-     * 彩屏仓信息回调
+     * Color-screen charging case info callback
      */
     public final MutableLiveData<ChargingCaseInfoChange> chargingCaseInfoMLD = new MutableLiveData<>();
     /**
-     * 功能操作结果回调
+     * Feature operation result callback
      */
     public final MutableLiveData<OpResult<Integer>> functionResultMLD = new MutableLiveData<>();
     /**
-     * 删除资源回调
+     * Delete resource callback
      */
     public final MutableLiveData<StateResult<Boolean>> deleteResourceMLD = new MutableLiveData<>();
     /**
-     * 同步状态参数
+     * Sync state parameters
      */
     private final SyncStateWrapper syncStateWrapper = new SyncStateWrapper();
 
@@ -312,7 +312,7 @@ public class ChargingCaseSettingViewModel extends BtBasicVM {
         List<ResourceInfo> resources = new ArrayList<>();
         for (ResourceFile file : resourceFiles) {
             if (file.getDevState() == ResourceFile.STATE_NOT_EXIST) {
-                if (file.isCustomResource()) { //自定义资源
+                if (file.isCustomResource()) { //Custom resource
                     FileUtil.deleteFile(new File(file.getPath()));
                 }
                 continue;
@@ -320,8 +320,8 @@ public class ChargingCaseSettingViewModel extends BtBasicVM {
             final ResourceInfo info = file.getDevFile();
             if (null == info) continue;
             JL_Log.d(tag, "deleteResourceList", info.toString());
-            resources.add(info); //添加删除资源对象
-            if (file.isCustomResource()) { //自定义资源
+            resources.add(info); //Add/remove the resource object
+            if (file.isCustomResource()) { //Custom resource
                 FileUtil.deleteFile(new File(file.getPath()));
             }
         }
@@ -368,14 +368,14 @@ public class ChargingCaseSettingViewModel extends BtBasicVM {
 
     private void loadLocalResource(@NonNull Context context, int screenWidth, int screenHeight) {
         JL_Log.d(tag, "loadLocalResource", "screenWidth = " + screenWidth + ", screenHeight = " + screenHeight);
-        String dirName = AppUtil.formatString("%dx%d", screenWidth, screenHeight); //动态调整
+        String dirName = AppUtil.formatString("%dx%d", screenWidth, screenHeight); //Dynamic adjustment
         final String assetsName = SConstant.DIR_CHARGING_CASE + File.separator + dirName;
         final String outputDirPath = FileUtil.createFilePath(context, context.getPackageName(),
                 SConstant.DIR_RESOURCE, SConstant.DIR_CHARGING_CASE, dirName);
         boolean isNeedUpdateResource = ConfigureKit.getInstance().isNeedUpdateResource();
         if(isNeedUpdateResource){
             Executors.newSingleThreadExecutor().submit(() -> {
-                //同步资源
+                //Sync resources
                 FileUtil.deleteFile(new File(outputDirPath));
                 ChargingBinUtil.copyAssets(context, assetsName, outputDirPath);
                 ConfigureKit.getInstance().updateResourceVersion();

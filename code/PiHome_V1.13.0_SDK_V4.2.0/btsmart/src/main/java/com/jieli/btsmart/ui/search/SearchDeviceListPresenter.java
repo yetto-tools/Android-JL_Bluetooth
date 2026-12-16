@@ -103,11 +103,11 @@ public class SearchDeviceListPresenter extends BluetoothBasePresenter implements
         }
 
         /**
-         * 逆地址编码
+         * Reverse geocoding
          * */
         @Override
         public void onRegeocodeSearched(RegeocodeResult regeocodeResult, int rCode) {
-            if (rCode == AMapException.CODE_AMAP_SUCCESS) { //成功
+            if (rCode == AMapException.CODE_AMAP_SUCCESS) { //Success
                 mView.onRegeocodeSearched(regeocodeResult);
                 LatLonPoint latLon = regeocodeResult.getRegeocodeQuery() != null ? regeocodeResult.getRegeocodeQuery().getPoint() : null;
                 Integer retryTime = mRetryTimesMap.get(latLon);

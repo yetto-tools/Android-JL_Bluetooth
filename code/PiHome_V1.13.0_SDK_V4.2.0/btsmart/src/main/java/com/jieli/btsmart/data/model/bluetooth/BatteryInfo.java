@@ -3,7 +3,7 @@ package com.jieli.btsmart.data.model.bluetooth;
 import androidx.annotation.NonNull;
 
 /**
- * 电量信息
+ * Battery info
  */
 public class BatteryInfo {
     private int battery;

@@ -39,7 +39,7 @@ import java.util.List;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 自定义资源页面
+ * @desc Custom resource screen
  * @since 2023/12/8
  */
 public class CustomResourceFragment extends SelectPhotoFragment {
@@ -52,28 +52,28 @@ public class CustomResourceFragment extends SelectPhotoFragment {
     }
 
     /**
-     * 自定义资源UI处理
+     * Custom resource UI handling
      */
     private FragmentCustomResourceBinding mBinding;
     /**
-     * 彩屏仓功能逻辑实现
+     * Color-screen charging case feature logic
      */
     private ChargingCaseSettingViewModel mViewModel;
     /**
-     * 自定义资源适配器
+     * Custom resource adapter
      */
     private ResourceFileAdapter mAdapter;
 
     /**
-     * 顶部栏左上角控件
+     * Top bar upper-left control
      */
     private TextView tvTopLeft;
     /**
-     * 顶部栏右上角控件
+     * Top bar upper-right control
      */
     private TextView tvTopRight;
     /**
-     * 资源类型
+     * Resource type
      */
     @ChargingCaseInfo.ResourceType
     private int resourceType;
@@ -258,7 +258,7 @@ public class CustomResourceFragment extends SelectPhotoFragment {
 
     private void handleEditState(int state) {
         switch (state) {
-            case ResourceFileAdapter.MODE_EDIT: { //编辑模式
+            case ResourceFileAdapter.MODE_EDIT: { //Edit mode
                 if (tvTopLeft != null) {
                     tvTopLeft.setText(getString(R.string.cancel));
                     tvTopLeft.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0);
@@ -271,7 +271,7 @@ public class CustomResourceFragment extends SelectPhotoFragment {
                 UIHelper.show(mBinding.tvDelete);
                 break;
             }
-            case ResourceFileAdapter.MODE_EDIT_ALL_SELECTED: { //全选模式
+            case ResourceFileAdapter.MODE_EDIT_ALL_SELECTED: { //Select-all mode
                 if (tvTopLeft != null) {
                     tvTopLeft.setText(getString(R.string.cancel));
                     tvTopLeft.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0);
@@ -282,7 +282,7 @@ public class CustomResourceFragment extends SelectPhotoFragment {
                 }
                 break;
             }
-            default: { //正常模式
+            default: { //Normal mode
                 if (tvTopLeft != null) {
                     tvTopLeft.setText("");
                     tvTopLeft.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_back_black, 0, 0, 0);

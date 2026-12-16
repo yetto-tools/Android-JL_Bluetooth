@@ -16,7 +16,7 @@ import java.util.Arrays;
 
 /**
  * @ClassName: FittingViewModel
- * @Description: 辅听验配ViewModel
+ * @Description: Assistive-listening fitting ViewModel
  * @Author: ZhangHuanMing
  * @CreateDate: 2022/7/3 16:03
  */
@@ -30,24 +30,24 @@ public class FittingViewModel extends HearingAssitstViewModel {
     private boolean mIsFinishFitting = true;
     private HearingAidFittingRecordEntity mHearingAidFittingRecordEntity;
     private final int MAX_DB = 100;
-    private final int DEFAULT_DB = 50;//默认起始DB
-    private final int EACH_GEAR_DB = 10;//每档的db值
-    private int mCurrentChannel = -1;//当前通道
-    private int mCurrentFreq = -1;//当前频率
-    private int mCurrentGain = -1;//当前频率的db
+    private final int DEFAULT_DB = 50;//Default starting dB
+    private final int EACH_GEAR_DB = 10;//dB value per step
+    private int mCurrentChannel = -1;//Current channel
+    private int mCurrentFreq = -1;//Current frequency
+    private int mCurrentGain = -1;//dB of the current frequency
     private int mFreqIndex = 0;
     private int mChannelsNum = -1;
     private HearingAssistInfo mHearingAssistInfo;
     private boolean isImported = false;
     private float aUpper = DEFAULT_DB;
     private float aLower = DEFAULT_DB;
-    private float JUDGMENT_RANGE = 0.25f;//认为是相等的判定范围
+    private float JUDGMENT_RANGE = 0.25f;//Tolerance range for treating values as equal
     private float aTemp = -1;
     private int count = 0;
     private int step = 1;
 
-    private boolean isResponseOrTimeout = true;//是否响应或者超时
-    private boolean isUpperDirection = true;//起始方向是向上加还是向下减
+    private boolean isResponseOrTimeout = true;//Whether a response was received or timed out
+    private boolean isUpperDirection = true;//Starting direction: increase upward or decrease downward
 
     public ADVInfoResponse getADVInfoResponse() {
         return getRCSPController().getADVInfo(getRCSPController().getUsingDevice());
@@ -90,13 +90,13 @@ public class FittingViewModel extends HearingAssitstViewModel {
         }
         currentFittingChannels = mCurrentChannel == 0 ? entity.leftChannelsValues : entity.rightChannelsValues;
         mFreqIndex = currentFittingChannels.length - 1;
-        if (entity.gainsType == 2 && mCurrentChannel == 1) {//双耳 且 验配到右耳
+        if (entity.gainsType == 2 && mCurrentChannel == 1) {//Both ears and fitting the right ear
             mFreqIndex += entity.leftChannelsValues.length;
             mCurrentFittingPositionMLD.setValue(mCurrentChannel);
         }
         if (currentFittingChannels != null) {
             mCurrentFreq = entity.channelsFreqs[currentFittingChannels.length - 1];
-            if (mFreqIndex > 0) {//不是左耳第一频率
+            if (mFreqIndex > 0) {//Not the first frequency of the left ear
                 mBackLastStepEnableMLD.setValue(true);
             }
             currentFittingChannels[currentFittingChannels.length - 1] = DEFAULT_DB;
@@ -106,7 +106,7 @@ public class FittingViewModel extends HearingAssitstViewModel {
     }
 
     /**
-     * 开始验配
+     * Start fitting
      */
     public void startFitting() {
         mIsFinishFitting = false;
@@ -114,20 +114,20 @@ public class FittingViewModel extends HearingAssitstViewModel {
     }
 
     /**
-     * 返回上一步
+     * Go back one step
      */
     public boolean backLastStep() {
         JL_Log.d(TAG, "backLastStep", "");
-        if (!isResponseOrTimeout) return false;//等待设备响应
-        if (isFinishedFitting()) return true;//验配结束
+        if (!isResponseOrTimeout) return false;//Waiting for the device response
+        if (isFinishedFitting()) return true;//Fitting finished
         if (mFreqIndex > 0) {
             resetFreqFitting();
             mFreqIndex--;
             int channelIndex = mFreqIndex % mChannelsNum;
-            if (channelIndex + 1 == mChannelsNum && mCurrentChannel == 1 && mHearingAidFittingRecordEntity.gainsType == 2) {//切换通道
+            if (channelIndex + 1 == mChannelsNum && mCurrentChannel == 1 && mHearingAidFittingRecordEntity.gainsType == 2) {//Switch channel
                 mCurrentChannel = 0;
                 mCurrentFittingPositionMLD.setValue(mCurrentChannel);
-                //清空右耳频率
+                //Clear right-ear frequencies
                 mHearingAidFittingRecordEntity.rightChannelsValues = new float[0];
                 mRightChannelsValuesMLD.setValue(mHearingAidFittingRecordEntity.rightChannelsValues);
             }
@@ -142,13 +142,13 @@ public class FittingViewModel extends HearingAssitstViewModel {
     }
 
     /**
-     * 当前频率听见
+     * Current frequency heard
      */
     public boolean fittingFreqHear() {
         JL_Log.d(TAG, "fittingFreqHear", "当前频率听得见");
-        if (!isResponseOrTimeout) return false;//等待设备响应
+        if (!isResponseOrTimeout) return false;//Waiting for the device response
         if (isFinishedFitting()) return true;
-        ;//验配结束
+        ;//Fitting finished
         float db = -100;
         switch (step) {
             case 1:
@@ -158,22 +158,22 @@ public class FittingViewModel extends HearingAssitstViewModel {
                 db = aLower;
                 break;
             case 2:
-                if (isUpperDirection) {//方向向上加
+                if (isUpperDirection) {//Direction: increase
                     step = 3;
                     aTemp = (aUpper + aLower) / 2;
                     db = aTemp;
-                } else {//方向向下减
+                } else {//Direction: decrease
                     aUpper = aLower;
                     aLower -= 10;
                     db = aLower;
-                    if (Math.abs(aUpper - 0) < JUDGMENT_RANGE) {//近似值为0.25
+                    if (Math.abs(aUpper - 0) < JUDGMENT_RANGE) {//Approximate value is 0.25
                         enterNextFreq(aUpper);
                         return true;
                     }
                 }
                 break;
             case 3:
-                if (isUpperDirection) {//方向向上加
+                if (isUpperDirection) {//Direction: increase
                     aUpper = aTemp;
                     count = 0;
                     if (Math.abs(aTemp - aLower) < JUDGMENT_RANGE) {
@@ -199,13 +199,13 @@ public class FittingViewModel extends HearingAssitstViewModel {
     }
 
     /**
-     * 当前频率听不见
+     * Current frequency not heard
      */
     public boolean fittingFreqInaudibility() {
         JL_Log.d(TAG, "fittingFreqInaudibility", "当前频率听不见");
-        if (!isResponseOrTimeout) return false;//等待设备响应
+        if (!isResponseOrTimeout) return false;//Waiting for the device response
         if (isFinishedFitting()) return true;
-        ;//验配结束
+        ;//Fitting finished
         float db = -100;
         switch (step) {
             case 1:
@@ -215,11 +215,11 @@ public class FittingViewModel extends HearingAssitstViewModel {
                 db = aUpper;
                 break;
             case 2:
-                if (!isUpperDirection) {// 方向向下减
+                if (!isUpperDirection) {// Direction: decrease
                     step = 3;
                     aTemp = (aUpper + aLower) / 2;
                     db = aTemp;
-                } else {//方向向上加
+                } else {//Direction: increase
                     aLower = aUpper;
                     aUpper += 10;
                     db = aUpper;
@@ -230,7 +230,7 @@ public class FittingViewModel extends HearingAssitstViewModel {
                 }
                 break;
             case 3:
-                if (isUpperDirection) {//方向向上加
+                if (isUpperDirection) {//Direction: increase
                     aLower = aTemp;
                     count++;
                     if (count == 2) {
@@ -262,7 +262,7 @@ public class FittingViewModel extends HearingAssitstViewModel {
     }
 
     /**
-     * 导出记录
+     * Export record
      */
     public HearingAidFittingRecordEntity export() {
         return mHearingAidFittingRecordEntity;
@@ -272,12 +272,12 @@ public class FittingViewModel extends HearingAssitstViewModel {
         mFreqIndex++;
         mBackLastStepEnableMLD.setValue(true);
         int channelsSum = mHearingAidFittingRecordEntity.gainsType == 2 ? 2 * mChannelsNum : mChannelsNum;
-        boolean isLast = mFreqIndex == channelsSum;//是不是最后一个频率
+        boolean isLast = mFreqIndex == channelsSum;//Whether it is the last frequency
         JL_Log.d(TAG, "enterNextFreq", "resultDB : " + resultDB + " isLast: " + isLast);
         if (!isLast) {
-            //切换到下一个频率
+            //Switch to the next frequency
             int channelIndex = mFreqIndex % mChannelsNum;
-            if (mHearingAidFittingRecordEntity.gainsType == 2 && mFreqIndex == mChannelsNum) {//  是否要切换通道
+            if (mHearingAidFittingRecordEntity.gainsType == 2 && mFreqIndex == mChannelsNum) {//  Whether to switch channel
                 mCurrentChannel = 1;
                 mCurrentFittingPositionMLD.setValue(mCurrentChannel);
             }
@@ -293,7 +293,7 @@ public class FittingViewModel extends HearingAssitstViewModel {
     }
 
     /**
-     * 重置频率的标记
+     * Reset the frequency flag
      */
     private void resetFreqFitting() {
         aUpper = DEFAULT_DB;
@@ -304,7 +304,7 @@ public class FittingViewModel extends HearingAssitstViewModel {
     }
 
     /**
-     * 验配频率的增益
+     * Fitting frequency gain
      */
     private void fittingFreq(int channel, int freq, float gain, boolean isNotify) {
         JL_Log.d(TAG, "fittingFreq", "gain : " + gain);
@@ -330,7 +330,7 @@ public class FittingViewModel extends HearingAssitstViewModel {
     }
 
     /**
-     * 停止验配频率
+     * Stop fitting the frequency
      */
     public void stopFitting() {
         JL_Log.d(TAG, "stopFitting", "");
@@ -355,9 +355,9 @@ public class FittingViewModel extends HearingAssitstViewModel {
         boolean isSavedFreq = tempArray.length == freqIndex + 1;
         boolean isRemoveFreq = tempArray.length > freqIndex + 1;
         JL_Log.d(TAG, "updateChannelFreqGain", "tempArray.length : " + tempArray.length + " freqIndex: " + freqIndex);
-        if (isRemoveFreq) {//降频率
+        if (isRemoveFreq) {//Decrease frequency level
             tempArray = Arrays.copyOf(tempArray, tempArray.length - 1);
-        } else if (!isSavedFreq || tempArray.length == 0) {//升频率
+        } else if (!isSavedFreq || tempArray.length == 0) {//Increase frequency level
             tempArray = Arrays.copyOf(tempArray, tempArray.length + 1);
         }
         tempArray[tempArray.length - 1] = gain;

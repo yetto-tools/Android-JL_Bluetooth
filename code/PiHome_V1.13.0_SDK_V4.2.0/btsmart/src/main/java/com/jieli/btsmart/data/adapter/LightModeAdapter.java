@@ -12,7 +12,7 @@ import com.jieli.btsmart.data.model.light.LightMode;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/6/29 11:49 AM
- * @desc : 灯光情景模式适配器
+ * @desc : Light scene mode adapter
  */
 public class LightModeAdapter extends BaseQuickAdapter<LightMode, BaseViewHolder> {
     public LightModeAdapter() {

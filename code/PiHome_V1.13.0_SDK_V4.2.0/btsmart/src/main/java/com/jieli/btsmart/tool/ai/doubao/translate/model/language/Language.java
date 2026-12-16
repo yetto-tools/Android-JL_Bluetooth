@@ -10,45 +10,45 @@ import androidx.annotation.NonNull;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 语言
+ * @desc Language
  * @since 2025/6/24
  */
 public class Language implements Parcelable {
 
     /**
-     * 中文(简体)
+     * Chinese (Simplified)
      */
     public static final String LANG_ZH = "zh";
     /**
-     * 中文(繁体)
+     * Chinese (Traditional)
      */
     public static final String LANG_ZH_HANT = "zh-Hant";
     /**
-     * 英语
+     * English
      */
     public static final String LANG_EN = "en";
     /**
-     * 日语
+     * Japanese
      */
     public static final String LANG_JA = "ja";
     /**
-     * 墨西哥语
+     * Spanish (Mexico)
      */
     public static final String LANG_ES = "es-mx";
     /**
-     * 印尼语
+     * Indonesian
      */
     public static final String LANG_ID = "id";
     /**
-     * 巴葡语
+     * Brazilian Portuguese
      */
     public static final String LANG_PT_BR = "pt-br";
 
     /**
-     * 获取面对面翻译提示语
+     * Get the face-to-face translation prompt text
      *
-     * @param langCode String 语言标识
-     * @return String 面对面翻译提示语
+     * @param langCode String language identifier
+     * @return String face-to-face translation prompt text
      */
     public static String getFaceToFaceTips(@NonNull String langCode) {
         switch (langCode) {
@@ -63,10 +63,10 @@ public class Language implements Parcelable {
     }
 
     /**
-     * 获取通话翻译提示语
+     * Get the call translation prompt text
      *
-     * @param langCode String 语言标识
-     * @return String 通话翻译提示语
+     * @param langCode String language identifier
+     * @return String call translation prompt text
      */
     public static String getCallTranslationTips(@NonNull String langCode){
         switch (langCode) {
@@ -82,11 +82,11 @@ public class Language implements Parcelable {
 
 
     /**
-     * 语言代号
+     * Language code
      */
     private final String code;
     /**
-     * 语言资源ID
+     * Language resource ID
      */
     private final int nameID;
 

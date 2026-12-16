@@ -11,109 +11,109 @@ import com.jieli.btsmart.tool.ai.doubao.basic.AIConfig;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 音频配置
+ * @desc Audio config
  * @since 2025/6/24
  */
 public class Audio implements Parcelable {
 
     /**
-     * PCM编码格式
+     * PCM encoding format
      */
     public static final String ENCODING_PCM = "pcm";
 
     /**
-     * WAV编码格式
+     * WAV encoding format
      */
     public static final String ENCODING_WAV = "wav";
 
     /**
-     * OPUS编码格式
+     * OPUS encoding format
      */
     public static final String ENCODING_OGG_OPUS = "ogg_opus";
 
     /**
-     * MP3编码格式
+     * MP3 encoding format
      */
     public static final String ENCODING_MP3 = "mp3";
 
     /**
-     * 音色类型
+     * Voice type
      *
-     * <p>必要项</p>
+     * <p>Required</p>
      */
     @SerializedName("voice_type")
     private final String voiceType;
     /**
-     * 开启音色情感
+     * Enable voice emotion
      *
      * <p>
-     * 可选项 <br/>
-     * 开启后，[emotion]字段生效
+     * Optional <br/>
+     * Takes effect when enabled; the [emotion] field applies
      * </p>
      */
     @SerializedName("enable_emotion")
     private final Boolean enableEmotion;
     /**
-     * 音色情感
+     * Voice emotion
      *
-     * <p>可选项</p>
+     * <p>Optional</p>
      */
     private final String emotion;
     /**
-     * 音频编码格式
+     * Audio encoding format
      *
-     * <p>可选项</p>
+     * <p>Optional</p>
      */
     private final String encoding;
     /**
-     * 语速
+     * Speech rate
      *
      * <p>
-     * 可选项<br/>
-     * 取值范围: [[0.8, 2]]， 默认是1.0
+     * Optional<br/>
+     * Value range: [[0.8, 2]], default is 1.0
      * </p>
      */
     @SerializedName("speed_ratio")
     private final Float speedRatio;
     /**
-     * 音频采样率
+     * Audio sample rate
      *
      * <p>
-     * 可选项<br/>
-     * 可选值: 8000, 16000, 24000。默认是 24000
+     * Optional<br/>
+     * Allowed values: 8000, 16000, 24000. Default is 24000
      * </p>
      */
     private final Integer rate;
     /**
-     * 比特率
+     * Bit rate
      *
      * <p>
-     * 可选项<br/>
-     * 可选值: 16, 96, 128等
+     * Optional<br/>
+     * Allowed values: 16, 96, 128, etc.
      * </p>
      */
     @SerializedName("BitRate")
     private final Integer bitRate;
     /**
-     * 明确语种
+     * Explicit language
      *
-     * <p>可选项</p>
+     * <p>Optional</p>
      */
     @SerializedName("explicit_language")
     private final String explicitLanguage;
     /**
-     * 参考语种
+     * Reference language
      *
-     * <p>可选项</p>
+     * <p>Optional</p>
      */
     @SerializedName("context_language")
     private final String contextLanguage;
     /**
-     * 音量调节
+     * Volume adjustment
      *
      * <p>
-     * 可选项<br/>
-     * 取值范围: [[0.5, 2]]，默认为1。
+     * Optional<br/>
+     * Value range: [[0.5, 2]], default is 1.
      * </p>
      */
     @SerializedName("loudness_ratio")

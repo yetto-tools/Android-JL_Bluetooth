@@ -23,7 +23,7 @@ import java.util.List;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 记录类型弹窗
+ * @desc Record type dialog
  * @since 2025/9/1
  */
 public class RecordTypeDialog extends CommonDialog {

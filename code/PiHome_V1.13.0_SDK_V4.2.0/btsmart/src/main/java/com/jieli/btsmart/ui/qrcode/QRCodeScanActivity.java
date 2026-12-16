@@ -55,7 +55,7 @@ import permissions.dispatcher.RuntimePermissions;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 扫码界面
+ * @desc QR scan screen
  * @since 2025/9/8
  */
 @RuntimePermissions
@@ -106,7 +106,7 @@ public class QRCodeScanActivity extends WeChatCameraScanActivity implements Devi
     @Nullable
     @Override
     public Analyzer<List<String>> createAnalyzer() {
-        // 如果需要返回结果二维码位置信息，则初始化分析器时，isOutputVertices参数传 true 即可
+        // If the QR code position info is needed in the result, pass true for the isOutputVertices parameter when initializing the analyzer
         return new WeChatScanningAnalyzer(true);
     }
 
@@ -127,10 +127,10 @@ public class QRCodeScanActivity extends WeChatCameraScanActivity implements Devi
 
     @Override
     public void onScanResultCallback(@NonNull AnalyzeResult<List<String>> result) {
-        //停止分析
+        //Stop analysis
         getCameraScan().setAnalyzeImage(false);
 
-        // 显示结果点
+        // Show result points
         displayResultPoint(result);
 
         handleResult(result.getResult().get(0));
@@ -238,14 +238,14 @@ public class QRCodeScanActivity extends WeChatCameraScanActivity implements Devi
                     int centerX = (point0.x + point1.x + point2.x + point3.x) / 4;
                     int centerY = (point0.y + point1.y + point2.y + point3.y) / 4;
 
-                    //将实际的结果中心点坐标转换成界面预览的坐标
+                    //Convert the actual result center-point coordinates into preview coordinates on screen
                     Point point = PointUtils.transform(centerX, centerY, width, height,
                             viewfinderView.getWidth(), viewfinderView.getHeight());
                     list.add(point);
                 }
             }
         }
-        //显示结果点信息
+        //Show result point info
         viewfinderView.showResultPoints(list);
     }
 

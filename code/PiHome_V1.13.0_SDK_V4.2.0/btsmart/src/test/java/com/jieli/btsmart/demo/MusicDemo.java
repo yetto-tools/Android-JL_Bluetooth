@@ -15,220 +15,220 @@ import com.jieli.bluetooth.interfaces.rcsp.callback.OnRcspActionCallback;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 音乐控制测试
+ * @desc Music control test
  * @since 2021/12/2
  */
 public class MusicDemo {
 
     public boolean isSupportDeviceMusicMode() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return false;
         DeviceInfo deviceInfo = controller.getDeviceInfo(usingDevice);
-        if (null == deviceInfo) return false; //设备未初始化
+        if (null == deviceInfo) return false; //Device not initialized
         return deviceInfo.isDevMusicEnable();
     }
 
     public boolean isDeviceInDeviceMode() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return false;
         DeviceInfo deviceInfo = controller.getDeviceInfo(usingDevice);
-        if (null == deviceInfo) return false; //设备未初始化
+        if (null == deviceInfo) return false; //Device not initialized
         return deviceInfo.getCurFunction() == AttrAndFunCode.SYS_INFO_FUNCTION_MUSIC;
     }
 
     void getMusicInfo() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //添加蓝牙RCSP事件监听器
+        //Add the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
 
             @Override
             public void onMusicNameChange(BluetoothDevice device, MusicNameInfo nameInfo) {
-                //此处将回调音乐名信息
+                //The music name info will be called back here
             }
 
             @Override
             public void onMusicStatusChange(BluetoothDevice device, MusicStatusInfo statusInfo) {
-                //此处将回调音乐播放状态
+                //The music playback state will be called back here
             }
 
             @Override
             public void onPlayModeChange(BluetoothDevice device, PlayModeInfo playModeInfo) {
-                //此处将回调播放模式信息
+                //The playback mode info will be called back here
             }
         });
-        //执行获取设备音乐信息功能并等待结果回调
+        //Run the get-device-music-info feature and wait for the result callback
         controller.getDeviceMusicInfo(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //结果将会在BTRcspEventCallback#onMusicNameChange、
-                // BTRcspEventCallback#onMusicStatusChange、BTRcspEventCallback#onPlayModeChange回调
+                //Success callback
+                //The result is delivered via the BTRcspEventCallback#onMusicNameChange,
+                // BTRcspEventCallback#onMusicStatusChange and BTRcspEventCallback#onPlayModeChange callbacks
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     void getMusicStatus() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //添加蓝牙RCSP事件监听器
+        //Add the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
 
             @Override
             public void onMusicStatusChange(BluetoothDevice device, MusicStatusInfo statusInfo) {
-                //此处将回调音乐播放状态
+                //The music playback state will be called back here
             }
         });
-        //执行获取设备音乐播放状态功能并等待结果回调
+        //Run the get-device-music-playback-state feature and wait for the result callback
         controller.getDeviceMusicStatusInfo(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //结果将会在BTRcspEventCallback#onMusicStatusChange回调
+                //Success callback
+                //The result is delivered via the BTRcspEventCallback#onMusicStatusChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     void getPlayFileFormat() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //添加蓝牙RCSP事件监听器
+        //Add the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
 
             @Override
             public void onFileFormatChange(BluetoothDevice device, String fileFormat) {
-                //此处将回调支持播放文件格式
+                //The supported playback file formats will be called back here
             }
         });
-        //执行获取支持播放格式功能并等待结果回调
+        //Run the get-supported-playback-formats feature and wait for the result callback
         controller.getPlayFileFormat(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //结果将会在BTRcspEventCallback#onFileFormatChange回调
+                //Success callback
+                //The result is delivered via the BTRcspEventCallback#onFileFormatChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     void musicPlayOrPause() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //执行音乐播放或暂停功能并等待结果回调
+        //Run the music play/pause feature and wait for the result callback
         controller.musicPlayOrPause(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     void musicPlayPrev() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //执行播放上一曲功能并等待结果回调
+        //Run the play-previous-track feature and wait for the result callback
         controller.musicPlayPrev(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     void musicPlayNext() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //执行播放下一曲功能并等待结果回调
+        //Run the play-next-track feature and wait for the result callback
         controller.musicPlayNext(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     void musicNextPlayMode() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //执行切换下一个播放模式功能并等待结果回调
+        //Run the switch-to-next-playback-mode feature and wait for the result callback
         controller.musicSwitchNextPlayMode(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     void musicSeekToProgress(int orientation, short time) {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //orientation ： Constants.SEEK_ORIENTATION_FORWARD - 往前，Constants.SEEK_ORIENTATION_BACK - 往后
-        //time ： 时间戳
-        //执行跳转到指定时间戳功能并等待结果回调
+        //orientation : Constants.SEEK_ORIENTATION_FORWARD - forward, Constants.SEEK_ORIENTATION_BACK - backward
+        //time : timestamp
+        //Run the jump-to-timestamp feature and wait for the result callback
         controller.musicSeekToProgress(controller.getUsingDevice(), orientation, time, new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }

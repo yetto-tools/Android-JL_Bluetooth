@@ -92,7 +92,7 @@ public class FMControlFragment extends BaseViewModelFragment<FragmentFmControlBi
         mBinding.setFmReceiveSuspension(suspensionLiveData);
         mBinding.setLifecycleOwner(this);
         mBinding.getRoot().setOnClickListener(v -> {
-        });//拦截点击事件而已
+        });//Only intercepts the tap event
         mBinding.ibFmReceiveMore.setOnClickListener(v -> {
             if (mCallback != null && null != suspensionLiveData.getValue()) {
                 if (!suspensionLiveData.getValue()) {
@@ -182,13 +182,13 @@ public class FMControlFragment extends BaseViewModelFragment<FragmentFmControlBi
                 -> mFMControlViewModel.fmCollectFreqLiveData.setValue(fmCollectInfoEntities));
     }
 
-    //设置收藏管理状态
+    //Set favorites management state
     public void setFreqCollectManageState(boolean state) {
         if (mFMControlViewModel == null) return;
         mFMControlViewModel.fmCollectManageStateLiveData.setValue(state);
     }
 
-    //设置拓展栏状态
+    //Set expanded bar state
     public void setSuspensionState(boolean suspensionState) {
         suspensionLiveData.setValue(suspensionState);
     }
@@ -198,9 +198,9 @@ public class FMControlFragment extends BaseViewModelFragment<FragmentFmControlBi
     }
 
     private void observerFMControlViewModel() {
-        //小机搜到的频道
+        //Channels found by the device
         mFMControlViewModel.channelListLiveData.observe(this, integers -> mBinding.layoutFmCommon.rvFm.setChannelList(integers));
-        //小机回复的FMStatusInfo
+        //FMStatusInfo replied by the device
         mFMControlViewModel.fmStatusInfoLiveData.observe(this, fmStatusInfo -> {
             if (fmStatusInfo.getMode() == 0) {
                 //fm
@@ -211,7 +211,7 @@ public class FMControlFragment extends BaseViewModelFragment<FragmentFmControlBi
             }
             mBinding.layoutFmCommon.rvFm.setCurrentPosition((int) (fmStatusInfo.getFreq() * 10));
         });
-        //FM扫描频道过程弹窗
+        //FM channel scan progress dialog
         mFMControlViewModel.scanDialogShowStateLiveData.observe(this, aBoolean -> {
             if (aBoolean) {
                 mBinding.layoutFmCommon.rvFm.setCanDragState(false);
@@ -221,17 +221,17 @@ public class FMControlFragment extends BaseViewModelFragment<FragmentFmControlBi
 //                    dismissScanDialog();
             }
         });
-        //搜索操作栏显示状态
+        //Search action bar display state
         mFMControlViewModel.fmShowSearchLiveData.observe(this, aBoolean -> {
             WindowManager.LayoutParams lp = requireActivity().getWindow().getAttributes();
             if (aBoolean) {
-                lp.alpha = 0.9f;//设置阴影透明度
+                lp.alpha = 0.9f;//Set shadow transparency
             } else {
                 lp.alpha = 1f;
             }
             requireActivity().getWindow().setAttributes(lp);
         });
-        //收藏结果
+        //Favorite result
         mFMControlViewModel.fmCollectStateLiveData.observe(this, aBoolean -> {
             if (mTipStateDialog != null) {
                 return;
@@ -251,7 +251,7 @@ public class FMControlFragment extends BaseViewModelFragment<FragmentFmControlBi
             mTipStateDialog.show(getChildFragmentManager(), TipStateDialog.class.getSimpleName());
             handler.sendEmptyMessageDelayed(MSG_DISMISS_TIP_STATE_DIALOG, 700);
         });
-        //FM当前选中频点
+        //Currently selected FM frequency
         mFMControlViewModel.fmSelectedFreqLiveData.observe(this, integer -> {
             if (ALLOW_SWITCH_FUN_DISCONNECT) {
                 mBinding.layoutFmCommon.rvFm.setCurrentPosition(integer);
@@ -337,7 +337,7 @@ public class FMControlFragment extends BaseViewModelFragment<FragmentFmControlBi
                             }
                             if (value.contains(".")) {
                                 String[] list = value.split("\\.");
-                                if (list.length == 2) {//带小数点
+                                if (list.length == 2) {//With decimal point
                                     if (list[1].length() > 1) {
                                         showTips(R.string.fm_only_one_decimal);
                                         return;

@@ -5,36 +5,36 @@ package com.jieli.btsmart.data.model.chargingcase;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 城市信息
+ * @desc City info
  * @since 2024/10/28
  */
 public class CityInfo {
     /**
-     * 状态码
+     * Status code
      */
     private String status;
     /**
-     * 信息
+     * Info
      */
     private String info;
     /**
-     * 结果码
+     * Result code
      */
     private String infocode;
     /**
-     * 省份
+     * Province
      */
     private String province;
     /**
-     * 城市
+     * City
      */
     private String city;
     /**
-     * 城市码
+     * City code
      */
     private String adcode;
     /**
-     * 经纬度
+     * Latitude and longitude
      */
     private String rectangle;
 

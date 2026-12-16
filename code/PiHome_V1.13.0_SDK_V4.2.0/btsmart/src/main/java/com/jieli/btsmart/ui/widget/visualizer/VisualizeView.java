@@ -31,23 +31,23 @@ import com.jieli.btsmart.R;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 音频振幅控件
+ * @desc Audio amplitude view
  * @since 2025/6/23
  */
 public class VisualizeView extends SurfaceView implements SurfaceHolder.Callback {
     /**
-     * 最大帧数
+     * Maximum frame count
      */
     private static final int MAX_SAMPLES = 320;
     /**
-     * 振渲染间隔
+     * Render interval
      */
     private static final long TARGET_FRAME_TIME_MS = 112; // 60fps in nanoseconds
 
     /**
      * dp covert to px
      *
-     * @param context 上下文
+     * @param context context
      * @param dp      dp
      */
     public static int dp2px(Context context, int dp) {
@@ -87,40 +87,40 @@ public class VisualizeView extends SurfaceView implements SurfaceHolder.Callback
      */
     protected final float[] mRawAudioBytes = new float[MAX_SAMPLES];
     /**
-     * 默认线条高度
+     * Default line height
      */
     private int lineHeight;
 
     /**
-     * 绘画区域
+     * Drawing area
      */
     protected RectF mRect;
     /**
-     * 画笔参数
+     * Paint parameters
      */
     protected Paint mPaint;
     /**
-     * 路径
+     * Path
      */
     protected Path mPath;
     /**
-     * 绘画中心X
+     * Drawing center X
      */
     protected float centerX;
     /**
-     * 绘画中心Y
+     * Drawing center Y
      */
     protected float centerY;
     /**
-     * 音频可视化工具
+     * Audio visualization tool
      */
     private Visualizer mVisualizer;
     /**
-     * 渲染线程
+     * Render thread
      */
     private RenderThread renderThread;
     /**
-     * 线程是否运行中
+     * Whether the thread is running
      */
     private volatile boolean isRunning = false;
 
@@ -167,7 +167,7 @@ public class VisualizeView extends SurfaceView implements SurfaceHolder.Callback
         drawView(canvas);
     }*/
 
-    // 将 px 值转换为 dp
+    // Convert px value to dp
     public static float pxToDp(Context context, float px) {
         DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
         if (displayMetrics.density == 0) return 0;
@@ -178,7 +178,7 @@ public class VisualizeView extends SurfaceView implements SurfaceHolder.Callback
     public void surfaceCreated(@NonNull SurfaceHolder holder) {
         JL_Log.d("zzc", "surfaceCreated", "getWidth : " + getWidth()
                 + ", getHeight : " + getHeight() + " --> " + pxToDp(getContext(), getHeight()));
-        //视图创建
+        //View created
         mRect.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(),
                 getHeight() - getPaddingBottom());
         centerX = mRect.width() / 2;
@@ -193,7 +193,7 @@ public class VisualizeView extends SurfaceView implements SurfaceHolder.Callback
     public void surfaceChanged(@NonNull SurfaceHolder holder, int format, int width, int height) {
         JL_Log.d("zzc", "surfaceChanged", "width : " + width + ", height : " + height
                 + ", getWidth : " + getWidth() + ", getHeight : " + getHeight() + " --> " + pxToDp(getContext(), getHeight()));
-        //视图尺寸改变
+        //View size changed
         mRect.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(),
                 getHeight() - getPaddingBottom());
         centerX = mRect.width() / 2;
@@ -203,7 +203,7 @@ public class VisualizeView extends SurfaceView implements SurfaceHolder.Callback
 
     @Override
     public void surfaceDestroyed(@NonNull SurfaceHolder holder) {
-        //视图销毁
+        //View destroyed
         isRunning = false;
         if (null != renderThread) {
             try {
@@ -238,10 +238,10 @@ public class VisualizeView extends SurfaceView implements SurfaceHolder.Callback
         if (mVisualizer != null) {
             releaseVisualizer();
         }
-        //初始化
+        //Initialize
         mVisualizer = new Visualizer(audioSessionId);
         mVisualizer.setCaptureSize(Visualizer.getCaptureSizeRange()[1]);
-        //设置数据回调
+        //Set data callback
         mVisualizer.setDataCaptureListener(new Visualizer.OnDataCaptureListener() {
             @Override
             public void onWaveFormDataCapture(Visualizer visualizer, byte[] waveform, int samplingRate) {
@@ -256,14 +256,14 @@ public class VisualizeView extends SurfaceView implements SurfaceHolder.Callback
                 magnitudes[n / 2] = (float) Math.abs(fft[1]);  // Nyquist
                 for (int k = 1; k < n / 2; k++) {
                     int i = k * 2;
-                    //优化振幅效果，频幅/2
+                    //Optimize the amplitude effect: frequency amplitude / 2
                     magnitudes[k] = (float) Math.hypot(fft[i], fft[i + 1]) / 2f;
                 }
                 setRawAudioBytes(magnitudes);
             }
         }, Visualizer.getMaxCaptureRate() / 2, false, true);
 
-        mVisualizer.setEnabled(true); //开启采集
+        mVisualizer.setEnabled(true); //Start capture
         return true;
     }
 
@@ -295,7 +295,7 @@ public class VisualizeView extends SurfaceView implements SurfaceHolder.Callback
 
         final SurfaceHolder holder = getHolder();
         holder.addCallback(this);
-        // 设置SurfaceView为透明背景
+        // Set SurfaceView to a transparent background
         setZOrderOnTop(true);
         holder.setFormat(PixelFormat.TRANSPARENT);
     }
@@ -352,7 +352,7 @@ public class VisualizeView extends SurfaceView implements SurfaceHolder.Callback
                 long currentTime = System.currentTimeMillis();
                 long elapsedTime = currentTime - lastFrameTime;
 
-                // 控制帧率
+                // Control frame rate
                 if (elapsedTime < TARGET_FRAME_TIME_MS) {
                     try {
                         long sleepTime = TARGET_FRAME_TIME_MS - elapsedTime;

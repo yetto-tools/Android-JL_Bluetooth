@@ -17,7 +17,7 @@ import com.jieli.bluetooth.utils.JL_Log;
 
 /**
  * @ClassName: AnimationUtil
- * @Description: java类作用描述
+ * @Description: description of the Java class's purpose
  * @Author: ZhangHuanMing
  * @CreateDate: 2020/9/23 14:56
  */
@@ -29,22 +29,22 @@ public class AnimationUtil {
     }
 
     /**
-     * View的抛物线动画
+     * Parabolic animation of a View
      *
-     * @param parentParentView 必须包含起始view和目标view的ViewGroup
-     * @param srcView          起始动画的view
-     * @param targetView       目标view
-     * @param animView         负责动画的View，完全复制srcView
-     * @param frictionF        抛物线动画的摩擦力而不是伸缩动画的摩擦力(DeFault:04f)
-     * @param maxScaleF        弹性动画的最大值Scale（注意MaxScale要大于最终的停下来的Scale，也要大于MinScale，而且要大于StartScale）
-     * @param startFlingScaleF 抛物线动画的起始Scale（注意变化是从srcView的当前scale-》MaxSCale-》targetView的Scale），当Scale变化到该值就会开始抛物线动画
-     * @param endListener      抛物线动画结束回调
-     * @return 无
-     * @description 把一个view从当前位置抛到目标view位置，其中使用了一个伸缩动画，当伸缩动画变化到一个scale才会进行一个X轴的和一个y轴的Fling动画。
-     * 视srcView的大小为scale 等于1
-     * 注：目前只有 由大变小： 有弹簧动画，有抛物动画
-     *              由小变大： 无弹簧动画，有抛物动画
-     *              scale没有改变： 无弹簧动画，有抛物动画
+     * @param parentParentView the ViewGroup that must contain both the start view and the target view
+     * @param srcView          the view the animation starts from
+     * @param targetView       target view
+     * @param animView         the View that performs the animation; a full copy of srcView
+     * @param frictionF        friction of the parabolic animation, not of the scaling animation (default: 0.4f)
+     * @param maxScaleF        maximum scale of the elastic animation (note: MaxScale must be greater than the final scale, greater than MinScale, and greater than StartScale)
+     * @param startFlingScaleF starting scale of the parabolic animation (the change goes from srcView's current scale -> MaxScale -> targetView's scale); the parabolic animation starts when the scale reaches this value
+     * @param endListener      callback when the parabolic animation ends
+     * @return none
+     * @description Throws a view from its current position to the target view's position. It uses a scaling animation; once the scaling animation reaches a certain scale, X- and Y-axis fling animations are run.
+     * srcView's size is treated as scale = 1
+     * Note: currently only shrinking has a spring animation and a parabolic animation
+     *              growing: no spring animation, has a parabolic animation
+     *              scale unchanged: no spring animation, has a parabolic animation
      */
     public static void parabolaAnimation(ViewGroup parentParentView, View srcView, View targetView, ImageView animView, Float frictionF, Float maxScaleF, Float startFlingScaleF, DynamicAnimation.OnAnimationEndListener endListener) {
         float friction = 0.4f;
@@ -55,37 +55,37 @@ public class AnimationUtil {
         if (null != startFlingScaleF) {
             startFlingScale = startFlingScaleF;
         }
-        float scaleWidth = (float) targetView.getWidth() / (float) srcView.getWidth();//最终View和起始view的宽高大小倍数
+        float scaleWidth = (float) targetView.getWidth() / (float) srcView.getWidth();//Size ratio of the final view to the starting view (width and height)
         float scaleHeight = (float) targetView.getHeight() / (float) srcView.getHeight();
         float scale = Math.min(scaleHeight, scaleWidth);
         float maxScale;
-        if (scale > 1) {//尺寸变大
+        if (scale > 1) {//Size increases
             maxScale = scale + 0.2f;
-        } else if (scale == 1) {//尺寸不变
+        } else if (scale == 1) {//Size unchanged
             maxScale = 1.2f;
-        } else {//尺寸变小
+        } else {//Size decreases
             maxScale = 1.2f;
         }
         if (null != maxScaleF) {
             maxScale = maxScaleF;
         }
-        int scaleWidthDValue = srcView.getWidth() - targetView.getWidth();//起始view和最终View的宽高差值
+        int scaleWidthDValue = srcView.getWidth() - targetView.getWidth();//Width and height difference between the starting and final views
         int scaleHeightDValue = srcView.getHeight() - targetView.getHeight();
-        int[] srcViewLocation = new int[2];//起始view的坐标
-        final boolean[] isCallbackOnce = {true};//只回调一次
-        final boolean[] isShowOnce = {true};//抛物线动画只运行一次
-        int[] targetViewLocation = new int[2];//目标view的坐标
+        int[] srcViewLocation = new int[2];//Coordinates of the starting view
+        final boolean[] isCallbackOnce = {true};//Call back only once
+        final boolean[] isShowOnce = {true};//Run the parabolic animation only once
+        int[] targetViewLocation = new int[2];//Coordinates of the target view
         targetView.getLocationInWindow(targetViewLocation);
         srcView.getLocationInWindow(srcViewLocation);
         int startXPosition = srcViewLocation[0];
         int startYPosition = srcViewLocation[1];
         int endXPosition = targetViewLocation[0];
         int endYPosition = targetViewLocation[1];
-        int[] parentViewLocation = new int[2];//容器ViewGroup的坐标
+        int[] parentViewLocation = new int[2];//Coordinates of the container ViewGroup
         int parentParentViewPaddingStart = parentParentView.getPaddingStart();
         int parentParentViewPaddingTop = parentParentView.getPaddingTop();
         parentParentView.getLocationInWindow(parentViewLocation);
-        if ((startYPosition - parentViewLocation[1]) < 0) {//如果起始view的位置超过容器的位置（Y），就只能从容器的位置开始
+        if ((startYPosition - parentViewLocation[1]) < 0) {//If the starting view's position (Y) is beyond the container, it can only start from the container's position
             startYPosition = parentViewLocation[1];
             JL_Log.d(TAG, "startYPosition - parentViewLocation[1]) < 0");
         }
@@ -115,7 +115,7 @@ public class AnimationUtil {
             layoutParams.setMargins(startXPosition - parentViewLocation[0] - parentParentViewPaddingStart, startYPosition - parentViewLocation[1] - parentParentViewPaddingTop, 0, 0);
             parentParentView.addView(animView, layoutParams);
         }
-        //缩放动画;
+        //Scaling animation;
         FloatPropertyCompat<View> scaleProperty = new FloatPropertyCompat<View>("scale") {
             @Override
             public float getValue(View object) {
@@ -130,34 +130,34 @@ public class AnimationUtil {
         };
         SpringAnimation stretchAnimation =
                 new SpringAnimation(animView, scaleProperty);
-        stretchAnimation.setMaxValue(/*1.1f*//*1 / scale*/maxScale);//弹簧动画设置最大尺寸，
+        stretchAnimation.setMaxValue(/*1.1f*//*1 / scale*/maxScale);//Set the maximum size for the spring animation,
         stretchAnimation.setMinimumVisibleChange(
                 DynamicAnimation.MIN_VISIBLE_CHANGE_SCALE);
         SpringForce force = new SpringForce(scale);
-        force.setDampingRatio(SpringForce.DAMPING_RATIO_NO_BOUNCY)//阻尼比
-                .setStiffness(SpringForce.STIFFNESS_VERY_LOW);//刚度
+        force.setDampingRatio(SpringForce.DAMPING_RATIO_NO_BOUNCY)//Damping ratio
+                .setStiffness(SpringForce.STIFFNESS_VERY_LOW);//Stiffness
 
-        stretchAnimation.setSpring(force)//将弹簧设置为动画效果
-                .setStartVelocity(10);//起始速度(越小速度越快)
+        stretchAnimation.setSpring(force)//Set the spring as the animation effect
+                .setStartVelocity(10);//Starting velocity (smaller value means faster)
         int finalStartXPosition = startXPosition;
         int finalStartYPosition = startYPosition;
         float finalFriction = friction;
         float finalStartFlingScale = startFlingScale;
         stretchAnimation.addUpdateListener((animation, value, velocity) -> {
             boolean isStartFlingAnim;
-            if (scale > 1) {//尺寸变大
+            if (scale > 1) {//Size increases
                 isStartFlingAnim = value > finalStartFlingScale;
-            } else if (scale == 1) {//尺寸不变
+            } else if (scale == 1) {//Size unchanged
                 isStartFlingAnim = true;
-            } else {//尺寸变小
+            } else {//Size decreases
                 isStartFlingAnim = value < finalStartFlingScale;
             }
 
             if (isStartFlingAnim/*value < 1f*/ && isShowOnce[0]) {
                 animation.setStartVelocity(1);
                 isShowOnce[0] = false;
-                //抛物线的X轴动画
-                //抛物线的Y轴动画
+                //X-axis animation of the parabola
+                //Y-axis animation of the parabola
                 final boolean[] animationXEnd = {false};
                 final boolean[] animationYEnd = {false};
                 int startVelocityX;
@@ -218,7 +218,7 @@ public class AnimationUtil {
                         .start();
             }
         });
-        stretchAnimation.start();//开始动画
+        stretchAnimation.start();//Start animation
     }
 
 }

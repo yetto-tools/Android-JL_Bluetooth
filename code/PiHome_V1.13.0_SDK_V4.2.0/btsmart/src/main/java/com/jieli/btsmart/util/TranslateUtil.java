@@ -21,7 +21,7 @@ import java.util.Locale;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译功能工具类
+ * @desc Translation feature utility class
  * @since 2025/8/5
  */
 public class TranslateUtil {
@@ -118,10 +118,10 @@ public class TranslateUtil {
     }
 
     /**
-     * 获取映射后的模式
+     * Get the mapped mode
      *
-     * @param mode TranslationMode 翻译模式信息
-     * @return int 映射后的模式
+     * @param mode TranslationMode translation mode info
+     * @return int mapped mode
      */
     public static int getTranslationMode(TranslationMode mode) {
         if (null == mode) return -1;
@@ -130,19 +130,19 @@ public class TranslateUtil {
     }
 
     /**
-     * 判断手机是否处于电话状态
+     * Check whether the phone is in a call
      *
-     * @param context Context 上下文
-     * @return boolean 结果
+     * @param context Context context
+     * @return boolean result
      */
     public static boolean isPhoneInCall(@NonNull Context context) {
         TelephonyManager tm = (TelephonyManager) context.getSystemService(Context.TELEPHONY_SERVICE);
         if (tm == null) return false;
-        // 检查权限
+        // Check permission
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             if (context.checkSelfPermission(Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED) {
-                // 如果没有权限，无法准确判断通话状态
-                // 可以根据应用逻辑决定返回值，这里返回false作为安全选择
+                // Without permission, the call state cannot be determined accurately
+                // The return value can depend on the app logic; here false is returned as the safe choice
                 return false;
             }
         }

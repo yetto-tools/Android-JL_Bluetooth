@@ -15,162 +15,162 @@ import com.jieli.btsmart.tool.bluetooth.BTEventCallback;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 连接设备示例代码
+ * @desc Device connection example code
  * @since 2024/12/7
  */
 class ConnectDeviceDemo {
 
 
     void connectDevice() {
-        //获取蓝牙操作对象
+        //Get the Bluetooth operation object
         final JL_BluetoothManager btManager = RCSPController.getInstance().getBluetoothManager();
-        if (null == btManager) return; //自定义蓝牙实现，btManager为空
-        if (btManager.getBluetoothOperation().isConnecting()) return; //正在连接设备
-        final BluetoothDevice device = BluetoothUtil.getRemoteDevice("目标设备地址");
+        if (null == btManager) return; //Custom Bluetooth implementation; btManager is null
+        if (btManager.getBluetoothOperation().isConnecting()) return; //Connecting to the device
+        final BluetoothDevice device = BluetoothUtil.getRemoteDevice("target device address");
         if (null == device) return;
-        //蓝牙事件监听器
+        //Bluetooth event listener
         final BTEventCallback btEventCallback = new BTEventCallback() {
             @Override
             public void onConnection(BluetoothDevice device, int status) {
-                //回调蓝牙连接状态
+                //Callback: Bluetooth connection state
             }
         };
-        //注册蓝牙事件监听器
+        //Register the Bluetooth event listener
         btManager.addEventListener(btEventCallback);
-        //执行连接设备
+        //Run connect device
         btManager.connect(device);
-        //执行断开设备
+        //Run disconnect device
 //        btManager.disconnect(device);
-        //注销蓝牙事件监听器
+        //Unregister the Bluetooth event listener
 //        btManager.removeEventListener(btEventCallback);
     }
 
     void connectBleDevice() {
-        //获取蓝牙操作对象
+        //Get the Bluetooth operation object
         final JL_BluetoothManager btManager = RCSPController.getInstance().getBluetoothManager();
-        if (null == btManager) return; //自定义蓝牙实现，btManager为空
-        if (btManager.getBluetoothOperation().isConnecting()) return; //正在连接设备
-        final BluetoothDevice device = BluetoothUtil.getRemoteDevice("目标设备地址");
+        if (null == btManager) return; //Custom Bluetooth implementation; btManager is null
+        if (btManager.getBluetoothOperation().isConnecting()) return; //Connecting to the device
+        final BluetoothDevice device = BluetoothUtil.getRemoteDevice("target device address");
         if (null == device) return;
-        //蓝牙事件监听器
+        //Bluetooth event listener
         final BTEventCallback btEventCallback = new BTEventCallback() {
             @Override
             public void onConnection(BluetoothDevice device, int status) {
-                //回调蓝牙连接状态
+                //Callback: Bluetooth connection state
             }
         };
-        //注册蓝牙事件监听器
+        //Register the Bluetooth event listener
         btManager.addEventListener(btEventCallback);
-        //执行连接设备的BLE
+        //Run connect the device's BLE
         btManager.connect(device, BluetoothConstant.PROTOCOL_TYPE_BLE);
-        //执行断开BLE
+        //Run disconnect BLE
 //        btManager.disconnect(device);
-        //注销蓝牙事件监听器
+        //Unregister the Bluetooth event listener
 //        btManager.removeEventListener(btEventCallback);
     }
 
     void connectBleDeviceV0() {
-        //获取蓝牙操作对象
+        //Get the Bluetooth operation object
         final JL_BluetoothManager btManager = RCSPController.getInstance().getBluetoothManager();
-        if (null == btManager) return; //自定义蓝牙实现，btManager为空
-        final BluetoothDevice device = BluetoothUtil.getRemoteDevice("目标设备地址");
+        if (null == btManager) return; //Custom Bluetooth implementation; btManager is null
+        final BluetoothDevice device = BluetoothUtil.getRemoteDevice("target device address");
         if (null == device) return;
-        //获取蓝牙功能实现对象
+        //Get the Bluetooth feature implementation object
         final IBluetoothOperation btOp = btManager.getBluetoothOperation();
-        //蓝牙事件回调
+        //Bluetooth event callback
         final BluetoothCallbackImpl bluetoothCallback = new BluetoothCallbackImpl() {
             @Override
             public void onBleConnection(BluetoothDevice device, int status) {
-                //回调BLE设备连接成功
+                //Callback: BLE device connected successfully
             }
         };
-        //注册蓝牙事件回调
+        //Register the Bluetooth event callback
         btOp.registerBluetoothCallback(bluetoothCallback);
-        //执行连接BLE操作
-        //result --- 操作结果
+        //Run the connect-BLE operation
+        //result --- operation result
         int result = btOp.connectBLEDevice(device);
-        //执行断开BLE
+        //Run disconnect BLE
 //        btOp.disconnectBLEDevice(device);
-        //注销蓝牙事件回调
+        //Unregister the Bluetooth event callback
 //        btOp.unregisterBluetoothCallback(bluetoothCallback);
     }
 
 
     void connectSppDevice() {
-        //获取蓝牙操作对象
+        //Get the Bluetooth operation object
         final JL_BluetoothManager btManager = RCSPController.getInstance().getBluetoothManager();
-        if (null == btManager) return; //自定义蓝牙实现，btManager为空
-        final BluetoothDevice device = BluetoothUtil.getRemoteDevice("目标设备地址");
+        if (null == btManager) return; //Custom Bluetooth implementation; btManager is null
+        final BluetoothDevice device = BluetoothUtil.getRemoteDevice("target device address");
         if (null == device) return;
-        //蓝牙事件监听器
+        //Bluetooth event listener
         final BTEventCallback btEventCallback = new BTEventCallback() {
             @Override
             public void onConnection(BluetoothDevice device, int status) {
-                //回调蓝牙连接状态
+                //Callback: Bluetooth connection state
             }
         };
-        //注册蓝牙事件监听器
+        //Register the Bluetooth event listener
         btManager.addEventListener(btEventCallback);
-        //执行连接设备的SPP
+        //Run connect the device's SPP
         btManager.connect(device, BluetoothConstant.PROTOCOL_TYPE_SPP);
-        //执行断开SPP
+        //Run disconnect SPP
 //        btManager.disconnect(device);
-        //注销蓝牙事件监听器
+        //Unregister the Bluetooth event listener
 //        btManager.removeEventListener(btEventCallback);
     }
 
     void connectSppDeviceV0() {
-        //获取蓝牙操作对象
+        //Get the Bluetooth operation object
         final JL_BluetoothManager btManager = RCSPController.getInstance().getBluetoothManager();
-        if (null == btManager) return; //自定义蓝牙实现，btManager为空
-        final BluetoothDevice device = BluetoothUtil.getRemoteDevice("目标设备地址");
+        if (null == btManager) return; //Custom Bluetooth implementation; btManager is null
+        final BluetoothDevice device = BluetoothUtil.getRemoteDevice("target device address");
         if (null == device) return;
-        //获取蓝牙功能实现对象
+        //Get the Bluetooth feature implementation object
         final IBluetoothOperation btOp = btManager.getBluetoothOperation();
-        //蓝牙事件回调
+        //Bluetooth event callback
         final BluetoothCallbackImpl bluetoothCallback = new BluetoothCallbackImpl() {
             @Override
             public void onSppStatus(BluetoothDevice device, int status) {
-                //回调SPP设备连接成功
+                //Callback: SPP device connected successfully
             }
         };
-        //注册蓝牙事件回调
+        //Register the Bluetooth event callback
         btOp.registerBluetoothCallback(bluetoothCallback);
-        //执行连接SPP操作
-        //result --- 操作结果
+        //Run the connect-SPP operation
+        //result --- operation result
         int result = btOp.connectSPPDevice(device);
-        //执行断开SPP
+        //Run disconnect SPP
 //        btOp.disconnectSPPDevice(device);
-        //注销蓝牙事件回调
+        //Unregister the Bluetooth event callback
 //        btOp.unregisterBluetoothCallback(bluetoothCallback);
     }
 
 
     void connectClassicDevice() {
-        //获取蓝牙操作对象
+        //Get the Bluetooth operation object
         final JL_BluetoothManager btManager = RCSPController.getInstance().getBluetoothManager();
-        if (null == btManager) return; //自定义蓝牙实现，btManager为空
-        final BluetoothDevice device = BluetoothUtil.getRemoteDevice("目标设备地址");
+        if (null == btManager) return; //Custom Bluetooth implementation; btManager is null
+        final BluetoothDevice device = BluetoothUtil.getRemoteDevice("target device address");
         if (null == device) return;
-        //蓝牙事件监听器
+        //Bluetooth event listener
         final BTEventCallback btEventCallback = new BTEventCallback() {
             @Override
             public void onA2dpStatus(BluetoothDevice device, int status) {
-                //回调A2DP连接状态
+                //Callback: A2DP connection state
             }
 
             @Override
             public void onHfpStatus(BluetoothDevice device, int status) {
-                //回调HFP连接状态
+                //Callback: HFP connection state
             }
         };
-        //注册蓝牙事件监听器
+        //Register the Bluetooth event listener
         btManager.addEventListener(btEventCallback);
-        //执行连接经典蓝牙设备
+        //Run connect the classic Bluetooth device
         btManager.startConnectByBreProfiles(device);
-        //执行断开经典蓝牙
+        //Run disconnect classic Bluetooth
 //        btManager.disconnectByProfiles(device);
-        //注销蓝牙事件监听器
+        //Unregister the Bluetooth event listener
 //        btManager.removeEventListener(btEventCallback);
     }
 }

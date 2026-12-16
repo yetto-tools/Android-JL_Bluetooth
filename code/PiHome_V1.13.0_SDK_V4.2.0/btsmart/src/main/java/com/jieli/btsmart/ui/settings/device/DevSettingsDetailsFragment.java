@@ -40,7 +40,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 设备设置详情界面
+ * Device settings detail screen
  */
 public class DevSettingsDetailsFragment extends DeviceControlFragment {
 

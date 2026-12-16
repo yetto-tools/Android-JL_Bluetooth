@@ -11,7 +11,7 @@ import com.jieli.btsmart.viewmodel.base.BtBasicVM;
  * @author zqjasonZhong
  * @since 2025/5/8
  * @email zhongzhuocheng@zh-jieli.com
- * @desc LineIn控制逻辑实现
+ * @desc LineIn control logic
  */
 public class LineInControlVM extends BtBasicVM {
 

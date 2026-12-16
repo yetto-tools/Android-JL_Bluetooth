@@ -8,7 +8,7 @@ import androidx.room.Entity;
  * @author : HuanMing
  * @e-mail :
  * @date : 2020/7/9 16:41
- * @desc :网络电台收藏表（多对多）
+ * @desc : Internet radio favorites table (many-to-many)
  */
 @Entity(primaryKeys = {"userId", "radioInfoId"})
 public class NetRadioCollectAndUserEntity {

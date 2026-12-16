@@ -23,7 +23,7 @@ import com.jieli.btsmart.util.UIHelper;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 通话翻译记录
+ * @desc Call translation record
  * @since 2025/8/26
  */
 public class CallRecordFragment extends BasicRecordFragment {
@@ -136,13 +136,13 @@ public class CallRecordFragment extends BasicRecordFragment {
     private void playByType(int type) {
         int position = mViewModel.getCurrentPosition();
         int currentPlayType = getPlayType();
-        if (currentPlayType == type) { //与上一次播放类型相同，就恢复播放或者开始播放
+        if (currentPlayType == type) { //Same as the last playback type: resume playback or start playback
             if (mViewModel.isPaused()) {
                 mViewModel.resume();
             } else if (!mViewModel.isPlaying()) {
                 mViewModel.play(currentPlayType);
             }
-        } else { //与上一次播放类型不同，就切换播放类型
+        } else { //Different from the last playback type: switch the playback type
             playType = type;
             currentPlayType = getPlayType();
             if (position == 0) {

@@ -31,7 +31,7 @@ import okhttp3.Response;
  * @author : HuanMing
  * @e-mail :
  * @date : 2020/6/17 15:18
- * @desc :用户反馈
+ * @desc : User feedback
  */
 public class FeedBackFragment extends BaseFragment {
 
@@ -111,11 +111,11 @@ public class FeedBackFragment extends BaseFragment {
     }
 
     /**
-     * 异步发送数据
+     * Send data asynchronously
      */
     private void postAsynsRequest(String feedbackContent, String feedbackPhone) {
         OkHttpClient okhttpClient = new OkHttpClient();
-        FormBody.Builder formBody = new FormBody.Builder();//创建表单请求体
+        FormBody.Builder formBody = new FormBody.Builder();//Create the form request body
         formBody.add("feedbackContent", feedbackContent);
         formBody.add("feedbackPhone", feedbackPhone);
         Request request = new Request.Builder()

@@ -10,24 +10,24 @@ import com.jieli.btsmart.tool.ai.doubao.basic.AIConfig;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc TTS请求数据
+ * @desc TTS request data
  * @since 2025/6/25
  */
 public class TtsRequest implements Parcelable {
     /**
-     * 应用配置
+     * App config
      */
     private final App app;
     /**
-     * 用户配置
+     * User config
      */
     private final User user;
     /**
-     * 音频配置
+     * Audio config
      */
     private final Audio audio;
     /**
-     * 请求参数
+     * Request parameters
      */
     private final Request request;
 

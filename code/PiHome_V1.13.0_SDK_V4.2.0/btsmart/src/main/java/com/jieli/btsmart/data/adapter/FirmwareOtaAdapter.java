@@ -19,7 +19,7 @@ import com.wang.avi.AVLoadingIndicatorView;
 import java.util.List;
 
 /**
- * 固件更新适配器
+ * Firmware update adapter
  *
  * @author zqjasonZhong
  * @since 2020/5/19
@@ -89,7 +89,7 @@ public class FirmwareOtaAdapter extends BaseMultiItemQuickAdapter<FirmwareOtaIte
         TextView tvProgress = helper.getView(R.id.tv_firmware_upgrade_progress);
         tvStage.setPadding(ValueUtil.dp2px(getContext(), 20), ValueUtil.dp2px(getContext(), 6), ValueUtil.dp2px(getContext(), 20), ValueUtil.dp2px(getContext(), 6));
         switch (info.getStage()) {
-            case OtaStageInfo.STAGE_IDLE: //空闲-检查更新
+            case OtaStageInfo.STAGE_IDLE: //Idle - check for updates
                 rlProgress.setVisibility(View.GONE);
                 rlUpgradeStage.setVisibility(View.VISIBLE);
                 tvValue.setText("");
@@ -110,7 +110,7 @@ public class FirmwareOtaAdapter extends BaseMultiItemQuickAdapter<FirmwareOtaIte
                 tvStage.setTag(position);
                 tvStage.setOnClickListener(mOnClickListener);
                 break;
-            case OtaStageInfo.STAGE_IDLE_DOWNLOAD: //空闲-有更新
+            case OtaStageInfo.STAGE_IDLE_DOWNLOAD: //Idle - update available
                 rlProgress.setVisibility(View.GONE);
                 rlUpgradeStage.setVisibility(View.VISIBLE);
                 avLoading.setVisibility(View.INVISIBLE);
@@ -126,14 +126,14 @@ public class FirmwareOtaAdapter extends BaseMultiItemQuickAdapter<FirmwareOtaIte
                 tvStage.setOnClickListener(mOnClickListener);
                 tvValue.performClick();
                 break;
-            case OtaStageInfo.STAGE_PREPARE: //准备（下载升级文件）
+            case OtaStageInfo.STAGE_PREPARE: //Preparing (downloading upgrade files)
                 rlUpgradeStage.setVisibility(View.GONE);
                 rlProgress.setVisibility(View.VISIBLE);
                 pbProgress.setProgress(info.getProgress());
                 String text = info.getProgress() + " %";
                 tvProgress.setText(text);
                 break;
-            case OtaStageInfo.STAGE_UPGRADE: //准备就绪，可以升级
+            case OtaStageInfo.STAGE_UPGRADE: //Ready, can upgrade
                 rlProgress.setVisibility(View.GONE);
                 rlUpgradeStage.setVisibility(View.VISIBLE);
                 avLoading.setVisibility(View.INVISIBLE);
@@ -152,7 +152,7 @@ public class FirmwareOtaAdapter extends BaseMultiItemQuickAdapter<FirmwareOtaIte
 //                tvStage.performClick();
                 mOnFirmwareOtaListener.onStartOta();
                 break;
-            case OtaStageInfo.STAGE_UPGRADING: //升级中
+            case OtaStageInfo.STAGE_UPGRADING: //Upgrading
                 rlProgress.setVisibility(View.GONE);
                 rlUpgradeStage.setVisibility(View.VISIBLE);
                 avLoading.setVisibility(View.INVISIBLE);

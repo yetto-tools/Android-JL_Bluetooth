@@ -1,7 +1,7 @@
 package com.jieli.btsmart.ui.widget.product_dialog;
 
 /**
- * 蓝牙操作接口
+ * Bluetooth operation interface
  *
  * @author zqjasonZhong
  * @since 2020/5/27

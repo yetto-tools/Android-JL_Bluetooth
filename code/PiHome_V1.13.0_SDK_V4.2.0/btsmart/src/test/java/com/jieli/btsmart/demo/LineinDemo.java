@@ -12,76 +12,76 @@ import com.jieli.bluetooth.interfaces.rcsp.callback.OnRcspActionCallback;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 插入设备测试
+ * @desc External device test
  * @since 2021/12/2
  */
 public class LineinDemo {
 
     public boolean isSupportAuxMode() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return false;
         DeviceInfo deviceInfo = controller.getDeviceInfo(usingDevice);
-        if (null == deviceInfo) return false; //设备未初始化
+        if (null == deviceInfo) return false; //Device not initialized
         return deviceInfo.isAuxEnable();
     }
 
     public boolean isDeviceInAuxMode() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //获取当前操作设备
+        //Get the currently operated device
         BluetoothDevice usingDevice = controller.getUsingDevice();
         if (null == usingDevice) return false;
         DeviceInfo deviceInfo = controller.getDeviceInfo(usingDevice);
-        if (null == deviceInfo) return false; //设备未初始化
+        if (null == deviceInfo) return false; //Device not initialized
         return deviceInfo.getCurFunction() == AttrAndFunCode.SYS_INFO_FUNCTION_AUX;
     }
 
 
 
     void getAuxStatusInfo() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //添加蓝牙RCSP事件监听器
+        //Add the Bluetooth RCSP event listener
         controller.addBTRcspEventCallback(new BTRcspEventCallback() {
             @Override
             public void onAuxStatusChange(BluetoothDevice device, boolean isPlay) {
-                //此处回调外接设备播放状态
+                //External device playback state will be called back here
             }
         });
-        //执行获取外接设备播放状态功能并等待结果回调
+        //Run the get-external-device-playback-state feature and wait for the result callback
         controller.getAuxStatusInfo(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
-                //结果将会在BTRcspEventCallback#onAuxStatusChange回调
+                //Success callback
+                //The result is delivered via the BTRcspEventCallback#onAuxStatusChange callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }
 
 
     void auxPlayOrPause() {
-        //获取RCSPController对象
+        //Get the RCSPController object
         RCSPController controller = RCSPController.getInstance();
-        //执行外接设备播放或暂停功能并等待结果回调
+        //Run the external device play/pause feature and wait for the result callback
         controller.auxPlayOrPause(controller.getUsingDevice(), new OnRcspActionCallback<Boolean>() {
             @Override
             public void onSuccess(BluetoothDevice device, Boolean message) {
-                //成功回调
+                //Success callback
             }
 
             @Override
             public void onError(BluetoothDevice device, BaseError error) {
-                //失败回调
-                //error - 错误信息
+                //Failure callback
+                //error - error info
             }
         });
     }

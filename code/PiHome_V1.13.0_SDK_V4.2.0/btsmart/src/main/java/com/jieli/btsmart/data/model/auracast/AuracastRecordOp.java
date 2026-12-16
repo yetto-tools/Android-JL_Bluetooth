@@ -8,7 +8,7 @@ import com.jieli.bluetooth.bean.auracast.AuracastRecord;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/11/19
- * note: Auracast历史纪录操作信息
+ * note: Auracast history-record operation info
  */
 public class AuracastRecordOp {
     private final int op;

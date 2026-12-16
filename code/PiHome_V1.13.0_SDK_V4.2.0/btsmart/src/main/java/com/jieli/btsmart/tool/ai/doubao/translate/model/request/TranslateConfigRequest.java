@@ -10,12 +10,12 @@ import com.jieli.btsmart.tool.ai.doubao.basic.AIConfig;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译配置指令
+ * @desc Translation config command
  * @since 2025/6/24
  */
 public class TranslateConfigRequest implements Parcelable {
     /**
-     * 配置
+     * Config
      */
     private final Configuration Configuration;
 

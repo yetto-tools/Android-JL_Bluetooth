@@ -49,7 +49,7 @@ public class PCSlaveControlFragment extends BaseViewModelFragment<FragmentPcSlav
         ViewModelProvider provider = new ViewModelProvider(this);
         mPCSlaveControlViewModel = provider.get(PCSlaveControlViewModel.class);
         mBinding.getRoot().setOnClickListener(v -> {
-        });//拦截点击事件而已
+        });//Only intercepts the tap event
         mBinding.ibPlayNext.setOnClickListener(view -> mPCSlaveControlViewModel.playNextSong());
         mBinding.ibPlayPre.setOnClickListener(view -> mPCSlaveControlViewModel.playPreSong());
         mBinding.ibPlayOrPause.setOnClickListener(view -> mPCSlaveControlViewModel.playOrPause());

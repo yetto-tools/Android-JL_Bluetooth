@@ -645,7 +645,7 @@
     <string name="is_save_to_fitting_record">Whether to save to the fitting record？</string>
     <string name="fitting_record_too_long">The name is too long. Please limit it to 20 characters</string>
 
-    <!--便携式智能充电保护盒-->
+    <!--Portable smart charging protection case-->
     <string name="charging_case_setting">Charging Case Setting</string>
     <string name="brightness">Brightness</string>
     <string name="screen_savers">Screen Savers</string>
@@ -701,7 +701,7 @@
     <string name="replace_tone_failure">Replace tone failed</string>
     <string name="use_save_log">Do you want to enable saving log files?</string>
 
-    <!--消息推送-->
+    <!--Message push-->
     <string name="message_push">Message Push</string>
     <string name="notification_permission_desc">The message push function requires the user to allow the use of the notification function</string>
     <string name="notification_server_listener_desc">The message push function requires the user to allow reading of notifications in the status bar</string>
@@ -711,7 +711,7 @@
     <string name="app_ding_talk">DingTalk</string>
     <string name="app_lark">Lark</string>
 
-    <!--天气推送-->
+    <!--Weather push-->
     <string name="weather_push">Weather Push</string>
 
     <!--Translation-->

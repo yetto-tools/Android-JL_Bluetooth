@@ -8,7 +8,7 @@ import com.jieli.btsmart.ui.widget.LoadingDialog;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 设备控制基类
+ * @desc Base class for device control
  * @since 2023/2/22
  */
 public abstract class DeviceControlFragment extends BaseFragment implements DevicePopDialogFilter.IgnoreFilter {

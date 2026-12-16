@@ -35,7 +35,7 @@ import java.util.List;
 
 /**
  * Created by chensenhua on 2018/1/17.
- * 设备模式下的播放控制类
+ * Playback control class in device mode
  */
 
 class MusicPlayControlImpl implements PlayControl {
@@ -54,7 +54,7 @@ class MusicPlayControlImpl implements PlayControl {
     private int mode;
     private int startTime;
     private int dev;
-    private long beginCountTime = 0;//记录设置startTime的时间
+    private long beginCountTime = 0;//Record the time startTime was set
     private final SeekStatus mSeekStatus = new SeekStatus();
 
 

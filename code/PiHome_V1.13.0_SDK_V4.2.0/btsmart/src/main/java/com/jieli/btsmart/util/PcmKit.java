@@ -13,18 +13,18 @@ import java.util.Arrays;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/12/26
- * note: PCM工具栏
+ * note: PCM utility
  */
 public class PcmKit {
 
 
     /**
-     * 分离立体声PCM数据(默认是PCM_16Bit)
+     * Split stereo PCM data (default PCM_16Bit)
      *
-     * @param pcmData byte[] 立体声PCM数据
-     * @return byte[] 立体声PCM数据
+     * @param pcmData byte[] stereo PCM data
+     * @return byte[] stereo PCM data
      * <p>
-     *     固定为2个ByteArray的列表，第一个是左声道，第二个是右声道
+     *     Always a list of 2 ByteArrays: the first is the left channel, the second is the right channel
      * </p>
      */
     public static byte[][] splitStereoPcmData(byte[] pcmData) {
@@ -32,13 +32,13 @@ public class PcmKit {
     }
 
     /**
-     * 分离立体声PCM数据
+     * Split stereo PCM data
      *
-     * @param pcmData byte[] 立体声PCM数据
-     * @param bitRate int 编码深度
-     * @return byte[][] 数据列表
+     * @param pcmData byte[] stereo PCM data
+     * @param bitRate int bit depth
+     * @return byte[][] data list
      * <p>
-     *     固定为2个ByteArray的列表，第一个是左声道，第二个是右声道
+     *     Always a list of 2 ByteArrays: the first is the left channel, the second is the right channel
      * </p>
      */
     public static byte[][] splitStereoPcmData(byte[] pcmData, int bitRate) {

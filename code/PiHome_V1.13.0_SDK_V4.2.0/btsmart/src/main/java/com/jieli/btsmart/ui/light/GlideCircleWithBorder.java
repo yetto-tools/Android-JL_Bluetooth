@@ -13,7 +13,7 @@ import com.bumptech.glide.load.resource.bitmap.BitmapTransformation;
 import java.security.MessageDigest;
  
 /**
- * 加载圆形边框
+ * Load circular border
  */
 public class GlideCircleWithBorder extends BitmapTransformation {
     
@@ -52,7 +52,7 @@ public class GlideCircleWithBorder extends BitmapTransformation {
         if (result == null) {
             result = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
         }
-        //创建画笔 画布 手动描绘边框
+        //Create the paint and canvas; draw the border manually
         Canvas canvas = new Canvas(result);
         Paint paint = new Paint();
         paint.setShader(new BitmapShader(squared, BitmapShader.TileMode.CLAMP, BitmapShader.TileMode.CLAMP));

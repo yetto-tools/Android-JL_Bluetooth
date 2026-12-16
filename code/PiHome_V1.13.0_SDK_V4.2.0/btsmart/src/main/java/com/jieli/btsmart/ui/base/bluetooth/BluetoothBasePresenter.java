@@ -14,7 +14,7 @@ import com.jieli.bluetooth.utils.BluetoothUtil;
 import com.jieli.component.utils.SystemUtil;
 
 /**
- * 蓝牙控制基类逻辑
+ * Base Bluetooth control logic
  *
  * @author zqjasonZhong
  * @since 2020/6/1

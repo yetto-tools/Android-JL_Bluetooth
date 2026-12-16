@@ -60,50 +60,50 @@ import permissions.dispatcher.RuntimePermissions;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/11/19
- * note: Auracast接收端UI实现
+ * note: Auracast receiver UI implementation
  */
 @RuntimePermissions
 public class AuracastReceiverFragment extends DeviceControlFragment {
 
     /**
-     * 空闲状态
+     * Idle state
      */
     private static final int RECORD_STATE_IDLE = 0;
 
     /**
-     * 发现广播信息状态
+     * Discovered broadcast info state
      */
     private static final int RECORD_STATE_FOUND_BROADCAST = 1;
 
     /**
-     * 收听广播状态
+     * Listening-to-broadcast state
      */
     private static final int RECORD_STATE_LISTENING = 2;
 
     /**
-     * 逻辑实现
+     * Logic implementation
      */
     private AuracastReceiverViewModel viewModel;
     /**
-     * UI实现
+     * UI implementation
      */
     private FragmentAuracastReceiverBinding binding;
     /**
-     * 音频广播适配器
+     * Audio broadcast adapter
      */
     private AuracastBroadcastAdapter broadcastAdapter;
     /**
-     * 历史记录适配器
+     * History record adapter
      */
     private AuracastRecordStateAdapter recordAdapter;
 
     /**
-     * 是否保持屏幕常亮
+     * Whether to keep the screen on
      */
     private boolean isKeepScreenOn;
 
     /**
-     * 提示框
+     * Dialog box
      */
     private Jl_Dialog tipsDialog;
 
@@ -186,7 +186,7 @@ public class AuracastReceiverFragment extends DeviceControlFragment {
 
         binding.sbtnBroadcast.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (isChecked) {
-                if (viewModel.getOperationBroadcast() != null) { //正在同步广播
+                if (viewModel.getOperationBroadcast() != null) { //Syncing broadcast
                     binding.sbtnBroadcast.setCheckedNoEvent(false);
                     showTips(getString(R.string.syncing_pa));
                     return;
@@ -202,7 +202,7 @@ public class AuracastReceiverFragment extends DeviceControlFragment {
             final AuracastBroadcast item = broadcastAdapter.getItem(position);
             if (item.equals(viewModel.getOperationBroadcast()) || item.equals(viewModel.getListeningBroadcast()))
                 return;
-            if (item.isEncrypted()) { //输入广播密钥
+            if (item.isEncrypted()) { //Enter broadcast key
                 showInputCodeDialog(item);
                 return;
             }
@@ -219,15 +219,15 @@ public class AuracastReceiverFragment extends DeviceControlFragment {
             int syncState = item.getSyncState();
             switch (syncState) {
                 case StateCode.STATE_SYNCING:
-                    //正在同步中，不做处理
+                    //Already syncing; do nothing
                     break;
-                case StateCode.STATE_SYNC_OK: //同步成功
+                case StateCode.STATE_SYNC_OK: //Sync succeeded
                     View itemView = recordAdapter.getViewByPosition(position, R.id.main);
                     if (itemView instanceof SwipeMenuLayout) {
                         ((SwipeMenuLayout) itemView).quickClose();
                     }
                     break;
-                default: //未同步 或 同步失败
+                default: //Not synced or sync failed
                     viewModel.tryToSyncBroadcastByRecord(item.getRecordBroadcast());
                     break;
             }
@@ -240,19 +240,19 @@ public class AuracastReceiverFragment extends DeviceControlFragment {
             if (viewId == R.id.btn_leave) {
                 switch (syncState) {
                     case StateCode.STATE_SYNCING:
-                        //正在同步中，不做处理
+                        //Already syncing; do nothing
                         break;
                     case StateCode.STATE_SYNC_OK:
-                        //同步成功
+                        //Sync succeeded
                         viewModel.removeSource();
                         break;
-                    default: //未同步 或 同步失败
+                    default: //Not synced or sync failed
                         viewModel.removeAuracastRecord(item.getRecord());
                         break;
                 }
-            } else if (viewId == R.id.tv_select_language) { //选择语音
+            } else if (viewId == R.id.tv_select_language) { //Select voice
                 if (syncState != StateCode.STATE_SYNC_OK) return;
-                //TODO: 暂不支持功能
+                //TODO: feature not supported yet
             }
         });
         binding.rvMyBroadcast.setAdapter(recordAdapter);
@@ -305,9 +305,9 @@ public class AuracastReceiverFragment extends DeviceControlFragment {
                 JL_Log.w(TAG, "syncBroadcastState", CommonUtil.formatString("%s\n%s : %s, %s", getString(R.string.operation_failed,
                                 getString(R.string.op_resynchronize_broadcast)),
                         getString(R.string.error_code), CommonUtil.formatInt(stateResult.getCode()), stateResult.getMessage()));
-                if (stateResult.getCode() == ErrorCode.SUB_ERR_BAD_CODE) { //密码错误
+                if (stateResult.getCode() == ErrorCode.SUB_ERR_BAD_CODE) { //Wrong password
                     AuracastRecord record = viewModel.findAuracastRecord(broadcast);
-                    if (null != record) { //删除记录
+                    if (null != record) { //Delete record
                         viewModel.removeAuracastRecord(record);
                     }
                 }
@@ -339,7 +339,7 @@ public class AuracastReceiverFragment extends DeviceControlFragment {
                         getString(R.string.error_code), CommonUtil.formatInt(opResult.getCode()), opResult.getMessage()));
                 return;
             }
-            if (opResult.getOp() == AuracastAssistantViewModel.OP_ADD_SOURCE) { //添加音源成功
+            if (opResult.getOp() == AuracastAssistantViewModel.OP_ADD_SOURCE) { //Audio source added successfully
                 if (opResult.getData() instanceof AuracastBroadcast) {
                     AuracastBroadcast broadcast = (AuracastBroadcast) opResult.getData();
                     checkAuracastRecord(broadcast);
@@ -402,7 +402,7 @@ public class AuracastReceiverFragment extends DeviceControlFragment {
                     .setState(state)
                     .setFoundBroadcast(viewModel.isFoundBroadcast(record)));
         }
-        //倒序排序
+        //Sort in reverse order
         Collections.sort(recordStateList, (o1, o2) -> {
             AuracastBroadcast broadcast1 = o1 == null ? null : o1.getBroadcast();
             int state1 = null == broadcast1 ? RECORD_STATE_IDLE :
@@ -504,7 +504,7 @@ public class AuracastReceiverFragment extends DeviceControlFragment {
         AuracastRecord record = viewModel.findAuracastRecord(broadcast);
         if (null == record) return;
         if (broadcast.isSyncOk() || broadcast.equals(viewModel.getListeningBroadcast())) {
-            //信息不符，更新历史记录
+            //Info does not match; update history record
             updateMyBroadcasts();
         }
     }

@@ -52,7 +52,7 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * UI辅助工具
+ * UI helper utilities
  *
  * @author zqjasonZhong
  * @since 2020/5/16
@@ -232,15 +232,15 @@ public class UIHelper {
         if (last == null || current == null) return false;
         boolean ret = false;
         if (last.getVid() == current.getVid() && last.getUid() == current.getUid()
-                && last.getPid() == current.getPid()) { //判断是同一个设备的广播包信息
-            if (last.getAction() == current.getAction() && last.getSeq() == current.getSeq() //判断动作和seq不变
-                    && last.getLeftDeviceQuantity() == current.getLeftDeviceQuantity()  //判断左设备电量不变
-                    && last.isLeftCharging() == current.isLeftCharging()  //判断左设备充电状态不变
-                    && last.getRightDeviceQuantity() == current.getRightDeviceQuantity() //判断右设备电量不变
-                    && last.isRightCharging() == current.isRightCharging() //判断右设备充电状态不变
-                    && last.getChargingBinQuantity() == current.getChargingBinQuantity() //判断充电仓电量不变
-                    && last.isDeviceCharging() == current.isDeviceCharging()) {//判断充电仓充电状态不变
-                ret = true; //认为数据没变化
+                && last.getPid() == current.getPid()) { //Check whether the advertising packet info is from the same device
+            if (last.getAction() == current.getAction() && last.getSeq() == current.getSeq() //Check whether the action and seq are unchanged
+                    && last.getLeftDeviceQuantity() == current.getLeftDeviceQuantity()  //Check whether the left device battery level is unchanged
+                    && last.isLeftCharging() == current.isLeftCharging()  //Check whether the left device charging state is unchanged
+                    && last.getRightDeviceQuantity() == current.getRightDeviceQuantity() //Check whether the right device battery level is unchanged
+                    && last.isRightCharging() == current.isRightCharging() //Check whether the right device charging state is unchanged
+                    && last.getChargingBinQuantity() == current.getChargingBinQuantity() //Check whether the charging case battery level is unchanged
+                    && last.isDeviceCharging() == current.isDeviceCharging()) {//Check whether the charging case charging state is unchanged
+                ret = true; //Treat the data as unchanged
             }
         }
         return ret;
@@ -282,24 +282,24 @@ public class UIHelper {
     }
 
     /**
-     * 将时间戳转换成描述性时间（昨天、今天、明天）
+     * Convert a timestamp to a descriptive date (yesterday, today, tomorrow)
      *
-     * @param timestamp 时间戳
-     * @return 描述性日期
+     * @param timestamp timestamp
+     * @return descriptive date
      */
     public static String descriptiveData(Context context, long timestamp) {
         String descriptiveText = null;
         String format = "yyyy-MM-dd HH:mm";
-        //当前时间
+        //Current time
         Calendar currentTime = Calendar.getInstance();
-        //要转换的时间
+        //Time to convert
         Calendar time = Calendar.getInstance();
         time.setTimeInMillis(timestamp);
-        //年相同
+        //Same year
         if (currentTime.get(Calendar.YEAR) == time.get(Calendar.YEAR)) {
-            //获取一年中的第几天并相减，取差值
+            //Get the day-of-year for each and subtract to get the difference
             switch (currentTime.get(Calendar.DAY_OF_YEAR) - time.get(Calendar.DAY_OF_YEAR)) {
-                case 1://当前比目标多一天，那么目标就是昨天
+                case 1://The current date is one day after the target, so the target is yesterday
                     if (context != null) {
                         descriptiveText = context.getString(R.string.yesterday);
                     } else {
@@ -307,7 +307,7 @@ public class UIHelper {
                     }
                     format = "HH:mm";
                     break;
-                case 0://当前和目标是同一天，就是今天
+                case 0://Current and target are the same day: today
                     if (context != null) {
                         descriptiveText = context.getString(R.string.today);
                     } else {
@@ -315,7 +315,7 @@ public class UIHelper {
                     }
                     format = "HH:mm";
                     break;
-                case -1://当前比目标少一天，就是明天
+                case -1://The current date is one day before the target, so the target is tomorrow
                     if (context != null) {
                         descriptiveText = context.getString(R.string.tomorrow);
                     } else {
@@ -344,33 +344,33 @@ public class UIHelper {
         JL_Log.d("zzc_search", "getLocationInfosByHistoryDevice >> history = " + history + "\n advInfo = " + advInfo);
         boolean isHandler = false;
         if (advInfo != null) {
-            if (advInfo.getLeftDeviceQuantity() > 0 && advInfo.getRightDeviceQuantity() > 0) { //TWS已连接
+            if (advInfo.getLeftDeviceQuantity() > 0 && advInfo.getRightDeviceQuantity() > 0) { //TWS connected
                 locationInfos.add(new LocationInfo(history.getLeftDevLatitude(), history.getLeftDevLongitude(), history.getLeftDevUpdateTime()));
                 isHandler = true;
-            } else if (advInfo.getLeftDeviceQuantity() == 0 && advInfo.getRightDeviceQuantity() > 0) { //仅右耳连接
+            } else if (advInfo.getLeftDeviceQuantity() == 0 && advInfo.getRightDeviceQuantity() > 0) { //Only the right earbud connected
                 locationInfos.add(new LocationInfo(history.getRightDevLatitude(), history.getRightDevLongitude(), history.getRightDevUpdateTime(), LocationInfo.DEVICE_FLAG_RIGHT));
                 locationInfos.add(new LocationInfo(history.getLeftDevLatitude(), history.getLeftDevLongitude(), history.getLeftDevUpdateTime(), LocationInfo.DEVICE_FLAG_LEFT));
                 isHandler = true;
-            } else if (advInfo.getRightDeviceQuantity() == 0 && advInfo.getLeftDeviceQuantity() > 0) { //仅左耳连接
+            } else if (advInfo.getRightDeviceQuantity() == 0 && advInfo.getLeftDeviceQuantity() > 0) { //Only the left earbud connected
                 locationInfos.add(new LocationInfo(history.getLeftDevLatitude(), history.getLeftDevLongitude(), history.getLeftDevUpdateTime(), LocationInfo.DEVICE_FLAG_LEFT));
                 locationInfos.add(new LocationInfo(history.getRightDevLatitude(), history.getRightDevLongitude(), history.getRightDevUpdateTime(), LocationInfo.DEVICE_FLAG_RIGHT));
                 isHandler = true;
             }
         }
-        //其他情况处理
+        //Handle other cases
         if (!isHandler) {
             if (history.getLeftDevLatitude() != 0 || history.getLeftDevLongitude() != 0) {
-                if (history.getRightDevLatitude() == 0 && history.getRightDevLatitude() == 0) { //右侧设备经纬度为0
+                if (history.getRightDevLatitude() == 0 && history.getRightDevLatitude() == 0) { //Right device latitude/longitude is 0
                     int deviceFlag = history.getRightDevUpdateTime() > 0 ? LocationInfo.DEVICE_FLAG_LEFT : LocationInfo.DEVICE_FLAG_NONE;
                     locationInfos.add(new LocationInfo(history.getLeftDevLatitude(), history.getLeftDevLongitude(), history.getLeftDevUpdateTime(), deviceFlag));
-                } else { //左右侧设备都有经纬度，判断是否相同，再判断更新时间
-                    //左右耳经纬度相同且更新时间一致
+                } else { //Both left and right devices have latitude/longitude; check whether they match, then check the update time
+                    //Left and right earbud latitude/longitude match and the update time is the same
                     if (history.getLeftDevLatitude() == history.getRightDevLatitude() && history.getLeftDevLongitude() == history.getRightDevLongitude()
                             && history.getLeftDevUpdateTime() == history.getRightDevUpdateTime()) {
                         locationInfos.add(new LocationInfo(history.getLeftDevLatitude(), history.getLeftDevLongitude(),
                                 history.getLeftDevUpdateTime()));
                     } else {
-                        if (history.getLeftDevUpdateTime() >= history.getRightDevUpdateTime()) { //保证第一个是最新更新的
+                        if (history.getLeftDevUpdateTime() >= history.getRightDevUpdateTime()) { //Make sure the first one is the most recently updated
                             locationInfos.add(new LocationInfo(history.getLeftDevLatitude(), history.getLeftDevLongitude(), history.getLeftDevUpdateTime(), LocationInfo.DEVICE_FLAG_LEFT));
                             locationInfos.add(new LocationInfo(history.getRightDevLatitude(), history.getRightDevLongitude(), history.getRightDevUpdateTime(), LocationInfo.DEVICE_FLAG_RIGHT));
                         } else {
@@ -379,7 +379,7 @@ public class UIHelper {
                         }
                     }
                 }
-            } else { //左耳经纬度为0
+            } else { //Left earbud latitude/longitude is 0
                 if (history.getRightDevLatitude() != 0 || history.getRightDevLongitude() != 0) {
                     locationInfos.add(new LocationInfo(history.getRightDevLatitude(), history.getRightDevLongitude(), history.getRightDevUpdateTime(), LocationInfo.DEVICE_FLAG_RIGHT));
                 }
@@ -457,48 +457,48 @@ public class UIHelper {
     }
 
     /**
-     * 判断 RecyclerView 中指定位置的 item 是否在屏幕可见区域内
+     * Check whether the item at the given position in a RecyclerView is within the visible area of the screen
      *
-     * @param recyclerView      RecyclerView 实例
-     * @param position          要检查的 item 在 adapter 中的位置
-     * @param completelyVisible 是否要求完全可见 (true: 完全可见, false: 部分可见)
-     * @return true 表示在可见区域内
+     * @param recyclerView      RecyclerView instance
+     * @param position          position of the item to check in the adapter
+     * @param completelyVisible whether it must be fully visible (true: fully visible, false: partly visible)
+     * @return true if it is in the visible area
      */
     public static boolean isItemVisible(@NonNull RecyclerView recyclerView, int position, boolean completelyVisible) {
         RecyclerView.ViewHolder viewHolder = recyclerView.findViewHolderForAdapterPosition(position);
         if (viewHolder == null) {
-            // ViewHolder 可能尚未创建或已回收 (item 不在屏幕上)
+            // The ViewHolder may not be created yet or may have been recycled (the item is not on screen)
             return false;
         }
 
         View view = viewHolder.itemView;
         Rect rect = new Rect();
-        // 获取 view 相对于 RecyclerView 的可见矩形
+        // Get the visible rectangle of the view relative to the RecyclerView
         boolean isVisible = recyclerView.getChildVisibleRect(view, rect, null);
 
         if (!isVisible) {
-            // view 完全不可见
+            // The view is completely invisible
             return false;
         }
 
         if (completelyVisible) {
-            // 检查是否完全可见：rect 的大小应等于 view 的大小
+            // Check for full visibility: the rect's size should equal the view's size
             return rect.width() == view.getWidth() && rect.height() == view.getHeight();
         } else {
-            // 部分可见即可
+            // Partial visibility is enough
             return true;
         }
     }
 
     /**
-     * 更新设置文本布局UI
+     * Update the text settings layout UI
      *
-     * @param binding     ItemSettingsBinding 布局控制器
-     * @param title       String 标题
-     * @param value       String 内容
-     * @param isShowArrow boolean 是否显示箭头
-     * @param isShowLine  boolean 是否显示下划线
-     * @param callback    View.OnClickListener 点击事件回调
+     * @param binding     ItemSettingsBinding layout controller
+     * @param title       String title
+     * @param value       String content
+     * @param isShowArrow boolean whether to show the arrow
+     * @param isShowLine  boolean whether to show the underline
+     * @param callback    View.OnClickListener click callback
      */
     public static void updateItemSettingsTextUI(@NonNull ItemSettingsBinding binding, String title, String value,
                                                 boolean isShowArrow, boolean isShowLine, View.OnClickListener callback) {
@@ -520,13 +520,13 @@ public class UIHelper {
     }
 
     /**
-     * 更新设置带开关布局UI
+     * Update the settings layout UI with a switch
      *
-     * @param binding  ItemSettingsSwitchBinding 布局控制器
-     * @param title    String 标题
-     * @param iconId   int 图标资源ID
-     * @param isOn     boolean 是否开启
-     * @param listener CompoundButton.OnCheckedChangeListener 开关监听器
+     * @param binding  ItemSettingsSwitchBinding layout controller
+     * @param title    String title
+     * @param iconId   int icon resource ID
+     * @param isOn     boolean whether enabled
+     * @param listener CompoundButton.OnCheckedChangeListener switch listener
      */
     public static void updateItemSettingsSwitchUI(@NonNull ItemSettingsSwitchBinding binding, String title, int iconId, boolean isOn,
                                                   CompoundButton.OnCheckedChangeListener listener) {
@@ -553,13 +553,13 @@ public class UIHelper {
     }
 
     /**
-     * 更新设置带进度布局UI
+     * Update the settings layout UI with a progress bar
      *
-     * @param binding      ItemSettingProgressBinding 布局控制器
-     * @param title        String 标题
-     * @param progress     int 进度
-     * @param progressText String 进度文本
-     * @param listener     SeekBar.OnSeekBarChangeListener 进度改变监听器
+     * @param binding      ItemSettingProgressBinding layout controller
+     * @param title        String title
+     * @param progress     int progress
+     * @param progressText String progress text
+     * @param listener     SeekBar.OnSeekBarChangeListener progress change listener
      */
     public static void updateItemSettingsProgressUI(@NonNull ItemSettingProgressBinding binding, String title, int progress, String progressText,
                                                     SeekBar.OnSeekBarChangeListener listener) {

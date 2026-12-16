@@ -34,7 +34,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * 网络检测辅助类
+ * Network detection helper class
  *
  * @author zqjasonZhong
  * @since 2020/5/21
@@ -122,7 +122,7 @@ public class NetworkHelper {
         if (!isNetworkIsAvailable()) {
             networkAvailable = false;
             ToastUtil.showToastShort(R.string.no_network);
-            //网络不可用的时候就不要播放
+            //Do not play when the network is unavailable
         }
         return networkAvailable;
     }
@@ -216,7 +216,7 @@ public class NetworkHelper {
                                     }
                                 } else {
                                     String fileUrl = ProductUtil.findCacheDesign(context, vid, uid, pid, message.getScene());
-                                    if (!TextUtils.isEmpty(fileUrl) && FileUtil.checkFileExist(fileUrl)) { //删除旧产品图片
+                                    if (!TextUtils.isEmpty(fileUrl) && FileUtil.checkFileExist(fileUrl)) { //Delete the old product image
                                         JL_Log.w(TAG, "updateDeviceMsgFromService :: old file path : " + fileUrl);
                                         FileUtil.deleteFile(new File(fileUrl));
                                     }
@@ -391,7 +391,7 @@ public class NetworkHelper {
         @Override
         public void onConnected(WifiInfo info) {
             if (info != null) {
-                //刚连上wifi有一段时间是处于无网状态
+                //Right after connecting to Wi-Fi there is a period with no network
                 mHandler.postDelayed(() -> {
                     checkNetworkIsAvailable();
                 }, 300);
@@ -408,7 +408,7 @@ public class NetworkHelper {
                 case WifiHelper.STATE_NETWORK_TYPE_IS_MOBILE:
                     callbackNetworkState(true);
                     break;
-                case WifiHelper.STATE_NETWORK_INFO_EMPTY: //wifi关闭或网络关闭
+                case WifiHelper.STATE_NETWORK_INFO_EMPTY: //Wi-Fi off or network off
                 case WifiHelper.STATE_WIFI_PWD_NOT_MATCH:
                 case WifiHelper.STATE_WIFI_IS_CONNECTED:
                 case WifiHelper.STATE_WIFI_INFO_EMPTY:

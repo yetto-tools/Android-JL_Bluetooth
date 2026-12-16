@@ -17,20 +17,20 @@ import com.jieli.btsmart.data.model.translation.TranslationRecord;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译记录适配器
+ * @desc Translation record adapter
  * @since 2025/8/5
  */
 public class TranslationRecordAdapter extends BaseQuickAdapter<TranslationRecord, BaseViewHolder> {
     /**
-     * 选中的翻译记录
+     * Selected translation record
      */
     private TranslationRecord selectedItem;
     /**
-     * 选中的原文颜色
+     * Selected source-text color
      */
     private int srcSelectedColor;
     /**
-     * 选中的译文颜色
+     * Selected translated-text color
      */
     private int destSelectedColor;
 
@@ -53,7 +53,7 @@ public class TranslationRecordAdapter extends BaseQuickAdapter<TranslationRecord
         final TextView tvDestContent = viewHolder.getView(R.id.tv_dest_content);
         tvSrcContent.setText(record.getSrcText());
         tvDestContent.setText(record.getDestText());
-        if (isSelectedItem(record)) { //选中的记录
+        if (isSelectedItem(record)) { //Selected record
             int srcColor = srcSelectedColor == 0 ?  R.color.black_E6000000: srcSelectedColor;
             tvSrcContent.setTextColor(ContextCompat.getColor(getContext(), srcColor));
             int destColor = destSelectedColor == 0 ? R.color.black_80000000 : destSelectedColor;

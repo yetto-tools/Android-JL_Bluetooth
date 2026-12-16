@@ -10,58 +10,58 @@ import com.jieli.btsmart.data.model.translation.TranslationSessionRecord;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 播放器状态回调
+ * @desc Player state callback
  * @since 2025/8/19
  */
 public interface OnPlayerStateCallback {
     /**
-     * 回调会议记录改变
+     * Meeting record changed callback
      *
-     * @param record TranslationSessionRecord 会议记录
+     * @param record TranslationSessionRecord meeting record
      */
     void onSessionRecordChange(@NonNull TranslationSessionRecord record);
 
     /**
-     * 回调播放开始
+     * Playback started callback
      */
     void onStart();
 
     /**
-     * 回调播放器状态改变
+     * Player state changed callback
      *
-     * @param state int 播放器状态
+     * @param state int player state
      */
     void onStateChange(int state);
 
     /**
-     * 回调播放进度
+     * Playback progress callback
      *
-     * @param progress int 进度
+     * @param progress int progress
      */
     void onProgress(int progress);
 
     /**
-     * 回调当前播放的翻译记录
+     * Callback: translation record currently playing
      *
-     * @param index  int 索引号
-     * @param record TranslationRecord 播放记录
+     * @param index  int index number
+     * @param record TranslationRecord playback record
      */
     void onTranslationRecord(int index, @NonNull TranslationRecord record);
 
     /**
-     * 回调播放异常
+     * Playback error callback
      *
-     * @param index   int 索引号
-     * @param type    int 播放类型
-     * @param code    int 错误码
-     * @param message String 错误描述
+     * @param index   int index number
+     * @param type    int playback type
+     * @param code    int error code
+     * @param message String error description
      */
     void onError(int index, int type, int code, String message);
 
     /**
-     * 回调播放结束
+     * Playback ended callback
      *
-     * @param result int 结果码
+     * @param result int result code
      */
     void onStop(int result);
 }

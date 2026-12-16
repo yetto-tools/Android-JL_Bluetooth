@@ -70,7 +70,7 @@ import okio.ByteString;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 豆包机器翻译
+ * @desc Doubao machine translation
  * @since 2025/6/24
  */
 public class MachineTranslation {
@@ -78,44 +78,44 @@ public class MachineTranslation {
     private final String tag = getClass().getSimpleName();
 
     /**
-     * WebSocket客户端
+     * WebSocket client
      */
     private final WebSocketClient mWebSocketClient;
     /**
-     * 工作状态
+     * Work state
      */
     private final StateResult<Wrapper> mWorkState;
     /**
-     * 工作线程池
+     * Worker thread pool
      */
     private ExecutorService mWorkPool;
     /**
-     * 音频来源
+     * Audio source
      */
     @AudioSource
     private int audioSource = AudioData.SOURCE_PHONE_MIC;
     /**
-     * 翻译结果
+     * Translation result
      */
     private TranslationResult mTranslationResult;
     /**
-     * 是否用户停止翻译
+     * Whether the user stopped translation
      */
     private boolean isUseStop;
     /**
-     * 会议记录ID
+     * Meeting record ID
      */
     private int sessionId;
     /**
-     * 是否A2DP播报
+     * Whether to play via A2DP
      */
     private boolean isUseA2DP;
     /**
-     * 倒计时阻塞
+     * Countdown blocking
      */
     private CountDownLatch countDownLatch;
     /**
-     * UI处理线程
+     * UI handler thread
      */
     private final Handler uiHandler = new Handler(Looper.getMainLooper());
     private final ExecutorService threadPool = Executors.newSingleThreadExecutor();
@@ -172,7 +172,7 @@ public class MachineTranslation {
         if (!isWorking() || null == data || data.length == 0) return false;
         int translationWay = getTranslationWay();
         if (translationWay != TranslateParam.WAY_AUDIO_STREAM) return false;
-        audioSource = source; //设置音频来源
+        audioSource = source; //Set the audio source
         return mWebSocketClient.sendMessage(new TranslateDataRequest(Base64.encodeToString(data, Base64.DEFAULT)).toString());
     }
 
@@ -408,7 +408,7 @@ public class MachineTranslation {
             ResponseMetaData responseMetaData = response.getResponseMetaData();
             final Error error = null == responseMetaData ? null : responseMetaData.getError();
             if (error != null) {
-                //-500 INTERNAL_ERROR 没有翻译内容，跳过这个错误
+                //-500 INTERNAL_ERROR: no translated content, skip this error
                 if (!TextUtils.equals(error.getCode(), "-500") || !TextUtils.equals(error.getMessage(), "INTERNAL_ERROR")) {
                     callbackTranslationError(callback, audioParam.getRecordId(), ErrorCode.SUB_ERR_OP_FAILED, error.toString());
                 }
@@ -416,7 +416,7 @@ public class MachineTranslation {
             }
             Subtitle subtitle = response.getSubtitle();
             if (subtitle == null) return;
-            if (subtitle.getDefinite() == Boolean.TRUE) { //断句完成
+            if (subtitle.getDefinite() == Boolean.TRUE) { //Sentence segmentation complete
                 if (null == mTranslationResult) {
                     mTranslationResult = new TranslationResult();
                     mTranslationResult.setId(roleInfo.getTranslationMode());
@@ -424,7 +424,7 @@ public class MachineTranslation {
                 if (TextUtils.equals(subtitle.getLanguage(), configuration.getSourceLanguage())) {
                     mTranslationResult.setSrcLanguage(subtitle.getLanguage())
                             .setNlpText(subtitle.getText());
-                } else { //翻译文本
+                } else { //Translated text
                     mTranslationResult.setDestLanguage(subtitle.getLanguage())
                             .setTranslationText(subtitle.getText());
 
@@ -486,7 +486,7 @@ public class MachineTranslation {
                 if (null == filePaths || filePaths.length == 0) {
                     record.setId(param.getNextRecordId());
                     if (isSameRecord && param.getTranslationRecord() != null) {
-                        //合并翻译内容
+                        //Merge translated content
                         record = mergeTranslationRecord(param.getTranslationRecord(), record, false);
                         JL_Log.d(tag, "tryToTTS", "mergeTranslationRecord --->  before. " + record);
                     }
@@ -497,7 +497,7 @@ public class MachineTranslation {
 
                 if (isSameRecord && param.getTranslationRecord() != null) {
                     record.setId(param.getNextRecordId());
-                    //合并翻译内容, 合并音频需要放在子线程操作
+                    //Merge translated content; merging audio must run on a worker thread
                     if (!threadPool.isShutdown()) {
                         final TranslationRecord newRecord = record;
                         threadPool.submit(() -> {
@@ -585,8 +585,8 @@ public class MachineTranslation {
                     if (WavUtil.mergeWavFiles(outputFilePath, newWavFilePath)) {
                         record.setSrcFilePath(outputFilePath);
                         record.setSrcFileDuration(WavUtil.getWavDuration(outputFilePath));
-                        uiHandler.postDelayed(() -> { //过早删除文件会导致音频播放有问题
-                            FileUtil.deleteFile(new File(newWavFilePath)); //合并完成后，删除多余的文件
+                        uiHandler.postDelayed(() -> { //Deleting files too early causes audio playback problems
+                            FileUtil.deleteFile(new File(newWavFilePath)); //After merging, delete the redundant files
                         }, newRecord.getDestFileDuration() * 1000L + 300L);
                     } else {
                         JL_Log.w(tag, "mergeTranslationRecord", "mergeWavFiles failed. src text");
@@ -605,8 +605,8 @@ public class MachineTranslation {
                     if (WavUtil.mergeWavFiles(outputFilePath, newWavFilePath)) {
                         record.setDestFilePath(outputFilePath);
                         record.setDestFileDuration(WavUtil.getWavDuration(outputFilePath));
-                        uiHandler.postDelayed(() -> { //过早删除文件会导致音频播放有问题
-                            FileUtil.deleteFile(new File(newWavFilePath)); //合并完成后，删除多余的文件
+                        uiHandler.postDelayed(() -> { //Deleting files too early causes audio playback problems
+                            FileUtil.deleteFile(new File(newWavFilePath)); //After merging, delete the redundant files
                         }, newRecord.getDestFileDuration() * 1000L + 300L);
                     } else {
                         JL_Log.w(tag, "mergeTranslationRecord", "mergeWavFiles failed. dest text");

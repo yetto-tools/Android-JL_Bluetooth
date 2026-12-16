@@ -19,7 +19,7 @@ import com.jieli.component.permission.PermissionManager;
 import com.jieli.jl_dialog.Jl_Dialog;
 
 /**
- * 权限辅助类
+ * Permission helper class
  *
  * @author zqjasonZhong
  * @date 2020/3/25
@@ -37,7 +37,7 @@ public class PermissionsHelper {
     private PermissionManager mPermissionManager;
 
     /**
-     * 应用请求的权限列表
+     * List of permissions requested by the app
      */
     public final static String[] sPermissions = {
             Manifest.permission.READ_EXTERNAL_STORAGE,
@@ -211,7 +211,7 @@ public class PermissionsHelper {
     }
 
     /**
-     * 显示打开定位服务(gps)提示框
+     * Show the prompt to turn on location services (GPS)
      */
     private void showNotifyGPSDialog() {
         if (mActivity == null || mActivity.isDestroyed() || mActivity.isFinishing()) return;

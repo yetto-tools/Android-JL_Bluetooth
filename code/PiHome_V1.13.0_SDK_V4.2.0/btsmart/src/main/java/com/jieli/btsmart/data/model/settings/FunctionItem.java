@@ -3,7 +3,7 @@ package com.jieli.btsmart.data.model.settings;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 功能项
+ * @desc Feature item
  * @since 2023/12/7
  */
 public class FunctionItem<T> {

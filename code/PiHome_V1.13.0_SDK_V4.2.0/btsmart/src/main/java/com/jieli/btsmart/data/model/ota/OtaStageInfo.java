@@ -3,29 +3,29 @@ package com.jieli.btsmart.data.model.ota;
 import androidx.annotation.NonNull;
 
 /**
- * OTA阶段信息
+ * OTA stage info
  *
  * @author zqjasonZhong
  * @since 2020/5/19
  */
 @SuppressWarnings("UnusedReturnValue")
 public class OtaStageInfo {
-    //阶段
+    //Stage
     private int stage;
-    //进度
+    //Progress
     private int progress;
-    //信息
+    //Info
     private String message;
 
-    //空闲-无更新阶段
+    //Idle - no update stage
     public final static int STAGE_IDLE = 0;
-    //空闲-有更新阶段
+    //Idle - update available stage
     public final static int STAGE_IDLE_DOWNLOAD = 1;
-    //准备阶段
+    //Preparation stage
     public final static int STAGE_PREPARE = 2;
-    //升级就绪阶段
+    //Upgrade-ready stage
     public final static int STAGE_UPGRADE = 3;
-    //升级中阶段
+    //Upgrading stage
     public final static int STAGE_UPGRADING = 4;
 
     public OtaStageInfo(int stage){

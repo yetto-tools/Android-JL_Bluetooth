@@ -20,45 +20,45 @@ import java.util.UUID;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc TTS任务
+ * @desc TTS task
  * @since 2025/6/30
  */
 public class TtsTask {
 
     /**
-     * 中文/英文的音色
+     * Voices for Chinese/English
      */
     public static final String DEFAULT_VOICE_TYPE = "zh_female_cancan_mars_bigtts";
     /**
-     * 日语的音色
+     * Voices for Japanese
      */
     public static final String JP_VOICE_TYPE = "multi_zh_male_youyoujunzi_moon_bigtts";
     /**
-     * 其他语种的音色
+     * Voices for other languages
      */
     public static final String OTHER_VOICE_TYPE = "multi_female_maomao_conversation_wvae_bigtts";
 
     /**
-     * 设备地址
+     * Device address
      */
     @NonNull
     private final String mac;
     /**
-     * 是否使用A2DP播报
+     * Whether to play via A2DP
      */
     private final boolean isUseA2DP;
     /**
-     * 角色信息
+     * Role info
      */
     @NonNull
     private final RoleInfo roleInfo;
     /**
-     * 翻译结果
+     * Translation result
      */
     @NonNull
     private final TranslationResult translationResult;
     /**
-     * 结果回调
+     * Result callback
      */
     private final OnTtsResultCallback callback;
 

@@ -7,7 +7,7 @@
 
 **JieLi Home SDK (Android) - A Bluetooth Control Development Platform for JieLi Speakers and Earphones**
 
-[Chinese](./README.md) · [English](./README_en.md) · [Documentation Center](https://doc.zh-jieli.com/Apps/Android/jielihome/en-us/master/index.html) · [SDK Changelog](#8-version-history) · [Report Issues](https://github.com/Jieli-Tech/Android-JL_Bluetooth/issues)
+[Chinese](./README.md) · [English](./README_en.md) · [Español](./README_es.md) · [Documentation Center](https://doc.zh-jieli.com/Apps/Android/jielihome/en-us/master/index.html) · [SDK Changelog](#8-version-history) · [Report Issues](https://github.com/Jieli-Tech/Android-JL_Bluetooth/issues)
 
 </div>
 

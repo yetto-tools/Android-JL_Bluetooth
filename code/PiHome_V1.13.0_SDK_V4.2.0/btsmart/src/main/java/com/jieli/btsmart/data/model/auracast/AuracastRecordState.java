@@ -11,7 +11,7 @@ import com.jieli.bluetooth.constant.StateCode;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/11/19
- * note: 广播记录状态
+ * note: Broadcast record status
  */
 public class AuracastRecordState {
     private final AuracastRecord record;
@@ -47,7 +47,7 @@ public class AuracastRecordState {
     public AuracastBroadcast getRecordBroadcast() {
         AuracastBroadcast broadcast = record.getBroadcast();
         if (broadcast != null && broadcast.getSyncState() != StateCode.STATE_IDLE) {
-            broadcast.setSyncState(StateCode.STATE_IDLE); //重置为空闲状态
+            broadcast.setSyncState(StateCode.STATE_IDLE); //Reset to idle state
         }
         return broadcast;
     }

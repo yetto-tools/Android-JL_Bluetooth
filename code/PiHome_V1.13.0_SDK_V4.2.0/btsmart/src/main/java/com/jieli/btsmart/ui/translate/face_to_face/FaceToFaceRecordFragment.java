@@ -22,7 +22,7 @@ import com.jieli.btsmart.util.UIHelper;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 面对面翻译记录
+ * @desc Face-to-face translation record
  * @since 2025/8/26
  */
 public class FaceToFaceRecordFragment extends BasicRecordFragment {

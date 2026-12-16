@@ -12,7 +12,7 @@ import com.jieli.btsmart.ui.widget.color_cardview.CardView;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/6/29 11:49 AM
- * @desc : 灯光情景模式适配器
+ * @desc : Light scene mode adapter
  */
 public class LightSceneAdapter extends BaseQuickAdapter<Scene, BaseViewHolder> {
     private int mSelectedTag = -1;

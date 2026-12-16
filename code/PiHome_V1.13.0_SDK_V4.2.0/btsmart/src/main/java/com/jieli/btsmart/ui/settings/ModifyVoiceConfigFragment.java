@@ -176,7 +176,7 @@ public class ModifyVoiceConfigFragment extends DeviceControlFragment implements 
         if (mode.getLeftMax() > 0) {
             tvLeftTips.setText(leftTitle);
             tvLeftValue.setText(String.valueOf(mode.getLeftCurVal()));
-            //必须切到整百的位置
+            //Must switch to a position that is a multiple of 100
             rulerLeft.setScaleLimit(400/*(int) Math.round(mode.getLeftMax() / 16.0)*/);
             float max = mode.getLeftMax();
             double multiple = Math.ceil(max / 200);

@@ -40,7 +40,7 @@ import java.util.List;
  * @author zqjasonZhong
  * @since 2025/5/7
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 调节EQ页面
+ * @desc EQ adjustment screen
  */
 public class EqFragment extends BaseFragment {
     private final int MSG_NO_SUPPORT_HIGH_AND_BASS = -13;
@@ -164,7 +164,7 @@ public class EqFragment extends BaseFragment {
 
     private void addObserver() {
         mViewModel.eqInfoMLD.observe(getViewLifecycleOwner(), eqInfo -> {
-            //有拖动的时候不更新eq info
+            //Do not update EQ info while dragging
             if (!mEqSeekBarAdapter.hasHoverView()) {
                 updateEqInfo(eqInfo);
             }
@@ -190,7 +190,7 @@ public class EqFragment extends BaseFragment {
     private boolean isEnableResetBtn(EqInfo eqInfo) {
         boolean isBan = mViewModel.isBanEq();
         boolean enableResetBtn = eqInfo.getMode() == EqInfo.MODE_CUSTOM && !isBan;
-        //判断是否全部值都是0，如果是则禁止点击
+        //Check whether all values are 0; if so, disable clicking
         if (enableResetBtn) {
             boolean allZero = true;
             for (int v : eqInfo.getValue()) {
@@ -277,7 +277,7 @@ public class EqFragment extends BaseFragment {
         if (null != mReceiver) return;
         mReceiver = new VolumeReceiver();
         IntentFilter filter = new IntentFilter("android.media.VOLUME_CHANGED_ACTION");
-        filter.addAction("android.media.STREAM_DEVICES_CHANGED_ACTION");//监听手机输出设备变化
+        filter.addAction("android.media.STREAM_DEVICES_CHANGED_ACTION");//Listen for changes in the phone's audio output device
         requireContext().registerReceiver(mReceiver, filter);
     }
 
@@ -295,7 +295,7 @@ public class EqFragment extends BaseFragment {
             if (null == action) return;
             final int type = intent.getIntExtra("android.media.EXTRA_VOLUME_STREAM_TYPE", -1);
             JL_Log.d(TAG, "VolumeReceiver", "type : " + type);
-            //未连接设备或非音乐类型 忽略
+            //Ignore when no device is connected or the type is not music
             if (!mViewModel.isDevConnected() || type != AudioManager.STREAM_MUSIC) {
                 return;
             }

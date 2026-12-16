@@ -44,7 +44,7 @@ import permissions.dispatcher.RuntimePermissions;
  * @author zhongzhuocheng
  * email: zhongzhuocheng@zh-jieli.com
  * create: 2025/11/25
- * note: 保存二维码弹窗
+ * note: Save QR code dialog
  */
 @RuntimePermissions
 public class SaveQRCodeDialog extends CommonDialog {
@@ -224,31 +224,31 @@ public class SaveQRCodeDialog extends CommonDialog {
 
     public static class Builder extends CommonDialog.Builder {
         /**
-         * 设备地址
+         * Device address
          */
         @NonNull
         private final String mac;
         /**
-         * 名称
+         * Name
          */
         @NonNull
         private final String name;
         /**
-         * 密码
+         * Password
          */
         @Nullable
         private final String password;
         /**
-         * 二维码信息
+         * QR code info
          */
         @NonNull
         private final String qrContent;
         /**
-         * 提示内容
+         * Prompt content
          */
         private String tips;
         /**
-         * 结果回调
+         * Result callback
          */
         private OnResultCallback<Boolean> callback;
 

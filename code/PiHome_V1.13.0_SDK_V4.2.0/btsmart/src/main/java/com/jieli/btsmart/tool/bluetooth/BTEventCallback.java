@@ -29,7 +29,7 @@ import com.jieli.btsmart.data.model.bluetooth.VolumeInfo;
 import java.util.List;
 
 /**
- * 蓝牙事件回调抽象类
+ * Abstract Bluetooth event callback class
  *
  * @author zqjasonZhong
  * @version V1.0
@@ -129,101 +129,101 @@ public abstract class BTEventCallback implements IBluetoothEventListener {
     }
 
     /* =====================================================================================
-     * 后续添加回调
+     * Callbacks to add later
      * ===================================================================================== */
 
     /**
-     * 设备模式改变回调
+     * Device mode changed callback
      *
-     * @param mode 设备当前模式
+     * @param mode current device mode
      */
     public void onDeviceModeChange(int mode) {
 
     }
 
     /**
-     * 设备系统音量改变回调
+     * Device system volume changed callback
      *
-     * @param volume 设备系统音量
+     * @param volume device system volume
      */
     public void onVolumeChange(VolumeInfo volume) {
 
     }
 
     /**
-     * 设备EQ信息改变回调
+     * Device EQ info changed callback
      *
-     * @param eqInfo EQ信息
+     * @param eqInfo EQ info
      */
     public void onEqChange(EqInfo eqInfo) {
 
     }
 
     /**
-     * 设备外接存储器改变回调
+     * Device external storage changed callback
      *
-     * @param storageInfo 设备信息
+     * @param storageInfo device info
      */
     public void onDevStorageInfoChange(DevStorageInfo storageInfo) {
 
     }
 
     /**
-     * 设备支持文件格式回调
+     * Device supported file formats callback
      *
-     * @param fileFormatInfo 设备支持文件格式
+     * @param fileFormatInfo supported file formats of the device
      */
     public void onFileFormatChange(FileFormatInfo fileFormatInfo) {
 
     }
 
     /**
-     * 音乐歌曲改变回调
+     * Music track changed callback
      *
-     * @param nameInfo 音乐信息
+     * @param nameInfo music info
      */
     public void onMusicNameChange(MusicNameInfo nameInfo) {
 
     }
 
     /**
-     * 音乐播放状态回调
+     * Music playback state callback
      *
-     * @param statusInfo 音乐状态
+     * @param statusInfo music state
      */
     public void onMusicStatusChange(MusicStatusInfo statusInfo) {
 
     }
 
     /**
-     * 播放模式改变回调
+     * Playback mode changed callback
      *
-     * @param playModeInfo 播放模式信息
+     * @param playModeInfo playback mode info
      */
     public void onPlayModeChange(PlayModeInfo playModeInfo) {
 
     }
 
     /**
-     * 设备电量改变回调
+     * Device battery level changed callback
      *
-     * @param batteryInfo 电量信息
+     * @param batteryInfo battery info
      */
     public void onBatteryChange(BatteryInfo batteryInfo) {
 
     }
 
     /**
-     * 外接设备的状态回调
+     * External device state callback
      *
-     * @param isPlay 是否播放
+     * @param isPlay whether playing
      */
     public void onAuxStatusChange(boolean isPlay) {
 
     }
 
     /**
-     * 强制升级回调
+     * Forced upgrade callback
      */
     @Deprecated
     public void onMandatoryUpgrade() {
@@ -231,44 +231,44 @@ public abstract class BTEventCallback implements IBluetoothEventListener {
     }
 
     /**
-     * 强制升级回调
+     * Forced upgrade callback
      *
-     * @param device 需要强制升级的设备
+     * @param device device that needs a forced upgrade
      */
     public void onMandatoryUpgrade(BluetoothDevice device){
 
     }
 
     /**
-     * FM频道改变回调
+     * FM channel changed callback
      *
-     * @param channels 频道信息列表
+     * @param channels channel info list
      */
     public void onFmChannelsChange(List<ChannelInfo> channels) {
 
     }
 
     /**
-     * FM状态信息改变回调
+     * FM status info changed callback
      *
-     * @param fmStatusInfo FM状态信息
+     * @param fmStatusInfo FM status info
      */
     public void onFmStatusChange(FmStatusInfo fmStatusInfo) {
 
     }
 
     /**
-     * 闹钟列表更新回调
+     * Alarm list updated callback
      *
-     * @param alarmListInfo 闹钟列表
+     * @param alarmListInfo alarm list
      */
     public void onAlarmListChange(AlarmListInfo alarmListInfo) {
 
     }
     /**
-     * 默认闹钟铃声列表
+     * Default alarm ringtone list
      *
-     * @param bells 默认闹钟铃声列表
+     * @param bells default alarm ringtone list
      */
 
     public void onAlarmDefaultBellListChange(List<DefaultAlarmBell> bells) {
@@ -277,9 +277,9 @@ public abstract class BTEventCallback implements IBluetoothEventListener {
 
 
     /**
-     * 当前闹钟信息回调
+     * Current alarm info callback
      *
-     * @param alarmListInfo 闹钟信息
+     * @param alarmListInfo alarm info
      */
     @Deprecated
     public void onAlarmNotify(AlarmListInfo alarmListInfo) {
@@ -287,89 +287,89 @@ public abstract class BTEventCallback implements IBluetoothEventListener {
     }
 
     /**
-     * 当前闹钟信息回调
+     * Current alarm info callback
      *
-     * @param alarmBean 闹钟信息
+     * @param alarmBean alarm info
      */
     public void onAlarmNotify(AlarmBean alarmBean) {
 
     }
 
     /**
-     * 闹钟停止回调
+     * Alarm stopped callback
      */
     public void onAlarmStop() {
 
     }
 
     /**
-     * 频道发射回调
+     * Channel transmission callback
      *
-     * @param frequency 频点
+     * @param frequency frequency channel
      */
     public void onFrequencyTx(float frequency) {
 
     }
 
     /**
-     * 外设模式改变回调
+     * Peripheral mode changed callback
      *
-     * @param mode 外设模式
+     * @param mode peripheral mode
      */
     public void onPeripheralsModeChange(int mode) {
 
     }
 
     /**
-     * 外设连接状态改变回调
+     * Peripheral connection state changed callback
      *
-     * @param connect 是否连接
-     * @param mac     设备mac地址
+     * @param connect whether connected
+     * @param mac     device MAC address
      */
     public void onPeripheralsConnectStatusChange(boolean connect, String mac) {
 
     }
 
     /**
-     * 删除连接记录成功回调
+     * Delete connection record succeeded callback
      *
-     * @param device 连接记录
+     * @param device connection record
      */
     public void onRemoveHistoryDeviceSuccess(HistoryBluetoothDevice device) {
 
     }
 
     /**
-     * 删除连接记录失败回调
+     * Delete connection record failed callback
      *
-     * @param error 失败原因
+     * @param error failure reason
      */
     public void onRemoveHistoryDeviceFailed(BaseError error) {
 
     }
 
     /**
-     * ID3歌曲info回调
+     * ID3 song info callback
      *
-     * @param id3MusicInfo id3歌曲信息
+     * @param id3MusicInfo ID3 song info
      */
     public void onID3MusicInfo(ID3MusicInfo id3MusicInfo) {
 
     }
 
     /**
-     * 高低音变化回调
+     * Treble/bass changed callback
      *
-     * @param high 高音
-     * @param bass 低音
+     * @param high treble
+     * @param bass bass
      */
     public void onHighAndBassChange(int high, int bass) {
     }
 
     /**
-     * Eq预设值变化
+     * EQ preset value changed
      *
-     * @param eqPresetInfo 预设值
+     * @param eqPresetInfo preset value
      */
     public void onEqPresetChange(EqPresetInfo eqPresetInfo) {
 
@@ -388,10 +388,10 @@ public abstract class BTEventCallback implements IBluetoothEventListener {
     }
 
     /**
-     * Tws连接状态回调
+     * TWS connection state callback
      *
-     * @param device 蓝牙设备
-     * @param isTwsConnected 是否连接TWS
+     * @param device Bluetooth device
+     * @param isTwsConnected whether TWS is connected
      */
     public void onTwsStatusChange(BluetoothDevice device, boolean isTwsConnected){
 
@@ -405,29 +405,29 @@ public abstract class BTEventCallback implements IBluetoothEventListener {
     }
 
     /**
-     * 外挂Flash系统异常回调
+     * External Flash fault callback
      *
-     * @param device 设备对象
+     * @param device device object
      */
     public void onExternalFlashSysException(BluetoothDevice device, int state){
 
     }
 
     /**
-     * 当前噪声处理模式信息
+     * Current noise-processing mode info
      *
-     * @param device 使用设备
-     * @param voiceMode 噪声处理模式
+     * @param device device in use
+     * @param voiceMode noise-processing mode
      */
     public void onCurrentVoiceMode(BluetoothDevice device, VoiceMode voiceMode){
 
     }
 
     /**
-     * 设备所有噪声处理模式信息
+     * All noise-processing mode info of the device
      *
-     * @param device 使用设备
-     * @param voiceModes 噪声处理模式信息列表
+     * @param device device in use
+     * @param voiceModes list of noise-processing mode info
      */
     public void onVoiceModeList(BluetoothDevice device, List<VoiceMode> voiceModes){
 

@@ -5,7 +5,7 @@ import com.chad.library.adapter.base.entity.MultiItemEntity;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 多项基础
+ * @desc Multi-item base
  * @since 2023/12/7
  */
 public class BaseMultiItem<T> implements MultiItemEntity {

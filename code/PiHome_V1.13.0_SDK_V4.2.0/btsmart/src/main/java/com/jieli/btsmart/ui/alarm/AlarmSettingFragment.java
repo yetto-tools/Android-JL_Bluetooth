@@ -50,7 +50,7 @@ import static com.jieli.btsmart.ui.alarm.AlarmListFragment.KEY_ALARM_EDIT_FLAG;
  * @author zqjasonZhong
  * @since 2025/5/7
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 闹钟设置界面
+ * @desc Alarm settings screen
  */
 public class AlarmSettingFragment extends BaseFragment {
     static final int BELL_REQUEST_CODE = 0xf1;
@@ -192,7 +192,7 @@ public class AlarmSettingFragment extends BaseFragment {
         tvAlarmName.setText(alarmBean.getName());
         tvAlarmRing.setText(alarmBean.getBellName());
         btnDelAlarm.setVisibility((isAdd ? View.GONE : View.VISIBLE));
-        //根据闹钟版本决定是否显示闹钟铃声
+        //Decide whether to show the alarm ringtone based on the alarm version
         if (alarmBean.getVersion() == 1) {
             root.findViewById(R.id.rl_alarm_ring).setVisibility(alarmBean.getVersion() == 0 ? View.GONE : View.VISIBLE);
         }
@@ -245,7 +245,7 @@ public class AlarmSettingFragment extends BaseFragment {
             alarmRepeatAdapter.getData().get(position).selected = !alarmRepeatAdapter.getData().get(position).selected;
             alarmBean.setRepeatMode(alarmRepeatAdapter.getAlarmMode());
             alarmRepeatAdapter.notifyDataSetChanged();
-            //修改闹钟模式
+            //Change alarm mode
         });
         rvRepeat.setAdapter(alarmRepeatAdapter);
     }
@@ -348,12 +348,12 @@ public class AlarmSettingFragment extends BaseFragment {
             return;
         }
         if (alarmBean != null && checkName(alarmBean.getName())) {
-            alarmBean.setOpen(true);//编辑即认为是打开闹钟
+            alarmBean.setOpen(true);//Editing is treated as turning the alarm on
             mRCSPController.addOrModifyAlarm(mTargetDevice, alarmBean, new OnRcspActionCallback<Boolean>() {
                 @Override
                 public void onSuccess(BluetoothDevice device, Boolean message) {
                     if (!isAdded() || isDetached()) return;
-                    mRCSPController.readAlarmList(device, null);//重新读取闹钟列表
+                    mRCSPController.readAlarmList(device, null);//Re-read the alarm list
 
                     if (hasBellArgs()) {
                         setBellArgs();
@@ -406,7 +406,7 @@ public class AlarmSettingFragment extends BaseFragment {
     }
 
 
-    //闹钟名称编辑
+    //Edit alarm name
     private void showNamedDialog() {
         if (alarmBean == null || !isAdded() || isDetached()) return;
         new InputTextDialog.Builder()
@@ -430,7 +430,7 @@ public class AlarmSettingFragment extends BaseFragment {
                     @Override
                     public void onInputFinish(InputTextDialog dialog, String value, String lastValue) {
                         if (checkName(value)) {
-                            //todo 更新闹钟名称
+                            //todo Update alarm name
                             alarmBean.setName(value);
                             tvAlarmName.setText(value);
                             dialog.dismiss();
@@ -475,7 +475,7 @@ public class AlarmSettingFragment extends BaseFragment {
                 .leftColor(getResources().getColor(R.color.gray_A3A3A3))
                 .leftClickListener((v, dialogFragment) -> dialogFragment.dismiss())
                 .rightClickListener((v, dialogFragment) -> {
-                    //删除闹钟
+                    //Delete alarm
                     delAlarmActual();
                     dialogFragment.dismiss();
                 })
@@ -492,7 +492,7 @@ public class AlarmSettingFragment extends BaseFragment {
                 if (getActivity() == null) {
                     return;
                 }
-                //删除成功重新读取闹钟列表
+                //After a successful delete, re-read the alarm list
                 getActivity().finish();
             }
 

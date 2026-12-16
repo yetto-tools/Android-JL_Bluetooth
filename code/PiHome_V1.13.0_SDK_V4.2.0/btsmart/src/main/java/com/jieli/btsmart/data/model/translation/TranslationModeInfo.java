@@ -7,7 +7,7 @@ import com.jieli.bluetooth.bean.translation.TranslationMode;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译模式信息
+ * @desc Translation mode info
  * @since 2025/5/27
  */
 public class TranslationModeInfo {

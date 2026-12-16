@@ -36,7 +36,7 @@ import java.util.List;
  * @author : chensenhua
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/6/30 8:55 AM
- * @desc : 灯光闪烁
+ * @desc : Light blinking
  */
 public class LightColorTemperatureFragment extends BaseFragment {
     private final static String TAG = LightColorTemperatureFragment.class.getSimpleName();
@@ -101,7 +101,7 @@ public class LightColorTemperatureFragment extends BaseFragment {
         rBtnLightFlashSlower.setOnClickListener(mOnClickListener);
         rBtnLightFlashMusic.setOnClickListener(mOnClickListener);
         rvLightMode.setLayoutManager(new LinearLayoutManager(getContext()));
-        //适配器数据初始化
+        //Initialize adapter data
         String[] modes = AppUtil.getContext().getResources().getStringArray(R.array.light_mode_name);
         TypedArray modeRes = getResources().obtainTypedArray(R.array.light_mode_res);
         List<LightMode> list = new ArrayList<>();
@@ -175,7 +175,7 @@ public class LightColorTemperatureFragment extends BaseFragment {
     }
 
     private final RadioGroup.OnCheckedChangeListener onCheckedChangeListener = (group, checkedId) -> {
-      /*  //todo 发送闪烁频率命令
+      /*  //todo Send the blink-frequency command
         int freq = -1;
         switch (checkedId) {
             case R.id.rbtn_light_flash_quick:
@@ -210,7 +210,7 @@ public class LightColorTemperatureFragment extends BaseFragment {
     }
 
     /**
-     * 发送闪灯模式
+     * Send blink mode
      */
     private void sendSetTwinkleModeCmd(int mode) {
         JL_Log.i(TAG, "sendSetTwinkleModeCmd : mode:  " + mode);
@@ -218,7 +218,7 @@ public class LightColorTemperatureFragment extends BaseFragment {
     }
 
     /**
-     * 发送闪灯频率
+     * Send blink frequency
      */
     private void sendSetTwinkleFreqCmd(int freq) {
         if (freq < 0) return;

@@ -15,7 +15,7 @@ import java.io.File;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 日志文件适配器
+ * @desc Log file adapter
  * @since 2025/7/25
  */
 class LogFileAdapter extends BaseQuickAdapter<File, BaseViewHolder> {

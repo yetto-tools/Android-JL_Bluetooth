@@ -29,7 +29,7 @@ import java.util.Calendar;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 主页逻辑实现
+ * @desc Home page logic
  * @since 2023/11/6
  */
 public class HomeVM extends BtBasicVM {

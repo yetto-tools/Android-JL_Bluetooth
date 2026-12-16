@@ -39,7 +39,7 @@ import java.util.Calendar;
 import java.util.List;
 
 /**
- * 快连EDR弹窗
+ * Fast EDR connection dialog
  *
  * @author zqjasonZhong
  * @date 2019/4/10
@@ -246,7 +246,7 @@ public class FastConnectEdrDialog {
             } else {
                 resetTimeout(bleScanMessage);
             }
-            if (isSameBleMsg) { //因为数据相同，不再更新UI
+            if (isSameBleMsg) { //Data is the same, so the UI is not updated again
                 if (bleScanMessage.getAction() == ProductAction.DEVICE_ACTION_CONNECTED) {
                     mPackCount++;
                     if (mPackCount > 200) {
@@ -268,7 +268,7 @@ public class FastConnectEdrDialog {
                     dismissDialog(false);
                     return;
                 }
-                //TODO:经典蓝牙正在连接，不处理。
+                //TODO: classic Bluetooth is connecting; do not handle it.
                 JL_Log.w("zzc_product", "onShowDialog : edr is connecting...");
                 bleScanMessage.setAction(ProductAction.DEVICE_ACTION_CONNECTING);
             }
@@ -380,14 +380,14 @@ public class FastConnectEdrDialog {
         public void onClick(View view) {
             if (view != null) {
                 final int viewId = view.getId();
-                if (viewId == R.id.product_message_close) { //关闭
+                if (viewId == R.id.product_message_close) { //Close
                     JL_Log.w(TAG, "click :: dismiss.");
                     dismissDialog(true);
-                } else if (viewId == R.id.product_message_connect_btn) { //连接
+                } else if (viewId == R.id.product_message_connect_btn) { //Connect
                     callbackConnect(mBuilder.getBluetoothDevice(), mBuilder.getBleScanMessage());
-                } else if (viewId == R.id.product_message_check_tv) { //设置
+                } else if (viewId == R.id.product_message_check_tv) { //Settings
                     callbackSettings(mBuilder.getBluetoothDevice(), mBuilder.getBleScanMessage());
-                } else if (viewId == R.id.product_message_finish_tv) { //完成
+                } else if (viewId == R.id.product_message_finish_tv) { //Done
                     callbackFinish(mBuilder.getBluetoothDevice(), mBuilder.getBleScanMessage());
                 }
             }

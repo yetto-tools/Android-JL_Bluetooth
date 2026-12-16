@@ -28,7 +28,7 @@ import java.util.List;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 声音模式列表弹窗
+ * @desc Sound mode list dialog
  * @since 2021/3/26
  */
 public class VoiceModeListDialog extends BaseDialogFragment {

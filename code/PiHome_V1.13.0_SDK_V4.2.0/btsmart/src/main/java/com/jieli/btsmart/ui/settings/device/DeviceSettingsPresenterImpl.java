@@ -51,7 +51,7 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * 设备设置逻辑实现
+ * Device settings logic implementation
  *
  * @author zqjasonZhong
  * @since 2020/5/15
@@ -59,7 +59,7 @@ import java.util.Random;
 @Deprecated
 public class DeviceSettingsPresenterImpl extends BluetoothBasePresenter implements IDeviceSettingsContract.IDeviceSettingsPresenter, NetworkStateHelper.Listener, ProductCacheManager.OnUpdateListener {
 
-    private static final int ANC_SETTING_TIMEOUT = 20 * 1000; //ANC自适应超时时间 - 20s
+    private static final int ANC_SETTING_TIMEOUT = 20 * 1000; //ANC adaptive timeout - 20 s
 
     private final IDeviceSettingsContract.IDeviceSettingsView mView;
     private NetworkHelper mNetworkHelper;

@@ -11,7 +11,7 @@ import java.util.List;
  * @author : chensenhua
  * @e-mail :
  * @date : 2020/6/24 4:21 PM
- * @desc : 闹钟重复模式选择适配器
+ * @desc : Alarm repeat-mode selection adapter
  */
 public  class AlarmRepeatAdapter extends BaseQuickAdapter<RepeatBean, BaseViewHolder> {
     public AlarmRepeatAdapter() {
@@ -24,7 +24,7 @@ public  class AlarmRepeatAdapter extends BaseQuickAdapter<RepeatBean, BaseViewHo
         holder.getView(R.id.tv_week_text).setSelected(repeatBean.selected);
     }
 
-    // 获取当前模式
+    // Get the current mode
     public byte getAlarmMode() {
         byte mode = 0;
         List<RepeatBean> list = getData();

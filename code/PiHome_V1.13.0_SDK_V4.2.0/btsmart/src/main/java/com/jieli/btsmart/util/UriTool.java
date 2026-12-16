@@ -14,9 +14,9 @@ import android.provider.MediaStore;
  */
 public class UriTool {
     /**
-     * <br>功能简述:4.4及以上获取图片的方法
-     * <br>功能详细描述:
-     * <br>注意:
+     * <br>Summary: method to get an image on Android 4.4 and above
+     * <br>Detailed description:
+     * <br>Note:
      * @param context
      * @param uri
      * @return

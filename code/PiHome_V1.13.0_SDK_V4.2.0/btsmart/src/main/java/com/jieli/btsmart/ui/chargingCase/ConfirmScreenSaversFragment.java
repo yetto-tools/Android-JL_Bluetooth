@@ -35,7 +35,7 @@ import com.jieli.btsmart.util.ChargingBinUtil;
 /**
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 编辑屏幕保护界面
+ * @desc Edit screensaver screen
  * @since 2023/12/7
  */
 public class ConfirmScreenSaversFragment extends DeviceControlFragment {
@@ -49,11 +49,11 @@ public class ConfirmScreenSaversFragment extends DeviceControlFragment {
     }
 
     /**
-     * 编辑屏保逻辑实现
+     * Edit screensaver logic
      */
     private FragmentConfirmScreenSaversBinding mBinding;
     /**
-     * 编辑屏保UI处理
+     * Edit screensaver UI handling
      */
     private ConfirmScreenSaversViewModel mViewModel;
 

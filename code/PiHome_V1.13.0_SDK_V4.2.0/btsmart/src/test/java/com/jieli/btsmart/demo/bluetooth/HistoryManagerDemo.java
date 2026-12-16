@@ -14,78 +14,78 @@ import java.util.List;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 历史记录管理实例代码
+ * @desc History record management example code
  * @since 2024/12/7
  */
 class HistoryManagerDemo {
 
     void getHistoryDeviceList() {
-        //获取蓝牙操作对象
+        //Get the Bluetooth operation object
         final JL_BluetoothManager btManager = RCSPController.getInstance().getBluetoothManager();
-        if (null == btManager) return; //自定义蓝牙实现，btManager为空
-        //获取历史记录列表
+        if (null == btManager) return; //Custom Bluetooth implementation; btManager is null
+        //Get the history record list
         final List<HistoryBluetoothDevice> historyDevices = btManager.getHistoryBluetoothDeviceList();
     }
 
     void reconnectHistory() {
-        //获取蓝牙操作对象
+        //Get the Bluetooth operation object
         final JL_BluetoothManager btManager = RCSPController.getInstance().getBluetoothManager();
-        if (null == btManager) return; //自定义蓝牙实现，btManager为空
-        HistoryBluetoothDevice history = null; //历史记录， 不能为空
-        int timeout = 45 * 1000; //回连超时
-        //执行回连历史记录操作
+        if (null == btManager) return; //Custom Bluetooth implementation; btManager is null
+        HistoryBluetoothDevice history = null; //History record; must not be null
+        int timeout = 45 * 1000; //Reconnect timed out
+        //Run the reconnect-history-record operation
         btManager.reconnectHistoryBluetoothDevice(history, timeout, new OnReconnectHistoryRecordListener() {
             @Override
             public void onSuccess(HistoryBluetoothDevice history) {
-                //回调回连历史记录成功
+                //Callback: reconnect history record succeeded
             }
 
             @Override
             public void onFailed(HistoryBluetoothDevice history, BaseError error) {
-                //回调回连历史记录失败
-                //history --- 历史记录
-                //error   --- 错误信息
+                //Callback: reconnect history record failed
+                //history --- history record
+                //error   --- error info
             }
         });
     }
 
     void removeHistory() {
-        //获取蓝牙操作对象
+        //Get the Bluetooth operation object
         final JL_BluetoothManager btManager = RCSPController.getInstance().getBluetoothManager();
-        if (null == btManager) return; //自定义蓝牙实现，btManager为空
-        HistoryBluetoothDevice history = null; //历史记录， 不能为空
-        //执行删除历史记录操作
+        if (null == btManager) return; //Custom Bluetooth implementation; btManager is null
+        HistoryBluetoothDevice history = null; //History record; must not be null
+        //Run the delete-history-record operation
         btManager.removeHistoryDevice(history, new IActionCallback<HistoryBluetoothDevice>() {
             @Override
             public void onSuccess(HistoryBluetoothDevice message) {
-                //回调删除历史记录成功
+                //Callback: delete history record succeeded
             }
 
             @Override
             public void onError(BaseError error) {
-                //回调删除历史记录失败
-                //error   --- 错误信息
+                //Callback: delete history record failed
+                //error   --- error info
             }
         });
     }
 
 
     void clearAllHistories() {
-        //获取蓝牙操作对象
+        //Get the Bluetooth operation object
         final JL_BluetoothManager btManager = RCSPController.getInstance().getBluetoothManager();
-        if (null == btManager) return; //自定义蓝牙实现，btManager为空
-        //执行清除所有历史记录操作
+        if (null == btManager) return; //Custom Bluetooth implementation; btManager is null
+        //Run the clear-all-history-records operation
         btManager.clearHistoryDeviceRecord();
-        //注意，清除完成后，需要重新更新历史记录列表
+        //Note: after clearing, the history record list must be updated again
         final List<HistoryBluetoothDevice> historyDevices = btManager.getHistoryBluetoothDeviceList();
     }
 
     void stopReconnectFlow() {
-        //获取蓝牙操作对象
+        //Get the Bluetooth operation object
         final JL_BluetoothManager btManager = RCSPController.getInstance().getBluetoothManager();
-        if (null == btManager) return; //自定义蓝牙实现，btManager为空
-        if (btManager.isReconnecting()) { //正在回连设备
-            btManager.stopReconnect(); //停止回连流程
+        if (null == btManager) return; //Custom Bluetooth implementation; btManager is null
+        if (btManager.isReconnecting()) { //Reconnecting to device
+            btManager.stopReconnect(); //Stop the reconnect flow
         }
     }
 }

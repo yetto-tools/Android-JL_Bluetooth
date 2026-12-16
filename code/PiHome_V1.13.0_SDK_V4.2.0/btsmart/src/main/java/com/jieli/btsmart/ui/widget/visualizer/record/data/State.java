@@ -5,26 +5,26 @@ package com.jieli.btsmart.ui.widget.visualizer.record.data;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 录音状态
+ * @desc Recording state
  * @since 2025/7/9
  */
 public class State {
     /**
-     * 空闲状态
+     * Idle state
      */
     public static final int STATE_IDLE = 0;
     /**
-     * 开始状态
+     * Start state
      */
     public static final int STATE_START = 1;
     /**
-     * 工作状态
+     * Work state
      */
     public static final int STATE_WORKING = 2;
 
 
     /**
-     * 状态
+     * State
      */
     private final int state;
 

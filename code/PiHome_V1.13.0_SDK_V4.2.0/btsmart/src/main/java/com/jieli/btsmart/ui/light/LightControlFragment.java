@@ -52,11 +52,11 @@ import static com.jieli.btsmart.util.AnimationUtil.parabolaAnimation;
  * @author : chensenhuaÒ
  * @e-mail : chensenhua@zh-jieli.com
  * @date : 2020/6/29 2:10 PM
- * @desc : 灯光控制
- * 使用hue和saturation代替color进行同步，减少seekebar出现抖动。
- * 点击收藏的时候判断hue和saturation是否发生变化再进行ColorView的同步，避免colorPickView偏移。
- * 拉动luminance的Seekbar直接不同步到ColorPickView。
- * 小机帮忙保存HSL，是因为当luminance为100的时候，就无法保留hs，而且color换算hsl容易产生误差
+ * @desc : Light control
+ * Use hue and saturation instead of color for syncing, to reduce SeekBar jitter.
+ * When a favorite is tapped, check whether hue and saturation changed before syncing the ColorView, to avoid colorPickView offset.
+ * Dragging the luminance SeekBar does not sync to the ColorPickView directly.
+ * The device saves HSL because when luminance is 100, hs cannot be preserved, and converting color to HSL easily introduces error
  */
 public class LightControlFragment extends BaseFragment implements SeekBar.OnSeekBarChangeListener {
     private final boolean isRealTimeRefresh = false;
@@ -127,7 +127,7 @@ public class LightControlFragment extends BaseFragment implements SeekBar.OnSeek
             }
         });
         mLightColorCollectAdapter.setOnItemClickListener((adapter, view, position) -> {
-            if (position == 11) {/**点击添加收藏的Item*/
+            if (position == 11) {/**Tap the item to add a favorite*/
                 JL_Log.e("sen", "isParabolaAnimationShowing--->" + isParabolaAnimationShowing);
                 if (isParabolaAnimationShowing) return;
                 List<ColorCollect> dataList = (List<ColorCollect>) adapter.getData();
@@ -148,7 +148,7 @@ public class LightControlFragment extends BaseFragment implements SeekBar.OnSeek
                 mLightColorCollectAdapter.addData(0, colorCollect);
                 mCurrentAddingCollectColor = new ColorCollect();
                 mCurrentAddingCollectColor.setColor(currentHSLColor/*colorPicker.getCurrentColor()*/);
-                /*mCurrentAddingCollectColor.setHue(colorPicker.getHue());//为了点击不偏移
+                /*mCurrentAddingCollectColor.setHue(colorPicker.getHue());//Avoid offset on tap
                 mCurrentAddingCollectColor.setSaturation(colorPicker.getSaturation() * 100f);*/
                 mCurrentAddingCollectColor.setHue((int) mValueColdAndWarm);
                 mCurrentAddingCollectColor.setSaturation((int) mValueGrayAndColorful);
@@ -164,9 +164,9 @@ public class LightControlFragment extends BaseFragment implements SeekBar.OnSeek
                 return;
             }
             ColorCollect currentColor = (ColorCollect) adapter.getItem(position);
-            if (null == view.getTag()) return;/**是空的item*/
+            if (null == view.getTag()) return;/**Empty item*/
             int color = (int) view.getTag();
-            if (!((int) mValueColdAndWarm == (int) currentColor.getHue() && (int) mValueGrayAndColorful == (int) currentColor.getSaturation())) {//优化收藏之后点击收藏列表会产生偏移
+            if (!((int) mValueColdAndWarm == (int) currentColor.getHue() && (int) mValueGrayAndColorful == (int) currentColor.getSaturation())) {//After optimizing favorites, tapping the favorites list causes an offset
                 syncColorPickerView(currentColor.getHue(), currentColor.getSaturation());
             }
             if (currentHSLColor != color) {
@@ -235,9 +235,9 @@ public class LightControlFragment extends BaseFragment implements SeekBar.OnSeek
     }
 
     /**
-     * 读取缓存中的收藏列表
+     * Read the favorites list from cache
      *
-     * @return 收藏的Color列表
+     * @return list of favorite colors
      */
     private List<ColorCollect> readCollectColors() {
         List<ColorCollect> resultList = null;
@@ -258,7 +258,7 @@ public class LightControlFragment extends BaseFragment implements SeekBar.OnSeek
     }
 
     /**
-     * 保存收藏列表
+     * Save the favorites list
      */
     private void saveCollectColors(List<ColorCollect> list) {
         ColorCollectList colorCollectList = new ColorCollectList();
@@ -277,7 +277,7 @@ public class LightControlFragment extends BaseFragment implements SeekBar.OnSeek
         }
         int color = Color.rgb(colorRGB.getRed(), colorRGB.getGreen(), colorRGB.getBlue());
         if (isNeedChangeColorPickView) {
-            syncColorPickerView(valueH, valueS);//此处不用color因为经过来回转换的color会发生变化
+            syncColorPickerView(valueH, valueS);//Color is not used here because a color that goes through repeated conversions will change
         }
         sendColorCmdToDevice(color);
     }
@@ -287,7 +287,7 @@ public class LightControlFragment extends BaseFragment implements SeekBar.OnSeek
     }
 
     /**
-     * 根据hue和saturation同步ColorPickerView的位置和currentColor
+     * Sync ColorPickerView position and currentColor according to hue and saturation
      *
      * @param hue        HUe
      * @param saturation Saturation
@@ -297,9 +297,9 @@ public class LightControlFragment extends BaseFragment implements SeekBar.OnSeek
     }
 
     /**
-     * 根据color值算出HSL值，并同步给Hue 和saturation的SeekBar(此处会产生精度丢失，故此不适合多次来回使用，导致偏移越来越大)
+     * Compute the HSL value from the color and sync it to the Hue and Saturation SeekBars (this loses precision, so it should not be used back and forth repeatedly, as the offset grows)
      *
-     * @param color 同步的color的int型
+     * @param color the color to sync, as an int
      */
     private void syncHSLSeekBarGroup(int color) {
         if (ColorPicker2View.isHSL) {
@@ -318,11 +318,11 @@ public class LightControlFragment extends BaseFragment implements SeekBar.OnSeek
     }
 
     /**
-     * 根据对应的值同步对应的SeekBar(用于处理精度丢失出现偏移)
+     * Sync the corresponding SeekBar from the given values (handles offset caused by precision loss)
      *
-     * @param valueH 同步的hue
-     * @param valueS 同步的saturation
-     * @param valueL 同步的luminance
+     * @param valueH hue to sync
+     * @param valueS saturation to sync
+     * @param valueL luminance to sync
      */
     private void syncHSLSeekBarGroup(Float valueH, Float valueS, Float valueL) {
         if (null != valueH) {
@@ -340,11 +340,11 @@ public class LightControlFragment extends BaseFragment implements SeekBar.OnSeek
     }
 
     /**
-     * 只有HS有效的Color转换HSL的Color
+     * Convert a color with only valid HS into a full HSL color
      *
-     * @param onlyHSColor 只有HS有效的Color
-     * @param luminance   有效的亮度(luminance)
-     * @return 返回完整的HSL的color
+     * @param onlyHSColor color with only valid HS
+     * @param luminance   valid luminance
+     * @return the full HSL color
      */
     private int handleOnlyHSColorToHSLColor(int onlyHSColor, float luminance) {
         ColorRGB colorRGB;

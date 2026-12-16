@@ -34,9 +34,9 @@ public interface IMyDeviceContract {
         void updateDeviceADVInfo(BluetoothDevice device);
 
         /*
-         * 判断是否能用TWS命令
+         * Check whether TWS commands can be used
          *
-         * @return 结果
+         * @return result
          */
         boolean isCanUseTws();
     }

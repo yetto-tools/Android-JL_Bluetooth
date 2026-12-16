@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Des:App 关于
+ * Des: App About
  * Author: Bob
  * Date:20-5-16
  * UpdateRemark:

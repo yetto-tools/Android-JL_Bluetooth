@@ -57,7 +57,7 @@ import permissions.dispatcher.RuntimePermissions;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 翻译界面
+ * @desc Translation screen
  * @since 2025/5/27
  */
 @RuntimePermissions
@@ -65,7 +65,7 @@ public class TranslateFragment extends DeviceControlFragment {
 
     public static final String KEY_TRANSLATION_MODE = "translation_mode";
     /**
-     * 翻译功能逻辑实现
+     * Translation feature logic implementation
      */
     public static TranslateViewModel translateViewModel;
 
@@ -74,7 +74,7 @@ public class TranslateFragment extends DeviceControlFragment {
 
     private ActivityResultLauncher<Intent> scanQRCodeLauncher;
     /**
-     * 需要进入模式信息
+     * Info needed to enter the mode
      */
     private TranslationMode enterMode;
 
@@ -220,10 +220,10 @@ public class TranslateFragment extends DeviceControlFragment {
                 ContextCompat.getColor(requireContext(), R.color.color_transparent), ValueUtil.dp2px(requireContext(), 10)));
 
         List<TranslationModeInfo> modeInfoList = new ArrayList<>();
-        /// 通话翻译方案
-        /// 如果支持【通话翻译立体声功能】，优先使用
-        /// 反之，则使用【JLA_v2格式】方案
-        // V4.2.0对应的固件版本，暂不支持，先隐藏【通话翻译】UI
+        /// Call-translation approach
+        /// If the [call-translation stereo feature] is supported, prefer it
+        /// Otherwise, use the [JLA_v2 format] approach
+        // The firmware version corresponding to V4.2.0 does not support this yet; hide the [call translation] UI for now
         /*modeInfoList.add(new TranslationModeInfo(R.drawable.ic_call_translation, getString(R.string.call_translation),
                 getString(R.string.call_translation_desc), translateViewModel.isSupportCallTranslationWithStereo() ?
                 new TranslationMode(TranslationMode.MODE_CALL_TRANSLATION_WITH_STEREO, Constants.AUDIO_TYPE_OPUS, 2, 16000)

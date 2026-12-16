@@ -90,7 +90,7 @@
             android:name=".ui.widget.product_dialog.FloatingViewService"
             android:enabled="true"
             android:exported="true"
-            android:foregroundServiceType="connectedDevice" /> <!-- 定位需要的服务 使用2.0的定位需要加上这个 -->
+            android:foregroundServiceType="connectedDevice" /> <!-- Location service needed; for location SDK 2.0 add this -->
         <service
             android:name=".ui.LogService"
             android:enabled="true"
@@ -137,7 +137,7 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.GET_TASKS" />
     <uses-permission android:name="android.permission.REORDER_TASKS" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" /> <!-- 允许读设备等信息，用于问题排查 -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" /> <!-- Allows reading device information, for troubleshooting -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
@@ -146,14 +146,14 @@
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" /> <!-- 使用摄像头权限 -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" /> <!-- Camera permission -->
     <uses-permission
         android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS"
-        tools:ignore="HighSamplingRate" /> <!-- 前台服务权限 -->
+        tools:ignore="HighSamplingRate" /> <!-- Foreground service permission -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" /> <!-- 录音权限 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" /> <!-- Recording permission -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
 
     <uses-permission android:name="android.permission.RECORD_AUDIO" />

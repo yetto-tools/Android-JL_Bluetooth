@@ -13,18 +13,18 @@ import java.util.List;
  *
  * @author zqjasonZhong
  * @email zhongzhuocheng@zh-jieli.com
- * @desc 文本翻译回复
+ * @desc Text translation response
  * @since 2025/9/9
  */
 public class TextTranslationResponse implements Parcelable {
 
     /**
-     * 翻译结果
+     * Translation result
      */
     @SerializedName("TranslationList")
     private final List<TextTranslation> translationList;
     /**
-     * 回复元数据
+     * Response metadata
      */
     @SerializedName("ResponseMetadata")
     private final ResponseMetaData responseMetadata;
