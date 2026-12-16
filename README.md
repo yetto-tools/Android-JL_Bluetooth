@@ -1,304 +1,276 @@
-﻿[tag download]:https://github.com/Jieli-Tech/Android-JL_Bluetooth/tags
+[tag download]:https://github.com/Jieli-Tech/Android-JL_Bluetooth/tags
 [tag_badgen]:https://img.shields.io/github/v/tag/Jieli-Tech/Android-JL_Bluetooth?style=plastic&logo=android&labelColor=ffffff&color=informational&label=Tag&logoColor=blue
 
 # Android-JL_Bluetooth  [![tag][tag_badgen]][tag download]
 
 <div align="center">
 
-**杰理之家SDK(Android) - 专为杰理音箱耳机类产品提供蓝牙控制开发平台**
+**SDK de Jieli Home (Android): plataforma de desarrollo para el control Bluetooth de productos de altavoces y auriculares de Jieli**
 
-[中文](./README.md) · [English](./README_en.md) · [Español](./README_es.md) · [文档中心](https://doc.zh-jieli.com/Apps/Android/jielihome/zh-cn/master/index.html) · [SDK 版本历史](#八版本历史) · [报告问题](https://github.com/Jieli-Tech/Android-JL_Bluetooth/issues)
+[中文](./README_zh.md) · [English](./README_en.md) · [Español](./README.md) · [Centro de documentación](https://doc.zh-jieli.com/Apps/Android/jielihome/en-us/master/index.html) · [Historial de versiones del SDK](#8-historial-de-versiones) · [Reportar un problema](https://github.com/Jieli-Tech/Android-JL_Bluetooth/issues)
 
 </div>
 
 ---
 
-## 📋 目录
+## 📋 Índice
 
-- [一、概述](#一概述)
-- [二、运行环境](#二运行环境)
-- [三、快速开始](#三快速开始)
-- [四、工程结构](#四工程结构)
-- [五、配置说明](#五配置说明)
-- [六、调试技巧](#六调试技巧)
-- [七、社区与支持](#七社区与支持)
-- [八、版本历史](#八版本历史)
-- [九、许可证](#九许可证)
+- [1. Descripción general](#1-descripción-general)
+- [2. Entorno de ejecución](#2-entorno-de-ejecución)
+- [3. Inicio rápido](#3-inicio-rápido)
+- [4. Estructura del proyecto](#4-estructura-del-proyecto)
+- [5. Configuración](#5-configuración)
+- [6. Consejos de depuración](#6-consejos-de-depuración)
+- [7. Comunidad y soporte](#7-comunidad-y-soporte)
+- [8. Historial de versiones](#8-historial-de-versiones)
+- [9. Licencia](#9-licencia)
 
 ---
 
 
 
-## 一、概述
+## 1. Descripción general
 
-`Android-JL_Bluetooth` 是**珠海市杰理科技股份有限公司**为杰理音箱耳机类产品提供的蓝牙控制开发平台。本 SDK 基于<strong style="color:red">RCSP协议(远程控制系统协议)</strong>，提供完整的蓝牙控制功能和丰富的应用示例，支持以下应用场景：
+`Android-JL_Bluetooth` es la plataforma de desarrollo para el control Bluetooth de productos de altavoces y auriculares de **Zhuhai Jieli Technology Co., Ltd. (珠海市杰理科技股份有限公司)**. Este SDK se basa en el protocolo <strong style="color:red">RCSP (Remote Control System Protocol, protocolo de sistema de control remoto)</strong>, ofrece funciones completas de control Bluetooth y numerosos ejemplos de aplicación, y admite los siguientes escenarios:
 
-| 应用类型 | 典型产品 |
+| Tipo de aplicación | Productos típicos |
 |---------|---------|
-| **音箱类产品** | 智能音箱、蓝牙音箱、便携音箱、Auracast音箱 |
-| **耳机类产品** | TWS耳机、头戴式耳机、挂脖耳机、彩屏仓、翻译耳机 |
-| **音频设备** | 蓝牙音频接收器、音频解码器、声卡、录音笔 |
+| **Productos de altavoz** | Altavoces inteligentes, altavoces Bluetooth, altavoces portátiles, altavoces Auracast |
+| **Productos de auriculares** | Auriculares TWS, auriculares de diadema, auriculares de cuello, carcasas de carga con pantalla a color, auriculares traductores |
+| **Dispositivos de audio** | Receptores de audio Bluetooth, decodificadores de audio, tarjetas de sonido, grabadoras de voz |
 
-**杰理之家SDK**提供了丰富的功能接口：
+**El SDK de Jieli Home** ofrece una amplia gama de interfaces de funciones:
 
-| 功能           | 说明                                                     |
+| Función | Descripción |
 | -------------- | -------------------------------------------------------- |
-| **音乐控制**   | 手机音乐播放控制、设备音乐播放控制、ID3音乐信息显示      |
-| **设备设置**   | 音量设置、状态查询、重启设备等                           |
-| **文件浏览**   | 查看SD卡、U盘等存储器的音乐文件列表                      |
-| **闹钟管理**   | 闹钟的增删改查, 闹钟铃声设置                             |
-| **FM控制**     | FM收音功能、FM发射功能                                   |
-| **灯光控制**   | 灯光闪烁, 频率, 颜色(RGB), 模式等控制, 实现酷炫效果      |
-| **音效调节**   | 均衡器音效调节, 轻易打造卓越音质、 混响、高低音设置      |
-| **按键设置**   | 耳机按键功能设置, 丰富耳机功能                           |
-| **查找设备**   | 查找设备或查找手机                                       |
-| **ANC设置**    | 噪声处理模式设置, 支持正常模式、主动降噪模式、通透模式等 |
-| **彩屏仓控制** | 亮度调节，壁纸更新，屏幕保护程序更新等                   |
-| **AI翻译**     | 录音翻译，面对面翻译，音视频翻译，通话翻译等             |
-| **自定义命令** | 支持客户拓展功能                                         |
+| **Control de música** | Control de reproducción de música desde el teléfono y desde el dispositivo, visualización de información ID3 |
+| **Ajustes del dispositivo** | Ajuste de volumen, consulta de estado, reinicio del dispositivo, etc. |
+| **Exploración de archivos** | Ver la lista de archivos de música de tarjetas SD, memorias USB y otros almacenamientos |
+| **Gestión de alarmas** | Crear, eliminar, modificar y consultar alarmas; configurar el tono de la alarma |
+| **Control FM** | Función de radio FM y función de transmisión FM |
+| **Control de luces** | Control del parpadeo, la frecuencia, el color (RGB) y los modos de las luces, para efectos llamativos |
+| **Ajuste de sonido** | Ajuste del ecualizador para lograr fácilmente una gran calidad de audio; reverberación y ajuste de graves y agudos |
+| **Ajuste de botones** | Configuración de las funciones de los botones de los auriculares, para ampliar sus prestaciones |
+| **Búsqueda de dispositivos** | Buscar un dispositivo o buscar el teléfono |
+| **Ajuste de ANC** | Configuración del modo de procesamiento de ruido: modo normal, cancelación activa de ruido, modo de transparencia, etc. |
+| **Control de la carcasa con pantalla** | Ajuste de brillo, actualización del fondo de pantalla, actualización del protector de pantalla, etc. |
+| **Traducción con IA** | Traducción de grabaciones, traducción cara a cara, traducción de audio y vídeo, traducción de llamadas, etc. |
+| **Comandos personalizados** | Admite funciones de extensión para el cliente |
 
 ---
 
 
 
-## 二、运行环境
+## 2. Entorno de ejecución
 
-| 类别 | 要求 | 说明 |
+| Categoría | Requisito | Notas |
 |------|------------|-----------|
-| **操作系统** | Android 5.1+ | 支持BLE功能 |
-| **硬件要求** | 支持RCSP功能的SDK | AC701N、AC707N、AC697N、AC696N、AC695N等 |
-| **开发平台** | Android Studio | 建议使用最新版 |
-| **语言支持** | Java/Kotlin | 提供完整的API支持 |
-
-
-
-
+| **Sistema operativo** | Android 5.1 o superior | Admite BLE |
+| **Hardware** | SDK compatible con RCSP | AC701N, AC707N, AC697N, AC696N, AC695N, etc. |
+| **Plataforma de desarrollo** | Android Studio | Se recomienda la versión más reciente |
+| **Lenguajes** | Java/Kotlin | Ofrece soporte completo de API |
 
 ---
 
-## 三、快速开始
+## 3. Inicio rápido
 
-### 3.1 克隆仓库
+### 3.1 Clonar el repositorio
 
 ```bash
 git clone https://github.com/Jieli-Tech/Android-JL_Bluetooth.git
 cd Android-JL_Bluetooth
 ```
 
+### 3.2 Importar el proyecto a Android Studio
 
+1. Abra Android Studio
+2. Seleccione «Open an existing project» (Abrir un proyecto existente)
+3. Vaya al directorio `code/` descomprimido
+4. Abra el proyecto `PiHome_V1.13.0_SDK_V4.2.0`
 
-### 3.2 导入项目到Android Studio
+### 3.3 Añadir las bibliotecas de dependencias
 
-1. 打开 Android Studio
-2. 选择 "Open an existing project"
-3. 导航到解压后的 `code/` 目录
-4. 打开 `PiHome_V1.13.0_SDK_V4.2.0`  中的项目文件
+- **jl_bluetooth_rcsp_Vxxx-release.aar**: control Bluetooth y procesamiento del protocolo RCSP
+- **jldecryption_Vxxx-release.aar**: cifrado
 
+**PS: xxx es el número de versión.**
 
-
-### 3.3 添加依赖库
-
-- **jl_bluetooth_rcsp_Vxxx-release.aar** : 蓝牙控制与RCSP协议处理相关
-- **jldecryption_Vxxx-release.aar** :加密相关
-
-**PS: xxx为版本号**
-
-将 `libs/` 目录下的 AAR 文件添加到项目的 `libs` 目录中，并在 `build.gradle` 中添加依赖：
+Copie los archivos AAR del directorio `libs/` al directorio `libs` del proyecto y añada la dependencia en `build.gradle`:
 
 ```gradle
 dependencies {
-    //1.将上面的aar文件放入工程目录中的对应moudle的lib文件夹下
-	//2.在moudlu的build.gradle中添加
-	implementation fileTree(include: ['*.aar'], dir: 'libs')
+    // 1. Place the AAR files above in the lib folder of the corresponding module
+    // 2. Add the following to the module's build.gradle
+    implementation fileTree(include: ['*.aar'], dir: 'libs')
 
-	implementation 'com.google.code.gson:gson:2.13.1'
+    implementation 'com.google.code.gson:gson:2.13.1'
 }
 ```
 
+### 3.4 Configuración de permisos
 
-
-### 3.4 权限配置
-
-接入SDK时应在 `AndroidManifest.xml` 申请以下权限:
+Al integrar el SDK, solicite los siguientes permisos en `AndroidManifest.xml`:
 
 ```xml
-<!--使用蓝牙权限-->
+<!-- Bluetooth permissions -->
 <uses-permission android:name="android.permission.BLUETOOTH"/>
 <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
 
-<!--高版本安卓系统要求-->
+<!-- Required by newer Android versions -->
 <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
 <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
-<!--定位权限，官方要求使用蓝牙或网络开发，需要位置信息-->
+<!-- Location permissions: the official requirement is that Bluetooth or network development needs location information -->
 <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 ```
 
+### 3.5 Ejecutar la aplicación de ejemplo
 
-
-### 3.5 运行示例应用
-
-参考 `apk/` 目录中的测试APK，了解SDK功能和使用方法。
+Consulte los APK de prueba del directorio `apk/` para conocer las funciones del SDK y su forma de uso.
 
 ---
 
-
-
-## 四、工程结构
+## 4. Estructura del proyecto
 
 ```
 Android-JL_Bluetooth/
-├── apk/                                     # 测试APK文件夹
-│   ├── btsmart-V1.13.0-202601231637-113126-debug.apk    # 杰理之家测试版本
-│   ├── UpdateContent.txt                                # 更新说明
-│   └── 杰理之家导出打印日志说明.pdf                          # 杰理之家APP导出打印日志说明
-├── code/                                    # 参考源码工程文件夹
-│   ├── PiHome_V1.13.0_SDK_V4.2.0                        # 杰理之家项目源码
-│   └── 杰理音频编解码库开发资料_V2.1.0_Android               # 杰理音频编解码开发资料(OPUS)
-├── doc/                                     # 开发文档文件夹
-│   ├── JieLi_Home_SDK_V4.2.0_html_zh                    # 杰理之家SDK开发说明文档(中文版本)
-│   ├── JieLi_Home_SDK_V4.2.0_html_en                    # 杰理之家SDK开发说明文档(英文版本)
-│   ├── 杰理开放平台接入说明文档.pdf                          # 接入杰理之家服务器的说明文档
-│   ├── 杰理之家APP用户手册V1.2.pdf                         # 杰理之家的操作说明文档
-│   ├── 杰理OTA(Android)在线开发文档                        # OTA库的开发说明文档
-│   ├── 杰理之家SDK(Android)开发文档                        # 杰理之家SDK开发说明文档(线上版)
-│   ├── 杰理音频编码库开发说明.pdf                           # 杰理OPUS编解码开发说明文档
-│   └── JLA_V2编解码库开发说明.pdf                          # 杰理JLA_V2编解码开发说明文档
-├── libs/                                    # 核心库文件夹
-│   ├── jl_bt_ota_V1.10.0_10931-release.aar              # 杰理OTA相关
-│   ├── jl_bluetooth_rcsp_V4.0.0_40015-release.aar       # 杰理之家SDK相关
-│   ├── jldecryption_v0.4-release.aar                    # 加密解密相关
-│   ├── BmpConvert_V1.6.0_10604-release.aar              # 转码静态图片(png,jpeg,bmp等)
-│   ├── GifConvert_V1.3.0_42-release.aar                 # 转码Gif(动态图片)
-│   ├── jl_eq_V1.1.0_10101-release.aar                   # 杰理均衡器曲线算法库
-│   ├── jl_audio_decode_V2.1.0_20012-release.aar         # 杰理OPUS编解码库
-│   └── jl_audio_v2_V1.0.0_9-release.aar                 # 杰理JLA_V2编解码库
-├── 杰理之家SDK(Android)发布记录.pdf            # SDK发布记录
-└── ReadMe.txt                               # 说明文件
+├── apk/                                     # Carpeta de APK de prueba
+│   ├── btsmart-V1.13.0-202601231637-113126-debug.apk    # Versión de prueba de Jieli Home
+│   ├── UpdateContent.txt                                # Notas de la versión
+│   └── 杰理之家导出打印日志说明.pdf                          # Guía para exportar los registros de impresión de la app Jieli Home
+├── code/                                    # Carpeta de código fuente de referencia
+│   ├── PiHome_V1.13.0_SDK_V4.2.0                        # Código fuente del proyecto Jieli Home
+│   └── 杰理音频编解码库开发资料_V2.1.0_Android               # Documentación de desarrollo de la biblioteca de códecs de audio de Jieli (OPUS)
+├── doc/                                     # Carpeta de documentación de desarrollo
+│   ├── JieLi_Home_SDK_V4.2.0_html_zh                    # Documentación del SDK de Jieli Home (versión en chino)
+│   ├── JieLi_Home_SDK_V4.2.0_html_en                    # Documentación del SDK de Jieli Home (versión en inglés)
+│   ├── 杰理开放平台接入说明文档.pdf                          # Documentación para conectarse al servidor de Jieli Home
+│   ├── 杰理之家APP用户手册V1.2.pdf                         # Manual de usuario de la app Jieli Home
+│   ├── 杰理OTA(Android)在线开发文档                        # Documentación de desarrollo de la biblioteca OTA
+│   ├── 杰理之家SDK(Android)开发文档                        # Documentación del SDK de Jieli Home (versión en línea)
+│   ├── 杰理音频编码库开发说明.pdf                           # Documentación del códec OPUS de Jieli
+│   └── JLA_V2编解码库开发说明.pdf                          # Documentación del códec JLA_V2 de Jieli
+├── libs/                                    # Carpeta de bibliotecas principales
+│   ├── jl_bt_ota_V1.10.0_10931-release.aar              # OTA de Jieli
+│   ├── jl_bluetooth_rcsp_V4.0.0_40015-release.aar       # SDK de Jieli Home
+│   ├── jldecryption_v0.4-release.aar                    # Cifrado y descifrado
+│   ├── BmpConvert_V1.6.0_10604-release.aar              # Conversión de imágenes estáticas (png, jpeg, bmp, etc.)
+│   ├── GifConvert_V1.3.0_42-release.aar                 # Conversión de GIF (imágenes animadas)
+│   ├── jl_eq_V1.1.0_10101-release.aar                   # Biblioteca de algoritmos de curvas del ecualizador de Jieli
+│   ├── jl_audio_decode_V2.1.0_20012-release.aar         # Biblioteca de códec OPUS de Jieli
+│   └── jl_audio_v2_V1.0.0_9-release.aar                 # Biblioteca de códec JLA_V2 de Jieli
+├── 杰理之家SDK(Android)发布记录.pdf            # Registro de versiones del SDK
+└── ReadMe.txt                               # Archivo de descripción
 ```
 
 ---
 
+## 5. Configuración
 
-
-## 五、配置说明
-
-### 5.1 SDK配置
+### 5.1 Configuración del SDK
 
 ```java
-BluetoothOption bluetoothOption = BluetoothOption.createDefaultOption();//创建默认配置
-bluetoothOption.setPriority(BluetoothOption.PREFER_BLE)//通信方式，支持ble和spp
-           .setUseMultiDevice(true) //是否支持多设备管理
-           .setTimeoutMs(2000)//命令超时时间, 默认2000ms
-           .setMtu(509)       //调节蓝牙MTU
-           .setUseDeviceAuth(true);//是否开启设备认证。 与固件工程师确认
+BluetoothOption bluetoothOption = BluetoothOption.createDefaultOption(); // Create the default configuration
+bluetoothOption.setPriority(BluetoothOption.PREFER_BLE) // Communication method; supports BLE and SPP
+           .setUseMultiDevice(true) // Whether to support multi-device management
+           .setTimeoutMs(2000) // Command timeout, default 2000 ms
+           .setMtu(509) // Adjust the Bluetooth MTU
+           .setUseDeviceAuth(true); // Whether to enable device authentication; confirm with the firmware engineer
     /**
-     * 扫描设备策略
-     *  - BluetoothConstant#NONE_FILTER : 不过滤设备
-     *  - BluetoothConstant#ALL_FILTER : 使用所有过滤规则
-     *  - BluetoothConstant#FLAG_FILTER : 仅用标识过滤规则 (音箱)
-     *  - BluetoothConstant#HASH_FILTER : 仅用加密过滤规则 (耳机,音箱,等等)
+     * Device scan strategies
+     *  - BluetoothConstant#NONE_FILTER : do not filter devices
+     *  - BluetoothConstant#ALL_FILTER : use all filter rules
+     *  - BluetoothConstant#FLAG_FILTER : use only the flag filter rule (speakers)
+     *  - BluetoothConstant#HASH_FILTER : use only the encrypted-hash filter rule (earphones, speakers, etc.)
      */
     //bluetoothOption.setBleScanStrategy(BluetoothConstant.ALL_FILTER);
 
-    //修改BLE的通讯uuid
+    // Change the BLE communication UUIDs
     //bluetoothOption.setBleUUID(serviceUUID, writeCharacteristicUUID, notificationCharacteristicUUID);
 
-    //修改SPP的通讯uuid
+    // Change the SPP communication UUID
     //bluetoothOption.setSppUUID(uuid);
 
-//配置参数
+// Configuration parameters
 RCSPController.init(context, bluetoothOption);
 //JL_BluetoothManager.getInstance(context).configure(bluetoothOption);
 ```
 
 ### 5.2 BluetoothOption
 
-SDK库蓝牙配置
+Configuración Bluetooth de la biblioteca del SDK.
 
-| 字段                  | 描述                   | 备注                                                         |
+| Campo | Descripción | Notas |
 | --------------------- | ---------------------- | ------------------------------------------------------------ |
-| **priority**          | 指定通讯方式           | BluetoothOption.PREFER_BLE - BLE方式, 默认值<br />BluetoothOption.PREFER_SPP - SPP方式 |
-| **reconnect**         | 是否需要重连           | 异常断开回连设备。 默认值: true                              |
-| **timeoutMs**         | 命令超时时间           | BluetoothConstant.DEFAULT_SEND_CMD_TIMEOUT - 2000ms          |
-| **enterLowPowerMode** | 是否进入低功耗模式     | 低功耗模式: 仅连接通讯通道。 默认值: false                   |
-| **isUseMultiDevice**  | 是否使用多设备管理     | 多设备管理: 同时能保持多个通讯通道。 默认值: false           |
-| **isUseDeviceAuth**   | 是否开启设备认证       | 设备认证: 互相认证设备的身份。 默认值: true 注意: 与固件工程师协商 |
-| **isMandatoryUseBLE** | 是否强制使用BLE        | 强制连接BLE。默认值: false                                   |
-| **isSkipNoNameDev**   | 是否跳过没有名称的设备 | 默认值: true                                                 |
-| **isSupportCTKD**     | 是否支持一键连接功能   | 若支持一键连接功能，双模设备配对，会强制走经典蓝牙配对       |
-| **scanFilterData**    | 过滤设备标识           | 标识目标设备的特征值, 用于过滤设备。 默认值: null            |
-| **bleScanStrategy**   | 搜索设备策略           | BluetoothConstant#NONE_FILTER - 不使用过滤规则<br />BluetoothConstant#ALL_FILTER - 使用全部过滤规则, 默认值<br />BluetoothConstant#FLAG_FILTER - 仅使用标识过滤规则<br />BluetoothConstant#HASH_FILTER - 仅使用HASH加密过滤规则 |
-| **bleScanMode**       | BLE扫描模式            | ScanSettings#SCAN_MODE_LOW_POWER - 低功耗模式<br />ScanSettings#SCAN_MODE_BALANCED - 均衡模式， 默认值<br />ScanSettings#SCAN_MODE_LOW_LATENCY - 低延时模式<br />(高功耗, 仅前台有效)建议前台应用使用【低延时模式】 |
-| **mtu**               | BLE通讯MTU             | 取值范围: [20, 514], 默认值是20                              |
-| **isUseBleBondWay**   | 是否使用BLE加密        | 默认值: false                                                |
-| **bleUUIDMap**        | BLE通讯UUID合集        | BluetoothConstant#KEY_BLE_SERVICE_UUID - 服务UUIDBluetoothConstant#KEY_BLE_WRITE_CHARACTERISTIC_UUID - 写特征值UUIDBluetoothConstant#KEY_BLE_NOTIFICATION_CHARACTERISTIC_UUID - 通知特征值UUID |
-| **sppUUID**           | SPP通讯UUID            | BluetoothConstant.UUID_SPP                                   |
-| **cmdSnGenerator**    | 命令序列化生成器       | 用于多个杰理RCSP库统一命令序列号                             |
+| **priority** | Método de comunicación | BluetoothOption.PREFER_BLE: método BLE, valor predeterminado<br />BluetoothOption.PREFER_SPP: método SPP |
+| **reconnect** | Si es necesario volver a conectar | Vuelve a conectar el dispositivo tras una desconexión anómala. Valor predeterminado: true |
+| **timeoutMs** | Tiempo de espera de comandos | BluetoothConstant.DEFAULT_SEND_CMD_TIMEOUT: 2000 ms |
+| **enterLowPowerMode** | Si entrar en modo de bajo consumo | Modo de bajo consumo: solo mantiene el canal de comunicación. Valor predeterminado: false |
+| **isUseMultiDevice** | Si usar la gestión multidispositivo | Gestión multidispositivo: mantiene varios canales de comunicación a la vez. Valor predeterminado: false |
+| **isUseDeviceAuth** | Si habilitar la autenticación del dispositivo | Autenticación del dispositivo: los dispositivos verifican mutuamente su identidad. Valor predeterminado: true. Nota: acordar con el ingeniero de firmware |
+| **isMandatoryUseBLE** | Si forzar el uso de BLE | Fuerza la conexión BLE. Valor predeterminado: false |
+| **isSkipNoNameDev** | Si omitir dispositivos sin nombre | Valor predeterminado: true |
+| **isSupportCTKD** | Si admite la función de conexión con un toque | Si está habilitada, el emparejamiento de dispositivos de modo dual usa obligatoriamente el emparejamiento Bluetooth clásico |
+| **scanFilterData** | Identificador de filtrado de dispositivos | Valor de característica que identifica al dispositivo objetivo, para filtrar dispositivos. Valor predeterminado: null |
+| **bleScanStrategy** | Estrategia de búsqueda de dispositivos | BluetoothConstant#NONE_FILTER: sin reglas de filtrado<br />BluetoothConstant#ALL_FILTER: todas las reglas de filtrado, valor predeterminado<br />BluetoothConstant#FLAG_FILTER: solo reglas de filtrado por identificador<br />BluetoothConstant#HASH_FILTER: solo reglas de filtrado por hash cifrado |
+| **bleScanMode** | Modo de escaneo BLE | ScanSettings#SCAN_MODE_LOW_POWER: bajo consumo<br />ScanSettings#SCAN_MODE_BALANCED: equilibrado, valor predeterminado<br />ScanSettings#SCAN_MODE_LOW_LATENCY: baja latencia<br />(alto consumo, solo válido en primer plano). Se recomienda que las aplicaciones en primer plano usen el modo de baja latencia |
+| **mtu** | MTU de comunicación BLE | Rango: [20, 514]. Valor predeterminado: 20 |
+| **isUseBleBondWay** | Si usar el cifrado BLE | Valor predeterminado: false |
+| **bleUUIDMap** | Conjunto de UUID de comunicación BLE | BluetoothConstant#KEY_BLE_SERVICE_UUID: UUID de servicio<br />BluetoothConstant#KEY_BLE_WRITE_CHARACTERISTIC_UUID: UUID de la característica de escritura<br />BluetoothConstant#KEY_BLE_NOTIFICATION_CHARACTERISTIC_UUID: UUID de la característica de notificación |
+| **sppUUID** | UUID de comunicación SPP | BluetoothConstant.UUID_SPP |
+| **cmdSnGenerator** | Generador de números de serie de comandos | Unifica los números de serie de comandos entre varias bibliotecas RCSP de Jieli |
 
 ---
 
+## 6. Consejos de depuración
 
-
-## 六、调试技巧
-
-- **日志输出**：SDK提供详细的日志输出，可通过日志查看蓝牙连接状态和数据交互
-- **设备调试**：使用**Android Studio**的``Logcat``查看实时日志
-- **问题排查**：
-  - **SDK：** 参考 [SDK调试说明](https://doc.zh-jieli.com/Apps/Android/jielihome/zh-cn/master/other/debug.html)
-  - **杰理之家APP:** 参考[杰理之家导出打印日志说明](./apk/杰理之家导出打印日志说明.pdf)
-
-
+- **Salida de registros**: el SDK ofrece registros detallados, en los que puede consultar el estado de la conexión Bluetooth y el intercambio de datos
+- **Depuración del dispositivo**: use **Logcat** de **Android Studio** para ver los registros en tiempo real
+- **Solución de problemas**:
+  - **SDK:** consulte la [Guía de depuración del SDK](https://doc.zh-jieli.com/Apps/Android/jielihome/en-us/master/other/debug.html)
+  - **App Jieli Home:** consulte la [Guía para exportar los registros de impresión de la app Jieli Home](./apk/杰理之家导出打印日志说明.pdf)
 
 ---
 
+## 7. Comunidad y soporte
 
+### 7.1 Comunicación técnica
 
-## 七、社区与支持
-
-### 7.1 技术交流
-
-| 平台 | 联系方式 | 状态 |
+| Plataforma | Contacto | Estado |
 |------|----------|------|
-| **官方网站** | [杰理科技](https://www.zh-jieli.com/) | ✅ 活跃 |
-| **GitHub Issues** | [问题反馈](https://github.com/Jieli-Tech/Android-JL_Bluetooth/issues) | ✅ 活跃 |
+| **Sitio web oficial** | [Jieli Technology](https://www.zh-jieli.com/) | ✅ Activo |
+| **GitHub Issues** | [Reportar problemas](https://github.com/Jieli-Tech/Android-JL_Bluetooth/issues) | ✅ Activo |
 
+### 7.2 Recursos
 
-
-### 7.2 资源链接
-
-| 资源 | 链接 |
+| Recurso | Enlace |
 |------|------|
-| 📖 **在线文档中心** | [杰理之家SDK开发文档](https://doc.zh-jieli.com/Apps/Android/jielihome/zh-cn/master/index.html) |
-| 📄 **数据手册** | [开发说明文档](./doc/) |
-| 📚 **版本历史** | [版本历史](#八版本历史) |
-| 🐛 **问题反馈** | [GitHub Issues](https://github.com/Jieli-Tech/Android-JL_Bluetooth/issues) |
+| 📖 **Centro de documentación en línea** | [Documentación de desarrollo del SDK de Jieli Home](https://doc.zh-jieli.com/Apps/Android/jielihome/en-us/master/index.html) |
+| 📄 **Hojas de datos** | [Documentación de desarrollo](./doc/) |
+| 📚 **Historial de versiones** | [Historial de versiones](#8-historial-de-versiones) |
+| 🐛 **Reportar problemas** | [GitHub Issues](https://github.com/Jieli-Tech/Android-JL_Bluetooth/issues) |
 
 ---
 
+## 8. Historial de versiones
 
-
-## 八、版本历史
-
-| 版本 | 日期 | 修改记录 |
+| Versión | Fecha | Cambios |
 |------|------|----------|
-| 4.2.0 | 2026/01/21 | 1. 新增功能<br />1.1 增加LE Audio与RCSP并存功能<br />1.2 增加AI翻译功能<br />1.3 增加Auracast Broadcast功能<br />1.4 增加Gatt Over BR/EDR连接方式的支持<br />2. 优化功能<br />2.1 增加Android 15的兼容处理<br />3. 修复问题<br />3.1 修改彩屏仓本地资源<br />3.2 修复已知的问题 |
-| 4.1.0 | 2025/07/18 | 1. 增加701N和707N彩屏仓SDK支持<br/>1.1 增加屏幕亮度控制<br/>1.2 增加屏幕保护程序控制<br/>1.3 增加天气同步<br/>1.4 增加消息同步 |
-| 4.0.0 | 2025/04/15 | 1、分离蓝牙实现和RCSP功能实现<br/>2、优化SDK日志输出<br/>3、优化文件浏览功能<br/>4、增加Android 14的兼容处理 |
-| 3.2.0 | 2023/11/23 | 1、新增 TWS 耳机一拖二功能和接口<br />2、修复已知问题 |
-| 3.0.8 | 2022/08/12 | 1、新增辅听耳机的验配功能 |
-| 3.0.7 | 2022/07/20 | 1、增加支持挂脖耳机 UI |
-| 2.9.1 | 2021/08/25 | 1、修复手机兼容性问题 |
-| 2.9.0 | 2021/05/18 | 1、增加音箱SDK的闹钟贪睡模式<br>2、增加耳机SDK的主动降噪(ANC)设置功能 |
+| 4.2.0 | 2026/01/21 | 1. Nuevas funciones<br />1.1 Se añade la coexistencia de LE Audio y RCSP<br />1.2 Se añade la función de traducción con IA<br />1.3 Se añade Auracast Broadcast<br />1.4 Se añade compatibilidad con la conexión Gatt Over BR/EDR<br />2. Funciones optimizadas<br />2.1 Se añade la compatibilidad con Android 15<br />3. Problemas corregidos<br />3.1 Se modifican los recursos locales de la carcasa con pantalla<br />3.2 Se corrigen problemas conocidos |
+| 4.1.0 | 2025/07/18 | 1. Se añade compatibilidad con las carcasas con pantalla 701N y 707N<br/>1.1 Se añade el control del brillo de pantalla<br/>1.2 Se añade el control del protector de pantalla<br/>1.3 Se añade la sincronización del clima<br/>1.4 Se añade la sincronización de mensajes |
+| 4.0.0 | 2025/04/15 | 1. Se separan la implementación Bluetooth y la implementación de las funciones RCSP<br/>2. Se optimiza la salida de registros del SDK<br/>3. Se optimiza la función de exploración de archivos<br/>4. Se añade compatibilidad con Android 14 |
+| 3.2.0 | 2023/11/23 | 1. Se añaden la función y la interfaz de un auricular TWS que conecta dos dispositivos a la vez (función «uno a dos»)<br />2. Se corrigen problemas conocidos |
+| 3.0.8 | 2022/08/12 | 1. Se añade la función de ajuste auditivo (fitting) para auriculares de asistencia auditiva |
+| 3.0.7 | 2022/07/20 | 1. Se añade la interfaz de usuario para auriculares de cuello |
+| 2.9.1 | 2021/08/25 | 1. Se corrigen problemas de compatibilidad con teléfonos |
+| 2.9.0 | 2021/05/18 | 1. Se añade el modo snooze de alarmas para el SDK de altavoces<br>2. Se añade la función de ajuste de cancelación activa de ruido (ANC) para el SDK de auriculares |
 
 ---
 
+## 9. Licencia
 
-
-## 九、许可证
-
-本项目采用 [Apache License 2.0](./LICENSE) 开源协议。
+Este proyecto se distribuye bajo la licencia de código abierto [Apache License 2.0](./LICENSE).
 
 ```
 Copyright 2024 珠海市杰理科技股份有限公司
@@ -317,5 +289,5 @@ limitations under the License.
 ```
 
 <div align="center">
-**© 2024 珠海市杰理科技股份有限公司 | Licensed under Apache License 2.0**
+**© 2024 珠海市杰理科技股份有限公司 | Distribuido bajo la licencia Apache 2.0**
 </div>
