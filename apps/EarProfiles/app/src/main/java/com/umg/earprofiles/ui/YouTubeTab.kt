@@ -724,12 +724,18 @@ private fun PlaybackControls(id: String, fullscreen: Boolean, visible: Boolean, 
     fun command(action: String) {
         player()?.evaluateJavascript("(()=>{const v=document.querySelector('video');if(v){$action}})()", null)
     }
+    val shown by rememberUpdatedState(visible || menu)
+    val owner = LocalLifecycleOwner.current
     LaunchedEffect(id) {
         while (true) {
+            // Nothing to poll while the screen is off or the app is in the background.
+            if (!owner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) { delay(2000); continue }
+            // The costly page scans only matter until the player is up (to catch embed errors).
+            val full = !ready
             player()?.evaluateJavascript(
                 """(() => {
                     const v = document.querySelector('video');
-                    const t = (document.body && document.body.innerText) || '';
+                    const t = $full ? ((document.body && document.body.innerText) || '') : '';
                     if (/Error\\s*1\\d\\d|configuraci[oó]n del reproductor|Video unavailable|Playback error/i.test(t)) return 'ERR';
                     if (!v) return null;
                     let cc = document.getElementById('appcc');
@@ -743,7 +749,7 @@ private fun PlaybackControls(id: String, fullscreen: Boolean, visible: Boolean, 
                         if (t && t.length) q.setOption('captions', 'track', t[0]);
                     }
                     const p = document.querySelector('.html5-video-player');
-                    document.querySelectorAll('.ytPlayerControlsContainerHost, .player-controls-content, .player-controls-background-container').forEach(el => {
+                    if ($full) document.querySelectorAll('.ytPlayerControlsContainerHost, .player-controls-content, .player-controls-background-container').forEach(el => {
                         if (!el.contains(v)) el.style.setProperty('display','none','important');
                     });
                     // Some mobile embeds decode normally but collapse the video and its parents.
@@ -788,7 +794,8 @@ private fun PlaybackControls(id: String, fullscreen: Boolean, visible: Boolean, 
                     onReady()
                 }
             }
-            delay(500)
+            // Smooth slider while the controls are on screen; a slower beat otherwise (still catches the end of the video).
+            delay(if (shown || !ready) 500 else 1500)
         }
     }
     if (!visible && !menu) return

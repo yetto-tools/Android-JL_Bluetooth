@@ -109,7 +109,7 @@ object FilePlayer {
         exo = player
         scope.launch {
             while (true) {
-                delay(250)
+                delay(if (player.isPlaying) 250 else 1000)
                 _positionMs.value = player.currentPosition.coerceAtLeast(0L)
                 _durationMs.value = player.duration.coerceAtLeast(0L)
             }
