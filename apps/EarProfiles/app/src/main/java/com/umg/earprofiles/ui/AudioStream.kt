@@ -78,6 +78,58 @@ private class RangeSource(private val http: DataSource, private val bytes: Long)
     }
 }
 
+private const val DIRECT_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 15_7_3) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15"
+@Volatile private var visitorData: String? = null
+
+private fun postJson(url: String, body: JSONObject, headers: Map<String, String>): JSONObject {
+    val connection = java.net.URL(url).openConnection() as java.net.HttpURLConnection
+    try {
+        connection.requestMethod = "POST"
+        connection.connectTimeout = 10_000
+        connection.readTimeout = 15_000
+        connection.doOutput = true
+        connection.setRequestProperty("Content-Type", "application/json")
+        headers.forEach { (name, value) -> connection.setRequestProperty(name, value) }
+        connection.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
+        check(connection.responseCode in 200..299) { "HTTP ${connection.responseCode}" }
+        return JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
+    } finally { connection.disconnect() }
+}
+
+/** A visitor id is required by the player endpoint; any youtubei answer carries one. */
+private fun visitor(): String = visitorData ?: run {
+    val web = JSONObject().put("client", JSONObject().put("clientName", "WEB").put("clientVersion", "2.20260114.08.00").put("hl", "es").put("gl", "GT"))
+    val answer = postJson("https://www.youtube.com/youtubei/v1/search?prettyPrint=false",
+        JSONObject().put("context", web).put("query", "a"), mapOf("User-Agent" to "Mozilla/5.0"))
+    answer.getJSONObject("responseContext").getString("visitorData").also { visitorData = it }
+}
+
+/** Best audio-only stream straight from the player endpoint (same client yt-dlp ends up using). */
+private suspend fun directAudio(id: String): StreamSource = withContext(Dispatchers.IO) {
+    val visitor = visitor()
+    val client = JSONObject().put("clientName", "VISIONOS").put("clientVersion", "1.02").put("deviceMake", "Apple")
+        .put("deviceModel", "RealityDevice17,1").put("userAgent", DIRECT_UA).put("osName", "visionOS")
+        .put("osVersion", "26.5.23O471").put("hl", "es").put("gl", "GT").put("visitorData", visitor)
+    val answer = postJson("https://www.youtube.com/youtubei/v1/player?prettyPrint=false",
+        JSONObject().put("context", JSONObject().put("client", client)).put("videoId", id)
+            .put("contentCheckOk", true).put("racyCheckOk", true),
+        mapOf("User-Agent" to DIRECT_UA, "X-YouTube-Client-Name" to "101", "X-YouTube-Client-Version" to "1.02",
+            "Origin" to "https://www.youtube.com", "X-Goog-Visitor-Id" to visitor))
+    val status = answer.optJSONObject("playabilityStatus")?.optString("status")
+    check(status == "OK") { "playability $status" }
+    val formats = answer.getJSONObject("streamingData").getJSONArray("adaptiveFormats")
+    var best: JSONObject? = null
+    for (index in 0 until formats.length()) {
+        val format = formats.getJSONObject(index)
+        if (!format.optString("mimeType").startsWith("audio/") || !format.has("url")) continue
+        if (best == null || format.optInt("bitrate") > best.optInt("bitrate")) best = format
+    }
+    val chosen = checkNotNull(best) { "no audio format" }
+    val url = chosen.getString("url")
+    check(url.startsWith("https://"))
+    StreamSource(url, mapOf("User-Agent" to DIRECT_UA), chosen.optString("contentLength").toLongOrNull() ?: -1)
+}
+
 private class Resolved(val at: Long, val sources: List<StreamSource>)
 private val resolvedCache = java.util.concurrent.ConcurrentHashMap<String, Resolved>()
 
@@ -87,8 +139,13 @@ private suspend fun resolveStreams(context: Context, id: String, audioOnly: Bool
     if (careful) resolvedCache.remove(key)
     resolvedCache[key]?.let { if (System.currentTimeMillis() - it.at < 20 * 60_000) return it.sources }
     val started = System.currentTimeMillis()
+    // Audio: ask YouTube directly (about a second). yt-dlp, which needs ~30 s on the phone, is only the fallback.
+    val direct = if (audioOnly && !careful) try { directAudio(id) } catch (e: CancellationException) { throw e } catch (e: Exception) {
+        android.util.Log.w("NativeStream", "Direct lookup failed: " + e.javaClass.simpleName + " " + (e.message ?: ""))
+        null
+    } else null
     // Fast path without per-format probing; a retry after an error pays for --check-formats.
-    val sources = lookupStreams(context, id, audioOnly, check = careful)
+    val sources = if (direct != null) listOf(direct) else lookupStreams(context, id, audioOnly, check = careful)
     android.util.Log.i("NativeStream", "Resolved in ${System.currentTimeMillis() - started} ms")
     resolvedCache[key] = Resolved(System.currentTimeMillis(), sources)
     return sources
