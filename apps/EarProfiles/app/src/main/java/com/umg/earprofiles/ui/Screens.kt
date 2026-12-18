@@ -90,6 +90,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import kotlin.math.roundToInt
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.semantics
@@ -129,6 +140,11 @@ fun EarProfilesRoot(
     var menuOpen by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf(false) }
     var fullscreen by remember { mutableStateOf(false) }
+    // 1 while a video is expanded (bars hidden), 0 when the bars are fully shown; follows the minimize drag.
+    var watch by remember { mutableFloatStateOf(0f) }
+    val density = LocalDensity.current
+    val statusPx = WindowInsets.statusBars.getTop(density)
+    val navPx = WindowInsets.navigationBars.getBottom(density)
     var audioOnly by remember { mutableStateOf(false) }
     var accountOpen by remember { mutableStateOf(false) }
     var draft by remember { mutableStateOf(TextFieldValue()) }
@@ -193,6 +209,7 @@ fun EarProfilesRoot(
     Scaffold(
         topBar = {
             if (!fullscreen) TopAppBar(
+                modifier = Modifier.collapse(statusPx) { if (tab == 3) watch else 0f },
                 navigationIcon = {
                     if (editing) IconButton(onClick = { editing = false }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, "Cancelar edición")
@@ -261,7 +278,7 @@ fun EarProfilesRoot(
         bottomBar = {
             if (tab == 0 && previewing) CommitBar(context)
             if (tab == 3 && !editing && !fullscreen) {
-                Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).navigationBarsPadding().height(60.dp)) {
+                Row(Modifier.fillMaxWidth().collapse(navPx) { watch }.background(MaterialTheme.colorScheme.surface).navigationBarsPadding().height(60.dp)) {
                     Feed.entries.forEach { destination ->
                         val active = query.isEmpty() && section == destination
                         val color by animateColorAsState(if (active) Color.White else Color.LightGray, tween(150), label = "navLabel")
@@ -284,7 +301,7 @@ fun EarProfilesRoot(
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             YouTubeTab(query, section, editing, audioOnly, fullscreen, { fullscreen = it },
-                isHome = tab == 3, setAudioOnly = { audioOnly = it }, modifier = if (tab == 3) Modifier.weight(1f) else Modifier)
+                isHome = tab == 3, setAudioOnly = { audioOnly = it }, onWatch = { watch = it }, modifier = if (tab == 3) Modifier.weight(1f) else Modifier)
             if (tab != 3) {
                 Box(Modifier.weight(1f).padding(horizontal = 16.dp, vertical = 12.dp)) {
                     when (tab) {
@@ -866,3 +883,13 @@ private fun deviceName(device: BluetoothDevice): String =
     } catch (e: SecurityException) {
         device.address
     }
+
+/** Shrinks a bar down to [keep] pixels and fades it as [fraction] goes 0 -> 1 (video expanded). */
+private fun Modifier.collapse(keep: Int, fraction: () -> Float): Modifier = this
+    .layout { measurable, constraints ->
+        val placeable = measurable.measure(constraints)
+        val height = placeable.height - ((placeable.height - keep).coerceAtLeast(0) * fraction()).roundToInt()
+        layout(placeable.width, height) { placeable.place(0, 0) }
+    }
+    .clipToBounds()
+    .graphicsLayer { alpha = 1f - fraction() }

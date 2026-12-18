@@ -102,7 +102,8 @@ private suspend fun resolveStreams(context: Context, id: String, audioOnly: Bool
 
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
-internal fun NativeStream(id: String, progress: LongArray, audioOnly: Boolean, fullscreen: Boolean, toggle: () -> Unit) {
+internal fun NativeStream(id: String, progress: LongArray, audioOnly: Boolean, fullscreen: Boolean, onEnded: () -> Unit = {}, toggle: () -> Unit) {
+    val ended by rememberUpdatedState(onEnded)
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var retry by remember(id) { mutableIntStateOf(0) }
@@ -144,6 +145,9 @@ internal fun NativeStream(id: String, progress: LongArray, audioOnly: Boolean, f
                 val exo = remember(stream) { ExoPlayer.Builder(context).build() }
                 DisposableEffect(exo, lifecycle) {
                     val listener = object : Player.Listener {
+                        override fun onPlaybackStateChanged(state: Int) {
+                            if (state == Player.STATE_ENDED) ended()
+                        }
                         override fun onPlayerError(error: PlaybackException) {
                             android.util.Log.w("NativeStream", error.errorCodeName)
                             failed = true

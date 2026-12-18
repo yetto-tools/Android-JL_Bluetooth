@@ -62,10 +62,19 @@ import android.content.Intent
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.geometry.Offset as ScrollOffset
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.zIndex
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.MoreVert
+import android.widget.Toast
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -136,7 +145,7 @@ private class Library(context: Context) {
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolean, fullscreen: Boolean,
-    setFullscreen: (Boolean) -> Unit, isHome: Boolean, setAudioOnly: (Boolean) -> Unit = {}, modifier: Modifier = Modifier) {
+    setFullscreen: (Boolean) -> Unit, isHome: Boolean, setAudioOnly: (Boolean) -> Unit = {}, onWatch: (Float) -> Unit = {}, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val library = remember { Library(context) }
     var category by remember(section, query) { mutableStateOf(if (section == Feed.Music) "Música" else "Principal") }
@@ -189,6 +198,39 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
         }
         loading = false
     }
+    // Up-next: what the user queued, then what YouTube suggests for the open video.
+    var queue by remember { mutableStateOf<List<Video>>(emptyList()) }
+    var related by remember { mutableStateOf<List<Video>>(emptyList()) }
+    var relatedLoading by remember { mutableStateOf(false) }
+    var autoplay by remember { mutableStateOf(appPrefs.getBoolean("autoplay", true)) }
+    LaunchedEffect(selected?.id) {
+        related = emptyList()
+        val id = selected?.id ?: return@LaunchedEffect
+        relatedLoading = true
+        try {
+            related = fetchRelated(id)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {}
+        relatedLoading = false
+    }
+    val play = { video: Video ->
+        queue = queue.filterNot { it.id == video.id }
+        selected = video
+        minimized = false
+        library.open(video)
+    }
+    // Next: the queue first, then a suggestion that hasn't been watched yet. Keeps the bar/expanded state.
+    val playNext = {
+        val next = queue.firstOrNull()
+            ?: related.firstOrNull { r -> r.id != selected?.id && library.history.none { it.id == r.id } }
+            ?: related.firstOrNull { it.id != selected?.id }
+        if (next != null) {
+            queue = queue.filterNot { it.id == next.id }
+            selected = next
+            library.open(next)
+        }
+    }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val player = remember { arrayOfNulls<WebView>(1) }
 
@@ -213,21 +255,74 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
 
     val density = LocalDensity.current
     var headerPx by remember { mutableIntStateOf(0) }
+    var topPx by remember { mutableIntStateOf(0) }
+    // Scrolling the suggestions pushes the title and controls away, leaving only the video (0 = shown).
+    var collapse by remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(selected?.id, minimized) { collapse = 0f }
+    val collapsible by rememberUpdatedState((headerPx - topPx).coerceAtLeast(0).toFloat())
+    val watchingNow by rememberUpdatedState(selected != null && !minimized && !fullscreen)
+    val collapser = remember {
+        object : NestedScrollConnection {
+            override fun onPreScroll(available: ScrollOffset, source: NestedScrollSource): ScrollOffset {
+                if (!watchingNow || available.y >= 0f) return ScrollOffset.Zero
+                val next = (collapse + available.y).coerceAtLeast(-collapsible)
+                return ScrollOffset(0f, next - collapse).also { collapse = next }
+            }
+            override fun onPostScroll(consumed: ScrollOffset, available: ScrollOffset, source: NestedScrollSource): ScrollOffset {
+                if (!watchingNow || available.y <= 0f) return ScrollOffset.Zero
+                val next = (collapse + available.y).coerceAtMost(0f)
+                return ScrollOffset(0f, next - collapse).also { collapse = next }
+            }
+        }
+    }
+    // The app bars give way to an expanded video and come back as it is dragged down.
+    val expandedAnim by animateFloatAsState(
+        if (selected != null && !minimized && isHome && !editing) 1f else 0f, tween(220), label = "watch")
+    val reportWatch by rememberUpdatedState(onWatch)
+    LaunchedEffect(Unit) {
+        val travel = with(density) { 240.dp.toPx() }
+        snapshotFlow { expandedAnim * (1f - (dragY / travel).coerceIn(0f, 1f)) }.collect { reportWatch(it) }
+    }
+    // Where this area starts while the bars are hidden; the player cancels the shift the bars cause when they return.
+    var boxTop by remember { mutableIntStateOf(0) }
+    var restTop by remember { mutableIntStateOf(-1) }
     // While dragging, the list moves up behind the player so no empty strip shows above it.
-    val feedTop = if (selected != null && !minimized && !fullscreen) if (dragging) 0.dp else with(density) { headerPx.toDp() } else 0.dp
+    val watching = selected != null && !minimized
+    val feedTopPx = {
+        if (selected != null && !minimized && !fullscreen) {
+            if (dragging) 0 else (headerPx + collapse).coerceAtLeast(topPx.toFloat()).roundToInt()
+        } else 0
+    }
 
-    Box(modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background)) {
+    Box(modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).onGloballyPositioned {
+        boxTop = it.positionInWindow().y.roundToInt()
+        if (selected == null) restTop = -1 else if (expandedAnim >= 0.999f && dragY == 0f) restTop = boxTop
+    }) {
 
         if (isHome && !fullscreen) Column(
-            Modifier.fillMaxSize().padding(top = feedTop, bottom = if (selected != null && minimized) 64.dp else 0.dp),
+            Modifier.fillMaxSize().nestedScroll(collapser)
+                .layout { measurable, constraints ->
+                    val top = feedTopPx()
+                    val placeable = measurable.measure(constraints.copy(minHeight = 0, maxHeight = (constraints.maxHeight - top).coerceAtLeast(0)))
+                    layout(constraints.maxWidth, constraints.maxHeight) { placeable.place(0, top) }
+                }
+                .padding(bottom = if (selected != null && minimized) 64.dp else 0.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             val videos = when {
+                watching -> queue + related.filterNot { r -> queue.any { it.id == r.id } }
                 !local -> results
                 section == Feed.Saved -> library.saved
                 else -> library.history
             }
-            if (query.isEmpty() && !local && selected == null) {
+            if (watching) {
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("A continuación", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                    Text("Reproducción automática", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.width(8.dp))
+                    Switch(autoplay, { autoplay = it; appPrefs.edit().putBoolean("autoplay", it).apply() })
+                }
+            } else if (query.isEmpty() && !local && selected == null) {
                 LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     items(if (section == Feed.Music) categories.drop(1) else categories) { name ->
                         Surface(onClick = { category = name }, shape = RoundedCornerShape(24.dp),
@@ -241,6 +336,7 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                     style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             val kind = when {
+                watching -> if (videos.isNotEmpty()) 3 else if (relatedLoading) 0 else 2
                 !local && loading -> 0
                 !local && error != null -> 1
                 videos.isEmpty() -> 2
@@ -248,7 +344,7 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
             }
             // Sections fade into each other; list updates inside one section (delete, favorite) don't re-trigger it.
             AnimatedContent(
-                targetState = FeedState("$section|$query|$category", kind, videos, error),
+                targetState = FeedState("$section|$query|$category|$watching", kind, videos, error),
                 transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) },
                 contentKey = { "${it.key}|${it.kind}" },
                 label = "feed"
@@ -260,6 +356,7 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                         TextButton(onClick = { retry++ }) { Text("Reintentar") }
                     }
                     2 -> Text(when {
+                        watching -> "No hay videos relacionados."
                         !local -> "No encontramos videos. Prueba otra búsqueda."
                         section == Feed.Saved -> "Toca el corazón de un video para guardarlo aquí."
                         else -> "Aquí verás los últimos videos que abras."
@@ -269,21 +366,29 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                             val row = @Composable {
                                 Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).clickable {
                                     if (openId == video.id) openId = null
-                                    else {
-                                        selected = video
-                                        minimized = false
-                                        library.open(video)
-                                    }
+                                    else play(video)
                                 }) {
                                     AsyncImage(model = ImageRequest.Builder(context).data(video.thumbnail).crossfade(200).build(), contentDescription = null,
                                         modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(Color(0xFF222222)),
                                         contentScale = androidx.compose.ui.layout.ContentScale.Crop)
                                     Row(Modifier.padding(start = 16.dp, end = 4.dp, top = 10.dp, bottom = 18.dp)) {
                                         Column(Modifier.weight(1f)) {
+                                            val queued = queue.any { it.id == video.id }
+                                            if (queued) Text("En cola", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                                             Text(video.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                             Text(video.channel, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                                         }
                                         SaveButton(video, library)
+                                        VideoMenu(queue.any { it.id == video.id },
+                                            onNext = {
+                                                queue = listOf(video) + queue.filterNot { it.id == video.id }
+                                                Toast.makeText(context, "Se reproducirá a continuación", Toast.LENGTH_SHORT).show()
+                                            },
+                                            onQueue = {
+                                                val queued = queue.any { it.id == video.id }
+                                                queue = if (queued) queue.filterNot { it.id == video.id } else queue + video
+                                                Toast.makeText(context, if (queued) "Quitado de la cola" else "Añadido a la cola", Toast.LENGTH_SHORT).show()
+                                            })
                                     }
                                 }
                             }
@@ -307,8 +412,10 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
         selected?.let { video -> key(video.id, audioOnly) {
             var fallback by remember { mutableStateOf(false) }
             var started by remember { mutableStateOf(false) }
+            // Every playback surface can report the end; only the first one moves on.
+            val advanced = remember { booleanArrayOf(false) }
+            val onEnded = { if (autoplay && !advanced[0]) { advanced[0] = true; playNext() } }
             var paused by remember { mutableStateOf(true) }
-            var topPx by remember { mutableIntStateOf(0) }
             LaunchedEffect(started) {
                 if (!audioOnly && !started) {
                     delay(12000)
@@ -366,20 +473,21 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                         // Linked values: fade follows drag progress; upward pull on the bar is rubber-banded.
                         val progress = (dragY / travel).coerceIn(0f, 1f)
                         val shift = (1f - enter.value) * (if (mini) 28.dp else 20.dp).toPx()
-                        translationY = (if (dragY < 0f) dragY * 0.4f else dragY) + shift
+                        val barShift = if (!mini && restTop >= 0) boxTop - restTop else 0
+                        translationY = (if (dragY < 0f) dragY * 0.4f else dragY) + shift - barShift
                         alpha = enter.value * (1f - progress)
                     }
                     .then(when {
                         fullscreen -> Modifier.fillMaxSize().background(Color.Black)
                         mini -> Modifier.fillMaxWidth().height(64.dp).background(MaterialTheme.colorScheme.surface)
-                        else -> Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background)
+                        else -> Modifier.fillMaxWidth()
                     })
                     .onSizeChanged { if (!mini && !fullscreen) headerPx = it.height }
             ) {
                 if (audioOnly || fallback) {
                     // Audio keeps playing while minimized; its controls come back when expanded.
                     Box(if (mini) Modifier.size(0.dp) else Modifier.fillMaxWidth().onSizeChanged { topPx = it.height }) {
-                        NativeStream(video.id, progress, audioOnly, fullscreen) { setFullscreen(!fullscreen) }
+                        NativeStream(video.id, progress, audioOnly, fullscreen, onEnded) { setFullscreen(!fullscreen) }
                     }
                 } else Box(when {
                     fullscreen -> Modifier.fillMaxSize().background(Color.Black)
@@ -424,7 +532,7 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                         Column(Modifier.align(Alignment.BottomCenter).background(Color.Black.copy(alpha = .75f))) {
                             AnimatedVisibility(visible, enter = fadeIn(tween(150)), exit = fadeOut(tween(120))) {
                                 PlaybackControls(video.id, true, true, { setFullscreen(false) }, progress, {}, { started = true },
-                                    onError = { fallback = true },
+                                    onError = { fallback = true }, onEnded = onEnded,
                                     captions = captions, onCaptions = setCaptions,
                                     onAudioOnly = { setFullscreen(false); setAudioOnly(true) }) { player[0] }
                             }
@@ -457,11 +565,12 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                         }
                         // Keeps position, pause state and the stall fallback up to date while the bar is small.
                         PlaybackControls(video.id, false, false, {}, progress, {}, { started = true },
-                            captions = captions, onPaused = { paused = it }, onError = { fallback = true }) { player[0] }
+                            captions = captions, onPaused = { paused = it }, onError = { fallback = true }, onEnded = onEnded) { player[0] }
                     }
                     IconButton(onClick = { selected = null; minimized = false }) { Icon(Icons.Default.Close, "Cerrar video") }
                 }
-                if (!fullscreen && !mini) Column(Modifier.padding(top = with(density) { topPx.toDp() })) {
+                if (!fullscreen && !mini) Column(Modifier.zIndex(-1f).graphicsLayer { translationY = collapse }
+                    .padding(top = with(density) { topPx.toDp() }).background(MaterialTheme.colorScheme.background)) {
                     Row(Modifier.fillMaxWidth().then(dragGesture).padding(start = 4.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                         IconButton(onClick = { minimized = true }) { Icon(Icons.Default.KeyboardArrowDown, "Minimizar video") }
                         Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
@@ -475,7 +584,7 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                     if (isHome && !audioOnly && !fallback) PlaybackControls(video.id, false, true,
                         { setFullscreen(true) }, progress, { orientationMode = it }, { started = true },
                         captions = captions, onCaptions = setCaptions, onAudioOnly = { setAudioOnly(true) },
-                        onPaused = { paused = it }, onError = { fallback = true }) { player[0] }
+                        onPaused = { paused = it }, onError = { fallback = true }, onEnded = onEnded) { player[0] }
                 }
             }
         } }
@@ -589,10 +698,11 @@ private fun SkipTen(forward: Boolean, enabled: Boolean, onClick: () -> Unit) {
 @Composable
 private fun PlaybackControls(id: String, fullscreen: Boolean, visible: Boolean, toggle: () -> Unit,
     progress: LongArray, onOrientation: (Int) -> Unit, onReady: () -> Unit,
-    onPaused: (Boolean) -> Unit = {}, onError: () -> Unit = {}, captions: Boolean = false, onCaptions: (Boolean) -> Unit = {}, onAudioOnly: () -> Unit = {},
+    onPaused: (Boolean) -> Unit = {}, onError: () -> Unit = {}, onEnded: () -> Unit = {}, captions: Boolean = false, onCaptions: (Boolean) -> Unit = {}, onAudioOnly: () -> Unit = {},
     player: () -> WebView?) {
     val captionsOn by rememberUpdatedState(captions)
     val errorNow by rememberUpdatedState(onError)
+    val endedNow by rememberUpdatedState(onEnded)
     val stalled = remember(id) { intArrayOf(0) }
     var menu by remember(id) { mutableStateOf(false) }
     var levels by remember(id) { mutableStateOf(emptyList<String>()) }
@@ -640,7 +750,7 @@ private fun PlaybackControls(id: String, fullscreen: Boolean, visible: Boolean, 
                     }
                     return v.readyState >= 2 ? [v.paused, Math.floor(v.currentTime),
                         Number.isFinite(v.duration) ? Math.floor(v.duration) : 0,
-                        p?.getAvailableQualityLevels?.() || [], p?.getPlaybackQuality?.() || '',v.videoHeight,v.videoWidth] : (!v.currentSrc && p && p.getPlayerState && p.getPlayerState() === -1 ? 'NOSRC' : null);
+                        p?.getAvailableQualityLevels?.() || [], p?.getPlaybackQuality?.() || '',v.videoHeight,v.videoWidth,v.ended] : (!v.currentSrc && p && p.getPlayerState && p.getPlayerState() === -1 ? 'NOSRC' : null);
                 })()"""
             ) { state ->
                 // Embed refused (e.g. Error 153): hand over to the fallback at once instead of waiting out the timer.
@@ -651,6 +761,7 @@ private fun PlaybackControls(id: String, fullscreen: Boolean, visible: Boolean, 
                     val data = JSONArray(state)
                     paused = data.optBoolean(0)
                     onPaused(paused)
+                    if (data.optBoolean(7)) endedNow()
                     position = data.optInt(1)
                     progress[0] = position * 1000L
                     val width = data.optInt(6)
@@ -769,8 +880,20 @@ private fun PlaybackControls(id: String, fullscreen: Boolean, visible: Boolean, 
     }
 }
 
-private suspend fun searchVideos(query: String): List<Video> = withContext(Dispatchers.IO) {
-    val connection = URL("https://www.youtube.com/youtubei/v1/search?prettyPrint=false").openConnection() as HttpURLConnection
+@Composable
+private fun VideoMenu(inQueue: Boolean, onNext: () -> Unit, onQueue: () -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { open = true }) { Icon(Icons.Default.MoreVert, "Más opciones") }
+        DropdownMenu(open, { open = false }) {
+            DropdownMenuItem(text = { Text("Reproducir a continuación") }, onClick = { open = false; onNext() })
+            DropdownMenuItem(text = { Text(if (inQueue) "Quitar de la cola" else "Añadir a la cola") }, onClick = { open = false; onQueue() })
+        }
+    }
+}
+
+private fun youtubei(endpoint: String, fields: JSONObject): JSONObject {
+    val connection = URL("https://www.youtube.com/youtubei/v1/$endpoint?prettyPrint=false").openConnection() as HttpURLConnection
     try {
         connection.requestMethod = "POST"
         connection.connectTimeout = 15000
@@ -779,14 +902,43 @@ private suspend fun searchVideos(query: String): List<Video> = withContext(Dispa
         connection.setRequestProperty("Content-Type", "application/json")
         connection.setRequestProperty("User-Agent", "Mozilla/5.0")
         val client = JSONObject().put("clientName", "WEB").put("clientVersion", "2.20260114.08.00").put("hl", "es").put("gl", "GT")
-        val body = JSONObject().put("context", JSONObject().put("client", client)).put("query", query).put("params", "EgIQAQ==")
+        val body = fields.put("context", JSONObject().put("client", client))
         connection.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
         check(connection.responseCode in 200..299)
-        val root = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
-        val found = mutableListOf<Video>()
-        collectVideos(root, found)
-        found.distinctBy { it.id }.take(30)
+        return JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
     } finally { connection.disconnect() }
+}
+
+private suspend fun searchVideos(query: String): List<Video> = withContext(Dispatchers.IO) {
+    val found = mutableListOf<Video>()
+    collectVideos(youtubei("search", JSONObject().put("query", query).put("params", "EgIQAQ==")), found)
+    found.distinctBy { it.id }.take(30)
+}
+
+private suspend fun fetchRelated(id: String): List<Video> = withContext(Dispatchers.IO) {
+    val found = mutableListOf<Video>()
+    collectLockups(youtubei("next", JSONObject().put("videoId", id)), found)
+    found.filterNot { it.id == id }.distinctBy { it.id }.take(25)
+}
+
+private fun collectLockups(value: Any?, found: MutableList<Video>) {
+    when (value) {
+        is JSONObject -> {
+            val lockup = value.optJSONObject("lockupViewModel")
+            if (lockup != null && lockup.optString("contentType") == "LOCKUP_CONTENT_TYPE_VIDEO") {
+                val id = lockup.optString("contentId")
+                val meta = lockup.optJSONObject("metadata")?.optJSONObject("lockupMetadataViewModel")
+                val title = meta?.optJSONObject("title")?.optString("content").orEmpty()
+                val channel = meta?.optJSONObject("metadata")?.optJSONObject("contentMetadataViewModel")?.optJSONArray("metadataRows")
+                    ?.optJSONObject(0)?.optJSONArray("metadataParts")?.optJSONObject(0)?.optJSONObject("text")?.optString("content").orEmpty()
+                if (id.matches(Regex("[A-Za-z0-9_-]{11}")) && title.isNotBlank())
+                    found.add(Video(id, title, channel, "https://i.ytimg.com/vi/$id/hqdefault.jpg"))
+            }
+            val keys = value.keys()
+            while (keys.hasNext()) collectLockups(value.opt(keys.next()), found)
+        }
+        is JSONArray -> for (i in 0 until value.length()) collectLockups(value.opt(i), found)
+    }
 }
 
 private fun collectVideos(value: Any?, found: MutableList<Video>) {
