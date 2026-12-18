@@ -182,7 +182,9 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
         onDispose {
             bars.show(WindowInsetsCompat.Type.systemBars())
             bars.systemBarsBehavior = behavior
-            activity.requestedOrientation = orientation
+            // Back to portrait first (the page shape is gone), then hand rotation back to the sensor.
+            activity.requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+            activity.window.decorView.postDelayed({ activity.requestedOrientation = orientation }, 700)
         }
     }
     // A new video while maximized (autoplay) can have another shape: follow it.
@@ -861,17 +863,18 @@ private fun PlaybackControls(id: String, fullscreen: Boolean, visible: Boolean, 
                         .padding(horizontal = 6.dp, vertical = 3.dp))
             }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                // First, so it stays reachable when the list is cut off (landscape).
+                DropdownMenuItem(text = { Text("Solo audio") }, modifier = Modifier.height(40.dp), onClick = {
+                    menu = false
+                    onAudioOnly()
+                })
+                HorizontalDivider()
                 (listOf("auto") + levels).forEach { level ->
                     DropdownMenuItem(text = { Text(resolutions.getValue(level)) }, modifier = Modifier.height(40.dp), onClick = {
                         command("const p=document.querySelector('.html5-video-player');p?.setPlaybackQualityRange?.('$level','$level');p?.setPlaybackQuality?.('$level')")
                         menu = false
                     })
                 }
-                HorizontalDivider()
-                DropdownMenuItem(text = { Text("Solo audio") }, modifier = Modifier.height(40.dp), onClick = {
-                    menu = false
-                    onAudioOnly()
-                })
             }
         }
         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {

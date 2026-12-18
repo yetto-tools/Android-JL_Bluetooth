@@ -78,13 +78,29 @@ private class RangeSource(private val http: DataSource, private val bytes: Long)
     }
 }
 
-private suspend fun resolveStreams(context: Context, id: String, audioOnly: Boolean) = withContext(Dispatchers.IO) {
+private class Resolved(val at: Long, val sources: List<StreamSource>)
+private val resolvedCache = java.util.concurrent.ConcurrentHashMap<String, Resolved>()
+
+/** Direct URLs stay valid for hours; reuse them for a while so switching modes is instant. */
+private suspend fun resolveStreams(context: Context, id: String, audioOnly: Boolean, careful: Boolean): List<StreamSource> {
+    val key = "$id/$audioOnly"
+    if (careful) resolvedCache.remove(key)
+    resolvedCache[key]?.let { if (System.currentTimeMillis() - it.at < 20 * 60_000) return it.sources }
+    val started = System.currentTimeMillis()
+    // Fast path without per-format probing; a retry after an error pays for --check-formats.
+    val sources = lookupStreams(context, id, audioOnly, check = careful)
+    android.util.Log.i("NativeStream", "Resolved in ${System.currentTimeMillis() - started} ms")
+    resolvedCache[key] = Resolved(System.currentTimeMillis(), sources)
+    return sources
+}
+
+private suspend fun lookupStreams(context: Context, id: String, audioOnly: Boolean, check: Boolean) = withContext(Dispatchers.IO) {
     val engine = freshEngine(context.applicationContext)
     val request = YoutubeDLRequest("https://www.youtube.com/watch?v=$id").apply {
         addOption("--no-playlist")
         addOption("--skip-download")
         addOption("--no-warnings")
-        addOption("--check-formats")
+        if (check) addOption("--check-formats")
         addOption("--extractor-args", "youtube:player_client=android_sdkless")
         addOption("--socket-timeout", "12")
         addOption("-f", if (audioOnly) "bestaudio[protocol=https][vcodec=none]" else
@@ -116,7 +132,7 @@ internal fun NativeStream(id: String, progress: LongArray, audioOnly: Boolean, f
     LaunchedEffect(id, retry) {
         try {
             // A stuck lookup ends in the error state (with a way out) instead of an endless spinner.
-            val resolved = withTimeoutOrNull(60_000) { resolveStreams(context, id, audioOnly) }
+            val resolved = withTimeoutOrNull(60_000) { resolveStreams(context, id, audioOnly, careful = retry > 0) }
             if (resolved == null) failed = true else source = resolved
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -189,7 +205,8 @@ internal fun NativeStream(id: String, progress: LongArray, audioOnly: Boolean, f
                         exo.playWhenReady = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
                     }
                     onDispose {
-                        progress[0] = exo.currentPosition
+                        // Keep the last known spot when this player never got going (would overwrite it with 0).
+                        if (exo.playbackState != Player.STATE_IDLE && exo.currentPosition > 0) progress[0] = exo.currentPosition
                         lifecycle.removeObserver(observer)
                         exo.removeListener(listener)
                         if (audioOnly) FilePlayer.stop() else exo.release()
