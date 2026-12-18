@@ -1,17 +1,19 @@
 package com.umg.earprofiles.ui
 
 import android.Manifest
+import android.net.Uri
+import android.provider.OpenableColumns
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.umg.earprofiles.EarProfilesApp
+import com.umg.earprofiles.audio.FilePlayer
 
 class MainActivity : ComponentActivity() {
 
@@ -45,19 +47,34 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private val audioLauncher = registerForActivityResult(
+        ActivityResultContracts.OpenMultipleDocuments()
+    ) { uris ->
+        if (uris.isNotEmpty()) FilePlayer.playAll(this, uris.map { it to displayName(it) })
+    }
+
+    private fun displayName(uri: Uri): String? =
+        contentResolver.query(uri, null, null, null, null)?.use { cursor ->
+            val column = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+            if (column >= 0 && cursor.moveToFirst()) cursor.getString(column) else null
+        }
+
     private val repo by lazy { (application as EarProfilesApp).profiles }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Brings back the saved equalizer if the system stopped the app while it was in use.
+        com.umg.earprofiles.audio.EqService.start(this)
         setContent {
-            MaterialTheme {
+            EarProfilesTheme {
                 EarProfilesRoot(
                     repo = repo,
                     ensurePermissions = ::withBluetoothPermissions,
                     status = status,
                     onStatusConsumed = { status = null },
                     onExport = { exportLauncher.launch("earprofiles.json") },
-                    onImport = { importLauncher.launch(arrayOf("application/json", "text/plain")) }
+                    onImport = { importLauncher.launch(arrayOf("application/json", "text/plain")) },
+                    onPickAudio = { audioLauncher.launch(arrayOf("audio/*", "video/*")) }
                 )
             }
         }

@@ -1,5 +1,10 @@
 # EarProfiles
 
+The app opens on a native YouTube search screen without requiring an API key.
+Results use YouTube's internal search endpoint, which may change without notice.
+Selected videos use the embedded YouTube player. The Options menu contains the
+equalizer, saved profiles, and local file player.
+
 Android app (Kotlin + Jetpack Compose) to manage the profiles of JieLi-based earphones:
 volume, noise control (off / noise cancelling / transparency) and an equalizer curve,
 saved as named profiles on the phone, with JSON import and export.
