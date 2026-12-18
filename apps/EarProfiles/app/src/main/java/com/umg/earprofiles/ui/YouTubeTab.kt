@@ -185,6 +185,10 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
             activity.requestedOrientation = orientation
         }
     }
+    // A new video while maximized (autoplay) can have another shape: follow it.
+    LaunchedEffect(fullscreen, orientationMode) {
+        if (fullscreen) (context as Activity).requestedOrientation = orientationMode
+    }
     LaunchedEffect(query, category, local, retry) {
         if (local) return@LaunchedEffect
         loading = true
@@ -539,7 +543,7 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                         Box(Modifier.matchParentSize().clickable { visible = !visible })
                         Column(Modifier.align(Alignment.BottomCenter).background(Color.Black.copy(alpha = .75f))) {
                             AnimatedVisibility(visible, enter = fadeIn(tween(150)), exit = fadeOut(tween(120))) {
-                                PlaybackControls(video.id, true, true, { setFullscreen(false) }, progress, {}, { started = true; videoUp = true },
+                                PlaybackControls(video.id, true, true, { setFullscreen(false) }, progress, { orientationMode = it }, { started = true; videoUp = true },
                                     onError = { fallback = true }, onEnded = onEnded,
                                     captions = captions, onCaptions = setCaptions,
                                     onAudioOnly = { setFullscreen(false); setAudioOnly(true) }) { player[0] }

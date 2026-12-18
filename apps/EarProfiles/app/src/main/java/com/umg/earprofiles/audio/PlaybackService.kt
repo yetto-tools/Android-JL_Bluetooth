@@ -17,7 +17,10 @@ class PlaybackService : MediaSessionService() {
     override fun onCreate() {
         super.onCreate()
         val player = FilePlayer.player(this)
-        session = MediaSession.Builder(this, player).build()
+        val created = MediaSession.Builder(this, player).build()
+        session = created
+        // Without this the media notification and foreground state never start (no controller connects first).
+        addSession(created)
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = session

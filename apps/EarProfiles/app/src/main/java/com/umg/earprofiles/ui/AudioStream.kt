@@ -6,6 +6,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.foundation.background
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.unit.dp
@@ -123,7 +125,14 @@ internal fun NativeStream(id: String, progress: LongArray, audioOnly: Boolean, f
             failed = true
         }
     }
-    Column(Modifier.fillMaxWidth().padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    // Audio-only keeps the exact footprint of the video, so nothing shifts when switching modes.
+    Column(
+        Modifier.fillMaxWidth().then(
+            if (audioOnly) Modifier.heightIn(min = 200.dp).aspectRatio(16f / 9f).background(androidx.compose.ui.graphics.Color.Black)
+            else Modifier.padding(12.dp)),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = if (audioOnly) Arrangement.Center else Arrangement.Top
+    ) {
         val stream = source
         when {
             failed -> {
@@ -192,9 +201,18 @@ internal fun NativeStream(id: String, progress: LongArray, audioOnly: Boolean, f
                         view.setFullscreenButtonClickListener { toggle() }
                     }, onRelease = { it.player = null },
                     modifier = if (fullscreen) Modifier.fillMaxSize() else Modifier.fillMaxWidth().aspectRatio(16f / 9f))
-                else AndroidView(factory = { PlayerControlView(it).apply { showTimeoutMs = 0 } },
-                    update = { it.player = exo; it.show() }, onRelease = { it.player = null },
-                    modifier = Modifier.fillMaxWidth().height(104.dp))
+                else Box(Modifier.fillMaxSize()) {
+                    if (art.isNotEmpty()) coil.compose.AsyncImage(art, null, Modifier.fillMaxSize().alpha(.3f),
+                        contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+                    Surface(Modifier.align(Alignment.TopStart).padding(12.dp), color = androidx.compose.ui.graphics.Color.Black.copy(alpha = .65f),
+                        shape = androidx.compose.foundation.shape.RoundedCornerShape(50)) {
+                        Text("♪  Solo audio", Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = MaterialTheme.typography.labelLarge)
+                    }
+                    AndroidView(factory = { PlayerControlView(it).apply { showTimeoutMs = 0 } },
+                        update = { it.player = exo; it.show() }, onRelease = { it.player = null },
+                        modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(104.dp)
+                            .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = .5f)))
+                }
             }
         }
     }
