@@ -424,7 +424,7 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
             }
             var visible by remember(video.id, fullscreen) { mutableStateOf(true) }
             LaunchedEffect(fullscreen, visible) {
-                if (fullscreen && visible) {
+                if (visible && (fullscreen || !paused)) {
                     delay(4500)
                     visible = false
                 }
@@ -539,7 +539,20 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                         }
                     } else {
                         // The WebView swallows touches, so the gestures live on a transparent layer above it.
-                        Box(Modifier.matchParentSize().then(dragGesture).then(if (mini) Modifier.clickable { minimized = false } else Modifier))
+                        Box(Modifier.matchParentSize().then(dragGesture).then(
+                            if (mini) Modifier.clickable { minimized = false }
+                            else Modifier.clickable(remember { MutableInteractionSource() }, null) { visible = !visible }))
+                        if (!mini && !audioOnly && !fallback) {
+                            // Tapping the video toggles its controls, like the YouTube app.
+                            if (visible) IconButton(onClick = { minimized = true }, Modifier.align(Alignment.TopStart)) {
+                                Icon(Icons.Default.KeyboardArrowDown, "Minimizar video", tint = Color.White)
+                            }
+                            Column(Modifier.align(Alignment.BottomCenter).background(Color.Black.copy(alpha = .6f))) {
+                                PlaybackControls(video.id, false, visible, { setFullscreen(true) }, progress, { orientationMode = it }, { started = true },
+                                    captions = captions, onCaptions = setCaptions, onAudioOnly = { setAudioOnly(true) },
+                                    onPaused = { paused = it }, onError = { fallback = true }, onEnded = onEnded) { player[0] }
+                            }
+                        }
                     }
                 }
                 if (mini) Row(
@@ -581,10 +594,6 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                         SaveButton(video, library)
                         IconButton(onClick = { selected = null }) { Icon(Icons.Default.Close, "Cerrar video") }
                     }
-                    if (isHome && !audioOnly && !fallback) PlaybackControls(video.id, false, true,
-                        { setFullscreen(true) }, progress, { orientationMode = it }, { started = true },
-                        captions = captions, onCaptions = setCaptions, onAudioOnly = { setAudioOnly(true) },
-                        onPaused = { paused = it }, onError = { fallback = true }, onEnded = onEnded) { player[0] }
                 }
             }
         } }
