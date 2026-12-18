@@ -30,7 +30,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.sync.withLock
 import android.content.Intent
+import com.umg.earprofiles.audio.FilePlayer
 import android.net.Uri
 import org.json.JSONObject
 
@@ -75,8 +77,7 @@ private class RangeSource(private val http: DataSource, private val bytes: Long)
 }
 
 private suspend fun resolveStreams(context: Context, id: String, audioOnly: Boolean) = withContext(Dispatchers.IO) {
-    val engine = YoutubeDL.getInstance()
-    engine.init(context.applicationContext)
+    val engine = freshEngine(context.applicationContext)
     val request = YoutubeDLRequest("https://www.youtube.com/watch?v=$id").apply {
         addOption("--no-playlist")
         addOption("--skip-download")
@@ -102,7 +103,8 @@ private suspend fun resolveStreams(context: Context, id: String, audioOnly: Bool
 
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
-internal fun NativeStream(id: String, progress: LongArray, audioOnly: Boolean, fullscreen: Boolean, onEnded: () -> Unit = {}, toggle: () -> Unit) {
+internal fun NativeStream(id: String, progress: LongArray, audioOnly: Boolean, fullscreen: Boolean, onEnded: () -> Unit = {},
+    title: String = "", artist: String = "", art: String = "", toggle: () -> Unit) {
     val ended by rememberUpdatedState(onEnded)
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -112,7 +114,7 @@ internal fun NativeStream(id: String, progress: LongArray, audioOnly: Boolean, f
     LaunchedEffect(id, retry) {
         try {
             // A stuck lookup ends in the error state (with a way out) instead of an endless spinner.
-            val resolved = withTimeoutOrNull(40_000) { resolveStreams(context, id, audioOnly) }
+            val resolved = withTimeoutOrNull(60_000) { resolveStreams(context, id, audioOnly) }
             if (resolved == null) failed = true else source = resolved
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -142,7 +144,8 @@ internal fun NativeStream(id: String, progress: LongArray, audioOnly: Boolean, f
                 Text(if (audioOnly) "Preparando audio…" else "Preparando el reproductor alternativo…")
             }
             else -> {
-                val exo = remember(stream) { ExoPlayer.Builder(context).build() }
+                // Audio goes through the shared player and its media session, so it survives leaving the app.
+                val exo = remember(stream) { if (audioOnly) FilePlayer.player(context) else ExoPlayer.Builder(context).build() }
                 DisposableEffect(exo, lifecycle) {
                     val listener = object : Player.Listener {
                         override fun onPlaybackStateChanged(state: Int) {
@@ -154,26 +157,33 @@ internal fun NativeStream(id: String, progress: LongArray, audioOnly: Boolean, f
                         }
                     }
                     val observer = LifecycleEventObserver { _, event ->
-                        if (event == Lifecycle.Event.ON_PAUSE) exo.pause()
+                        if (event == Lifecycle.Event.ON_PAUSE && !audioOnly) exo.pause()
                     }
                     lifecycle.addObserver(observer)
                     exo.addListener(listener)
+                    val meta = androidx.media3.common.MediaMetadata.Builder().setTitle(title).setArtist(artist)
+                        .apply { if (art.isNotEmpty()) setArtworkUri(Uri.parse(art)) }.build()
                     val sources = stream.map { track ->
                         val http = DefaultHttpDataSource.Factory().setDefaultRequestProperties(track.headers)
                         val factory = DataSource.Factory {
                             val source = http.createDataSource()
                             if (track.bytes > 0) RangeSource(source, track.bytes) else source
                         }
-                        ProgressiveMediaSource.Factory(factory).createMediaSource(MediaItem.fromUri(track.url))
+                        ProgressiveMediaSource.Factory(factory).createMediaSource(MediaItem.Builder().setUri(track.url).setMediaMetadata(meta).build())
                     }
-                    exo.setMediaSource(MergingMediaSource(*sources.toTypedArray()), progress[0])
-                    exo.prepare()
-                    exo.playWhenReady = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+                    if (audioOnly) {
+                        askForNotifications(context)
+                        FilePlayer.playStream(context, sources.first(), progress[0])
+                    } else {
+                        exo.setMediaSource(MergingMediaSource(*sources.toTypedArray()), progress[0])
+                        exo.prepare()
+                        exo.playWhenReady = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+                    }
                     onDispose {
                         progress[0] = exo.currentPosition
                         lifecycle.removeObserver(observer)
                         exo.removeListener(listener)
-                        exo.release()
+                        if (audioOnly) FilePlayer.stop() else exo.release()
                     }
                 }
                 if (!audioOnly) AndroidView(factory = { PlayerView(it) },
@@ -188,4 +198,46 @@ internal fun NativeStream(id: String, progress: LongArray, audioOnly: Boolean, f
             }
         }
     }
+}
+
+private var askedNotifications = false
+
+/** Android 13+ hides the media notification until the user allows notifications; ask once. */
+private fun askForNotifications(context: Context) {
+    if (askedNotifications || android.os.Build.VERSION.SDK_INT < 33) return
+    askedNotifications = true
+    val activity = generateSequence(context) { (it as? android.content.ContextWrapper)?.baseContext }
+        .filterIsInstance<android.app.Activity>().firstOrNull() ?: return
+    if (activity.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
+        activity.requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 7)
+}
+
+private val engineLock = kotlinx.coroutines.sync.Mutex()
+
+/**
+ * The yt-dlp bundled with the library goes stale: YouTube changes its protections and old extractors
+ * get HTTP 403 on the media URLs. Refresh it from the official releases, at most once a day.
+ */
+private suspend fun freshEngine(app: Context): YoutubeDL = engineLock.withLock {
+    val engine = YoutubeDL.getInstance()
+    engine.init(app)
+    val prefs = app.getSharedPreferences("ytdlp", Context.MODE_PRIVATE)
+    val now = System.currentTimeMillis()
+    if (now - prefs.getLong("checked", 0L) > 24L * 60 * 60 * 1000) {
+        try {
+            val status = engine.updateYoutubeDL(app, YoutubeDL.UpdateChannel.STABLE)
+            android.util.Log.i("NativeStream", "yt-dlp update: $status, version ${engine.version(app)}")
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (e: Exception) {
+            android.util.Log.w("NativeStream", "yt-dlp update failed: " + e.javaClass.simpleName)
+        }
+        prefs.edit().putLong("checked", now).apply()
+    }
+    engine
+}
+
+/** Updates and initialises yt-dlp ahead of the first video that needs it. */
+internal suspend fun warmUpEngine(context: Context) = withContext(Dispatchers.IO) {
+    try { freshEngine(context) } catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) {}
 }

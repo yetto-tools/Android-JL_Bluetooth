@@ -138,6 +138,18 @@ object FilePlayer {
         context.applicationContext.startService(Intent(context.applicationContext, PlaybackService::class.java))
     }
 
+    /** Plays one streamed track (YouTube audio) through the shared player, with a media notification. */
+    fun playStream(context: Context, source: androidx.media3.exoplayer.source.MediaSource, startMs: Long): ExoPlayer {
+        val player = player(context)
+        _error.value = null
+        PhoneEqualizer.setEnabled(false)
+        player.setMediaSource(source, startMs)
+        player.prepare()
+        player.play()
+        context.applicationContext.startService(Intent(context.applicationContext, PlaybackService::class.java))
+        return player
+    }
+
     /** Pauses or resumes. Does nothing when no media is loaded. */
     fun togglePause() {
         val player = exo ?: return

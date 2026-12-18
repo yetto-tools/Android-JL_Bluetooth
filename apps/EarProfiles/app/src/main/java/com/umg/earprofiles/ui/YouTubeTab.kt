@@ -95,6 +95,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.flow.first
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
@@ -203,10 +205,16 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
     var related by remember { mutableStateOf<List<Video>>(emptyList()) }
     var relatedLoading by remember { mutableStateOf(false) }
     var autoplay by remember { mutableStateOf(appPrefs.getBoolean("autoplay", true)) }
+    // Keep yt-dlp current in the background, once the app has settled, so the alternative player is ready when needed.
+    val engineContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
+    LaunchedEffect(Unit) { delay(20_000); warmUpEngine(engineContext) }
+    // The chosen video comes first: suggestions wait until it is playing (or a few seconds pass).
+    var videoUp by remember(selected?.id) { mutableStateOf(false) }
     LaunchedEffect(selected?.id) {
         related = emptyList()
         val id = selected?.id ?: return@LaunchedEffect
         relatedLoading = true
+        withTimeoutOrNull(8000) { snapshotFlow { videoUp }.first { it } }
         try {
             related = fetchRelated(id)
         } catch (cancelled: CancellationException) {
@@ -487,7 +495,7 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                 if (audioOnly || fallback) {
                     // Audio keeps playing while minimized; its controls come back when expanded.
                     Box(if (mini) Modifier.size(0.dp) else Modifier.fillMaxWidth().onSizeChanged { topPx = it.height }) {
-                        NativeStream(video.id, progress, audioOnly, fullscreen, onEnded) { setFullscreen(!fullscreen) }
+                        NativeStream(video.id, progress, audioOnly, fullscreen, onEnded, video.title, video.channel, video.thumbnail) { setFullscreen(!fullscreen) }
                     }
                 } else Box(when {
                     fullscreen -> Modifier.fillMaxSize().background(Color.Black)
@@ -531,7 +539,7 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                         Box(Modifier.matchParentSize().clickable { visible = !visible })
                         Column(Modifier.align(Alignment.BottomCenter).background(Color.Black.copy(alpha = .75f))) {
                             AnimatedVisibility(visible, enter = fadeIn(tween(150)), exit = fadeOut(tween(120))) {
-                                PlaybackControls(video.id, true, true, { setFullscreen(false) }, progress, {}, { started = true },
+                                PlaybackControls(video.id, true, true, { setFullscreen(false) }, progress, {}, { started = true; videoUp = true },
                                     onError = { fallback = true }, onEnded = onEnded,
                                     captions = captions, onCaptions = setCaptions,
                                     onAudioOnly = { setFullscreen(false); setAudioOnly(true) }) { player[0] }
@@ -548,7 +556,7 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                                 Icon(Icons.Default.KeyboardArrowDown, "Minimizar video", tint = Color.White)
                             }
                             Column(Modifier.align(Alignment.BottomCenter).background(Color.Black.copy(alpha = .6f))) {
-                                PlaybackControls(video.id, false, visible, { setFullscreen(true) }, progress, { orientationMode = it }, { started = true },
+                                PlaybackControls(video.id, false, visible, { setFullscreen(true) }, progress, { orientationMode = it }, { started = true; videoUp = true },
                                     captions = captions, onCaptions = setCaptions, onAudioOnly = { setAudioOnly(true) },
                                     onPaused = { paused = it }, onError = { fallback = true }, onEnded = onEnded) { player[0] }
                             }
@@ -577,7 +585,7 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                             }
                         }
                         // Keeps position, pause state and the stall fallback up to date while the bar is small.
-                        PlaybackControls(video.id, false, false, {}, progress, {}, { started = true },
+                        PlaybackControls(video.id, false, false, {}, progress, {}, { started = true; videoUp = true },
                             captions = captions, onPaused = { paused = it }, onError = { fallback = true }, onEnded = onEnded) { player[0] }
                     }
                     IconButton(onClick = { selected = null; minimized = false }) { Icon(Icons.Default.Close, "Cerrar video") }
