@@ -889,7 +889,8 @@ private fun Modifier.collapse(keep: Int, fraction: () -> Float): Modifier = this
     .layout { measurable, constraints ->
         val placeable = measurable.measure(constraints)
         val height = placeable.height - ((placeable.height - keep).coerceAtLeast(0) * fraction()).roundToInt()
-        layout(placeable.width, height) { placeable.place(0, 0) }
+        // Fully hidden: also leave the touch area, or its buttons keep catching taps meant for the video.
+        layout(placeable.width, height) { if (fraction() >= .99f) placeable.place(0, -placeable.height) else placeable.place(0, 0) }
     }
     .clipToBounds()
     .graphicsLayer { alpha = 1f - fraction() }

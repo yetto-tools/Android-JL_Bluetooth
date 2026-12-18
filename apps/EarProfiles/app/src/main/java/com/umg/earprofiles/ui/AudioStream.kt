@@ -179,7 +179,7 @@ private suspend fun lookupStreams(context: Context, id: String, audioOnly: Boole
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
 internal fun NativeStream(id: String, progress: LongArray, audioOnly: Boolean, fullscreen: Boolean, onEnded: () -> Unit = {},
-    title: String = "", artist: String = "", art: String = "", toggle: () -> Unit) {
+    title: String = "", artist: String = "", art: String = "", speed: Float = 1f, onSpeed: (Float) -> Unit = {}, toggle: () -> Unit) {
     val ended by rememberUpdatedState(onEnded)
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -234,8 +234,10 @@ internal fun NativeStream(id: String, progress: LongArray, audioOnly: Boolean, f
                             if (state == Player.STATE_ENDED) ended()
                         }
                         override fun onPlayerError(error: PlaybackException) {
-                            android.util.Log.w("NativeStream", error.errorCodeName)
-                            failed = true
+                            val code = (error.cause as? androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException)?.responseCode
+                            android.util.Log.w("NativeStream", error.errorCodeName + (if (code != null) " http=$code" else ""))
+                            // A direct URL can be refused; the first failure falls back to yt-dlp on its own.
+                            if (audioOnly && retry == 0) retry++ else failed = true
                         }
                     }
                     val observer = LifecycleEventObserver { _, event ->
@@ -266,9 +268,10 @@ internal fun NativeStream(id: String, progress: LongArray, audioOnly: Boolean, f
                         if (exo.playbackState != Player.STATE_IDLE && exo.currentPosition > 0) progress[0] = exo.currentPosition
                         lifecycle.removeObserver(observer)
                         exo.removeListener(listener)
-                        if (audioOnly) FilePlayer.stop() else exo.release()
+                        if (audioOnly) { exo.setPlaybackSpeed(1f); FilePlayer.stop() } else exo.release()
                     }
                 }
+                LaunchedEffect(exo, speed) { exo.setPlaybackSpeed(speed) }
                 if (!audioOnly) AndroidView(factory = { PlayerView(it) },
                     update = { view ->
                         view.player = exo
@@ -281,6 +284,22 @@ internal fun NativeStream(id: String, progress: LongArray, audioOnly: Boolean, f
                     Surface(Modifier.align(Alignment.TopStart).padding(12.dp), color = androidx.compose.ui.graphics.Color.Black.copy(alpha = .65f),
                         shape = androidx.compose.foundation.shape.RoundedCornerShape(50)) {
                         Text("♪  Solo audio", Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = MaterialTheme.typography.labelLarge)
+                    }
+                    var speedMenu by remember { mutableStateOf(false) }
+                    Box(Modifier.align(Alignment.TopEnd).padding(12.dp)) {
+                        Surface(onClick = { speedMenu = true }, color = androidx.compose.ui.graphics.Color.Black.copy(alpha = .65f),
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(50)) {
+                            Text(if (speed == 1f) "1x" else "${speed}x", Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                                style = MaterialTheme.typography.labelLarge)
+                        }
+                        DropdownMenu(speedMenu, { speedMenu = false }) {
+                            listOf(.5f, .75f, 1f, 1.25f, 1.5f, 1.75f, 2f).forEach { value ->
+                                DropdownMenuItem(
+                                    text = { Text(if (value == 1f) "Normal" else "${value}x",
+                                        fontWeight = if (value == speed) androidx.compose.ui.text.font.FontWeight.Bold else null) },
+                                    onClick = { onSpeed(value); speedMenu = false })
+                            }
+                        }
                     }
                     AndroidView(factory = { PlayerControlView(it).apply { showTimeoutMs = 0 } },
                         update = { it.player = exo; it.show() }, onRelease = { it.player = null },

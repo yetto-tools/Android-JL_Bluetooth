@@ -516,7 +516,7 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                 if (audioOnly || fallback) {
                     // Audio keeps playing while minimized; its controls come back when expanded.
                     Box(if (mini) Modifier.size(0.dp) else Modifier.fillMaxWidth().onSizeChanged { topPx = it.height }) {
-                        NativeStream(video.id, progress, audioOnly, fullscreen, onEnded, video.title, video.channel, video.thumbnail) { setFullscreen(!fullscreen) }
+                        NativeStream(video.id, progress, audioOnly, fullscreen, onEnded, video.title, video.channel, video.thumbnail, speed, setSpeed) { setFullscreen(!fullscreen) }
                     }
                 } else Box(when {
                     fullscreen -> Modifier.fillMaxSize().background(Color.Black)
