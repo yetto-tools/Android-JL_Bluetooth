@@ -316,9 +316,11 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                 }
             }
             var visible by remember(video.id, fullscreen) { mutableStateOf(true) }
-            if (fullscreen && visible) LaunchedEffect(Unit) {
-                delay(4500)
-                visible = false
+            LaunchedEffect(fullscreen, visible) {
+                if (fullscreen && visible) {
+                    delay(4500)
+                    visible = false
+                }
             }
             val mini = minimized && !fullscreen
             val threshold = with(density) { 90.dp.toPx() }
@@ -422,6 +424,7 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                         Column(Modifier.align(Alignment.BottomCenter).background(Color.Black.copy(alpha = .75f))) {
                             AnimatedVisibility(visible, enter = fadeIn(tween(150)), exit = fadeOut(tween(120))) {
                                 PlaybackControls(video.id, true, true, { setFullscreen(false) }, progress, {}, { started = true },
+                                    onError = { fallback = true },
                                     captions = captions, onCaptions = setCaptions,
                                     onAudioOnly = { setFullscreen(false); setAudioOnly(true) }) { player[0] }
                             }
@@ -454,7 +457,7 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                         }
                         // Keeps position, pause state and the stall fallback up to date while the bar is small.
                         PlaybackControls(video.id, false, false, {}, progress, {}, { started = true },
-                            captions = captions, onPaused = { paused = it }) { player[0] }
+                            captions = captions, onPaused = { paused = it }, onError = { fallback = true }) { player[0] }
                     }
                     IconButton(onClick = { selected = null; minimized = false }) { Icon(Icons.Default.Close, "Cerrar video") }
                 }
@@ -472,7 +475,7 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                     if (isHome && !audioOnly && !fallback) PlaybackControls(video.id, false, true,
                         { setFullscreen(true) }, progress, { orientationMode = it }, { started = true },
                         captions = captions, onCaptions = setCaptions, onAudioOnly = { setAudioOnly(true) },
-                        onPaused = { paused = it }) { player[0] }
+                        onPaused = { paused = it }, onError = { fallback = true }) { player[0] }
                 }
             }
         } }
@@ -586,9 +589,11 @@ private fun SkipTen(forward: Boolean, enabled: Boolean, onClick: () -> Unit) {
 @Composable
 private fun PlaybackControls(id: String, fullscreen: Boolean, visible: Boolean, toggle: () -> Unit,
     progress: LongArray, onOrientation: (Int) -> Unit, onReady: () -> Unit,
-    onPaused: (Boolean) -> Unit = {}, captions: Boolean = false, onCaptions: (Boolean) -> Unit = {}, onAudioOnly: () -> Unit = {},
+    onPaused: (Boolean) -> Unit = {}, onError: () -> Unit = {}, captions: Boolean = false, onCaptions: (Boolean) -> Unit = {}, onAudioOnly: () -> Unit = {},
     player: () -> WebView?) {
     val captionsOn by rememberUpdatedState(captions)
+    val errorNow by rememberUpdatedState(onError)
+    val stalled = remember(id) { intArrayOf(0) }
     var menu by remember(id) { mutableStateOf(false) }
     var levels by remember(id) { mutableStateOf(emptyList<String>()) }
     var quality by remember(id) { mutableStateOf("Auto") }
@@ -605,6 +610,8 @@ private fun PlaybackControls(id: String, fullscreen: Boolean, visible: Boolean, 
             player()?.evaluateJavascript(
                 """(() => {
                     const v = document.querySelector('video');
+                    const t = (document.body && document.body.innerText) || '';
+                    if (/Error\\s*1\\d\\d|configuraci[oó]n del reproductor|Video unavailable|Playback error/i.test(t)) return 'ERR';
                     if (!v) return null;
                     let cc = document.getElementById('appcc');
                     if (!cc) { cc = document.createElement('style'); cc.id = 'appcc'; document.head.appendChild(cc); }
@@ -633,9 +640,13 @@ private fun PlaybackControls(id: String, fullscreen: Boolean, visible: Boolean, 
                     }
                     return v.readyState >= 2 ? [v.paused, Math.floor(v.currentTime),
                         Number.isFinite(v.duration) ? Math.floor(v.duration) : 0,
-                        p?.getAvailableQualityLevels?.() || [], p?.getPlaybackQuality?.() || '',v.videoHeight,v.videoWidth] : null;
+                        p?.getAvailableQualityLevels?.() || [], p?.getPlaybackQuality?.() || '',v.videoHeight,v.videoWidth] : (!v.currentSrc && p && p.getPlayerState && p.getPlayerState() === -1 ? 'NOSRC' : null);
                 })()"""
             ) { state ->
+                // Embed refused (e.g. Error 153): hand over to the fallback at once instead of waiting out the timer.
+                if (state.contains("ERR")) errorNow()
+                else if (state.contains("NOSRC")) { if (++stalled[0] >= 12) errorNow() }
+                else stalled[0] = 0
                 if (state.startsWith("[")) {
                     val data = JSONArray(state)
                     paused = data.optBoolean(0)

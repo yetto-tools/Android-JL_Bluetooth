@@ -29,6 +29,9 @@ import com.yausername.youtubedl_android.YoutubeDLRequest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+import android.content.Intent
+import android.net.Uri
 import org.json.JSONObject
 
 private data class StreamSource(val url: String, val headers: Map<String, String>, val bytes: Long)
@@ -107,7 +110,9 @@ internal fun NativeStream(id: String, progress: LongArray, audioOnly: Boolean, f
     var source by remember(id, retry) { mutableStateOf<List<StreamSource>?>(null) }
     LaunchedEffect(id, retry) {
         try {
-            source = resolveStreams(context, id, audioOnly)
+            // A stuck lookup ends in the error state (with a way out) instead of an endless spinner.
+            val resolved = withTimeoutOrNull(40_000) { resolveStreams(context, id, audioOnly) }
+            if (resolved == null) failed = true else source = resolved
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (e: Exception) {
@@ -119,8 +124,17 @@ internal fun NativeStream(id: String, progress: LongArray, audioOnly: Boolean, f
         val stream = source
         when {
             failed -> {
-                Text(if (audioOnly) "No se pudo reproducir la pista de audio." else "No se pudo cargar el video.")
-                TextButton(onClick = { retry++ }) { Text("Reintentar") }
+                Text(if (audioOnly) "No se pudo reproducir la pista de audio." else "No se pudo cargar el video.",
+                    style = MaterialTheme.typography.titleSmall)
+                Text("YouTube no permite reproducir este video dentro de la app.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = { retry++ }) { Text("Reintentar") }
+                    Button(onClick = {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com/watch?v=$id"))
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    }) { Text("Abrir en YouTube") }
+                }
             }
             stream == null -> {
                 LinearProgressIndicator()
