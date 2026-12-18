@@ -61,6 +61,7 @@ import kotlinx.coroutines.launch
 import android.content.Intent
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.geometry.Offset as ScrollOffset
@@ -166,6 +167,8 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
     val appPrefs = remember { context.getSharedPreferences("videos", Context.MODE_PRIVATE) }
     // Subtitles stay off until the user turns them on; the choice is remembered.
     var captions by remember { mutableStateOf(appPrefs.getBoolean("captions", false)) }
+    var speed by remember { mutableFloatStateOf(appPrefs.getFloat("speed", 1f)) }
+    val setSpeed = { value: Float -> speed = value; appPrefs.edit().putFloat("speed", value).apply() }
     val setCaptions = { on: Boolean -> captions = on; appPrefs.edit().putBoolean("captions", on).apply() }
     // Leaving the YouTube tab shrinks the video to the bar so the other screens stay usable.
     LaunchedEffect(isHome) { if (!isHome) minimized = true }
@@ -437,6 +440,18 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                 }
             }
             var visible by remember(video.id, fullscreen) { mutableStateOf(true) }
+            // Double tap on the left/right half seeks 10 s, with a brief hint on that side.
+            var flash by remember(video.id) { mutableIntStateOf(0) }
+            var flashTick by remember(video.id) { mutableIntStateOf(0) }
+            LaunchedEffect(flashTick) { if (flash != 0) { delay(600); flash = 0 } }
+            val seekBy = { direction: Int ->
+                player[0]?.evaluateJavascript("(()=>{const v=document.querySelector('video');if(v)v.currentTime=Math.max(0,v.currentTime+(${direction * 10}))})()", null)
+                flash = direction
+                flashTick++
+            }
+            val tapGestures = Modifier.pointerInput(Unit) {
+                detectTapGestures(onTap = { visible = !visible }, onDoubleTap = { at -> seekBy(if (at.x < size.width / 2) -1 else 1) })
+            }
             LaunchedEffect(fullscreen, visible) {
                 if (visible && (fullscreen || !paused)) {
                     delay(4500)
@@ -541,13 +556,17 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                             .clipToBounds().background(Color.Black)
                     )
                     if (!started) CircularProgressIndicator(Modifier.align(Alignment.Center).size(if (mini) 20.dp else 40.dp))
+                    if (flash != 0 && !mini) Box(
+                        Modifier.align(if (flash < 0) Alignment.CenterStart else Alignment.CenterEnd).padding(horizontal = 32.dp)
+                            .background(Color.Black.copy(alpha = .55f), CircleShape).padding(horizontal = 16.dp, vertical = 12.dp)
+                    ) { Text(if (flash < 0) "−10 s" else "+10 s", color = Color.White, fontWeight = FontWeight.Bold) }
                     if (fullscreen) {
-                        Box(Modifier.matchParentSize().clickable { visible = !visible })
+                        Box(Modifier.matchParentSize().then(tapGestures))
                         Column(Modifier.align(Alignment.BottomCenter).background(Color.Black.copy(alpha = .75f))) {
                             AnimatedVisibility(visible, enter = fadeIn(tween(150)), exit = fadeOut(tween(120))) {
                                 PlaybackControls(video.id, true, true, { setFullscreen(false) }, progress, { orientationMode = it }, { started = true; videoUp = true },
                                     onError = { fallback = true }, onEnded = onEnded,
-                                    captions = captions, onCaptions = setCaptions,
+                                    captions = captions, onCaptions = setCaptions, speed = speed, onSpeed = setSpeed,
                                     onAudioOnly = { setFullscreen(false); setAudioOnly(true) }) { player[0] }
                             }
                         }
@@ -555,7 +574,7 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                         // The WebView swallows touches, so the gestures live on a transparent layer above it.
                         Box(Modifier.matchParentSize().then(dragGesture).then(
                             if (mini) Modifier.clickable { minimized = false }
-                            else Modifier.clickable(remember { MutableInteractionSource() }, null) { visible = !visible }))
+                            else tapGestures))
                         if (!mini && !audioOnly && !fallback) {
                             // Tapping the video toggles its controls, like the YouTube app.
                             if (visible) IconButton(onClick = { minimized = true }, Modifier.align(Alignment.TopStart)) {
@@ -563,7 +582,7 @@ fun YouTubeTab(query: String, section: Feed, editing: Boolean, audioOnly: Boolea
                             }
                             Column(Modifier.align(Alignment.BottomCenter).background(Color.Black.copy(alpha = .6f))) {
                                 PlaybackControls(video.id, false, visible, { setFullscreen(true) }, progress, { orientationMode = it }, { started = true; videoUp = true },
-                                    captions = captions, onCaptions = setCaptions, onAudioOnly = { setAudioOnly(true) },
+                                    captions = captions, onCaptions = setCaptions, speed = speed, onSpeed = setSpeed, onAudioOnly = { setAudioOnly(true) },
                                     onPaused = { paused = it }, onError = { fallback = true }, onEnded = onEnded) { player[0] }
                             }
                         }
@@ -722,12 +741,15 @@ private fun SkipTen(forward: Boolean, enabled: Boolean, onClick: () -> Unit) {
 private fun PlaybackControls(id: String, fullscreen: Boolean, visible: Boolean, toggle: () -> Unit,
     progress: LongArray, onOrientation: (Int) -> Unit, onReady: () -> Unit,
     onPaused: (Boolean) -> Unit = {}, onError: () -> Unit = {}, onEnded: () -> Unit = {}, captions: Boolean = false, onCaptions: (Boolean) -> Unit = {}, onAudioOnly: () -> Unit = {},
+    speed: Float = 1f, onSpeed: (Float) -> Unit = {},
     player: () -> WebView?) {
+    val speedNow by rememberUpdatedState(speed)
     val captionsOn by rememberUpdatedState(captions)
     val errorNow by rememberUpdatedState(onError)
     val endedNow by rememberUpdatedState(onEnded)
     val stalled = remember(id) { intArrayOf(0) }
     var menu by remember(id) { mutableStateOf(false) }
+    var speedPage by remember(id) { mutableStateOf(false) }
     var levels by remember(id) { mutableStateOf(emptyList<String>()) }
     var quality by remember(id) { mutableStateOf("Auto") }
     var paused by remember(id) { mutableStateOf(true) }
@@ -752,6 +774,7 @@ private fun PlaybackControls(id: String, fullscreen: Boolean, visible: Boolean, 
                     const t = $full ? ((document.body && document.body.innerText) || '') : '';
                     if (/Error\\s*1\\d\\d|configuraci[oó]n del reproductor|Video unavailable|Playback error/i.test(t)) return 'ERR';
                     if (!v) return null;
+                    if (Math.abs(v.playbackRate - ${speedNow}) > 0.01) v.playbackRate = ${speedNow};
                     let cc = document.getElementById('appcc');
                     if (!cc) { cc = document.createElement('style'); cc.id = 'appcc'; document.head.appendChild(cc); }
                     cc.textContent = ${captionsOn} ? '' : '.ytp-caption-window-container,.caption-window{display:none!important}';
@@ -858,22 +881,38 @@ private fun PlaybackControls(id: String, fullscreen: Boolean, visible: Boolean, 
         Box(Modifier.weight(.9f), contentAlignment = Alignment.Center) {
             TextButton(onClick = { menu = true }, contentPadding = PaddingValues(horizontal = 2.dp),
                 modifier = Modifier.defaultMinSize(minWidth = 1.dp, minHeight = 48.dp).semantics { contentDescription = "Calidad del video" }) {
-                Text(quality, color = Color.White, style = MaterialTheme.typography.labelMedium, maxLines = 1, softWrap = false,
+                Text(if (speed == 1f) quality else "$quality · ${speed}x", color = Color.White, style = MaterialTheme.typography.labelMedium, maxLines = 1, softWrap = false,
                     modifier = Modifier.background(Color.White.copy(alpha = .13f), RoundedCornerShape(6.dp))
                         .padding(horizontal = 6.dp, vertical = 3.dp))
             }
-            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                // First, so it stays reachable when the list is cut off (landscape).
-                DropdownMenuItem(text = { Text("Solo audio") }, modifier = Modifier.height(40.dp), onClick = {
-                    menu = false
-                    onAudioOnly()
-                })
-                HorizontalDivider()
-                (listOf("auto") + levels).forEach { level ->
-                    DropdownMenuItem(text = { Text(resolutions.getValue(level)) }, modifier = Modifier.height(40.dp), onClick = {
-                        command("const p=document.querySelector('.html5-video-player');p?.setPlaybackQualityRange?.('$level','$level');p?.setPlaybackQuality?.('$level')")
+            DropdownMenu(expanded = menu, onDismissRequest = { menu = false; speedPage = false }) {
+                if (speedPage) {
+                    listOf(.25f, .5f, .75f, 1f, 1.25f, 1.5f, 1.75f, 2f).forEach { value ->
+                        DropdownMenuItem(
+                            text = { Text(if (value == 1f) "Normal" else "${value}x", fontWeight = if (value == speed) FontWeight.Bold else null) },
+                            modifier = Modifier.height(40.dp),
+                            onClick = {
+                                onSpeed(value)
+                                command("v.playbackRate=$value")
+                                menu = false
+                                speedPage = false
+                            })
+                    }
+                } else {
+                    // First, so it stays reachable when the list is cut off (landscape).
+                    DropdownMenuItem(text = { Text("Solo audio") }, modifier = Modifier.height(40.dp), onClick = {
                         menu = false
+                        onAudioOnly()
                     })
+                    DropdownMenuItem(text = { Text("Velocidad: " + if (speed == 1f) "Normal" else "${speed}x") }, modifier = Modifier.height(40.dp),
+                        onClick = { speedPage = true })
+                    HorizontalDivider()
+                    (listOf("auto") + levels).forEach { level ->
+                        DropdownMenuItem(text = { Text(resolutions.getValue(level)) }, modifier = Modifier.height(40.dp), onClick = {
+                            command("const p=document.querySelector('.html5-video-player');p?.setPlaybackQualityRange?.('$level','$level');p?.setPlaybackQuality?.('$level')")
+                            menu = false
+                        })
+                    }
                 }
             }
         }
